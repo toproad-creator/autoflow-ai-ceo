@@ -1,44 +1,46 @@
 【タイトル】
-【無料コピペOK】BOOTHの売上・手数料・入金額、収支表には何を記録する？をAIとGASで自動化して月30時間浮かす実践レシピ
+【無料コピペOK】不動産物件マイソク・ポータル入稿文面のAI自動作成をAIとGASで自動化して月28時間浮かす実践レシピ
 
 【ハッシュタグ】
-#BOOTH #個人開発 #スプレッドシート #GAS #経理自動化
+#不動産テック #ChatGPT活用 #GAS #業務効率化 #スプレッドシート自動化
 
 【本文】
-「BOOTHの売上・手数料・入金額、収支表には何を記録する？」に毎月どれくらいの時間を使っていますか？
+「不動産物件マイソク・ポータル入稿文面のAI自動作成」に毎月どれくらいの時間を使っていますか？
 
 実務の現場では、次のようなロスが起きやすい業務です。
-・BOOTHからダウンロードしたCSVの項目が多すぎて、結局どの金額が銀行に振り込まれる正味の売上なのか判別しにくい
-・「BOOST（上乗せ応援）」が含まれる場合、手数料計算が複雑になり、手動計算だと源泉徴収や消費税の計算でミスが多発する
-・注文キャンセルや発送状況が混在しているため、月次の確定利益を算出するのに毎月数時間を費やしている
+・ポータルサイト（SUUMO/LIFULL等）ごとに異なる文字数制限や規約に合わせたリライトが苦行になっている
+・「日当たり良好」「駅近」など、どの物件も同じような定型文になり、物件固有の魅力（USP）が埋もれている
+・繁忙期に1件15分以上かかる入稿文作成が積み重なり、本来の接客や内見に割くべき時間が奪われている
 
-1つひとつの確認作業は15分でも、積み重なると月平均で約30時間（時給2,500円換算で【年間 約900,000円相当】）を消費します。この記事では、ChatGPT・Geminiなどで即使える専用プロンプトだけでなく、Googleスプレッドシート上で通知・記録まで自動化するGAS完成コードもそのまま無料公開します。
+1つひとつの確認作業は15分でも、積み重なると月平均で約28時間（時給2,700円換算で【年間 約907,200円相当】）を消費します。この記事では、ChatGPT・Geminiなどで即使える専用プロンプトだけでなく、Googleスプレッドシート上で通知・記録まで自動化するGAS完成コードもそのまま無料公開します。
 
 ■ 1. まず準備するスプレッドシート列設計（これだけで動きます）
 Googleスプレッドシートの1行目（A〜F列）に以下の見出しを用意します。
-【列構成】注文日 ｜ 注文番号 ｜ 商品名 ｜ 売上合計(BOOST含む) ｜ BOOTH決済手数料 ｜ 振込ステータス
+【列構成】物件名・号室 ｜ 基本スペック（賃料/間取り/駅徒歩/築年数） ｜ アピールポイント（設備・周辺環境・リノベ詳細） ｜ ターゲット層（単身・子育て・DINKs等） ｜ AI生成キャッチコピー・紹介文（出力先） ｜ 処理ステータス（完了/エラー/要確認）
 
-■ 2. コピペで使える！「BOOTHの売上・手数料・入金額、収支表には何を記録する？」専用・実務プロンプト
+■ 2. コピペで使える！「不動産物件マイソク・ポータル入稿文面のAI自動作成」専用・実務プロンプト
 以下をそのままコピーして、対象データを貼り付けて実行してください（[要確認]フラグで人の目チェックが必要な行だけを浮き彫りにします）。
 
 ```text
-あなたはBOOTHのショップ運営に特化した財務自動化コンサルタントです。以下のルールに従い、BOOTHの注文CSVデータをスプレッドシート管理用に整形してください。
+あなたは不動産仲介・管理会社のプロフェッショナルライターです。以下の【入力情報】を基に、ポータルサイト掲載用の物件紹介文を作成してください。
 
-【厳守判定基準】
-1. 手数料計算：(商品価格 + BOOST) × 5.6% + 22円（小数点以下切り捨て）が現在の標準です。これとCSV内の手数料を照合してください。
-2. 入金額算出：売上合計 - 決済手数料 = 差引振込額として算出すること。
-3. BOOST特定：BOOST額が1円でも発生している場合、備考欄に「★BOOST: [金額]円」と明記してください。
-4. キャンセル除外：ステータスが「キャンセル」または「未払い」のものは、振込対象外として入金額を0円に設定してください。
+### 厳守ルール
+1. 景品表示法および不動産公正取引協議会の規約を遵守すること（「最高」「日本一」等の根拠なき最上級表現は禁止）。
+2. メインターゲットの心に刺さるベネフィット（生活イメージ）を具体化すること。
+3. 必須キーワード：駅徒歩、日当たり、収納、周辺施設の利便性。
+4. 文字数制限：キャッチコピー30文字以内、本文300文字〜400文字程度。
+5. 入力情報に不足がある場合は、想像で補わず必ず「[要確認：●●不明]」と記載すること。
 
-【出力列構成】
-注文日, 注文番号, 商品名, 売上合計, 決済手数料, 差引振込額, 備考
+### 出力構成
+・【キャッチコピー】：（目を引く一行）
+・【物件の魅力】：（3つの箇条書き）
+・【詳細説明】：（ターゲットに寄り添ったストーリー仕立ての文章）
 
-【例外時の[要確認]ルール】
-- 計算された手数料とCSV記載の手数料に1円でも乖離がある場合、備考欄の先頭に[要確認:手数料不一致]を付与すること。
-- 自宅発送商品で送料が含まれている場合、送料分を差し引いた純粋な商品売上を別途計算して備考に記載すること。
-
-【入力例】
-2023/10/01, 12345678, オリジナル3Dモデル, 5500, 330, 発送済み, (BOOST 500円含む)
+### 入力情報例
+物件名：メゾン・ド・エクセル 201号室
+スペック：1LDK, 徒歩5分, 築3年
+アピール：追い炊き、ネット無料、南向き、近くに24hスーパーあり
+ターゲット：忙しい共働きカップル
 ```
 
 ■ 3. スプレッドシート自動処理＆メール通知 GAS 完成コード
@@ -46,49 +48,63 @@ Googleスプレッドシートの1行目（A〜F列）に以下の見出しを�
 
 ```javascript
 function runAutoWorkflow() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  const sheet = ss.getActiveSheet();
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
   const data = sheet.getDataRange().getValues();
-  const lastRow = sheet.getLastRow();
-  let processedCount = 0;
-  let totalNetProfit = 0;
+  const apiKey = PropertiesService.getScriptProperties().getProperty('OPENAI_API_KEY');
+  const apiUrl = 'https://api.openai.com/v1/chat/completions';
+  
+  let successCount = 0;
+  let errorCount = 0;
 
-  try {
-    for (let i = 1; i < data.length; i++) {
-      let row = data[i];
-      let salesAmount = parseFloat(row[3]); // D列: 売上合計
-      let feeAmount = parseFloat(row[4]);   // E列: 手数料
-      let status = row[5];                // F列: 振込ステータス
+  for (let i = 1; i < data.length; i++) {
+    const [name, spec, appeal, target, output, status] = data[i];
+    if (status === '完了' || !name) continue;
 
-      // 未処理かつ数値データがある行を対象にする
-      if (status === "未処理" && !isNaN(salesAmount)) {
-        let netAmount = salesAmount - feeAmount;
-        totalNetProfit += netAmount;
+    const prompt = `物件名:${name}\nスペック:${spec}\nアピール:${appeal}\nターゲット:${target}`;
+    const payload = {
+      model: "gpt-4o",
+      messages: [
+        {role: "system", content: "不動産ライティングの専門家として振る舞ってください。"},
+        {role: "user", content: prompt}
+      ],
+      temperature: 0.7
+    };
 
-        // 計算結果をシートに反映（G列に入金額、H列に処理日、F列を更新）
-        sheet.getRange(i + 1, 6).setValue("処理済み");
-        sheet.getRange(i + 1, 7).setValue(netAmount);
-        sheet.getRange(i + 1, 8).setValue(new Date());
-        processedCount++;
+    try {
+      const response = UrlFetchApp.fetch(apiUrl, {
+        method: 'post',
+        contentType: 'application/json',
+        headers: { Authorization: `Bearer ${apiKey}` },
+        payload: JSON.stringify(payload),
+        muteHttpExceptions: true
+      });
+
+      const resJson = JSON.parse(response.getContentText());
+      if (response.getResponseCode() === 200) {
+        const generatedText = resJson.choices[0].message.content;
+        sheet.getRange(i + 1, 5).setValue(generatedText);
+        sheet.getRange(i + 1, 6).setValue('完了');
+        successCount++;
+      } else {
+        throw new Error(resJson.error.message);
       }
+    } catch (e) {
+      sheet.getRange(i + 1, 6).setValue('エラー: ' + e.message);
+      errorCount++;
     }
-
-    if (processedCount > 0) {
-      const recipient = Session.getActiveUser().getEmail();
-      const subject = "【自動化】BOOTH売上集計完了のお知らせ";
-      const body = `本日の集計が完了しました。\n\n処理件数: ${processedCount}件\n今回の入金合計: ${totalNetProfit.toLocaleString()}円\n\nスプレッドシートを確認してください。`;
-      MailApp.sendEmail(recipient, subject, body);
-    }
-  } catch (e) {
-    console.error("エラー詳細: " + e.message);
-    MailApp.sendEmail(Session.getActiveUser().getEmail(), "【エラー】BOOTH集計スクリプト", "実行中にエラーが発生しました: " + e.message);
   }
+
+  MailApp.sendEmail({
+    to: Session.getActiveUser().getEmail(),
+    subject: '【自動化完了】物件文面生成レポート',
+    body: `処理が完了しました。\n成功: ${successCount}件\n失敗: ${errorCount}件`
+  });
 }
 ```
 
 ■ 4. 現場導入でつまずかない2つのポイント＆無料診断ツール
-・BOOTHの決済手数料率は改定されることがあるため、GAS内に料率をハードコードせず、CSVから出力された確定手数料列を参照するのが最も安全です。
-・「振込手数料（一律200円〜300円）」は1注文ごとではなく、BOOTHからの1回の振込（月次）に対して発生するため、各行の計算に含めると合計が合わなくなります。
+・「徒歩5分」を「徒歩3分」とAIが誤認（ハルシネーション）するリスクがあるため、数値情報は必ず最終目視確認を行う運用フローにすること。
+・OpenAIのAPIキーをコードに直書きすると漏洩リスクがあるため、必ず「スクリプトプロパティ」に保存して呼び出すこと。
 
 「自分の職場だと年間いくら時間を削減できるか」の試算と追加コード生成は、登録不要の無料Webツールでも30秒で試せます👇
 https://toproad-creator.github.io/autoflow-ai-ceo/

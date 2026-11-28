@@ -1,48 +1,53 @@
 【タイトル】
-【無料コピペOK】スプレッドシート週次売上KPIの自動集計＆Slack/Chatwork毎朝通知をAIとGASで自動化して月19時間浮かす実践レシピ
+【無料コピペOK】YouTube/ショート動画の構成・台本・メタデータ自動生成をAIとGASで自動化して月38時間浮かす実践レシピ
 
 【ハッシュタグ】
-#AI活用 #業務効率化 #GAS #スプレッドシート自動化 #売上管理
+#YouTube運用 #動画編集効率化 #GAS #ChatGPT連携 #コンテンツマーケティング
 
 【本文】
-「スプレッドシート週次売上KPIの自動集計＆Slack/Chatwork毎朝通知」に毎月どれくらいの時間を使っていますか？
+「YouTube/ショート動画の構成・台本・メタデータ自動生成」に毎月どれくらいの時間を使っていますか？
 
 実務の現場では、次のようなロスが起きやすい業務です。
-・毎週月曜の朝、各担当者がバラバラに更新する売上数値を手動で集計し、報告用に整形するだけで1時間以上溶けている
-・前週比や目標達成率の計算ミスが頻発し、会議の場で数字の整合性を指摘されて報告者が疲弊している
-・Slackへの報告が「忘れた頃」や「午後の遅い時間」になり、経営層が迅速な意思決定を下せない
+・毎日3本以上のショート動画の『冒頭3秒のフック』を考えるのが精神的に限界で、クリエイティビティが枯渇している
+・タイトルやハッシュタグのSEO対策が属人化しており、投稿担当者によって再生数に大きな偏りが出てしまっている
+・台本作成・メタデータ作成・進捗管理が別々のツールに散らばり、コピペ作業だけで毎日1時間以上を浪費している
 
-1つひとつの確認作業は15分でも、積み重なると月平均で約19時間（時給2,800円換算で【年間 約638,400円相当】）を消費します。この記事では、ChatGPT・Geminiなどで即使える専用プロンプトだけでなく、Googleスプレッドシート上で通知・記録まで自動化するGAS完成コードもそのまま無料公開します。
+1つひとつの確認作業は15分でも、積み重なると月平均で約38時間（時給2,600円換算で【年間 約1,185,600円相当】）を消費します。この記事では、ChatGPT・Geminiなどで即使える専用プロンプトだけでなく、Googleスプレッドシート上で通知・記録まで自動化するGAS完成コードもそのまま無料公開します。
 
 ■ 1. まず準備するスプレッドシート列設計（これだけで動きます）
 Googleスプレッドシートの1行目（A〜F列）に以下の見出しを用意します。
-【列構成】日付 (YYYY/MM/DD) ｜ 拠点・担当名 ｜ 売上金額 ｜ 客数 ｜ 集計ステータス ｜ エラーチェック備考
+【列構成】ステータス ｜ 動画テーマ・訴求点 ｜ ターゲット層 ｜ 生成台本（フック・本編・CTA） ｜ SEOタイトル・ハッシュタグ ｜ エラー/AIフィードバック
 
-■ 2. コピペで使える！「スプレッドシート週次売上KPIの自動集計＆Slack/Chatwork毎朝通知」専用・実務プロンプト
+■ 2. コピペで使える！「YouTube/ショート動画の構成・台本・メタデータ自動生成」専用・実務プロンプト
 以下をそのままコピーして、対象データを貼り付けて実行してください（[要確認]フラグで人の目チェックが必要な行だけを浮き彫りにします）。
 
 ```text
-あなたは「上級データアナリスト」として、スプレッドシートの売上データを集計し、経営層向けの要約レポートを作成してください。
+# 役割
+あなたはYouTubeアルゴリズムを熟知したプロの放送作家兼SEOスペシャリストです。
 
-【厳守判定基準】
-1. 「集計ステータス」が「未処理」の行のみを対象とすること。
-2. 売上金額が0以下、または客数が0の場合は[要確認]として備考欄に理由を推測して記載すること。
-3. 前週の同一曜日との比較（WoW）を算出し、成長率をパーセントで出すこと。
+# 目的
+視聴維持率を最大化するショート動画（60秒以内）の構成案と、検索流入を狙うメタデータを生成してください。
 
-【出力項目】
-- 今日の総売上、総客数、客単価
-- 前週同時期比（％）
-- 異常値の有無（売上100万円超え、または0円以下の件数）
+# 厳守判定基準
+1. 冒頭3秒（フック）：視聴者がスマホを止める「衝撃の事実」や「共感の問いかけ」から開始すること。
+2. 構成：[フック]→[結論]→[理由/具体例]→[まとめ/CTA]の順序を厳守。
+3. 文字数：台本全体で300〜400文字程度（読み上げ速度を考慮）。
+4. メタデータ：タイトルは30文字以内、ハッシュタグは関連性の高いものを3つ厳選。
+5. トーン：ターゲット層に合わせた適切な敬語・口語の使い分け。
 
-【例外ルール】
-- データが1件もない場合は「データ未投入」とだけ返し、計算をスキップすること。
-- 拠点名が空欄の場合は「不明拠点」として集計に含めること。
+# 出力形式（列分け用区切り文字を使用）
+[台本エリア]
+（ここにフック、本編、CTAを記述）
+---
+[メタデータエリア]
+（ここにタイトルとハッシュタグを記述）
 
-【入力例】
-2023/10/25, 東京本社, 500000, 120, 未処理
-2023/10/25, 大阪支店, -500, 0, 未処理
+# 例外ルール
+・入力されたテーマが公序良俗に反する場合や、情報が極端に不足している場合は、生成を中断し「[要確認] テーマが抽象的すぎます。具体的なキーワード（例：iPhone 便利術）を追加してください」と出力してください。
 
-上記ルールに基づき、GASから渡される配列データを解析し、Slack通知用のマークダウン形式テキストを生成してください。
+# 入力例
+テーマ：GASで残業を減らす方法
+ターゲット：PC作業が多い事務職の30代女性
 ```
 
 ■ 3. スプレッドシート自動処理＆メール通知 GAS 完成コード
@@ -50,61 +55,63 @@ Googleスプレッドシートの1行目（A〜F列）に以下の見出しを�
 
 ```javascript
 function runAutoWorkflow() {
-  try {
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
-    const sheet = ss.getActiveSheet();
-    const data = sheet.getDataRange().getValues();
-    const header = data.shift();
-    
-    let totalSales = 0;
-    let totalCustomers = 0;
-    let processedCount = 0;
-    const today = new Date();
-    
-    for (let i = 0; i < data.length; i++) {
-      let row = data[i];
-      let rowIndex = i + 2;
-      let sales = Number(row[2]);
-      let customers = Number(row[3]);
-      let status = row[4];
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  const data = sheet.getDataRange().getValues();
+  const API_KEY = 'YOUR_OPENAI_API_KEY'; // スクリプトプロパティでの管理を推奨
+  const API_URL = 'https://api.openai.com/v1/chat/completions';
 
-      if (status === '未処理') {
-        // バリデーションと集計
-        if (sales > 0) {
-          totalSales += sales;
-          totalCustomers += customers;
-          sheet.getRange(rowIndex, 5).setValue('完了');
-          sheet.getRange(rowIndex, 6).setValue(Utilities.formatDate(today, 'JST', 'yyyy-MM-dd') + ' 集計済');
-          processedCount++;
-        } else {
-          sheet.getRange(rowIndex, 5).setValue('エラー');
-          sheet.getRange(rowIndex, 6).setValue('売上不正値：要確認');
-        }
-      }
-    }
+  for (let i = 1; i < data.length; i++) {
+    const status = data[i][0];
+    const theme = data[i][1];
+    const target = data[i][2];
 
-    if (processedCount > 0) {
-      const avgSpend = totalCustomers > 0 ? Math.round(totalSales / totalCustomers) : 0;
-      const message = `【自動売上速報】\n本日集計数: ${processedCount}件\n総売上: ${totalSales.toLocaleString()}円\n客単価: ${avgSpend.toLocaleString()}円`;
+    if (status !== '未処理' || !theme) continue;
+
+    try {
+      sheet.getRange(i + 1, 1).setValue('実行中...');
       
-      // 通知処理（MailAppを代替利用、実際はUrlFetchAppでSlack等へ）
-      MailApp.sendEmail({
-        to: Session.getActiveUser().getEmail(),
-        subject: '【自動通知】週次売上KPIレポート',
-        body: message
+      const prompt = `以下のテーマとターゲットに基づき、YouTubeショートの台本とメタデータを生成してください。\nテーマ：${theme}\nターゲット：${target}`;
+      const payload = {
+        model: 'gpt-4o',
+        messages: [
+          { role: 'system', content: 'あなたはプロのYouTube作家です。' },
+          { role: 'user', content: prompt }
+        ],
+        temperature: 0.7
+      };
+
+      const response = UrlFetchApp.fetch(API_URL, {
+        method: 'post',
+        contentType: 'application/json',
+        headers: { Authorization: 'Bearer ' + API_KEY },
+        payload: JSON.stringify(payload),
+        muteHttpExceptions: true
       });
-      console.log('Workflow completed successfully');
+
+      const json = JSON.parse(response.getContentText());
+      if (json.choices) {
+        const output = json.choices[0].message.content;
+        const parts = output.split('---');
+        sheet.getRange(i + 1, 4).setValue(parts[0] || '生成失敗');
+        sheet.getRange(i + 1, 5).setValue(parts[1] || '生成失敗');
+        sheet.getRange(i + 1, 1).setValue('完了');
+      } else {
+        throw new Error(json.error.message);
+      }
+
+    } catch (e) {
+      sheet.getRange(i + 1, 1).setValue('エラー');
+      sheet.getRange(i + 1, 6).setValue(e.toString());
+      MailApp.sendEmail(Session.getActiveUser().getEmail(), '【自動化エラー報告】YouTube台本生成', `行番号 ${i + 1} でエラーが発生しました：\n${e.toString()}`);
     }
-  } catch (e) {
-    console.error('Error: ' + e.message);
-    MailApp.sendEmail(Session.getActiveUser().getEmail(), '【エラー】売上集計スクリプト', e.message);
+    SpreadsheetApp.flush();
   }
 }
 ```
 
 ■ 4. 現場導入でつまずかない2つのポイント＆無料診断ツール
-・【罠】GASのトリガー設定を「特定時刻」にしているが、元データ（CSVインポート等）の反映が遅れて空のレポートが飛ぶ。 【解決策】データの最終更新時間をチェックするIF文を追加するか、インポート完了ボタンをトリガーにする。
-・【罠】売上金額に「￥」や「,」が混じった文字列が入力され、Number()関数でNaNになり計算が壊れる。 【解決策】replace(/[￥,]/g, '') を用いて数値抽出を徹底するバリデーションをループ内に入れる。
+・APIのタイムアウト制限（6分）: 一度に50件以上処理するとGASの制限に掛かるため、トリガー機能を使って5分おきに10件ずつ処理する『分割実行ロジック』の導入が実務では必須です。
+・ハルシネーション（事実誤認）のリスク: AIは存在しない便利機能や法律を捏造することがあります。必ずD列の台本を確認し、人間が『確認済』にステータスを変更してから投稿する運用フローを構築してください。
 
 「自分の職場だと年間いくら時間を削減できるか」の試算と追加コード生成は、登録不要の無料Webツールでも30秒で試せます👇
 https://toproad-creator.github.io/autoflow-ai-ceo/
