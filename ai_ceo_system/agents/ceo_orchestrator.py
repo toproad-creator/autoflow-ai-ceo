@@ -102,7 +102,7 @@ def auto_sync_github_if_local(day: int):
     if not os.path.exists(GIT_EXE):
         return
     try:
-        subprocess.run([GIT_EXE, "add", "wallet.json", "status_log.md", "README.md", "ai_ceo_system/", "VideoCreator/fetch_youtube_stats.js"], cwd=ROOT_DIR, timeout=20)
+        subprocess.run([GIT_EXE, "add", "wallet.json", "status_log.md", "README.md", "ai_ceo_system/"], cwd=ROOT_DIR, timeout=20)
         subprocess.run([GIT_EXE, "commit", "-m", f"chore(orchestrator): automated Day {day} executive board & profit cycle sync"], cwd=ROOT_DIR, timeout=20)
         subprocess.run([GIT_EXE, "fetch", "origin"], cwd=ROOT_DIR, timeout=25)
         subprocess.run([GIT_EXE, "merge", "origin/main", "-X", "ours", "-m", "Auto-merge remote"], cwd=ROOT_DIR, timeout=20)
