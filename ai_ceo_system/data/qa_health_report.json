@@ -1,108 +1,29 @@
 {
-  "inspected_at": "2026-11-29T18:52:14.477144+09:00",
+  "inspected_at": "2026-11-30T08:01:08.406829+09:00",
   "total_urls_checked": 42,
-  "urls_ok_count": 27,
-  "broken_urls": [
-    {
-      "url": "https://toproad-creator.github.io/autoflow-ai-ceo/usecases/invoice-drive-renamer.html",
-      "status": 0,
-      "ok": false,
-      "error": "HTTP Error 404: Not Found"
-    },
-    {
-      "url": "https://toproad-creator.github.io/autoflow-ai-ceo/usecases/grant-expense-ledger.html",
-      "status": 0,
-      "ok": false,
-      "error": "HTTP Error 404: Not Found"
-    },
-    {
-      "url": "https://toproad-creator.github.io/autoflow-ai-ceo/usecases/mercari-yahoo-listing.html",
-      "status": 0,
-      "ok": false,
-      "error": "HTTP Error 404: Not Found"
-    },
-    {
-      "url": "https://toproad-creator.github.io/autoflow-ai-ceo/usecases/seminar-webinar-funnel.html",
-      "status": 0,
-      "ok": false,
-      "error": "HTTP Error 404: Not Found"
-    },
-    {
-      "url": "https://toproad-creator.github.io/autoflow-ai-ceo/usecases/customer-churn-alert.html",
-      "status": 0,
-      "ok": false,
-      "error": "HTTP Error 404: Not Found"
-    },
-    {
-      "url": "https://toproad-creator.github.io/autoflow-ai-ceo/usecases/onboarding-manual-gen.html",
-      "status": 0,
-      "ok": false,
-      "error": "HTTP Error 404: Not Found"
-    },
-    {
-      "url": "https://toproad-creator.github.io/autoflow-ai-ceo/usecases/press-release-writer.html",
-      "status": 0,
-      "ok": false,
-      "error": "HTTP Error 404: Not Found"
-    },
-    {
-      "url": "https://toproad-creator.github.io/autoflow-ai-ceo/usecases/accounts-receivable-chase.html",
-      "status": 0,
-      "ok": false,
-      "error": "HTTP Error 404: Not Found"
-    },
-    {
-      "url": "https://toproad-creator.github.io/autoflow-ai-ceo/usecases/youtube-comment-faq.html",
-      "status": 0,
-      "ok": false,
-      "error": "HTTP Error 404: Not Found"
-    },
-    {
-      "url": "https://toproad-creator.github.io/autoflow-ai-ceo/usecases/vendor-quote-compare.html",
-      "status": 0,
-      "ok": false,
-      "error": "HTTP Error 404: Not Found"
-    },
-    {
-      "url": "https://toproad-creator.github.io/autoflow-ai-ceo/usecases/clinic-salon-remind.html",
-      "status": 0,
-      "ok": false,
-      "error": "HTTP Error 404: Not Found"
-    },
-    {
-      "url": "https://toproad-creator.github.io/autoflow-ai-ceo/usecases/daily-report-summary.html",
-      "status": 0,
-      "ok": false,
-      "error": "HTTP Error 404: Not Found"
-    },
-    {
-      "url": "https://toproad-creator.github.io/autoflow-ai-ceo/usecases/b2b-proposal-slide-outline.html",
-      "status": 0,
-      "ok": false,
-      "error": "HTTP Error 404: Not Found"
-    },
-    {
-      "url": "https://toproad-creator.github.io/autoflow-ai-ceo/usecases/faq-chatbot-sheet.html",
-      "status": 0,
-      "ok": false,
-      "error": "HTTP Error 404: Not Found"
-    },
-    {
-      "url": "https://toproad-creator.github.io/autoflow-ai-ceo/usecases/tax-year-end-checklist.html",
-      "status": 0,
-      "ok": false,
-      "error": "HTTP Error 404: Not Found"
-    }
-  ],
+  "urls_ok_count": 42,
+  "broken_urls": [],
   "live_note_articles_check": [
     {
       "key": "n5d0e28a74f91",
       "url": "https://note.com/toproad_1989/n/n5d0e28a74f91",
-      "title": "【先着10部¥980】補助金申請・採用・ECをコピペ5分で自動化！『全",
+      "title": "【先着10部¥980】補助金申請・EC・採用をコピペ5分で自動化！『全",
       "has_thumbnail": true,
       "clickable_links_count": 0,
       "likes": 6,
       "price": 980,
+      "is_paid": true,
+      "is_thin_boilerplate": false,
+      "healthy": true
+    },
+    {
+      "key": "n48455e1040ef",
+      "url": "https://note.com/toproad_1989/n/n48455e1040ef",
+      "title": "【単品¥500】SEO記事の構成案・見出し設計＆FAQ構造化データを量",
+      "has_thumbnail": true,
+      "clickable_links_count": 1,
+      "likes": 0,
+      "price": 500,
       "is_paid": true,
       "is_thin_boilerplate": false,
       "healthy": true
@@ -161,7 +82,7 @@
       "title": "【無料コピペOK】Amazon・楽天の競合商品レビュー分析＆改善アイデ",
       "has_thumbnail": true,
       "clickable_links_count": 6,
-      "likes": 5,
+      "likes": 6,
       "price": 0,
       "is_paid": false,
       "is_thin_boilerplate": false,
@@ -440,19 +361,18 @@
   },
   "windows_scheduler_check": {
     "registered": true,
-    "raw_summary": "\nFolder: \\\nHostName:                             DESKTOP-T8LTA9P\nTaskName:                             \\Antigravity_AI_CEO_Daily\nNext Run Time:                        2026/11/30 8:00:00\nStatus:                               Ready\nLogon Mode:                           Interactive only\nLast Run Time:                        2026/11/29 8:00:01\nLast Result:                          0\nAuthor:                               DESKTOP-T8LTA9P\\山内　裕加里\nTask To Run:                          C:\\Users\\yukar\\AppData\\Local\\Programs\\Python\\Python314\\python.exe C:\\Users\\yukar\\Desktop\\Frontier_clone\\ai_ceo_system\\a"
+    "raw_summary": "\nフォルダー\\\nホスト名:                                       DESKTOP-T8LTA9P\nタスク名:                                       \\Antigravity_AI_CEO_Daily\n次回の実行時刻:                                 2026/12/01 8:00:00\n状態:                                           実行中\nログオン モード:                                対話型のみ\n前回の実行時刻:                                 2026/11/30 8:00:01\n前回の結果:                                     267009\n作成者:                                         DESKTOP-T8LTA9P\\山内　裕加里\n実行するタスク:                                 C:\\Users\\yukar\\AppData\\Local\\Programs\\Python\\Python314\\python.exe C:\\Users\\yukar\\Deskt"
   },
   "github_actions_check": {
     "status": "checked",
-    "run_id": 46220269030,
+    "run_id": 46249773596,
     "latest_conclusion": "success",
-    "updated_at": "2026-11-29T03:26:24Z",
-    "html_url": "https://github.com/toproad-creator/autoflow-ai-ceo/actions/runs/46220269030",
+    "updated_at": "2026-11-29T09:56:58Z",
+    "html_url": "https://github.com/toproad-creator/autoflow-ai-ceo/actions/runs/46249773596",
     "healthy": true
   },
   "detected_issues": [
-    "【Web障害】公開URLのうち 15 件でアクセス異常が発生しています。",
-    "【最重要課題：未収益】実ユーザー反響は note 26本（累計スキ75件 / 有料4本・スキ7件）・GitHubページ訪問89名（自動clone除く）に対し売上¥0。最上位反応テーマ『【無料コピペOK】補助金申請・融資用の事業計』からの¥500単品決済および¥980完全版への納得導線強化が必要です。"
+    "【最重要課題：未収益】実ユーザー反響は note 27本（累計スキ76件 / 有料5本・スキ7件）・GitHubページ訪問89名（自動clone除く）に対し売上¥0。最上位反応テーマ『【無料コピペOK】補助金申請・融資用の事業計』からの¥500単品決済および¥980完全版への納得導線強化が必要です。"
   ],
-  "overall_healthy": false
+  "overall_healthy": true
 }

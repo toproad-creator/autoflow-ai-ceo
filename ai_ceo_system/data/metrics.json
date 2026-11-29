@@ -1,6 +1,6 @@
 {
-  "day": 26,
-  "timestamp": "2026-11-29T18:51:49.304027+09:00",
+  "day": 27,
+  "timestamp": "2026-11-30T08:00:45.350831+09:00",
   "financials": {
     "initial_balance": 15000,
     "current_balance": 15000,
@@ -19,17 +19,24 @@
       "status": "published",
       "price_jpy": 980,
       "paid_article_likes": 6,
-      "total_published_notes": 26,
-      "total_account_likes": 75,
+      "total_published_notes": 27,
+      "total_account_likes": 76,
       "paywall_active": true,
-      "paid_notes_count": 4,
+      "paid_notes_count": 5,
       "paid_notes_list": [
         {
           "key": "n5d0e28a74f91",
-          "title": "【先着10部¥980】補助金申請・採用・ECをコピペ5分で自動化！『全10業種・50選 AIプロンプト＆GAS完全版』",
+          "title": "【先着10部¥980】補助金申請・EC・採用をコピペ5分で自動化！『全10業種・50選 AIプロンプト＆GAS完全版』",
           "price": 980,
           "likes": 6,
           "url": "https://note.com/toproad_1989/n/n5d0e28a74f91"
+        },
+        {
+          "key": "n48455e1040ef",
+          "title": "【単品¥500】SEO記事の構成案・見出し設計＆FAQ構造化データを量産する実践AI×GASキット【AutoFlow】",
+          "price": 500,
+          "likes": 0,
+          "url": "https://note.com/toproad_1989/n/n48455e1040ef"
         },
         {
           "key": "n284acdc747a4",
@@ -71,6 +78,13 @@
           "url": "https://note.com/toproad_1989/n/n129393b66060"
         },
         {
+          "key": "n60a203f72855",
+          "title": "【無料コピペOK】Amazon・楽天の競合商品レビュー分析＆改善アイデア抽出をAIとGASで自動化して月22時間浮かす実践レシピ",
+          "price": 0,
+          "likes": 6,
+          "url": "https://note.com/toproad_1989/n/n60a203f72855"
+        },
+        {
           "key": "ncafc405d047e",
           "title": "【無料コピペOK】オウンドメディアSEO記事の構成案・FAQ構造化データ自動生成をAIとGASで自動化して月40時間浮かす実践レシピ",
           "price": 0,
@@ -83,30 +97,23 @@
           "price": 0,
           "likes": 5,
           "url": "https://note.com/toproad_1989/n/nbbe8ff68a0a2"
-        },
-        {
-          "key": "n60a203f72855",
-          "title": "【無料コピペOK】Amazon・楽天の競合商品レビュー分析＆改善アイデア抽出をAIとGASで自動化して月22時間浮かす実践レシピ",
-          "price": 0,
-          "likes": 5,
-          "url": "https://note.com/toproad_1989/n/n60a203f72855"
         }
       ],
-      "likes_delta": 10,
+      "likes_delta": 1,
       "notes_delta": 1
     },
     "note_dashboard_metrics": {
-      "impressions_28d": 2040,
-      "pageviews_28d": 287,
-      "dashboard_likes_28d": 74,
+      "impressions_28d": 2134,
+      "pageviews_28d": 291,
+      "dashboard_likes_28d": 76,
       "sales_28d_jpy": 0,
       "all_time_sales_jpy": 0,
-      "synced_at": "2026-11-29T18:51:36.786319+09:00",
+      "synced_at": "2026-11-30T08:00:26.132586+09:00",
       "source": "live_dashboard"
     },
     "youtube_live_metrics": {
       "videos_count": 26,
-      "total_views": 21011,
+      "total_views": 21002,
       "total_likes": 64,
       "avg_views_per_video": 808,
       "winning_concept": "リアル経営ドキュメンタリー回",
@@ -168,8 +175,8 @@
     }
   },
   "traffic_diagnosis": {
-    "bottleneck": "YouTube累計21,011再生に対しnote閲覧は28日間287PV（表示2,040回・スキ75件・Web訪問89名）。動画視聴者が『Toproad / AutoFlow』でnoteへ迷わず到達できる検索指名導線と、人気テーマ『【無料コピペOK】補助金申請・融資用の事業計画書』の¥500/¥980即決訴求が最重要。",
-    "countermeasure": "①YouTube再生上位パターン（リアル経営ドキュメンタリー回）×『Toproad / AutoFlow』検索導線でnote流入を倍増、②高スキ領域の有料商品4本（¥500単品＋¥980完全版）を全無料記事・README・ツールへ直結"
+    "bottleneck": "YouTube累計21,002再生に対しnote閲覧は28日間291PV（表示2,134回・スキ76件・Web訪問89名）。動画視聴者が『Toproad / AutoFlow』でnoteへ迷わず到達できる検索指名導線と、人気テーマ『【無料コピペOK】補助金申請・融資用の事業計画書』の¥500/¥980即決訴求が最重要。",
+    "countermeasure": "①YouTube再生上位パターン（リアル経営ドキュメンタリー回）×『Toproad / AutoFlow』検索導線でnote流入を倍増、②高スキ領域の有料商品5本（¥500単品＋¥980完全版）を全無料記事・README・ツールへ直結"
   },
   "system_health": {
     "wallet_status": "HEALTHY",

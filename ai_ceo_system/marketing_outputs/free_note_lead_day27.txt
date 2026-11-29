@@ -1,0 +1,127 @@
+【タイトル】
+【無料コピペOK】商談ヒアリングメモから法人向け提案書10枚構成＆概算見積もり即時作成をAIとGASで自動化して月33時間浮かす実践レシピ【AutoFlow】
+
+【ハッシュタグ】
+#AI活用 #業務効率化 #GAS #スプレッドシート自動化 #AutoFlow
+
+【本文】
+「商談ヒアリングメモから法人向け提案書10枚構成＆概算見積もり即時作成」に毎月どれくらいの時間を使っていますか？
+
+実務の現場では、次のようなロスが起きやすい業務です。
+・商談後のヒアリングメモが断片的で、標準的な10枚構成の提案書にまとめる作業に毎回3時間以上費やしている
+・担当者ごとに見積もり基準がバラバラで、粗利の低い案件を受注したり、逆に高すぎて失注するリスクがある
+・提案スピードが遅いため、競合他社に先に「たたき台」を出されてしまい、検討の主導権を握られてしまう
+
+1つひとつの確認作業は15分でも、積み重なると月平均で約33時間（時給3,500円換算で【年間 約1,386,000円相当】）を消費します。この記事では、ChatGPT・Geminiなどで即使える専用プロンプトだけでなく、Googleスプレッドシート上で通知・記録まで自動化するGAS完成コードもそのまま無料公開します。
+
+■ 1. まず準備するスプレッドシート列設計（これだけで動きます）
+Googleスプレッドシートの1行目（A〜F列）に以下の見出しを用意します。
+【列構成】管理ID ｜ 顧客名・担当部署 ｜ ヒアリングメモ（ベタ打ち可） ｜ 生成された提案構成（10スライド分） ｜ 概算見積・根拠 ｜ ステータス（未処理/処理中/完了/要確認）
+
+■ 2. コピペで使える！「商談ヒアリングメモから法人向け提案書10枚構成＆概算見積もり即時作成」専用・実務プロンプト
+以下をそのままコピーして、対象データを貼り付けて実行してください（[要確認]フラグで人の目チェックが必要な行だけを浮き彫りにします）。
+
+```text
+あなたは大手ITコンサルティングファームのシニアソリューションアーキテクトです。入力された「ヒアリングメモ」を解析し、法人向けソリューション提案書の構成案（10スライド）と概算見積もりを作成してください。
+
+### 厳守する提案書構成（10枚）
+1. 表紙（タイトル・顧客名）
+2. 貴社の現状と認識している課題
+3. 本プロジェクトの目的・ゴール
+4. 解決策の全体像（ソリューションコンセプト）
+5. 具体的な実施内容・機能一覧
+6. 導入による期待効果（ROI・定量的/定性的）
+7. プロジェクト推進体制
+8. 導入スケジュール（フェーズ分け）
+9. 概算費用・お見積り（内訳含む）
+10. 次のステップ（ネクストアクション）
+
+### 判定・出力ルール
+- 予算感、納期、決定権者の情報がメモに不足している場合、項目9や10に必ず「[要確認]」というラベルを付与し、不足情報を明記すること。
+- 見積もりは「導入支援：150万〜」「月額保守：10万〜」等の標準単価をベースに、メモの規模感から論理的に算出すること。
+- 専門用語は避け、顧客の経営層が理解できるビジネス言語で記述すること。
+- 出力はスライド番号ごとの箇条書き形式で、合計1,000文字程度を目安にしてください。
+
+### 入力例
+顧客：製造業A社。課題：紙の報告書が多く集計に月100時間。予算：300万以内。納期：3ヶ月以内。
+```
+
+■ 3. スプレッドシート自動処理＆メール通知 GAS 完成コード
+スプレッドシート上部メニューの「拡張機能」＞「Apps Script」を開き、下記のコードを貼り付けて保存してください。トリガー（毎日午前8時など）を設定すれば、確認漏れ・処理完了が自動でメール通知されます。
+
+```javascript
+function runAutoWorkflow() {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  const data = sheet.getDataRange().getValues();
+  const apiKey = PropertiesService.getScriptProperties().getProperty('OPENAI_API_KEY');
+  const apiUrl = 'https://api.openai.com/v1/chat/completions';
+
+  for (let i = 1; i < data.length; i++) {
+    const [id, client, notes, proposal, price, status, log] = data[i];
+    if (status !== '未処理' || !notes) continue;
+
+    try {
+      sheet.getRange(i + 1, 6).setValue('処理中...');
+      SpreadsheetApp.flush();
+
+      const prompt = sheet.getRange(1, 1).getNote(); // スクリプトのプロンプトを管理用メモ等から取得可能
+      const payload = {
+        model: 'gpt-4o',
+        messages: [
+          { role: 'system', content: 'あなたはプロの提案書作成エージェントです。' },
+          { role: 'user', content: `以下のメモから提案構成と見積を作成せよ。\n\n${notes}` }
+        ],
+        temperature: 0.7
+      };
+
+      const response = UrlFetchApp.fetch(apiUrl, {
+        method: 'post',
+        contentType: 'application/json',
+        headers: { Authorization: `Bearer ${apiKey}` },
+        payload: JSON.stringify(payload),
+        muteHttpExceptions: true
+      });
+
+      const resJson = JSON.parse(response.getContentText());
+      if (resJson.choices) {
+        const resultText = resJson.choices[0].message.content;
+        const priceMatch = resultText.match(/概算費用[:：](.*?)\n/);
+        
+        sheet.getRange(i + 1, 4).setValue(resultText);
+        sheet.getRange(i + 1, 5).setValue(priceMatch ? priceMatch[1] : '構成案内に記載');
+        sheet.getRange(i + 1, 6).setValue(resultText.includes('[要確認]') ? '要確認' : '完了');
+        sheet.getRange(i + 1, 7).setValue('Success: ' + new Date());
+
+        MailApp.sendEmail(Session.getActiveUser().getEmail(), `【完了】提案書構成作成: ${client}`, `スプレッドシートを確認してください。\n\n${resultText.substring(0, 500)}...`);
+      } else {
+        throw new Error(resJson.error.message);
+      }
+    } catch (e) {
+      sheet.getRange(i + 1, 6).setValue('エラー');
+      sheet.getRange(i + 1, 7).setValue(e.toString());
+    }
+  }
+}
+```
+
+■ 4. 現場導入でつまずかない2つのポイント＆無料診断ツール
+・ヒアリングメモが極端に短い（例：「DXしたい」のみ）と、AIが一般的な回答に終始し、実務で使えない提案書になります。解決策として、スプレッドシートに『必須ヒアリング項目』のチェックリストを設け、埋まってからボタンを押す運用を推奨します。
+・OpenAI APIのトークン上限により、非常に長いメモを入力すると回答が途切れる場合があります。GPT-4oなど長文に強いモデルを選択するか、メモを「現状」「要望」「制約」の3つのセルに分けて入力させ、プロンプトで結合して処理する工夫が必要です。
+
+「自分の職場だと年間いくら時間を削減できるか」の試算と追加コード生成は、登録不要の無料Webツールでも30秒で試せます👇
+https://toproad-creator.github.io/autoflow-ai-ceo/
+
+GASの貼り付けエラーを3秒で解決する無料デバッガーはこちら👇
+https://toproad-creator.github.io/autoflow-ai-ceo/gas-debugger.html
+
+■ あわせて読まれている実践ガイド（すべて無料）
+・採用・人事の職務経歴書スクリーニング自動化：https://note.com/toproad_1989/n/n129393b66060
+・補助金申請・事業計画書＆収支表自動化：https://note.com/toproad_1989/n/n45f6c425ee66
+
+■ 5. 【先着10部限定 ¥980】エラー対策＆全10業種50選をまとめて現場導入したい方へ
+「補助金計画・採用選考・EC在庫・請求書経理・営業返信」まで含め、最初からエラー通知・6分制限回避を組み込んだ50業務すべての完全版パッケージを公開しています。
+通常価格 ¥1,980 のところ、先着10部限定で【半額 ¥980（1レシピあたり約19円）】です。無料エリアに「補助金・採用・EC」の実物コードもそのまま掲載しているので、品質を確かめたうえでぜひご活用ください👇
+https://note.com/toproad_1989/n/n5d0e28a74f91
+
+まずは今回の領域だけを深く自動化したい方向けに、単品ワンコイン版（¥500）も公開しています👇
+https://note.com/toproad_1989/n/n26ebbea33691
