@@ -20,8 +20,8 @@ DATA_DIR = os.path.join(ROOT_DIR, "ai_ceo_system", "data")
 WEB_TOOL_URL = "https://toproad-creator.github.io/autoflow-ai-ceo/"
 
 PROFILE_BIO_140 = (
-    "GAS×生成AIで、コピペ5分で使える業務自動化レシピと無料Webツールを開発・公開中。"
-    "面倒な転記やデータ整理を仕組み化し、毎日の作業時間を削減する実践ガイドを発信しています👇 "
+    "【AutoFlow公式】GAS×生成AIで、コピペ5分で使える業務自動化レシピと無料Webツールを公開中。"
+    "補助金・採用・EC等の時短コード完全版（¥500〜¥980）も配信しています👇 "
     f"{WEB_TOOL_URL}"
 )
 

@@ -1,12 +1,22 @@
 import json
 import os
+import re
 import subprocess
+import time
 import urllib.request
 from datetime import datetime
+
+try:
+    from playwright.sync_api import sync_playwright
+except ImportError:
+    sync_playwright = None
 
 ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 WALLET_PATH = os.path.join(ROOT_DIR, "wallet.json")
 METRICS_PATH = os.path.join(ROOT_DIR, "ai_ceo_system", "data", "metrics.json")
+YT_ANALYTICS_PATH = os.path.join(ROOT_DIR, "ai_ceo_system", "data", "youtube_analytics.json")
+YT_FETCH_SCRIPT = os.path.join(ROOT_DIR, "VideoCreator", "fetch_youtube_stats.js")
+PROFILE_DIR = os.path.join(ROOT_DIR, "ai_ceo_system", "data", "note_browser_profile")
 NOTE_API_URL = "https://note.com/api/v3/notes/n5d0e28a74f91"
 NOTE_CREATOR_API_URL = "https://note.com/api/v2/creators/toproad_1989/contents?kind=note&page=1"
 GH_EXE = r"C:\Program Files\GitHub CLI\gh.exe"
@@ -42,7 +52,7 @@ class CFOAnalyticsAgent:
             total_notes = 1
             total_likes = 0
             all_items = []
-            for page_idx in range(1, 5):
+            for page_idx in range(1, 30):
                 req_c = urllib.request.Request(
                     f"https://note.com/api/v2/creators/toproad_1989/contents?kind=note&page={page_idx}",
                     headers={"User-Agent": "Mozilla/5.0"}
@@ -150,9 +160,138 @@ class CFOAnalyticsAgent:
         except Exception:
             return fallback
 
+    def fetch_note_dashboard_and_sales(self, prev_dashboard: dict | None = None) -> dict:
+        """ログイン済みnoteダッシュボードから実インプレッション・実PV・実売上金額（円）を取得する。"""
+        cached = dict(prev_dashboard or {})
+        default_res = {
+            "impressions_28d": cached.get("impressions_28d", 0),
+            "pageviews_28d": cached.get("pageviews_28d", 0),
+            "dashboard_likes_28d": cached.get("dashboard_likes_28d", 0),
+            "sales_28d_jpy": cached.get("sales_28d_jpy", 0),
+            "all_time_sales_jpy": cached.get("all_time_sales_jpy", 0),
+            "source": "cached",
+        }
+        if os.getenv("GITHUB_ACTIONS", "").lower() == "true" or sync_playwright is None:
+            return default_res
+        if not os.path.exists(PROFILE_DIR):
+            return default_res
+
+        def _parse_cards(txt: str) -> dict | None:
+            norm = re.sub(r"\s+", " ", txt)
+            m = re.search(
+                r"インプレッション\s+([\d,]+|-)\s+ページビュー\s+([\d,]+|-)\s+スキ\s+([\d,]+|-)\s+コメント\s+(?:[\d,]+|-)\s+売上\s+([\d,]+|-)\s*円",
+                norm,
+            )
+            if not m:
+                return None
+            def _to_int(s: str) -> int:
+                s = (s or "").replace(",", "").strip()
+                return int(s) if s.isdigit() else 0
+            return {
+                "impressions": _to_int(m.group(1)),
+                "pageviews": _to_int(m.group(2)),
+                "likes": _to_int(m.group(3)),
+                "sales_jpy": _to_int(m.group(4)),
+            }
+
+        try:
+            with sync_playwright() as p:
+                ctx = p.chromium.launch_persistent_context(
+                    user_data_dir=PROFILE_DIR,
+                    channel="chrome",
+                    headless=True,
+                    args=["--disable-blink-features=AutomationControlled"],
+                )
+                page = ctx.pages[0] if ctx.pages else ctx.new_page()
+                page.goto("https://note.com/dashboard", wait_until="networkidle", timeout=25000)
+                time.sleep(1.5)
+                if "login" in page.url:
+                    ctx.close()
+                    return default_res
+
+                cards_28d = _parse_cards(page.inner_text("body"))
+                all_time_sales = cards_28d["sales_jpy"] if cards_28d else 0
+                try:
+                    all_btn = page.locator('button:has-text("全期間"), a:has-text("全期間")').first
+                    if all_btn.is_visible(timeout=2000):
+                        all_btn.click()
+                        time.sleep(2.0)
+                        cards_all = _parse_cards(page.inner_text("body"))
+                        if cards_all:
+                            all_time_sales = max(all_time_sales, cards_all["sales_jpy"])
+                except Exception:
+                    pass
+                ctx.close()
+
+            if cards_28d:
+                return {
+                    "impressions_28d": cards_28d["impressions"],
+                    "pageviews_28d": cards_28d["pageviews"],
+                    "dashboard_likes_28d": cards_28d["likes"],
+                    "sales_28d_jpy": cards_28d["sales_jpy"],
+                    "all_time_sales_jpy": all_time_sales,
+                    "synced_at": datetime.now().astimezone().isoformat(),
+                    "source": "live_dashboard",
+                }
+        except Exception as e:
+            default_res["warning"] = str(e)[:120]
+        return default_res
+
+    def sync_wallet_with_live_revenue(self, wallet: dict, live_total_sales_jpy: int, day: int) -> dict:
+        """noteダッシュボードの実売上が wallet.json の累計売上を上回っていれば自動で入金記帳する。"""
+        recorded_rev = int(wallet.get("total_revenue", 0) or 0)
+        if live_total_sales_jpy > recorded_rev:
+            delta = live_total_sales_jpy - recorded_rev
+            wallet["total_revenue"] = live_total_sales_jpy
+            wallet["current_balance"] = int(wallet.get("initial_balance", 15000)) - int(wallet.get("total_expenses", 0)) + live_total_sales_jpy
+            txs = wallet.setdefault("transactions", [])
+            txs.append({
+                "id": f"TX-REV-D{day}-{len(txs) + 1:03d}",
+                "day": day,
+                "timestamp": datetime.now().astimezone().isoformat(),
+                "type": "REVENUE",
+                "category": "note_product_sales",
+                "amount": delta,
+                "balance_after": wallet["current_balance"],
+                "description": f"note有料記事 実売上自動検知・計上（+{delta:,}円 / 累計{live_total_sales_jpy:,}円）",
+                "approved_by": "CFO_Analytics_AutoSync",
+            })
+            self.save_wallet(wallet)
+        return wallet
+
+    def fetch_youtube_analytics(self) -> dict:
+        """YouTube Data API経由で全ショート動画の実再生数・高評価・勝ちパターンを取得する。"""
+        if os.getenv("GITHUB_ACTIONS", "").lower() != "true" and os.path.exists(YT_FETCH_SCRIPT):
+            try:
+                subprocess.run(
+                    ["node", YT_FETCH_SCRIPT],
+                    cwd=os.path.dirname(YT_FETCH_SCRIPT),
+                    capture_output=True,
+                    text=True,
+                    encoding="utf-8",
+                    timeout=25,
+                )
+            except Exception:
+                pass
+        if os.path.exists(YT_ANALYTICS_PATH):
+            try:
+                with open(YT_ANALYTICS_PATH, "r", encoding="utf-8") as f:
+                    return json.load(f)
+            except Exception:
+                pass
+        return {
+            "videos_count": 0,
+            "total_views": 0,
+            "total_likes": 0,
+            "avg_views_per_video": 0,
+            "winning_concept": "リアル経営ドキュメンタリー回",
+            "top_videos": [],
+        }
+
     def audit_and_update_metrics(self, day: int, built_pages_count: int, deployed_tools_count: int = 4) -> dict:
         prev_likes = 0
         prev_notes = 0
+        prev_dashboard = {}
         if os.path.exists(METRICS_PATH):
             try:
                 with open(METRICS_PATH, "r", encoding="utf-8") as f:
@@ -160,10 +299,18 @@ class CFOAnalyticsAgent:
                 prev_note_kpi = prev_m.get("product_kpis", {}).get("note_live_metrics", {})
                 prev_likes = prev_note_kpi.get("total_account_likes", 0) or 0
                 prev_notes = prev_note_kpi.get("total_published_notes", 0) or 0
+                prev_dashboard = prev_m.get("product_kpis", {}).get("note_dashboard_metrics", {}) or {}
             except Exception:
                 pass
 
         wallet = self.load_wallet()
+        dashboard_stats = self.fetch_note_dashboard_and_sales(prev_dashboard=prev_dashboard)
+        wallet = self.sync_wallet_with_live_revenue(
+            wallet=wallet,
+            live_total_sales_jpy=int(dashboard_stats.get("all_time_sales_jpy", 0) or 0),
+            day=day,
+        )
+        yt_stats = self.fetch_youtube_analytics()
         note_stats = self.fetch_live_note_metrics()
         cur_likes = note_stats.get("total_account_likes", prev_likes) or 0
         cur_notes = note_stats.get("total_published_notes", prev_notes) or 0
@@ -175,6 +322,9 @@ class CFOAnalyticsAgent:
         top_free_label = top_free[0].get("title", "業務自動化")[:24] if top_free else "業務自動化"
         paid_cnt = note_stats.get("paid_notes_count", 1)
         human_uv = gh_stats.get("human_web_visitors_14d", gh_stats.get("repo_uniques_14d", 0))
+        note_pv = dashboard_stats.get("pageviews_28d", 0)
+        note_imp = dashboard_stats.get("impressions_28d", 0)
+        yt_views = yt_stats.get("total_views", 0)
 
         metrics = {
             "day": day,
@@ -192,16 +342,25 @@ class CFOAnalyticsAgent:
                 "programmatic_seo_pages": built_pages_count,
                 "total_public_urls": deployed_tools_count + built_pages_count + 2,
                 "note_live_metrics": note_stats,
+                "note_dashboard_metrics": dashboard_stats,
+                "youtube_live_metrics": {
+                    "videos_count": yt_stats.get("videos_count", 0),
+                    "total_views": yt_views,
+                    "total_likes": yt_stats.get("total_likes", 0),
+                    "avg_views_per_video": yt_stats.get("avg_views_per_video", 0),
+                    "winning_concept": yt_stats.get("winning_concept", "リアル経営ドキュメンタリー回"),
+                    "top_videos": (yt_stats.get("top_videos") or [])[:5],
+                },
                 "github_traffic_metrics": gh_stats
             },
             "traffic_diagnosis": {
                 "bottleneck": (
-                    f"実ユーザー反響はnoteに集中（公開{cur_notes}本・累計スキ{cur_likes}件・トップ需要『{top_free_label}』、"
-                    f"GitHub実ページ訪問{human_uv}名・自動clone除く）。無料記事の実務具体性と、テーマ特化有料SKU（¥500/¥980）への最短決済導線が鍵。"
+                    f"YouTube累計{yt_views:,}再生に対しnote閲覧は28日間{note_pv}PV（表示{note_imp:,}回・スキ{cur_likes}件・Web訪問{human_uv}名）。"
+                    f"動画視聴者が『Toproad / AutoFlow』でnoteへ迷わず到達できる検索指名導線と、人気テーマ『{top_free_label}』の¥500/¥980即決訴求が最重要。"
                 ),
                 "countermeasure": (
-                    f"①無料note記事を『即コピペできるプロンプト＋GAS完成コード』へ刷新し信頼獲得、"
-                    f"②有料商品{paid_cnt}本（単品¥500キット＋50選¥980完全版）で即決しやすい階段を用意"
+                    f"①YouTube再生上位パターン（{yt_stats.get('winning_concept', 'ドキュメンタリー')}）×『Toproad / AutoFlow』検索導線でnote流入を倍増、"
+                    f"②高スキ領域の有料商品{paid_cnt}本（¥500単品＋¥980完全版）を全無料記事・README・ツールへ直結"
                 ),
             },
             "system_health": {

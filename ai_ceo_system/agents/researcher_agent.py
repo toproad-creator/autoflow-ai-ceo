@@ -1,14 +1,24 @@
 import json
 import os
+import re
 import urllib.parse
 import urllib.request
 from datetime import datetime
 
+try:
+    from dotenv import load_dotenv
+except ImportError:
+    def load_dotenv(*args, **kwargs):
+        return False
+
 ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+load_dotenv(os.path.join(ROOT_DIR, ".env"))
 RESEARCH_OUTPUT_PATH = os.path.join(ROOT_DIR, "ai_ceo_system", "data", "market_research_day1.json")
 LIVE_NEEDS_PATH = os.path.join(ROOT_DIR, "ai_ceo_system", "data", "live_market_needs.json")
+DISCOVERED_NICHES_PATH = os.path.join(ROOT_DIR, "ai_ceo_system", "data", "discovered_niches.json")
 NOTE_CREATOR_API_BASE = "https://note.com/api/v2/creators/toproad_1989/contents?kind=note&page="
 NOTE_SEARCH_API_BASE = "https://note.com/api/v3/searches?context=note&size=10&q="
+CHROME_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 
 
 class ResearcherAgent:
@@ -26,12 +36,12 @@ class ResearcherAgent:
         external_trends = []
         api_status = {"own_api": "fallback", "trend_api": "fallback"}
 
-        # 1. 自アカウントの記事ごとの実測反響（スキ数）を取得
+        # 1. 自アカウントの記事ごとの実測反響（スキ数）を全ページ取得（24本超でも漏れゼロ）
         try:
-            for page_idx in range(1, 5):
+            for page_idx in range(1, 30):
                 req = urllib.request.Request(
                     f"{NOTE_CREATOR_API_BASE}{page_idx}",
-                    headers={"User-Agent": "Mozilla/5.0"}
+                    headers={"User-Agent": CHROME_UA}
                 )
                 with urllib.request.urlopen(req, timeout=5) as resp:
                     payload = json.loads(resp.read().decode("utf-8")).get("data", {})
@@ -58,7 +68,7 @@ class ResearcherAgent:
                 encoded_q = urllib.parse.quote(q)
                 req = urllib.request.Request(
                     f"{NOTE_SEARCH_API_BASE}{encoded_q}",
-                    headers={"User-Agent": "Mozilla/5.0"}
+                    headers={"User-Agent": CHROME_UA, "Accept": "application/json"}
                 )
                 with urllib.request.urlopen(req, timeout=5) as resp:
                     s_data = json.loads(resp.read().decode("utf-8")).get("data", {})
@@ -172,10 +182,26 @@ class ResearcherAgent:
             {"slug": "shift-schedule-gas", "title": "アルバイト・スタッフの希望シフト回収＆スプレッドシート自動編成", "avg_hours_saved_monthly": 20, "hourly_wage": 2400},
             {"slug": "competitor-lp-analysis", "title": "競合ランディングページ(LP)の訴求軸分解＆ABテスト案生成", "avg_hours_saved_monthly": 27, "hourly_wage": 3000},
             {"slug": "google-meta-ads-copy", "title": "Google広告・Meta広告の検索見出し15本＆説明文一括ジェネレーター", "avg_hours_saved_monthly": 21, "hourly_wage": 2900},
-            {"slug": "weekly-kpi-slack-bot", "title": "スプレッドシート週次売上KPIの自動集計＆Slack/Chatwork毎朝通知", "avg_hours_saved_monthly": 19, "hourly_wage": 2800}
+            {"slug": "weekly-kpi-slack-bot", "title": "スプレッドシート週次売上KPIの自動集計＆Slack/Chatwork毎朝通知", "avg_hours_saved_monthly": 19, "hourly_wage": 2800},
+            {"slug": "invoice-drive-renamer", "title": "電子帳簿保存法・領収書PDFの取引日＆金額AI自動リネーム整理", "avg_hours_saved_monthly": 23, "hourly_wage": 2600},
+            {"slug": "grant-expense-ledger", "title": "補助金採択後の実績報告書＆証拠書類チェックリスト自動集計", "avg_hours_saved_monthly": 31, "hourly_wage": 3400},
+            {"slug": "mercari-yahoo-listing", "title": "フリマ・越境EC出品タイトル＆多言語商品説明文の一括自動生成", "avg_hours_saved_monthly": 28, "hourly_wage": 2400},
+            {"slug": "seminar-webinar-funnel", "title": "ウェビナー・勉強会の集客告知＆終了後フォローメール5通自動作成", "avg_hours_saved_monthly": 26, "hourly_wage": 3000},
+            {"slug": "customer-churn-alert", "title": "サブスク・継続案件の解約予兆検知＆先回りフォロー打診自動化", "avg_hours_saved_monthly": 24, "hourly_wage": 3200},
+            {"slug": "onboarding-manual-gen", "title": "業務手順メモから新入社員・外注向けマニュアル＆チェック表自動生成", "avg_hours_saved_monthly": 29, "hourly_wage": 2700},
+            {"slug": "press-release-writer", "title": "新サービス・店舗イベントのプレスリリース原稿＆メディア送付リスト管理", "avg_hours_saved_monthly": 20, "hourly_wage": 3000},
+            {"slug": "accounts-receivable-chase", "title": "売掛金の入金消込チェック＆角が立たない入金確認リマインドメール自動作成", "avg_hours_saved_monthly": 18, "hourly_wage": 2800},
+            {"slug": "youtube-comment-faq", "title": "YouTube・SNSコメント欄の質問自動収集＆次回企画ネタ帳スプレッドシート化", "avg_hours_saved_monthly": 22, "hourly_wage": 2500},
+            {"slug": "vendor-quote-compare", "title": "相見積もり・外注提案書の条件比較表作成＆価格交渉メール自動ドラフト", "avg_hours_saved_monthly": 21, "hourly_wage": 3100},
+            {"slug": "clinic-salon-remind", "title": "サロン・医院・教室の予約前日リマインド＆再来院お礼メッセージ自動生成", "avg_hours_saved_monthly": 19, "hourly_wage": 2500},
+            {"slug": "daily-report-summary", "title": "現場スタッフ日報からのトラブル検知＆経営者向け3行サマリー毎晩配信", "avg_hours_saved_monthly": 25, "hourly_wage": 2900},
+            {"slug": "b2b-proposal-slide-outline", "title": "商談ヒアリングメモから法人向け提案書10枚構成＆概算見積もり即時作成", "avg_hours_saved_monthly": 33, "hourly_wage": 3500},
+            {"slug": "faq-chatbot-sheet", "title": "社内・顧客からの頻出質問ログをAI分類し自動回答ナレッジシートを構築", "avg_hours_saved_monthly": 27, "hourly_wage": 2700},
+            {"slug": "tax-year-end-checklist", "title": "確定申告・決算前の経費科目AI自動仕分け＆税理士提出シート一括作成", "avg_hours_saved_monthly": 30, "hourly_wage": 3000},
         ]
 
         live_signals = self._fetch_live_note_signals()
+        target_personas = self._expand_niches_with_ai_if_needed(target_personas, live_signals)
         scored_personas = self._score_niches_by_signals(target_personas, live_signals)
         ranked_personas = sorted(scored_personas, key=lambda x: x["demand_score"], reverse=True)
         for rank_idx, item in enumerate(ranked_personas):
@@ -298,6 +324,81 @@ class ResearcherAgent:
             copy_item["status"] = "growing"
             scored.append(copy_item)
         return scored
+
+    @staticmethod
+    def _expand_niches_with_ai_if_needed(base_personas: list[dict], live_signals: dict) -> list[dict]:
+        """既存テーマが公開済み記事で埋まってきた際、Geminiで未開拓の実務自動化テーマを自動追加し90日間ネタ切れゼロを保証する。"""
+        discovered = []
+        if os.path.exists(DISCOVERED_NICHES_PATH):
+            try:
+                with open(DISCOVERED_NICHES_PATH, "r", encoding="utf-8") as f:
+                    discovered = json.load(f).get("niches", [])
+            except Exception:
+                discovered = []
+
+        merged = list(base_personas)
+        known_slugs = {p["slug"] for p in merged}
+        for d in discovered:
+            if d.get("slug") and d["slug"] not in known_slugs and d.get("title"):
+                known_slugs.add(d["slug"])
+                merged.append(d)
+
+        published_titles = [a.get("title", "") for a in live_signals.get("own_articles", [])]
+        unpublished_cnt = sum(1 for p in merged if not any(p["title"][:12] in pt for pt in published_titles))
+        if unpublished_cnt >= 6:
+            return merged
+
+        gemini_key = os.getenv("GEMINI_API_KEY", "").strip()
+        if not gemini_key:
+            return merged
+
+        existing_titles_str = "\n".join(f"- {p['title']}" for p in merged[-25:])
+        prompt = f"""あなたは日本の中小企業・個人事業主向けの業務効率化リサーチャーです。
+以下の既存テーマと一切重複しない、Googleスプレッドシート(GAS)とAIで自動化需要が非常に高い新しい実務テーマを6個考案し、JSONのみで返してください。
+
+【既存テーマ（重複禁止）】
+{existing_titles_str}
+
+【出力JSON形式】
+{{
+  "niches": [
+    {{"slug": "英小文字ハイフン繋ぎID", "title": "22〜32文字の具体的な業務自動化タイトル", "avg_hours_saved_monthly": 24, "hourly_wage": 2800}}
+  ]
+}}"""
+        for model_name in ("gemini-3-flash-preview", "gemma-4-31b-it", "gemini-3.1-flash-lite"):
+            try:
+                url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={gemini_key}"
+                body = json.dumps({"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": 0.6}}).encode("utf-8")
+                req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
+                with urllib.request.urlopen(req, timeout=25) as resp:
+                    payload = json.loads(resp.read().decode("utf-8"))
+                parts = payload["candidates"][0]["content"]["parts"]
+                content = "".join(pt.get("text", "") for pt in parts if not pt.get("thought")) or parts[-1].get("text", "")
+                m = re.search(r"\{.*\}", content, re.S)
+                if m:
+                    new_items = json.loads(m.group(0)).get("niches", [])
+                    added = []
+                    for ni in new_items:
+                        sl = re.sub(r"[^a-z0-9-]", "", str(ni.get("slug", "")).lower())[:32]
+                        tt = str(ni.get("title", "")).strip()
+                        if sl and tt and sl not in known_slugs and not any(tt[:10] in p["title"] for p in merged):
+                            item_clean = {
+                                "slug": sl,
+                                "title": tt,
+                                "avg_hours_saved_monthly": int(ni.get("avg_hours_saved_monthly", 24) or 24),
+                                "hourly_wage": int(ni.get("hourly_wage", 2600) or 2600),
+                            }
+                            known_slugs.add(sl)
+                            merged.append(item_clean)
+                            discovered.append(item_clean)
+                            added.append(item_clean)
+                    if added:
+                        with open(DISCOVERED_NICHES_PATH, "w", encoding="utf-8") as f:
+                            json.dump({"updated_at": datetime.now().astimezone().isoformat(), "niches": discovered}, f, ensure_ascii=False, indent=2)
+                        break
+            except Exception:
+                continue
+        return merged
 
 
 if __name__ == "__main__":

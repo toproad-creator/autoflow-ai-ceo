@@ -4,14 +4,20 @@
 ✨ **2. 構造化プロンプト自動設計スタジオ：** [https://toproad-creator.github.io/autoflow-ai-ceo/prompt-builder.html](https://toproad-creator.github.io/autoflow-ai-ceo/prompt-builder.html)  
 🛠️ **3. GASエラー3秒診断＆自動修正ツール：** [https://toproad-creator.github.io/autoflow-ai-ceo/gas-debugger.html](https://toproad-creator.github.io/autoflow-ai-ceo/gas-debugger.html)  
 🎁 **4. 無料サンプル5選＆比較ページ：** [https://toproad-creator.github.io/autoflow-ai-ceo/free-templates.html](https://toproad-creator.github.io/autoflow-ai-ceo/free-templates.html)  
-📦 **5. 全10業種・50選 プロンプト＆GAS完全版パック（note ¥1,980）：** [https://note.com/toproad_1989/n/n5d0e28a74f91](https://note.com/toproad_1989/n/n5d0e28a74f91)
+🔥 **5. 全10業種・50選 プロンプト＆GAS完全版パック（先着10部限定 ¥980 / 定価¥1,980）：** [https://note.com/toproad_1989/n/n5d0e28a74f91](https://note.com/toproad_1989/n/n5d0e28a74f91)
+
+## 🎯 悩み別・ワンコイン（¥500）即戦力キット（1クリック導入）
+- 🎯 **[【単品¥500】補助金申請・融資の事業計画書＆5カ年収支表をコピペ自動作成する実践AI×GASキット（単品 ¥500）](https://note.com/toproad_1989/n/n26ebbea33691)**
+- 🎯 **[【単品¥500】採用の書類選考・候補者スコアリング＆面接質問を自動化する実践AI×GASキット（単品 ¥500）](https://note.com/toproad_1989/n/nfc0f1324e42d)**
+- 🎯 **[【単品¥500】EC・物販の在庫切れ検知・競合価格監視＆自動通知を仕組み化する実践AI×GASキット（単品 ¥500）](https://note.com/toproad_1989/n/n284acdc747a4)**
+- 🎯 **[【単品¥500】SEO記事の構成案・見出し設計＆FAQ構造化データを量産する実践AI×GASキット【AutoFlow】（単品 ¥500）](https://note.com/toproad_1989/n/n48455e1040ef)**
 
 ---
 
 ## 💡 AutoFlow AI Suite とは？
 毎日のルーティン業務（データ転記・在庫価格チェック・SNS投稿作成・請求書整理・営業メール作成など）の作業時間を選ぶだけで、**「年間いくら人件費・時間を削減できるか」を0秒で試算**し、そのままコピペで使える**構造化AIプロンプト**と**Google Apps Script (GAS) 自動実行コード**を生成する無料Webツールスイートです。
 
-## 📂 業種別AI＆GAS自動化レシピ一覧（全20業種）
+## 📂 業種別AI＆GAS自動化レシピ一覧（全35業種）
 - [EC・物販の在庫管理＆価格改定自動化（月平均42時間削減）](https://toproad-creator.github.io/autoflow-ai-ceo/usecases/ec-inventory.html)
 - [X/Threads 毎日投稿＆バズ構文自動生成（月平均30時間削減）](https://toproad-creator.github.io/autoflow-ai-ceo/usecases/sns-content.html)
 - [BtoB営業リスト抽出＆パーソナライズ文面自動化（月平均35時間削減）](https://toproad-creator.github.io/autoflow-ai-ceo/usecases/sales-email.html)
@@ -32,10 +38,25 @@
 - [競合ランディングページ(LP)の訴求軸分解＆ABテスト案生成（月平均27時間削減）](https://toproad-creator.github.io/autoflow-ai-ceo/usecases/competitor-lp-analysis.html)
 - [Google広告・Meta広告の検索見出し15本＆説明文一括ジェネレーター（月平均21時間削減）](https://toproad-creator.github.io/autoflow-ai-ceo/usecases/google-meta-ads-copy.html)
 - [スプレッドシート週次売上KPIの自動集計＆Slack/Chatwork毎朝通知（月平均19時間削減）](https://toproad-creator.github.io/autoflow-ai-ceo/usecases/weekly-kpi-slack-bot.html)
+- [電子帳簿保存法・領収書PDFの取引日＆金額AI自動リネーム整理（月平均23時間削減）](https://toproad-creator.github.io/autoflow-ai-ceo/usecases/invoice-drive-renamer.html)
+- [補助金採択後の実績報告書＆証拠書類チェックリスト自動集計（月平均31時間削減）](https://toproad-creator.github.io/autoflow-ai-ceo/usecases/grant-expense-ledger.html)
+- [フリマ・越境EC出品タイトル＆多言語商品説明文の一括自動生成（月平均28時間削減）](https://toproad-creator.github.io/autoflow-ai-ceo/usecases/mercari-yahoo-listing.html)
+- [ウェビナー・勉強会の集客告知＆終了後フォローメール5通自動作成（月平均26時間削減）](https://toproad-creator.github.io/autoflow-ai-ceo/usecases/seminar-webinar-funnel.html)
+- [サブスク・継続案件の解約予兆検知＆先回りフォロー打診自動化（月平均24時間削減）](https://toproad-creator.github.io/autoflow-ai-ceo/usecases/customer-churn-alert.html)
+- [業務手順メモから新入社員・外注向けマニュアル＆チェック表自動生成（月平均29時間削減）](https://toproad-creator.github.io/autoflow-ai-ceo/usecases/onboarding-manual-gen.html)
+- [新サービス・店舗イベントのプレスリリース原稿＆メディア送付リスト管理（月平均20時間削減）](https://toproad-creator.github.io/autoflow-ai-ceo/usecases/press-release-writer.html)
+- [売掛金の入金消込チェック＆角が立たない入金確認リマインドメール自動作成（月平均18時間削減）](https://toproad-creator.github.io/autoflow-ai-ceo/usecases/accounts-receivable-chase.html)
+- [YouTube・SNSコメント欄の質問自動収集＆次回企画ネタ帳スプレッドシート化（月平均22時間削減）](https://toproad-creator.github.io/autoflow-ai-ceo/usecases/youtube-comment-faq.html)
+- [相見積もり・外注提案書の条件比較表作成＆価格交渉メール自動ドラフト（月平均21時間削減）](https://toproad-creator.github.io/autoflow-ai-ceo/usecases/vendor-quote-compare.html)
+- [サロン・医院・教室の予約前日リマインド＆再来院お礼メッセージ自動生成（月平均19時間削減）](https://toproad-creator.github.io/autoflow-ai-ceo/usecases/clinic-salon-remind.html)
+- [現場スタッフ日報からのトラブル検知＆経営者向け3行サマリー毎晩配信（月平均25時間削減）](https://toproad-creator.github.io/autoflow-ai-ceo/usecases/daily-report-summary.html)
+- [商談ヒアリングメモから法人向け提案書10枚構成＆概算見積もり即時作成（月平均33時間削減）](https://toproad-creator.github.io/autoflow-ai-ceo/usecases/b2b-proposal-slide-outline.html)
+- [社内・顧客からの頻出質問ログをAI分類し自動回答ナレッジシートを構築（月平均27時間削減）](https://toproad-creator.github.io/autoflow-ai-ceo/usecases/faq-chatbot-sheet.html)
+- [確定申告・決算前の経費科目AI自動仕分け＆税理士提出シート一括作成（月平均30時間削減）](https://toproad-creator.github.io/autoflow-ai-ceo/usecases/tax-year-end-checklist.html)
 
 ---
 
-## 🚀 コピペ5分で完結！全50種の完全版テンプレートパック
-「自分でコードを書く時間すら惜しい」「最初からエラー対策済みの完成品を使いたい」方向けに、全10カテゴリ・50種類のプロンプト＆GASコードを収録した完全版をnoteにて公開しています。
+## 🚀 コピペ5分で完結！全50種の完全版テンプレートパック（先着10部 ¥980）
+「自分でコードを書く時間すら惜しい」「最初からエラー対策済みの完成品を使いたい」方向けに、全10カテゴリ・50種類のプロンプト＆GASコードを収録した完全版を **先着10部限定 ¥980（1レシピ約19円・買い切り）** で公開しています。
 
-👉 **[noteで完全版パック（¥1,980）を見る](https://note.com/toproad_1989/n/n5d0e28a74f91)**
+👉 **[noteで完全版パック（先着10部 ¥980）を見る](https://note.com/toproad_1989/n/n5d0e28a74f91)**

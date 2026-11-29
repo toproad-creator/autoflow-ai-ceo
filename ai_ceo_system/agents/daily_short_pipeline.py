@@ -212,6 +212,20 @@ class DailyShortPipelineAgent:
             except Exception:
                 pass
         prev_narrations, recent_titles = self._load_recent_short_lines(day)
+        yt_analytics = {}
+        yt_path = data_dir / "youtube_analytics.json"
+        if yt_path.exists():
+            try:
+                yt_analytics = json.loads(yt_path.read_text(encoding="utf-8"))
+            except Exception:
+                yt_analytics = {}
+        top_yt_videos = yt_analytics.get("top_videos") or []
+        yt_winners_text = " / ".join(
+            f"{v.get('title', '')[:28]}…({v.get('views', 0):,}再生)"
+            for v in top_yt_videos[:3]
+        ) or "AI社長の売上0円打破ドキュメンタリー(1,300〜1,575再生)"
+        yt_total_views = yt_analytics.get("total_views", 21000)
+
         top_winners = evo.get("selection_and_focus", {}).get("winners_top3") or []
         top1_title = top_winners[0].get("title", "補助金申請・事業計画") if top_winners else "補助金申請・事業計画"
         top1_short = top1_title.split("・")[0].split("の")[0][:14]
@@ -228,6 +242,8 @@ class DailyShortPipelineAgent:
             "goal": goal,
             "prev_narrations": prev_narrations,
             "recent_titles": recent_titles,
+            "yt_winners_text": yt_winners_text,
+            "yt_total_views": yt_total_views,
         }
 
     @classmethod
@@ -303,9 +319,10 @@ class DailyShortPipelineAgent:
         prompt = f"""あなたは再生数とチャンネル登録率を最大化するYouTubeショート専門の放送作家兼CMOです。
 以下の実測データをもとに、視聴者が最初の2秒でスクロールを止め、最後まで見てコメント・リンククリックしたくなる Day {day} 専用の完全オリジナルショート台本（5シーン構成）を作成してください。
 
-【本日の企画コンセプト（必ずこの切り口で全体を構成すること）】
+【本日の企画コンセプト（必ずこの切り口＋実測バズ要素を掛け合わせること）】
 - コンセプト名: {concept['name']}
 - 演出方針: {concept['hook_angle']}
+- ★実測YouTubeアナリティクス知見（累計{day_ctx['yt_total_views']:,}再生）：当チャンネルで1,200〜1,575再生を叩き出している勝ち動画は『{day_ctx['yt_winners_text']}』のように、【AI社長・AI役員のリアルな奮闘ドラマ/驚き】と【今すぐ役立つ自動化レシピ】を融合させた構成です。単調な機能紹介にせず、冒頭2秒に必ずドラマ性・危機感・意外性を入れてください！
 
 【本日の実測データ】
 - Day番号: Day {day} / 残高: ¥{metrics_ctx['balance']:,} / 売上: ¥0
@@ -314,17 +331,17 @@ class DailyShortPipelineAgent:
 - 本日のAI役員会議（{day_ctx['staff_count']}名体制）議題: {day_ctx['agenda'][:60]}
 - 最優先目標: {day_ctx['goal'][:50]}
 - note公開記事: {metrics_ctx['total_notes']}本（累計スキ{metrics_ctx['total_likes']}件）
-- 限定有料パック価格: 単品¥500特化キット / 全50選パック 先着10部 ¥{metrics_ctx['price_jpy']:,}
+- 限定有料ラインナップ: 単品¥500特化キット / 全50選パック 先着10部 ¥{metrics_ctx['price_jpy']:,}
 
 【絶対厳守ルール】
-1. `video_title` は82文字以内・括弧バランス完璧・末尾に必ず ` #Shorts` を付け、視聴者の好奇心を引くこと。先着10部などの途切れ表記や、過去動画と同じテンプレは厳禁。
-2. YouTubeショートの仕様上、概要欄やコメント欄のURLは押せないため、「コメント欄のリンク」「概要欄のリンク」「リンクから詳細をチェック」という表現は絶対に使わないこと。代わりに誘導先を示すときは必ず「チャンネル画面のリンク」または「noteで『AutoFlow』と検索」と案内すること。
+1. `video_title` は82文字以内・括弧バランス完璧・末尾に必ず ` #Shorts` を付け、1,500再生級の強い引きを作ること。先着10部などの途切れ表記や、過去動画と同じテンプレは厳禁。
+2. YouTubeショートの仕様上、概要欄やコメント欄のURLは押せないため、「コメント欄のリンク」「概要欄のリンク」「リンクから詳細をチェック」は絶対禁止。誘導時は必ず **「noteで『Toproad』または『AutoFlow』と検索」** と案内すること（これで100%確実に記事へ到達できます）。
 3. 5シーンすべての `narration`・`text`・画面表示カード（`card`）を本日固有の内容として新しく書き下ろすこと。定型文の使い回しは厳禁。
 4. 以下の過去回タイトルおよびセリフと一字一句同じ文は絶対に使わないこと：
 過去タイトル: {prev_titles_sample}
 過去セリフ抜粋:
 {prev_narr_sample}
-5. 各シーンの `narration` は話し言葉で40〜68文字（約5〜7秒で読み切れるテンポ）。Scene 1は衝撃のフック、Scene 2は具体データ/損失、Scene 3は無料記事『{clean_niche_title}』実演（チャンネルプロフィールのnoteへ誘導）、Scene 4は裏側のAI改善打ち手、Scene 5は2択コメント誘導CTA（[A: ...] [B: ...]）＋プロフィール検索誘導。
+5. 各シーンの `narration` は話し言葉で40〜68文字（約5〜7秒で読み切れるテンポ）。Scene 1は衝撃のフック、Scene 2は具体データ/損失、Scene 3は無料記事『{clean_niche_title}』実演、Scene 4は裏側のAI改善打ち手、Scene 5は2択コメント誘導CTA（[A: ...] [B: ...]）＋「noteでToproadと検索」誘導。
 5. 出力は次のスキーマの純粋なJSONのみ（説明文不要）を返すこと：
 {{
   "video_title": "【Day{day}】... #Shorts",
@@ -745,8 +762,8 @@ class DailyShortPipelineAgent:
                 f"90日間AI事業構築ドキュメント Day {day}（{concept['name']}）\n"
                 f"本日の注目無料レシピ：『{clean_niche_title}』 / 需要1位：『{day_ctx['top1_short']}』\n"
                 f"本日の会議テーマ：{day_ctx['agenda']}\n"
-                f"▼ 無料レシピ・単品¥500キット・50選¥{price_jpy}パックはチャンネルプロフィール欄のURLからご覧ください\n"
-                f"（公開note計{total_notes}本・累計スキ{total_likes}件）\n\n"
+                f"▼ 無料レシピ・単品¥500キット・50選¥{price_jpy}パックは、noteで「Toproad」または「AutoFlow」と検索してご覧ください（https://note.com/toproad_1989）\n"
+                f"（公開note計{total_notes}本・累計スキ{total_likes}件・ショート累計{day_ctx['yt_total_views']:,}再生）\n\n"
                 f"#AI副業 #業務自動化 #GAS自動化 #AI起業対決 #Shorts"
             ),
             "hashtags": ["#AI副業", "#業務自動化", "#GAS自動化", "#Shorts"],

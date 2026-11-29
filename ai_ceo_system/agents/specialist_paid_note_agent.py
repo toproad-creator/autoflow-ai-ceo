@@ -325,6 +325,219 @@ SPECIALIST_KITS = [
             ),
         ],
     },
+    {
+        "slug": "seo-article-outline",
+        "topic_tag": "SEO記事・FAQ構造化データ量産",
+        "price": 500,
+        "title": "【単品¥500】SEO記事の構成案・見出し設計＆FAQ構造化データを量産する実践AI×GASキット【AutoFlow】",
+        "hours_saved": 40,
+        "problem_hook": "オウンドメディアやブログで検索上位を取るための『検索意図の網羅』『H2/H3見出し構成』『JSON-LD構造化データ作成』を1記事ずつ手作業でやると1本3〜4時間消えていきます。スプレッドシートに対策キーワードを並べるだけで構成案と品質監査が自動完了する仕組みを提供します。",
+        "kit_outcomes": [
+            "上位表示に必須の共起語・検索意図・独自体験枠を自動設計するSEOプロンプト5本",
+            "対策KW管理シート＆JSON-LD出力列をワンクリック自動構築するGASコード",
+            "公開記事のリライト時期・文字数不足・重複タイトルを自動検知して通知するGASコード",
+        ],
+        "free_sample_prompt": (
+            "# 命令書（検索意図120%網羅 SEO記事H2/H3構成案ジェネレーター）\n"
+            "あなたは月間100万PVメディアのSEO編集長です。\n"
+            "以下の【対策キーワード】で検索する読者の顕在ニーズと潜在ニーズを分解し、\n"
+            "競合記事に勝つためのタイトル案3つ＋H2/H3見出し構成＋各見出しの執筆要点をTSV＆Markdownで出力してください。"
+        ),
+        "paid_prompts": [
+            ("プロンプト①：検索意図4象限分解＆勝てるH2/H3構成シート生成", "対策KWから『知りたい・やりたい・買いたい・比較したい』の優先度を判定し、離脱されない記事構成表を出力してください。"),
+            ("プロンプト②：Googleリッチリザルト対応 FAQPage JSON-LD 一撃生成", "記事本文または見出し案から読者が疑問に思うQ&Aを5組作成し、エラーゼロのJSON-LDスクリプトをそのまま出力してください。"),
+            ("プロンプト③：AIっぽさ（冗長表現・一般論）を消す専門編集リライト", "下書きテキストから『いかがでしたか』『重要です』等の冗長表現を削り、結論ファーストで読みやすい実務文章へ磨き上げてください。"),
+            ("プロンプト④：公開前ファクトチェック＆薬機法・景表法リスク点検", "記事原稿に断定表現・根拠不明数値・誇大広告リスクがないか行単位で検査し、`[要修正]` リストを出してください。"),
+            ("プロンプト⑤：内部リンク設計＆SNS告知140字ティザー同時生成", "既存記事リストとの関連アンカーテキスト案と、公開直後にXへ流すクリック誘導文3パターンを作成してください。"),
+        ],
+        "paid_gas_scripts": [
+            (
+                "GAS①：SEO記事制作＆リライト管理台帳の自動セットアップ (setupSeoEditorialSheet)",
+                """function setupSeoEditorialSheet() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = ss.getSheetByName('SEO制作管理');
+  if (!sheet) sheet = ss.insertSheet('SEO制作管理');
+  sheet.clear();
+  sheet.getRange(1, 1, 1, 7).setValues([['記事ID', '対策キーワード', '想定文字数', '記事タイトル案', 'JSON-LD済', '公開日', 'ステータス']])
+    .setBackground('#0f172a').setFontColor('#ffffff').setFontWeight('bold');
+  sheet.autoResizeColumns(1, 7);
+}"""
+            ),
+            (
+                "GAS②：未完了構成＆JSON-LD未設定記事の自動チェック通知 (auditSeoPipeline)",
+                """function auditSeoPipeline() {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('SEO制作管理') || SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  const rows = sheet.getDataRange().getValues();
+  const todo = [];
+  for (let i = 1; i < rows.length; i++) {
+    const [id, kw, chars, title, jsonLd, pubDate, status] = rows[i];
+    if (kw && status !== '公開済') {
+      todo.push('・[' + (id || i) + '] KW:' + kw + '（JSON-LD:' + (jsonLd || '未') + '）');
+    }
+  }
+  if (todo.length > 0) {
+    MailApp.sendEmail(Session.getActiveUser().getEmail(), '【SEO制作進捗】未公開記事 ' + todo.length + '本', todo.join('\\n'));
+  }
+}"""
+            ),
+            (
+                "GAS③：公開から60日経過した記事のリライト更新アラート (notifyRewriteCandidates)",
+                """function notifyRewriteCandidates() {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('SEO制作管理') || SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  const rows = sheet.getDataRange().getValues();
+  const now = new Date();
+  const list = [];
+  for (let i = 1; i < rows.length; i++) {
+    const [id, kw, , title, , pubDate, status] = rows[i];
+    if (kw && pubDate && status === '公開済') {
+      const diffDays = (now - new Date(pubDate)) / (1000 * 60 * 60 * 24);
+      if (diffDays >= 60) list.push('・' + kw + '（' + Math.floor(diffDays) + '日経過：最新情報追記推奨）');
+    }
+  }
+  if (list.length > 0) {
+    MailApp.sendEmail(Session.getActiveUser().getEmail(), '【SEOリライト推奨】更新対象 ' + list.length + '記事', list.join('\\n'));
+  }
+}"""
+            ),
+        ],
+    },
+    {
+        "slug": "shift-schedule-gas",
+        "topic_tag": "希望シフト回収＆自動編成",
+        "price": 500,
+        "title": "【単品¥500】スタッフ希望シフト回収＆スプレッドシート自動編成を完結させる実践AI×GASキット【AutoFlow】",
+        "hours_saved": 20,
+        "problem_hook": "LINEや紙でバラバラに届く希望シフトを転記し、人員不足の時間帯をパズルのように埋める作業に毎月20時間以上かかっていませんか？フォーム集計から不足枠のヘルプ募集連絡までスプレッドシートで自動化します。",
+        "kit_outcomes": [
+            "連勤制限・必須人数・スキルバランスを守ってシフト表を組むAIプロンプト5本",
+            "月間シフト希望集計＆日別必要人数チェック表を自動生成するGASコード",
+            "未提出スタッフへの催促と不足枠のヘルプ募集文面を自動送信するGASコード",
+        ],
+        "free_sample_prompt": (
+            "# 命令書（希望シフト条件からの最適シフト割当TSV生成）\n"
+            "あなたは複数店舗を統括する労務・シフト管理エキスパートです。\n"
+            "以下の【日別必要人数】と【スタッフ希望シフト一覧】をもとに、連勤5日以内・ベテラン最低1名配置の条件を満たすシフト表（TSV）を作成し、人員不足が残る枠には `[要ヘルプ募集]` を付けてください。"
+        ),
+        "paid_prompts": [
+            ("プロンプト①：労務ルール遵守・月間シフト表TSV一括作成", "希望リストと営業時間帯ごとの必要人数から、偏りのない割当表を作成してください。"),
+            ("プロンプト②：急な欠勤発生時の代替候補ピックアップ＆打診メッセージ", "欠勤枠に入れる可能性が高いスタッフ順と、気持ちよく引き受けてもらえるLINE打診文を作成してください。"),
+            ("プロンプト③：人件費予算オーバー防止・ピーク時間帯適正配置診断", "売上予測と時給データから、過剰配置になっている曜日・時間帯を特定してください。"),
+            ("プロンプト④：シフト提出遅れをなくす案内テンプレ＆ルール整備", "角を立てずに期限内提出率を100%に近づける社内アナウンス文を作成してください。"),
+            ("プロンプト⑤：月末の勤務時間集計＆給与計算ソフト連携チェック", "実績シフト表から深夜・残業・総労働時間の集計ミスがないか監査してください。"),
+        ],
+        "paid_gas_scripts": [
+            (
+                "GAS①：シフト編成管理シート一撃作成 (setupShiftSheet)",
+                """function setupShiftSheet() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = ss.getSheetByName('シフト管理');
+  if (!sheet) sheet = ss.insertSheet('シフト管理');
+  sheet.clear();
+  sheet.getRange(1, 1, 1, 6).setValues([['日付', '時間帯', '必要人数', '配置人数', '担当スタッフ名', '判定ステータス']])
+    .setBackground('#0f172a').setFontColor('#ffffff').setFontWeight('bold');
+  sheet.autoResizeColumns(1, 6);
+}"""
+            ),
+            (
+                "GAS②：人数不足コマの自動検知＆ヘルプ募集アラート (alertShortageSlots)",
+                """function alertShortageSlots() {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('シフト管理') || SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  const rows = sheet.getDataRange().getValues();
+  const shortages = [];
+  for (let i = 1; i < rows.length; i++) {
+    const [dt, slot, reqNum, curNum, members] = rows[i];
+    if (dt && Number(curNum) < Number(reqNum)) {
+      const lack = Number(reqNum) - Number(curNum);
+      shortages.push('・' + dt + ' [' + slot + '] あと' + lack + '名不足（現在:' + (members || 'なし') + '）');
+      sheet.getRange(i + 1, 6).setValue('要ヘルプ募集');
+    }
+  }
+  if (shortages.length > 0) {
+    MailApp.sendEmail(Session.getActiveUser().getEmail(), '【シフト不足検知】要補充 ' + shortages.length + '枠', shortages.join('\\n'));
+  }
+}"""
+            ),
+            (
+                "GAS③：確定シフトの個別リマインド通知作成 (sendConfirmedShiftNotice)",
+                """function sendConfirmedShiftNotice() {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('シフト管理') || SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  const rows = sheet.getDataRange().getValues();
+  const lines = rows.slice(1).filter(r => r[0]).map(r => r[0] + ' ' + r[1] + '：' + r[4]);
+  if (lines.length > 0) {
+    MailApp.sendEmail(Session.getActiveUser().getEmail(), '【確定シフト一覧】共有用まとめ', lines.join('\\n'));
+  }
+}"""
+            ),
+        ],
+    },
+    {
+        "slug": "amazon-rakuten-review",
+        "topic_tag": "EC競合レビュー分析＆改善抽出",
+        "price": 500,
+        "title": "【単品¥500】Amazon・楽天の競合レビュー感情分析＆商品改善タスク抽出を自動化するAI×GASキット【AutoFlow】",
+        "hours_saved": 22,
+        "problem_hook": "競合商品の低評価レビューには『お客さんが本当にお金を払ってでも解決したい不満』がすべて書かれています。何百件ものレビューを目視で読む作業をゼロにし、勝てる商品改良・LP訴求軸を一瞬で抽出します。",
+        "kit_outcomes": [
+            "星1〜3レビューから競合の弱点と自社LPの勝ち訴求を抜き出す分析プロンプト5本",
+            "レビュー分析データベースをスプレッドシートへ自動構築するGASコード",
+            "重大クレーム兆候（破損・誤配送・サイズ不一致）を即座に検知して通知するGASコード",
+        ],
+        "free_sample_prompt": (
+            "# 命令書（競合レビュー群からの『売れる改善ポイントTOP5』構造化抽出）\n"
+            "あなたはEC商品企画・マーケティング責任者です。\n"
+            "以下の【レビュー一覧テキスト】を分析し、①顧客が最も不満に感じている上位5項目（件数比率つき）、②自社商品ページで強調すべき逆張り訴求コピー3案、③スプレッドシート保存用TSVを出力してください。"
+        ),
+        "paid_prompts": [
+            ("プロンプト①：競合低評価レビューの不満カテゴリ集計＆勝機特定", "競合レビュー群を品質・機能・梱包・説明書・価格に分類し、自社が勝てる差別化仕様を提案してください。"),
+            ("プロンプト②：高評価レビューから『顧客が買う決め手になった言葉』抽出", "星4〜5の生の声から、LPヘッドラインにそのまま使えるキラーフレーズ10選を抽出してください。"),
+            ("プロンプト③：商品ページQ&A・サイズ注意書きの事前改善作成", "返品・クレーム原因になりやすい誤解を先回りして防ぐFAQ文面を作成してください。"),
+            ("プロンプト④：OEM工場・仕入れ先への品質改善リクエストシート作成", "不良率が高い箇所を工場側へ正確に伝える改善要望箇条書きを作成してください。"),
+            ("プロンプト⑤：誠実さが伝わる購入者レビュー返信テンプレート生成", "高評価への感謝と、低評価への信頼回復返信文をケース別に作成してください。"),
+        ],
+        "paid_gas_scripts": [
+            (
+                "GAS①：レビュー分析シート一撃構築 (setupReviewInsightSheet)",
+                """function setupReviewInsightSheet() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = ss.getSheetByName('レビュー分析');
+  if (!sheet) sheet = ss.insertSheet('レビュー分析');
+  sheet.clear();
+  sheet.getRange(1, 1, 1, 6).setValues([['投稿日', '対象SKU', '星評価', 'レビュー本文', '不満カテゴリ', '対応ステータス']])
+    .setBackground('#0f172a').setFontColor('#ffffff').setFontWeight('bold');
+  sheet.autoResizeColumns(1, 6);
+}"""
+            ),
+            (
+                "GAS②：星1〜2緊急クレーム検知アラート (alertCriticalReviews)",
+                """function alertCriticalReviews() {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('レビュー分析') || SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  const rows = sheet.getDataRange().getValues();
+  const urgent = [];
+  for (let i = 1; i < rows.length; i++) {
+    const [dt, sku, stars, body, cat, status] = rows[i];
+    if (sku && Number(stars) <= 2 && status !== '確認済') {
+      urgent.push('・[' + sku + ' ★' + stars + '] ' + String(body || '').slice(0, 50));
+      sheet.getRange(i + 1, 6).setValue('確認済');
+    }
+  }
+  if (urgent.length > 0) {
+    MailApp.sendEmail(Session.getActiveUser().getEmail(), '【要確認レビュー】低評価検知 ' + urgent.length + '件', urgent.join('\\n'));
+  }
+}"""
+            ),
+            (
+                "GAS③：週次レビュー改善サマリー集計メール (sendWeeklyReviewDigest)",
+                """function sendWeeklyReviewDigest() {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('レビュー分析') || SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  const rows = sheet.getDataRange().getValues().slice(1).filter(r => r[1]);
+  if (rows.length > 0) {
+    const avg = (rows.reduce((s, r) => s + Number(r[2] || 0), 0) / rows.length).toFixed(2);
+    MailApp.sendEmail(Session.getActiveUser().getEmail(), '【週次レビュー集計】平均★' + avg + '（計' + rows.length + '件）', '最新レビュー件数: ' + rows.length + '件');
+  }
+}"""
+            ),
+        ],
+    },
 ]
 
 
@@ -357,10 +570,10 @@ class SpecialistPaidNoteAgent:
     def _fetch_live_creator_notes() -> list[dict]:
         notes = []
         try:
-            for page_idx in range(1, 5):
+            for page_idx in range(1, 30):
                 req = urllib.request.Request(
                     f"https://note.com/api/v2/creators/toproad_1989/contents?kind=note&page={page_idx}",
-                    headers={"User-Agent": "Mozilla/5.0"},
+                    headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"},
                 )
                 with urllib.request.urlopen(req, timeout=8) as resp:
                     data = json.loads(resp.read().decode("utf-8")).get("data", {})

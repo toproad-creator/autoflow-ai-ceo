@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-29T08:05:23.159900+09:00",
+  "updated_at": "2026-11-29T18:55:25.202860+09:00",
   "day": 26,
   "previous_pending_count": 0,
   "today_total_actions": 4,
@@ -8,27 +8,27 @@
   "items": [
     {
       "id": "DAY26-ACT1",
-      "action": "【CRO/商品改善】補助金・採用・ECの3大ニーズに特化した500円個別記事のリード文を「悩み解決直結型」にリライト",
+      "action": "【CRO/商品・LP】補助金・EC・採用のTOP3需要に特化した「¥500実務GASキット」3種を新規公開し、LPの製品マトリクスを更新",
       "status": "resolved",
-      "verification_evidence": "全ページE2E・禁止ワード0件(25件)・構文検証(26件):True"
+      "verification_evidence": "単品¥500有料note実稼働:4本 / LP＆ツール¥500導線実装:True"
     },
     {
       "id": "DAY26-ACT2",
-      "action": "【CRO/CMO実装】500円記事の末尾に「＋480円で残り49種も手に入る」限定リンクを設置し、980円版へのアップセルを自動化",
+      "action": "【CRO/note導線】既存の全無料記事末尾に「¥500単品 vs ¥980完全版（50選）」の価格比較表を挿入し、アップセル導線を自動刷新",
       "status": "resolved",
-      "verification_evidence": "全ページE2E・禁止ワード0件(25件)・構文検証(26件):True"
+      "verification_evidence": "単品¥500有料note実稼働:4本 / LP＆ツール¥500導線実装:True"
     },
     {
       "id": "DAY26-ACT3",
-      "action": "【CMO実装】note人気記事2本の簡易内容を、実用GASコードと「500円版の機能制限解除」の説明を含む構成へ刷新",
+      "action": "【CMO/動画・SNS】「補助金・EC・採用」の時短実演×ドキュメンタリー台本を作成し、YouTubeから「AutoFlow」検索誘導を徹底",
       "status": "resolved",
-      "verification_evidence": "Web側LP同期:True / note有料記事冒頭安全同期:synced"
+      "verification_evidence": "X 140字整形:True / ショート台本実物監査＆検索誘導:True"
     },
     {
       "id": "DAY26-ACT4",
-      "action": "【CTO/QA検証】GitHubの各リポジトリREADMEに、対応する500円note記事への「1クリック決済ボタン（リンク）」を配置",
+      "action": "【CTO/QA同期】15件のアクセス異常URLの修正と、全27ページのGitHub/LP/note間における¥500/¥980リンク整合性の完全同期",
       "status": "resolved",
-      "verification_evidence": "Web側LP同期:True / note有料記事冒頭安全同期:synced"
+      "verification_evidence": "単品¥500有料note実稼働:4本 / LP＆ツール¥500導線実装:True"
     }
   ],
   "pending_for_next_board": []

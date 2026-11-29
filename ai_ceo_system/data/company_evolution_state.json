@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-11-29T08:00:53.536227+09:00",
+  "generated_at": "2026-11-29T18:52:26.755675+09:00",
   "day": 26,
   "market_needs_insight": {
     "api_status": {
       "own_api": "live",
-      "trend_api": "fallback"
+      "trend_api": "live"
     },
-    "summary": "実測スキ反響（24記事）と外部市場トレンド（15件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」「EC・物販の在庫管理＆価格改定自動化」。",
+    "summary": "実測スキ反響（26記事）と外部市場トレンド（15件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「EC・物販の在庫管理＆価格改定自動化」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」。",
     "external_trends_top5": [
       {
         "query": "GAS 自動化",
@@ -50,22 +50,22 @@
       {
         "slug": "subsidy-business-plan",
         "title": "補助金申請・融資用の事業計画書ドラフト＆収支表自動作成",
-        "demand_score": 169.5,
-        "actual_likes": 12,
-        "action": "トップページ＆セールスLPの最上位枠へ自動昇格・集中訴求"
-      },
-      {
-        "slug": "hr-resume-screening",
-        "title": "採用・人事の職務経歴書スクリーニング＆面接質問自動生成",
-        "demand_score": 149.0,
-        "actual_likes": 12,
+        "demand_score": 175.5,
+        "actual_likes": 13,
         "action": "トップページ＆セールスLPの最上位枠へ自動昇格・集中訴求"
       },
       {
         "slug": "ec-inventory",
         "title": "EC・物販の在庫管理＆価格改定自動化",
-        "demand_score": 122.0,
-        "actual_likes": 7,
+        "demand_score": 158.0,
+        "actual_likes": 13,
+        "action": "トップページ＆セールスLPの最上位枠へ自動昇格・集中訴求"
+      },
+      {
+        "slug": "hr-resume-screening",
+        "title": "採用・人事の職務経歴書スクリーニング＆面接質問自動生成",
+        "demand_score": 155.0,
+        "actual_likes": 13,
         "action": "トップページ＆セールスLPの最上位枠へ自動昇格・集中訴求"
       }
     ],
@@ -76,24 +76,24 @@
         "action": "stopped"
       },
       {
-        "item": "不動産物件マイソク・ポータル入稿文面のAI自動作成",
-        "reason": "需要スコアが下位（76.2pt）のため新規露出優先度を下げ、上位TOP3へリソース集中",
+        "item": "新サービス・店舗イベントのプレスリリース原稿＆メディア送付リスト管理",
+        "reason": "需要スコアが下位（65.0pt）のため新規露出優先度を下げ、上位TOP3へリソース集中",
         "action": "deprioritized_for_pivot"
       },
       {
-        "item": "LINE公式アカウントの友だち追加後ステップ配信シナリオ生成",
-        "reason": "需要スコアが下位（73.5pt）のため新規露出優先度を下げ、上位TOP3へリソース集中",
+        "item": "売掛金の入金消込チェック＆角が立たない入金確認リマインドメール自動作成",
+        "reason": "需要スコアが下位（61.8pt）のため新規露出優先度を下げ、上位TOP3へリソース集中",
         "action": "deprioritized_for_pivot"
       }
     ]
   },
   "dynamic_offer_config": {
-    "updated_at": "2026-11-29T08:00:53.536104+09:00",
+    "updated_at": "2026-11-29T18:52:26.755531+09:00",
     "board_sync_note": "Day 26 経営会議＆市場ニーズ調査をサイト・LPへ自動反映済",
-    "internal_goal_ref": "最上位ニーズ3種に特化した500円商品の個別導線完成と、980円パックへのアップセル導線実装による初売上獲得",
+    "internal_goal_ref": "市場TOP3需要の¥500単品キット公開と、¥980完全版へのアップセル導線による初売上達成",
     "hero_badge": "注目レシピTOP3反映中｜先着10部限定 50%OFF（¥1,980 ➔ ¥980）",
     "spotlight_headline": "今もっとも選ばれている自動化テーマ：補助金申請・融資用の事業計画書ドラフト＆収支表自動作成",
-    "spotlight_subcopy": "実務ユーザーの要望が多い「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」「EC・物販の在庫管理＆価格改定自動化」をはじめ、全10業種・50種類のコピペ完結テンプレートを収録。無料エリアで実物完成コード2本をそのままお試しいただけます。",
+    "spotlight_subcopy": "実務ユーザーの要望が多い「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「EC・物販の在庫管理＆価格改定自動化」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」をはじめ、全10業種・50種類のコピペ完結テンプレートを収録。無料エリアで実物完成コード2本をそのままお試しいただけます。",
     "winner_highlights": [
       {
         "rank": 1,
@@ -102,28 +102,28 @@
         "avg_hours_saved_monthly": 45,
         "hourly_wage": 3500,
         "yearly_yen": 1890000,
-        "demand_score": 169.5,
-        "actual_likes": 12
+        "demand_score": 175.5,
+        "actual_likes": 13
       },
       {
         "rank": 2,
-        "slug": "hr-resume-screening",
-        "title": "採用・人事の職務経歴書スクリーニング＆面接質問自動生成",
-        "avg_hours_saved_monthly": 32,
-        "hourly_wage": 3000,
-        "yearly_yen": 1152000,
-        "demand_score": 149.0,
-        "actual_likes": 12
-      },
-      {
-        "rank": 3,
         "slug": "ec-inventory",
         "title": "EC・物販の在庫管理＆価格改定自動化",
         "avg_hours_saved_monthly": 42,
         "hourly_wage": 2500,
         "yearly_yen": 1260000,
-        "demand_score": 122.0,
-        "actual_likes": 7
+        "demand_score": 158.0,
+        "actual_likes": 13
+      },
+      {
+        "rank": 3,
+        "slug": "hr-resume-screening",
+        "title": "採用・人事の職務経歴書スクリーニング＆面接質問自動生成",
+        "avg_hours_saved_monthly": 32,
+        "hourly_wage": 3000,
+        "yearly_yen": 1152000,
+        "demand_score": 155.0,
+        "actual_likes": 13
       }
     ]
   },
@@ -243,7 +243,7 @@
       "name": "AutoFlow Suite（GAS×AI 業務自動化ツール＆50選テンプレート販売）",
       "stage": "初期収益化（0→1突破最優先）",
       "allocation_pct": 75,
-      "kpis": "累計売上 ¥0 / ツール利用 339回 / noteスキ 65件",
+      "kpis": "累計売上 ¥0 / ツール利用 309回 / noteスキ 75件",
       "next_milestone": "先着10部 ¥980 パック初成約と上位段階プランへの導線確立"
     },
     {

@@ -57,7 +57,7 @@ def wait_for_internet_connection(max_wait_sec: int = 120) -> bool:
 def fetch_all_published_notes() -> list[dict]:
     all_notes = []
     try:
-        for page_idx in range(1, 5):
+        for page_idx in range(1, 30):
             req = urllib.request.Request(
                 f"https://note.com/api/v2/creators/toproad_1989/contents?kind=note&page={page_idx}",
                 headers={"User-Agent": "Mozilla/5.0"}
@@ -102,7 +102,7 @@ def auto_sync_github_if_local(day: int):
     if not os.path.exists(GIT_EXE):
         return
     try:
-        subprocess.run([GIT_EXE, "add", "wallet.json", "status_log.md", "README.md", "ai_ceo_system/"], cwd=ROOT_DIR, timeout=20)
+        subprocess.run([GIT_EXE, "add", "wallet.json", "status_log.md", "README.md", "ai_ceo_system/", "VideoCreator/fetch_youtube_stats.js"], cwd=ROOT_DIR, timeout=20)
         subprocess.run([GIT_EXE, "commit", "-m", f"chore(orchestrator): automated Day {day} executive board & profit cycle sync"], cwd=ROOT_DIR, timeout=20)
         subprocess.run([GIT_EXE, "fetch", "origin"], cwd=ROOT_DIR, timeout=25)
         subprocess.run([GIT_EXE, "merge", "origin/main", "-X", "ours", "-m", "Auto-merge remote"], cwd=ROOT_DIR, timeout=20)
@@ -341,7 +341,10 @@ def run_autonomous_day_cycle(day: int | None = None, cloud_cron: bool = False, b
     )
     uploaded_shorts = load_uploaded_shorts()
     short_bullets = "\n".join(
-        [f"  - **Day {s.get('day')}**: {s.get('url')} （{s.get('title', '')[:38]}…）" for s in uploaded_shorts if s.get("url")]
+        [
+            f"  - **Day {s.get('day')}**: {s.get('url')} （{s.get('views', 0):,}再生｜{s.get('title', '')[:36]}…）"
+            for s in uploaded_shorts if s.get("url")
+        ]
     )
     issues_bullets = "\n".join([f"  - {iss}" for iss in detected_issues])
     approved_bullets = "\n".join([f"  - {act}" for act in board_record["ceo_final_decision"]["approved_actions"]])
@@ -383,15 +386,23 @@ def run_autonomous_day_cycle(day: int | None = None, cloud_cron: bool = False, b
         [f"  - **{b['pillar']}**『{b['name']}』 — 段階: {b['stage']}（リソース配分: {b['allocation_pct']}%）" for b in evolution_state["business_portfolio"]]
     )
 
+    nd_meta = metrics["product_kpis"].get("note_dashboard_metrics", {})
+    yt_meta = metrics["product_kpis"].get("youtube_live_metrics", {})
+    note_imp_28d = nd_meta.get("impressions_28d", 0)
+    note_pv_28d = nd_meta.get("pageviews_28d", 0)
+    yt_total_views = yt_meta.get("total_views", 0)
+    yt_avg_views = yt_meta.get("avg_views_per_video", 0)
+    yt_win_concept = yt_meta.get("winning_concept", "リアル経営ドキュメンタリー回")
+
     status_md = f"""# 自律型AI CEO ＆ 自己進化AI企業システム 経営ステータスログ (status_log.md)
 
 - **最終自動更新日時:** {datetime.now().astimezone().isoformat()}
 - **現在フェーズ:** Day {day} / 90（自律課題解決・自己修復＆AI役員会議オーケストレーター稼働中）
-- **現在残高:** ¥{balance:,}（初期資金 ¥15,000 / 累計支出 ¥0 / 累計売上 ¥{total_revenue:,}）
-- **有料商品ステータス:** 公開有料商品 {paid_notes_count}本（主力50選パック 先着10部限定 **¥{price_jpy:,}**／定価¥1,980＋テーマ別単品¥500キット順次展開）
-- **note公開記事ステータス:** 公開記事数 {total_notes}本（有料 {paid_notes_count}本 + 無料集客記事 {max(0, total_notes - paid_notes_count)}本 / 累計スキ数: {total_likes}件 [{likes_delta:+d}]）
+- **現在残高:** ¥{balance:,}（初期資金 ¥15,000 / 累計支出 ¥0 / 累計実売上 ¥{total_revenue:,} ※note売上管理と自動連動済）
+- **有料商品ステータス:** 公開有料商品 {paid_notes_count}本（主力50選パック 先着10部限定 **¥{price_jpy:,}**／定価¥1,980＋テーマ別単品¥500キット展開中）
+- **note実測ダッシュボード(28日間):** 表示 **{note_imp_28d:,}回** / 記事閲覧 **{note_pv_28d:,} PV** / 公開記事数 {total_notes}本（有料 {paid_notes_count}本 + 無料 {max(0, total_notes - paid_notes_count)}本 / 累計スキ: {total_likes}件 [{likes_delta:+d}]）
 {note_bullets}
-- **YouTubeショート自動公開ステータス:** 計 {len(uploaded_shorts)}本 公開中
+- **YouTubeショート実測アナリティクス:** 計 {len(uploaded_shorts)}本 公開中 / **累計 {yt_total_views:,} 再生**（1本平均 {yt_avg_views:,}再生 / 最多再生パターン: `{yt_win_concept}`）
 {short_bullets}
 - **Web＆GitHubアクセス実態:** 実ページ訪問ユニーク {human_uniques}名（14日間）※GitHub Actions自動clone含む合計 {gh_clones}回
 - **全自動E2E動作点検ステータス:** {qa_report['urls_ok_count']}/{qa_report['total_urls_checked']} URL正常稼働（JSエラー: {len(qa_report['browser_e2e'].get('js_console_errors', []))}件）

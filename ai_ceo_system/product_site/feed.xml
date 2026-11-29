@@ -125,5 +125,95 @@
       <guid>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/weekly-kpi-slack-bot.html</guid>
       <description>スプレッドシート週次売上KPIの自動集計＆Slack/Chatwork毎朝通知を構造化プロンプトとGoogle Apps Scriptで自動化する手順と無料テンプレート。</description>
     </item>
+    <item>
+      <title>電子帳簿保存法・領収書PDFの取引日＆金額AI自動リネーム整理のAIプロンプト＆GAS自動化レシピ（年間717,600円削減）</title>
+      <link>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/invoice-drive-renamer.html</link>
+      <guid>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/invoice-drive-renamer.html</guid>
+      <description>電子帳簿保存法・領収書PDFの取引日＆金額AI自動リネーム整理を構造化プロンプトとGoogle Apps Scriptで自動化する手順と無料テンプレート。</description>
+    </item>
+    <item>
+      <title>補助金採択後の実績報告書＆証拠書類チェックリスト自動集計のAIプロンプト＆GAS自動化レシピ（年間1,264,800円削減）</title>
+      <link>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/grant-expense-ledger.html</link>
+      <guid>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/grant-expense-ledger.html</guid>
+      <description>補助金採択後の実績報告書＆証拠書類チェックリスト自動集計を構造化プロンプトとGoogle Apps Scriptで自動化する手順と無料テンプレート。</description>
+    </item>
+    <item>
+      <title>フリマ・越境EC出品タイトル＆多言語商品説明文の一括自動生成のAIプロンプト＆GAS自動化レシピ（年間806,400円削減）</title>
+      <link>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/mercari-yahoo-listing.html</link>
+      <guid>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/mercari-yahoo-listing.html</guid>
+      <description>フリマ・越境EC出品タイトル＆多言語商品説明文の一括自動生成を構造化プロンプトとGoogle Apps Scriptで自動化する手順と無料テンプレート。</description>
+    </item>
+    <item>
+      <title>ウェビナー・勉強会の集客告知＆終了後フォローメール5通自動作成のAIプロンプト＆GAS自動化レシピ（年間936,000円削減）</title>
+      <link>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/seminar-webinar-funnel.html</link>
+      <guid>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/seminar-webinar-funnel.html</guid>
+      <description>ウェビナー・勉強会の集客告知＆終了後フォローメール5通自動作成を構造化プロンプトとGoogle Apps Scriptで自動化する手順と無料テンプレート。</description>
+    </item>
+    <item>
+      <title>サブスク・継続案件の解約予兆検知＆先回りフォロー打診自動化のAIプロンプト＆GAS自動化レシピ（年間921,600円削減）</title>
+      <link>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/customer-churn-alert.html</link>
+      <guid>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/customer-churn-alert.html</guid>
+      <description>サブスク・継続案件の解約予兆検知＆先回りフォロー打診自動化を構造化プロンプトとGoogle Apps Scriptで自動化する手順と無料テンプレート。</description>
+    </item>
+    <item>
+      <title>業務手順メモから新入社員・外注向けマニュアル＆チェック表自動生成のAIプロンプト＆GAS自動化レシピ（年間939,600円削減）</title>
+      <link>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/onboarding-manual-gen.html</link>
+      <guid>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/onboarding-manual-gen.html</guid>
+      <description>業務手順メモから新入社員・外注向けマニュアル＆チェック表自動生成を構造化プロンプトとGoogle Apps Scriptで自動化する手順と無料テンプレート。</description>
+    </item>
+    <item>
+      <title>新サービス・店舗イベントのプレスリリース原稿＆メディア送付リスト管理のAIプロンプト＆GAS自動化レシピ（年間720,000円削減）</title>
+      <link>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/press-release-writer.html</link>
+      <guid>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/press-release-writer.html</guid>
+      <description>新サービス・店舗イベントのプレスリリース原稿＆メディア送付リスト管理を構造化プロンプトとGoogle Apps Scriptで自動化する手順と無料テンプレート。</description>
+    </item>
+    <item>
+      <title>売掛金の入金消込チェック＆角が立たない入金確認リマインドメール自動作成のAIプロンプト＆GAS自動化レシピ（年間604,800円削減）</title>
+      <link>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/accounts-receivable-chase.html</link>
+      <guid>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/accounts-receivable-chase.html</guid>
+      <description>売掛金の入金消込チェック＆角が立たない入金確認リマインドメール自動作成を構造化プロンプトとGoogle Apps Scriptで自動化する手順と無料テンプレート。</description>
+    </item>
+    <item>
+      <title>YouTube・SNSコメント欄の質問自動収集＆次回企画ネタ帳スプレッドシート化のAIプロンプト＆GAS自動化レシピ（年間660,000円削減）</title>
+      <link>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/youtube-comment-faq.html</link>
+      <guid>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/youtube-comment-faq.html</guid>
+      <description>YouTube・SNSコメント欄の質問自動収集＆次回企画ネタ帳スプレッドシート化を構造化プロンプトとGoogle Apps Scriptで自動化する手順と無料テンプレート。</description>
+    </item>
+    <item>
+      <title>相見積もり・外注提案書の条件比較表作成＆価格交渉メール自動ドラフトのAIプロンプト＆GAS自動化レシピ（年間781,200円削減）</title>
+      <link>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/vendor-quote-compare.html</link>
+      <guid>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/vendor-quote-compare.html</guid>
+      <description>相見積もり・外注提案書の条件比較表作成＆価格交渉メール自動ドラフトを構造化プロンプトとGoogle Apps Scriptで自動化する手順と無料テンプレート。</description>
+    </item>
+    <item>
+      <title>サロン・医院・教室の予約前日リマインド＆再来院お礼メッセージ自動生成のAIプロンプト＆GAS自動化レシピ（年間570,000円削減）</title>
+      <link>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/clinic-salon-remind.html</link>
+      <guid>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/clinic-salon-remind.html</guid>
+      <description>サロン・医院・教室の予約前日リマインド＆再来院お礼メッセージ自動生成を構造化プロンプトとGoogle Apps Scriptで自動化する手順と無料テンプレート。</description>
+    </item>
+    <item>
+      <title>現場スタッフ日報からのトラブル検知＆経営者向け3行サマリー毎晩配信のAIプロンプト＆GAS自動化レシピ（年間870,000円削減）</title>
+      <link>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/daily-report-summary.html</link>
+      <guid>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/daily-report-summary.html</guid>
+      <description>現場スタッフ日報からのトラブル検知＆経営者向け3行サマリー毎晩配信を構造化プロンプトとGoogle Apps Scriptで自動化する手順と無料テンプレート。</description>
+    </item>
+    <item>
+      <title>商談ヒアリングメモから法人向け提案書10枚構成＆概算見積もり即時作成のAIプロンプト＆GAS自動化レシピ（年間1,386,000円削減）</title>
+      <link>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/b2b-proposal-slide-outline.html</link>
+      <guid>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/b2b-proposal-slide-outline.html</guid>
+      <description>商談ヒアリングメモから法人向け提案書10枚構成＆概算見積もり即時作成を構造化プロンプトとGoogle Apps Scriptで自動化する手順と無料テンプレート。</description>
+    </item>
+    <item>
+      <title>社内・顧客からの頻出質問ログをAI分類し自動回答ナレッジシートを構築のAIプロンプト＆GAS自動化レシピ（年間874,800円削減）</title>
+      <link>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/faq-chatbot-sheet.html</link>
+      <guid>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/faq-chatbot-sheet.html</guid>
+      <description>社内・顧客からの頻出質問ログをAI分類し自動回答ナレッジシートを構築を構造化プロンプトとGoogle Apps Scriptで自動化する手順と無料テンプレート。</description>
+    </item>
+    <item>
+      <title>確定申告・決算前の経費科目AI自動仕分け＆税理士提出シート一括作成のAIプロンプト＆GAS自動化レシピ（年間1,080,000円削減）</title>
+      <link>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/tax-year-end-checklist.html</link>
+      <guid>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/tax-year-end-checklist.html</guid>
+      <description>確定申告・決算前の経費科目AI自動仕分け＆税理士提出シート一括作成を構造化プロンプトとGoogle Apps Scriptで自動化する手順と無料テンプレート。</description>
+    </item>
   </channel>
 </rss>

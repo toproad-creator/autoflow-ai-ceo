@@ -67,8 +67,11 @@ class NoteAutoPublisherAgent:
     def fetch_published_titles(self) -> list[dict]:
         all_items = []
         try:
-            for page_idx in range(1, 5):
-                req = urllib.request.Request(f"{NOTE_CREATOR_API_URL[:-1]}{page_idx}", headers={"User-Agent": "Mozilla/5.0"})
+            for page_idx in range(1, 30):
+                req = urllib.request.Request(
+                    f"https://note.com/api/v2/creators/toproad_1989/contents?kind=note&page={page_idx}",
+                    headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
+                )
                 with urllib.request.urlopen(req, timeout=8) as resp:
                     data = json.loads(resp.read().decode("utf-8")).get("data", {})
                 contents = data.get("contents", [])
@@ -245,7 +248,7 @@ note読者が無料で読んで「ここまで具体的で即動くなら、有�
         hrs = niche.get("avg_hours_saved_monthly", 30)
         wage = niche.get("hourly_wage", 2500)
         yearly_yen = hrs * 12 * wage
-        title = _sanitize_customer_note(f"【無料コピペOK】{n_title}をAIとGASで自動化して月{hrs}時間浮かす実践レシピ")
+        title = _sanitize_customer_note(f"【無料コピペOK】{n_title}をAIとGASで自動化して月{hrs}時間浮かす実践レシピ【AutoFlow】")
 
         parts = self._generate_llm_practitioner_article(niche) or self._build_rich_fallback_article_parts(niche)
         pains_md = "\n".join(f"・{_sanitize_customer_note(p)}" for p in parts["pain_points"][:3])
@@ -309,10 +312,11 @@ https://toproad-creator.github.io/autoflow-ai-ceo/gas-debugger.html
 {PAID_NOTE_URL}
 {specialist_cta}"""
 
-        raw_tags = parts.get("domain_hashtags") or ["AI活用", "業務効率化", "GAS", "スプレッドシート", "プロンプト"]
-        hashtags = [_sanitize_customer_note(str(h)).replace("#", "").strip() for h in raw_tags[:5] if str(h).strip()]
-        if "GAS" not in hashtags:
-            hashtags.append("GAS")
+        raw_tags = parts.get("domain_hashtags") or ["AI活用", "業務効率化", "GAS", "スプレッドシート", "AutoFlow"]
+        hashtags = [_sanitize_customer_note(str(h)).replace("#", "").strip() for h in raw_tags[:4] if str(h).strip()]
+        for must_tag in ("GAS", "AutoFlow"):
+            if must_tag not in hashtags:
+                hashtags.append(must_tag)
 
         out_file = os.path.join(MARKETING_DIR, f"free_note_lead_day{day}.txt")
         with open(out_file, "w", encoding="utf-8") as f:
@@ -779,27 +783,95 @@ https://toproad-creator.github.io/autoflow-ai-ceo/gas-debugger.html
                 "screenshot": SCREENSHOT_PATH
             }
 
+    @staticmethod
+    def _normalize_topic_core(title: str) -> str:
+        t = re.sub(r"【[^】]*】", "", title or "")
+        t = t.split("をAIとGASで")[0].split("をChatGPT")[0]
+        return re.sub(r"[\s・＆&/／：:「」『』（）()]+", "", t).lower()[:18]
+
     def publish_daily_lead_if_needed(self, day: int, niches: list[dict]) -> dict:
         existing = self.fetch_published_titles()
         today_str = datetime.now().astimezone().strftime("%Y-%m-%d")
         for item in existing:
-            if item.get("created_at", "").startswith(today_str) and item.get("key") != "n5d0e28a74f91":
+            if item.get("created_at", "").startswith(today_str) and (item.get("price", 0) or 0) == 0 and item.get("key") != "n5d0e28a74f91":
                 return {
                     "status": "already_published_today",
                     "url": item["url"],
-                    "title": item["title"]
+                    "title": item["title"],
                 }
 
         existing_titles = {item["title"] for item in existing}
-        target_niche = niches[0]
+        existing_cores = {self._normalize_topic_core(item["title"]) for item in existing if item.get("title")}
+
+        target_niche = None
         for n in niches:
-            candidate_title = f"【無料コピペOK】{n['title']}をAIとGASで自動化して月{n['avg_hours_saved_monthly']}時間浮かす実践レシピ"
-            if candidate_title not in existing_titles:
+            cand_core = self._normalize_topic_core(n["title"])
+            cand_title_v1 = f"【無料コピペOK】{n['title']}をAIとGASで自動化して月{n['avg_hours_saved_monthly']}時間浮かす実践レシピ"
+            cand_title_v2 = f"{cand_title_v1}【AutoFlow】"
+            if cand_core not in existing_cores and cand_title_v1 not in existing_titles and cand_title_v2 not in existing_titles:
                 target_niche = n
                 break
 
+        if target_niche is None:
+            return {
+                "status": "all_topics_published_awaiting_expansion",
+                "published_count": len(existing),
+            }
+
         art = self.generate_daily_free_lead_article(day=day, niche=target_niche)
         return self.auto_publish_headless(art)
+
+    def repurpose_duplicate_article(self, note_key: str, new_niche: dict, day: int = 26) -> dict:
+        """誤って重複投稿された無料記事のタイトル・サムネイル・本文を未公開の新テーマ記事へ安全に差し替える。"""
+        if os.getenv("GITHUB_ACTIONS", "").lower() == "true" or sync_playwright is None:
+            return {"status": "skipped"}
+        art = self.generate_daily_free_lead_article(day=day, niche=new_niche, render_thumbnail=True)
+        email = os.getenv("NOTE_EMAIL", "").strip()
+        password = os.getenv("NOTE_PASSWORD", "").strip()
+        with sync_playwright() as p:
+            context = p.chromium.launch_persistent_context(
+                user_data_dir=PROFILE_DIR,
+                channel="chrome",
+                headless=False,
+                args=["--disable-blink-features=AutomationControlled", "--start-maximized"],
+                no_viewport=True,
+            )
+            page = context.pages[0] if context.pages else context.new_page()
+            edit_url = f"https://editor.note.com/notes/{note_key}/edit/"
+            page.goto(edit_url, wait_until="domcontentloaded", timeout=30000)
+            time.sleep(4)
+            if "login" in page.url and email and password:
+                inputs = page.locator("input")
+                if inputs.count() >= 2:
+                    inputs.nth(0).click()
+                    inputs.nth(0).press_sequentially(email, delay=40)
+                    time.sleep(0.5)
+                    inputs.nth(1).click()
+                    inputs.nth(1).press_sequentially(password, delay=40)
+                    time.sleep(1.0)
+                    page.locator('button:has-text("ログイン")').first.click()
+                    time.sleep(7)
+                    page.goto(edit_url, wait_until="domcontentloaded", timeout=30000)
+                    time.sleep(4)
+
+            if art.get("thumbnail_path"):
+                self._upload_eyecatch(page, art["thumbnail_path"])
+            title_box = page.locator('textarea[placeholder*="タイトル"], [placeholder*="タイトル"], [data-placeholder*="タイトル"]').first
+            if title_box.is_visible(timeout=10000):
+                title_box.click()
+                title_box.fill(art["title"])
+                time.sleep(0.8)
+            self._insert_rich_body(page, art["body"], replace_existing=True)
+
+            pub_step = page.locator('button:has-text("公開に進む")').first
+            pub_step.click()
+            time.sleep(3.5)
+            final_btn = page.locator('button:has-text("更新する"), button:has-text("投稿する")').first
+            if final_btn.is_visible(timeout=5000):
+                final_btn.click()
+                time.sleep(6)
+            context.close()
+        return {"status": "repurposed", "note_key": note_key, "new_title": art["title"], "url": f"https://note.com/toproad_1989/n/{note_key}"}
 
     @staticmethod
     def _match_niche_for_article(title: str, niches: list[dict]) -> dict:

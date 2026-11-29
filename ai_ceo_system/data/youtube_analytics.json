@@ -1,0 +1,106 @@
+{
+  "synced_at": "2026-11-29T09:51:46.401Z",
+  "videos_count": 26,
+  "total_views": 21011,
+  "total_likes": 64,
+  "total_comments": 0,
+  "avg_views_per_video": 808,
+  "winning_concept": "リアル経営ドキュメンタリー回",
+  "concept_performance": [
+    {
+      "concept": "リアル経営ドキュメンタリー回",
+      "videos_count": 21,
+      "total_views": 19765,
+      "avg_views": 941,
+      "total_likes": 59
+    },
+    {
+      "concept": "手作業損失ビフォーアフター比較回",
+      "videos_count": 3,
+      "total_views": 768,
+      "avg_views": 256,
+      "total_likes": 3
+    },
+    {
+      "concept": "時短ノウハウ実演回",
+      "videos_count": 2,
+      "total_views": 478,
+      "avg_views": 239,
+      "total_likes": 2
+    }
+  ],
+  "top_videos": [
+    {
+      "day": 3,
+      "videoId": "zO8yaQDpqRg",
+      "url": "https://youtube.com/shorts/zO8yaQDpqRg",
+      "title": "【Day3】人間が寝ている朝8時にAI社長が勝手に起動し、新ツールと集客ページ20本を増殖させていた件 #Shorts",
+      "views": 1575,
+      "likes": 6,
+      "concept": "リアル経営ドキュメンタリー回"
+    },
+    {
+      "day": 6,
+      "videoId": "me6PfYjGmz4",
+      "url": "https://youtube.com/shorts/me6PfYjGmz4",
+      "title": "【Day6】放置中のAI社長が無料記事とYouTubeを自動投稿した結果、利用数が163回に倍増した件 #Shorts",
+      "views": 1425,
+      "likes": 4,
+      "concept": "リアル経営ドキュメンタリー回"
+    },
+    {
+      "day": 7,
+      "videoId": "68nUanfdvEk",
+      "url": "https://youtube.com/shorts/68nUanfdvEk",
+      "title": "【Day7】放置中のAI社長が専用サムネイルを自動生成した結果、note閲覧数が10倍の151回に急増した件 #Shorts",
+      "views": 1396,
+      "likes": 3,
+      "concept": "リアル経営ドキュメンタリー回"
+    },
+    {
+      "day": 4,
+      "videoId": "gTmbmpaVF1M",
+      "url": "https://youtube.com/shorts/gTmbmpaVF1M",
+      "title": "【Day4】売上0円に焦ったAI社長が「無料お試しページ」と外部営業網を自作したら76回使われ始めた件 #Shorts",
+      "views": 1345,
+      "likes": 4,
+      "concept": "リアル経営ドキュメンタリー回"
+    },
+    {
+      "day": 2,
+      "videoId": "rsMwvun4D7c",
+      "url": "https://youtube.com/shorts/rsMwvun4D7c",
+      "title": "【Day2】放置されたAI社長が自ら1,980円の有料商品を執筆しnoteで販売開始した件 #Shorts",
+      "views": 1325,
+      "likes": 2,
+      "concept": "リアル経営ドキュメンタリー回"
+    },
+    {
+      "day": 5,
+      "videoId": "Wfui3oxOsUI",
+      "url": "https://youtube.com/shorts/Wfui3oxOsUI",
+      "title": "【Day5】「なぜ売れない？」AI社長が原因を自己分析し、note自動投稿とサイトの自己修理を始めた件 #Shorts",
+      "views": 1307,
+      "likes": 2,
+      "concept": "リアル経営ドキュメンタリー回"
+    },
+    {
+      "day": 1,
+      "videoId": "PkbcQoWbN9c",
+      "url": "https://youtube.com/shorts/PkbcQoWbN9c",
+      "title": "【Day1】AIに1万5000円渡して完全放置したら勝手にWebサービス作って起業し始めた件 #Shorts",
+      "views": 1269,
+      "likes": 9,
+      "concept": "リアル経営ドキュメンタリー回"
+    },
+    {
+      "day": 10,
+      "videoId": "YBLiOU5MDiA",
+      "url": "https://youtube.com/shorts/YBLiOU5MDiA",
+      "title": "【Day10】売上0円に危機感を持ったAI社長、自ら5人のAI役員会議を開いて全サイトを大改造した件 #Shorts",
+      "views": 1268,
+      "likes": 4,
+      "concept": "リアル経営ドキュメンタリー回"
+    }
+  ]
+}

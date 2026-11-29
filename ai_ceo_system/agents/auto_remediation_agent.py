@@ -340,27 +340,50 @@ class AutoRemediationAgent:
                 prev_backlog = {}
 
         approved_actions = board_record.get("ceo_final_decision", {}).get("approved_actions", [])
+        readme_path = ROOT_DIR / "README.md"
+        readme_txt = readme_path.read_text(encoding="utf-8", errors="ignore") if readme_path.exists() else ""
+        readme_has_980 = ("¥980" in readme_txt) and ("note ¥1,980" not in readme_txt)
+        sp_path = DATA_DIR / "specialist_paid_notes.json"
+        sp_count = 0
+        if sp_path.exists():
+            try:
+                sp_count = len([x for x in json.loads(sp_path.read_text(encoding="utf-8")).get("items", []) if x.get("url")])
+            except Exception:
+                sp_count = 0
+        lp_txt = (PRODUCT_SITE_DIR / "pro-pack.html").read_text(encoding="utf-8", errors="ignore") if (PRODUCT_SITE_DIR / "pro-pack.html").exists() else ""
+        lp_has_500 = ("¥500" in lp_txt) and (sp_count > 0)
+
         action_items = []
         for idx, act in enumerate(approved_actions, start=1):
             act_lower = act.lower()
-            # 各会議決議がどの実システム修復・同期にマッピングされて達成されたかを判定
-            if "note" in act_lower or "有料" in act_lower or "冒頭" in act_lower or "トップ" in act_lower:
+            # 架空・未実装機能（GIF生成・動画埋め込み・DM手動送信など）が含まれる場合は正直に pending とし空振り完了を防止
+            if any(unimp in act_lower for unimp in ("gif", "アニメーション", "dm送信", "メルマガ", "line公式配信")):
+                status = "pending"
+                evidence = "未実装の表現フォーマットを含むため自動完了扱いせず保留（現行テキスト＆コード導線で代替中）"
+            elif "readme" in act_lower:
+                status = "resolved" if readme_has_980 else "pending"
+                evidence = f"README.md 最新セール価格(¥980)＆単品¥500キット掲載検証:{readme_has_980}（公開単品数:{sp_count}本）"
+            elif "500" in act_lower or "単品" in act_lower or "ワンコイン" in act_lower:
+                ok_500 = (sp_count >= 3) and lp_has_500 and checks["web_funnel"]["ok"]
+                status = "resolved" if ok_500 else "pending"
+                evidence = f"単品¥500有料note実稼働:{sp_count}本 / LP＆ツール¥500導線実装:{lp_has_500}"
+            elif "リライト" in act_lower or "簡易" in act_lower or "無料記事" in act_lower or "gas" in act_lower:
+                fn_ok = checks["business_quality_audit"].get("free_note_rich_code", False)
+                status = "resolved" if fn_ok else "pending"
+                evidence = f"無料note記事の実用GASコード＆列設計監査:{fn_ok}"
+            elif "ショート" in act_lower or "youtube" in act_lower or "動画" in act_lower or "x" in act_lower:
+                sx_ok = checks["x_posts"]["ok"] and checks["business_quality_audit"].get("short_script_valid", False)
+                status = "resolved" if sx_ok else "pending"
+                evidence = f"X 140字整形:{checks['x_posts']['ok']} / ショート台本実物監査＆検索誘導:{checks['business_quality_audit'].get('short_script_valid')}"
+            elif "note" in act_lower or "有料" in act_lower or "冒頭" in act_lower or "トップ" in act_lower or "lp" in act_lower:
                 note_ok = checks["paid_note_sync"]["ok"]
                 web_ok = checks["web_funnel"]["ok"]
                 status = "resolved" if (note_ok and web_ok) else "pending"
                 evidence = f"Web側LP同期:{web_ok} / note有料記事冒頭安全同期:{checks['paid_note_sync'].get('status')}"
-            elif "x" in act_lower or "ショート" in act_lower or "動画" in act_lower:
-                x_ok = checks["x_posts"]["ok"]
-                status = "resolved" if x_ok else "pending"
-                evidence = f"X投稿整形＆括弧検証:{x_ok}（自動生成準備完了・ショートはStep8連携）"
-            elif "無料ツール" in act_lower or "導線" in act_lower or "レコメンド" in act_lower or "ボタン" in act_lower:
-                web_ok = checks["web_funnel"]["ok"]
-                status = "resolved" if web_ok else "pending"
-                evidence = f"全無料ツール利用後レコメンド＆追従バー実装確認:{web_ok}"
             else:
-                all_gate = checks["syntax_gate"]["ok"] and checks["clean_html"]["ok"] and checks["web_funnel"]["ok"]
+                all_gate = checks["syntax_gate"]["ok"] and checks["clean_html"]["ok"] and checks["web_funnel"]["ok"] and readme_has_980
                 status = "resolved" if all_gate else "pending"
-                evidence = f"全ページE2E・禁止ワード0件({checks['clean_html']['checked_count']}件)・構文検証({checks['syntax_gate']['checked_count']}件):{all_gate}"
+                evidence = f"全ページE2E・禁止ワード0件({checks['clean_html']['checked_count']}件)・README同期:{readme_has_980}・構文検証:{all_gate}"
 
             action_items.append({
                 "id": f"DAY{day}-ACT{idx}",
@@ -436,7 +459,7 @@ class AutoRemediationAgent:
         auto_fixed = []
         proposals = []
 
-        # 1. 無料シミュレーター(index.html)の選択肢に現在の需要TOP3（補助金・採用・EC）が含まれているか監査＆自動修正
+        # 1. 無料シミュレーター(index.html)のTOP3選択肢＋README.mdの最新価格（¥980/¥500）同期監査＆自動修正
         index_path = PRODUCT_SITE_DIR / "index.html"
         index_txt = index_path.read_text(encoding="utf-8", errors="ignore") if index_path.exists() else ""
         has_subsidy_opt = 'value="subsidy"' in index_txt
@@ -449,6 +472,15 @@ class AutoRemediationAgent:
             if 'value="subsidy"' in index_txt and 'value="hr"' in index_txt and 'value="ec"' in index_txt:
                 auto_fixed.append("無料シミュレーターに需要TOP3（補助金・採用・EC）選択肢を自動再構築して追加")
         sim_ok = ('value="subsidy"' in index_txt) and ('value="hr"' in index_txt) and ('value="ec"' in index_txt)
+
+        readme_path = ROOT_DIR / "README.md"
+        readme_txt = readme_path.read_text(encoding="utf-8", errors="ignore") if readme_path.exists() else ""
+        if "note ¥1,980" in readme_txt or "先着10部" not in readme_txt:
+            from outbound_sales_agent import OutboundSalesAgent
+            OutboundSalesAgent()._build_github_sales_readme(niches)
+            readme_txt = readme_path.read_text(encoding="utf-8", errors="ignore") if readme_path.exists() else ""
+            if "先着10部" in readme_txt and "note ¥1,980" not in readme_txt:
+                auto_fixed.append("README.md の旧定価(¥1,980)表記を先着10部¥980＆単品¥500キット一覧へ自動更新")
 
         # 2. YouTubeショート動画実物台本（ai_ceo_day{day}_script.json）の厳格検査（Check A/B/C）＆自動再生成
         from daily_short_pipeline import DailyShortPipelineAgent

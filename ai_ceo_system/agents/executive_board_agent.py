@@ -165,6 +165,11 @@ class ExecutiveBoardAgent:
         paid_notes_count: int = 1,
         likes_delta: int = 0,
         past_agendas: list[str] | None = None,
+        note_impressions_28d: int = 0,
+        note_pv_28d: int = 0,
+        yt_total_views: int = 0,
+        yt_avg_views: int = 0,
+        yt_winning_concept: str = "リアル経営ドキュメンタリー回",
     ) -> dict | None:
         """OpenAI / Gemini を使い、正確な人間実測値と本日の固有戦略スプリントテーマをもとに重複なしの会議意思決定を行う。"""
         issues_bullet = "\n".join(f"- {iss}" for iss in (detected_issues or []))
@@ -179,10 +184,11 @@ class ExecutiveBoardAgent:
 - **{sprint_theme}**
 
 【本日の正確な実測データ (Day {day} / 90)】
-- 軍資金残高: ¥{balance:,}（累計売上: ¥{total_revenue:,}）
-- 有料商品構成: 合計 {paid_notes_count} 本公開中（主力50選パック 先着10部 ¥{price_jpy:,} ＋ テーマ特化¥500単品展開）
-- note公開記事数: {total_notes}本 / アカウント累計スキ: {total_likes}件（前回比 {likes_delta:+d}件 / うち有料スキ計: {paid_likes}件）
-- GitHubページ実訪問ユニーク人数(14日): {human_uniques}名（※注：clone数{gh_clones}回にはCI自動処理が含まれるため「{gh_clones}名が来訪」という誤認表現は厳禁！）
+- 軍資金残高: ¥{balance:,}（累計実売上: ¥{total_revenue:,} ※noteダッシュボード実売上と自動同期済）
+- 有料商品構成: 合計 {paid_notes_count} 本公開中（主力50選パック 先着10部 ¥{price_jpy:,} ＋ テーマ特化¥500単品キット展開）
+- noteダッシュボード実測(28日): 表示 {note_impressions_28d:,}回 / 記事閲覧 {note_pv_28d:,}PV / 公開記事 {total_notes}本 / 累計スキ {total_likes}件（前回比 {likes_delta:+d}件・有料スキ計 {paid_likes}件）
+- YouTubeショート実測: 累計 {yt_total_views:,}再生（1本平均 {yt_avg_views:,}再生 / 最高再生勝ちパターン: 『{yt_winning_concept}』）
+- GitHubページ実訪問ユニーク人数(14日): {human_uniques}名
 - 最新公開した無料記事タイトル: {latest_note_title}
 
 【世の中のニーズ調査＆反響ランキング】
@@ -195,26 +201,34 @@ class ExecutiveBoardAgent:
 【過去の会議履歴・宿題完了状況（同じ議題の使い回し禁止）】
 {prev_summary}
 
+【★絶対厳守：自動実行システムが実際に持つ5つの実働機能のみでアクションを決めること】
+※「GIFアニメを作る」「手動DMを送る」などシステムに存在しない架空施策を指示すると未完了エラーになるため厳禁。必ず以下の実働機能の範囲で具体的な4アクションを決議すること：
+1. 無料note新規テーマ開拓＆既存無料記事の「実用GAS完成コード＋列設計＋¥500/¥980二段リンク」への自動刷新
+2. 高スキ人気テーマ（補助金・採用・EC・SEO・シフト管理・レビュー分析等）の「単品¥500特化キット」拡充と¥980完全版へのアップセル連携
+3. Webシミュレーター・LP（`pro-pack.html`）・GitHub `README.md`・有料note冒頭サンプル（TOP3実物＆FAQ）の最新価格・導線同期
+4. YouTubeショート台本への「1,200再生超えドキュメンタリー×時短実演フック」適用と「noteで『Toproad』『AutoFlow』検索」指名誘導の徹底
+5. X（140字厳守）での具体的削減時間＆¥500/¥980実利オファー投稿文の生成
+
 【重要ブランド・チャンネル方針】
 - 顧客向けnote記事・プロフィール・Webサイト（全27ページ）には「AI起業対決」「AI CEO」「実験」「対決」などの内部ワードを出さないこと。
-- YouTubeショートでは概要欄・コメント欄URLがクリック不可のため、チャンネル画面リンクまたは「noteでAutoFlowと検索」を案内すること。
+- YouTubeショートでは概要欄・コメント欄URLがクリック不可のため、必ず「noteで『Toproad』または『AutoFlow』と検索」と案内すること。
 
 【出力要件（直近3日間の議題と明確に違う切り口にすること）】
 必ず以下のキーを持つJSONオブジェクトのみを返してください（日本語）:
 {{
   "agenda": "本日Day {day}専用・過去と被らない役員会議の議題（1文・50文字以内・『{sprint_theme[:14]}』にフォーカス）",
-  "cfo_statement": "CFOの発言（note実スキ数・Web実訪問{human_uniques}名・ROIの冷徹な監査・120〜180文字）",
-  "cro_statement": "CROの発言（『{sprint_theme[:18]}』に基づく成約率改善と¥500/¥{price_jpy:,}決済施策・140〜200文字）",
-  "cmo_statement": "CMOの発言（無料note記事の本格コード拡充・クリック可能なショート導線・X140字訴求・140〜200文字）",
-  "cto_statement": "CTO/QAの発言（Web・note同期・安全ガードとE2E品質保証・120〜180文字）",
+  "cfo_statement": "CFOの発言（YouTube {yt_total_views:,}再生→note {note_pv_28d:,}PV→売上¥{total_revenue:,}の転換率と数値監査・120〜180文字）",
+  "cro_statement": "CROの発言（『{sprint_theme[:18]}』に基づく¥500単品×¥{price_jpy:,}完全版の成約率改善策・140〜200文字）",
+  "cmo_statement": "CMOの発言（YouTube勝ち筋『{yt_winning_concept}』×『Toproad/AutoFlow』検索誘導・無料記事GAS拡充・140〜200文字）",
+  "cto_statement": "CTO/QAの発言（Web・note・README価格同期・売上自動検針とE2E品質保証・120〜180文字）",
   "primary_goal": "AI社長（CEO）が決断した本日の最優先ゴール（1文）",
   "approved_actions": [
-    "【CRO/商品改善】本日即実行する具体的アクション1",
-    "【CRO/CMO実装】本日即実行する具体的アクション2",
-    "【CMO実装】本日即実行する具体的アクション3",
-    "【CTO/QA検証】本日即実行する具体的アクション4"
+    "【CRO/商品・LP】実働機能1〜3に基づく本日即実行アクション1",
+    "【CRO/note導線】実働機能1〜3に基づく本日即実行アクション2",
+    "【CMO/動画・SNS】実働機能4〜5に基づく本日即実行アクション3",
+    "【CTO/QA同期】実働機能3・品質ゲートに基づく本日即実行アクション4"
   ],
-  "kpi_target": "次期達成ターゲット（有料note初決済・スキ数増加・商品別数値目標）"
+  "kpi_target": "次期達成ターゲット（有料note初決済・note閲覧PV・YouTube再生数の数値目標）"
 }}"""
 
         openai_key = os.getenv("OPENAI_API_KEY", "").strip()
@@ -334,18 +348,31 @@ class ExecutiveBoardAgent:
         likes_delta: int = 0,
     ) -> dict:
         timestamp = datetime.now().astimezone().isoformat()
-        if human_uniques == 0:
-            m_path = os.path.join(ROOT_DIR, "ai_ceo_system", "data", "metrics.json")
-            if os.path.exists(m_path):
-                try:
-                    with open(m_path, "r", encoding="utf-8") as mf:
-                        mdata = json.load(mf)
-                    gk = mdata.get("product_kpis", {}).get("github_traffic_metrics", {})
-                    nk = mdata.get("product_kpis", {}).get("note_live_metrics", {})
+        note_imp_28d = 0
+        note_pv_28d = 0
+        yt_total_views = 0
+        yt_avg_views = 0
+        yt_winning_concept = "リアル経営ドキュメンタリー回"
+        m_path = os.path.join(ROOT_DIR, "ai_ceo_system", "data", "metrics.json")
+        if os.path.exists(m_path):
+            try:
+                with open(m_path, "r", encoding="utf-8") as mf:
+                    mdata = json.load(mf)
+                gk = mdata.get("product_kpis", {}).get("github_traffic_metrics", {})
+                nk = mdata.get("product_kpis", {}).get("note_live_metrics", {})
+                nd = mdata.get("product_kpis", {}).get("note_dashboard_metrics", {})
+                ytk = mdata.get("product_kpis", {}).get("youtube_live_metrics", {})
+                if human_uniques == 0:
                     human_uniques = gk.get("repo_uniques_14d", 0) or 89
                     paid_notes_count = nk.get("paid_notes_count", 1) or 1
                     likes_delta = nk.get("likes_delta", 0) or 0
-                except Exception:
+                note_imp_28d = nd.get("impressions_28d", 0) or 0
+                note_pv_28d = nd.get("pageviews_28d", 0) or 0
+                yt_total_views = ytk.get("total_views", 0) or 0
+                yt_avg_views = ytk.get("avg_views_per_video", 0) or 0
+                yt_winning_concept = ytk.get("winning_concept", "リアル経営ドキュメンタリー回")
+            except Exception:
+                if human_uniques == 0:
                     human_uniques = 89
 
         issues_list, prev_summary = self._load_diagnostic_context(day, detected_issues)
@@ -372,6 +399,11 @@ class ExecutiveBoardAgent:
             paid_notes_count=paid_notes_count,
             likes_delta=likes_delta,
             past_agendas=past_agendas,
+            note_impressions_28d=note_imp_28d,
+            note_pv_28d=note_pv_28d,
+            yt_total_views=yt_total_views,
+            yt_avg_views=yt_avg_views,
+            yt_winning_concept=yt_winning_concept,
         )
 
         if llm_result:

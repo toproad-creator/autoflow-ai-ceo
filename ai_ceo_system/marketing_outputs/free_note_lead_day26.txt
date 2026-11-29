@@ -1,45 +1,49 @@
 【タイトル】
-【無料コピペOK】EC・物販の在庫管理＆価格改定自動化をAIとGASで自動化して月42時間浮かす実践レシピ
+【無料コピペOK】電子帳簿保存法・領収書PDFの取引日＆金額AI自動リネーム整理をAIとGASで自動化して月23時間浮かす実践レシピ【AutoFlow】
 
 【ハッシュタグ】
-#EC運営 #在庫管理 #GAS #スプレッドシート自動化 #価格改定
+#AI活用 #業務効率化 #GAS #スプレッドシート自動化 #AutoFlow
 
 【本文】
-「EC・物販の在庫管理＆価格改定自動化」に毎月どれくらいの時間を使っていますか？
+「電子帳簿保存法・領収書PDFの取引日＆金額AI自動リネーム整理」に毎月どれくらいの時間を使っていますか？
 
 実務の現場では、次のようなロスが起きやすい業務です。
-・毎日3時間以上かけて競合他社の価格を巡回し、手動でスプレッドシートを更新しているが、更新が追いつかず機会損失が発生している
-・仕入原価の変動を考慮し忘れて価格設定を行い、売れば売るほど赤字になる「逆ざや」の商品が放置されている
-・在庫数が少なくなった商品に対して価格を上げる（売り急がない）調整ができておらず、欠品によるプラットフォームの評価下げを招いている
+・毎月数百枚届く領収書PDFを、電帳法対応のために「日付_取引先_金額」へ手動リネームするのが苦行でしかない
+・事務担当者によって「(株)」や「株式会社」の表記揺れ、日付形式のバラつきが発生し、税務調査時の検索性が著しく低い
+・手入力による金額の打ち間違いが頻発し、経理チェックで差し戻しが発生。本来のクリエイティブな業務が圧迫されている
 
-1つひとつの確認作業は15分でも、積み重なると月平均で約42時間（時給2,500円換算で【年間 約1,260,000円相当】）を消費します。この記事では、ChatGPT・Geminiなどで即使える専用プロンプトだけでなく、Googleスプレッドシート上で通知・記録まで自動化するGAS完成コードもそのまま無料公開します。
+1つひとつの確認作業は15分でも、積み重なると月平均で約23時間（時給2,600円換算で【年間 約717,600円相当】）を消費します。この記事では、ChatGPT・Geminiなどで即使える専用プロンプトだけでなく、Googleスプレッドシート上で通知・記録まで自動化するGAS完成コードもそのまま無料公開します。
 
 ■ 1. まず準備するスプレッドシート列設計（これだけで動きます）
 Googleスプレッドシートの1行目（A〜F列）に以下の見出しを用意します。
-【列構成】SKU/商品管理番号 ｜ 商品名 ｜ 仕入原価(税込) ｜ 競合最安値 ｜ 現在販売価格 ｜ 現在庫数
+【列構成】ファイル名 ｜ GoogleドライブID ｜ ステータス ｜ 取引日 ｜ 取引先 ｜ 金額
 
-■ 2. コピペで使える！「EC・物販の在庫管理＆価格改定自動化」専用・実務プロンプト
+■ 2. コピペで使える！「電子帳簿保存法・領収書PDFの取引日＆金額AI自動リネーム整理」専用・実務プロンプト
 以下をそのままコピーして、対象データを貼り付けて実行してください（[要確認]フラグで人の目チェックが必要な行だけを浮き彫りにします）。
 
 ```text
-あなたはECサイトの利益最大化を専門とする価格戦略アナリストです。以下の【入力データ】と【厳守判定基準】に基づき、最適な「改定後価格案」を数値のみで出力してください。
+# 役割
+あなたは日本の電子帳簿保存法（電帳法）に精通した、超高精度なデータ抽出スペシャリストです。
 
-【入力データ】
-- SKU: {{SKU}}
-- 仕入原価: {{原価}}
-- 競合最安値: {{競合価格}}
-- 現在の在庫数: {{在庫数}}
+# 目的
+提供された領収書または請求書の画像・PDFから、法的な検索要件を満たすための3項目を正確に抽出してください。
 
-【厳守判定基準】
-1. 利益確保の原則：改定価格は必ず「仕入原価 ÷ 0.8（利益率20%確保）」を上回ること。下回る場合は、この計算式で得た最低値を採用してください。
-2. 競合追従ルール：競合最安値が存在する場合、その価格から「-1円」した価格を提案してください。
-3. 在庫連動ルール：在庫数が3個以下の場合は、希少性を考慮し、競合価格に関わらず「現在販売価格の1.1倍」を提案してください。
-4. 異常値対応：競合最安値が0円または空欄の場合は、市場データ不足として現在の販売価格を維持し、数値の後に半角スペースを空けて [要確認] と付記してください。
-5. 出力形式：思考プロセスは不要です。最終的な改定価格の数値（または数値 + [要確認]）のみを出力してください。
+# 抽出・変換ルール
+1. 取引日: 「YYYY-MM-DD」形式で出力。和暦（令和○年など）は必ず西暦に変換すること。
+2. 取引先: 略称（（株）や（有）など）は使わず、可能な限り正式名称を抽出。ロゴのみの場合は社名を推測。 
+3. 金額: カンマ抜きの半角数値のみを出力。税込金額を優先して抽出すること。
 
-【入力例】
-原価: 1000, 競合: 1500, 在庫: 10 → 出力: 1499
-原価: 1000, 競合: 1100, 在庫: 10 → 出力: 1250
+# 例外処理ルール
+- 文字が潰れて読み取れない項目は、空欄にせず必ず「[要確認]」と記述してください。
+- 1つのファイルに複数の領収書が写っている場合は、最も大きく中央に写っているものを対象にしてください。
+- 領収書ではない書類（見積書等）と判断した場合は、すべての項目を「[非対象]」としてください。
+
+# 出力形式
+以下のカンマ区切り1行のみを出力してください。余計な解説や挨拶は一切不要です。
+取引日,取引先,金額
+
+# 入力例に対する出力イメージ
+2024-03-15,株式会社サンプル,11000
 ```
 
 ■ 3. スプレッドシート自動処理＆メール通知 GAS 完成コード
@@ -47,55 +51,62 @@ Googleスプレッドシートの1行目（A〜F列）に以下の見出しを�
 
 ```javascript
 function runAutoWorkflow() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  const sheet = ss.getActiveSheet();
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
   const data = sheet.getDataRange().getValues();
-  const header = data.shift(); // ヘッダー行を除去
-  
+  const API_KEY = 'YOUR_GEMINI_API_KEY';
+  const API_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=' + API_KEY;
   let processedCount = 0;
-  let errorLog = [];
 
-  data.forEach((row, index) => {
-    const rowIndex = index + 2; // スプレッドシートの行番号（1-indexed + ヘッダー分）
+  for (let i = 1; i < data.length; i++) {
+    const [fileName, fileId, status] = [data[i][0], data[i][1], data[i][2]];
+    if (status !== '未処理' || !fileId) continue;
+
     try {
-      const [sku, name, cost, compPrice, currentPrice, stock] = row;
-      
-      // 簡易ロジック実装（本来はここにLLP API呼び出し等を挿入可能）
-      let revisedPrice = 0;
-      let status = "";
+      const file = DriveApp.getFileById(fileId);
+      const blob = file.getBlob();
+      const base64Data = Utilities.base64Encode(blob.getBytes());
 
-      if (!compPrice || compPrice === 0) {
-        revisedPrice = currentPrice;
-        status = "[要確認] 競合データなし";
-      } else if (stock <= 3) {
-        revisedPrice = Math.floor(currentPrice * 1.1);
-        status = "在庫僅少による値上げ";
+      const payload = {
+        'contents': [{
+          'parts': [
+            { 'text': sheet.getRange('A1').getNote() || '取引日,取引先,金額を抽出して' },
+            { 'inline_data': { 'mime_type': 'application/pdf', 'data': base64Data } }
+          ]
+        }]
+      };
+
+      const response = UrlFetchApp.fetch(API_URL, {
+        'method': 'post', 'contentType': 'application/json', 'payload': JSON.stringify(payload)
+      });
+
+      const resultText = JSON.parse(response.getContentText()).candidates[0].content.parts[0].text.trim();
+      const [date, vendor, amount] = resultText.split(',');
+
+      // シート更新とファイルリネーム
+      sheet.getRange(i + 1, 4, 1, 3).setValues([[date, vendor, amount]]);
+      if (date !== '[要確認]' && vendor !== '[要確認]') {
+        file.setName(`${date.replace(/-/g, '')}_${vendor}_${amount}`);
+        sheet.getRange(i + 1, 3).setValue('完了');
       } else {
-        const minTarget = Math.ceil(cost / 0.8);
-        revisedPrice = Math.max(compPrice - 1, minTarget);
-        status = revisedPrice === minTarget ? "下限価格適用" : "競合追従";
+        sheet.getRange(i + 1, 3).setValue('要目視確認');
       }
-
-      // シートへの書き込み（G列: 改定案, H列: ステータス）
-      sheet.getRange(rowIndex, 7).setValue(revisedPrice);
-      sheet.getRange(rowIndex, 8).setValue("実行済み: " + status);
       processedCount++;
 
     } catch (e) {
-      errorLog.push(`行 ${rowIndex}: ${e.message}`);
-      sheet.getRange(rowIndex, 8).setValue("エラー: " + e.message);
+      console.error(e.toString());
+      sheet.getRange(i + 1, 3).setValue('エラー: ' + e.message);
     }
-  });
+  }
 
-  // 完了通知メールの送信
-  const report = `処理完了件数: ${processedCount}件\nエラー発生: ${errorLog.length}件\n\n${errorLog.join('\n')}`;
-  MailApp.sendEmail(Session.getActiveUser().getEmail(), "【自動化レポート】在庫・価格改定処理完了", report);
+  if (processedCount > 0) {
+    MailApp.sendEmail(Session.getActiveUser().getEmail(), '【自動化通知】領収書処理完了', `${processedCount}件の処理が完了しました。シートを確認してください。`);
+  }
 }
 ```
 
 ■ 4. 現場導入でつまずかない2つのポイント＆無料診断ツール
-・【罠】競合価格取得APIのクォータ（制限）超過：数千件を一度に回すとGASの実行時間制限（6分）に抵触します。【解決策】トリガー機能を利用して「100件ずつ分割実行」する、または変更があった行のみを対象にするフラグ管理を導入してください。
-・【罠】スプレッドシートの計算式上書き：GASで値を書き込む際、誤って手入力の計算式を消してしまうことがあります。【解決策】getRange().setValues() を使う際は、書き込み対象列を特定し、既存の数式セル（仕入原価など）を保護設定にしておくことが実務上不可欠です。
+・Gemini APIの無料枠には1分あたりのリクエスト制限（RPM）があります。大量のPDFを一度に処理する場合は、Utilities.sleep(2000)を入れるか、10件ごとにトリガー実行する制御が必要です。
+・PDFが複数ページにわたる場合、1ページ目のみが解析対象になりやすいです。複数ページの結合領収書を扱う場合は、プロンプトで「全ページを確認して合計金額を抽出」と明示する必要があります。
 
 「自分の職場だと年間いくら時間を削減できるか」の試算と追加コード生成は、登録不要の無料Webツールでも30秒で試せます👇
 https://toproad-creator.github.io/autoflow-ai-ceo/
@@ -113,4 +124,4 @@ https://toproad-creator.github.io/autoflow-ai-ceo/gas-debugger.html
 https://note.com/toproad_1989/n/n5d0e28a74f91
 
 まずは今回の領域だけを深く自動化したい方向けに、単品ワンコイン版（¥500）も公開しています👇
-https://note.com/toproad_1989/n/n284acdc747a4
+https://note.com/toproad_1989/n/n26ebbea33691

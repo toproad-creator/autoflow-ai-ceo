@@ -144,8 +144,8 @@ function safeBatchAutomation() {{
 ---
 
 ## 📦 全10業種・50種類のプロンプト＆GAS完全版パッケージ（note）
-コピペ5分でそのまま実務導入できる全50レシピの完全版は以下で公開しています：
-👉 **[コピペ5分で毎日のルーティン作業を消滅させる『全10業種・50選 AIプロンプト＆GAS自動実行コード完全版パック』 (¥1,980)]({NOTE_URL})**
+コピペ5分でそのまま実務導入できる全50レシピの完全版（先着10部 ¥980）および単品¥500特化キットは以下で公開しています：
+👉 **[コピペ5分で毎日のルーティン作業を消滅させる『全10業種・50選 AIプロンプト＆GAS完全版パック』 (先着10部 ¥980)]({NOTE_URL})**
 """
         with open(GIST_MD_PATH, "w", encoding="utf-8") as f:
             f.write(content)
@@ -200,9 +200,28 @@ function safeBatchAutomation() {{
         except Exception as e:
             return f"skipped ({e})"
 
+    @staticmethod
+    def _load_specialist_kits() -> list[dict]:
+        sp_path = os.path.join(ROOT_DIR, "ai_ceo_system", "data", "specialist_paid_notes.json")
+        if os.path.exists(sp_path):
+            try:
+                with open(sp_path, "r", encoding="utf-8") as f:
+                    return [x for x in json.load(f).get("items", []) if x.get("url")]
+            except Exception:
+                pass
+        return []
+
     def _build_github_sales_readme(self, niches: list) -> str:
         niche_bullets = "\n".join(
             [f"- [{n['title']}（月平均{n['avg_hours_saved_monthly']}時間削減）]({BASE_URL}/usecases/{n['slug']}.html)" for n in niches]
+        )
+        sp_kits = self._load_specialist_kits()
+        sp_lines = "\n".join(
+            [f"- 🎯 **[{sp['title']}（単品 ¥{int(sp.get('price', 500)):,}）]({sp['url']})**" for sp in sp_kits]
+        )
+        sp_section = (
+            f"\n## 🎯 悩み別・ワンコイン（¥500）即戦力キット（1クリック導入）\n{sp_lines}\n"
+            if sp_lines else ""
         )
         md = f"""# ⚡ AutoFlow AI | 業務削減額シミュレーター＆AIプロンプト/GAS自動生成スイート
 
@@ -210,8 +229,8 @@ function safeBatchAutomation() {{
 ✨ **2. 構造化プロンプト自動設計スタジオ：** [{BASE_URL}/prompt-builder.html]({BASE_URL}/prompt-builder.html)  
 🛠️ **3. GASエラー3秒診断＆自動修正ツール：** [{BASE_URL}/gas-debugger.html]({BASE_URL}/gas-debugger.html)  
 🎁 **4. 無料サンプル5選＆比較ページ：** [{BASE_URL}/free-templates.html]({BASE_URL}/free-templates.html)  
-📦 **5. 全10業種・50選 プロンプト＆GAS完全版パック（note ¥1,980）：** [{NOTE_URL}]({NOTE_URL})
-
+🔥 **5. 全10業種・50選 プロンプト＆GAS完全版パック（先着10部限定 ¥980 / 定価¥1,980）：** [{NOTE_URL}]({NOTE_URL})
+{sp_section}
 ---
 
 ## 💡 AutoFlow AI Suite とは？
@@ -222,10 +241,10 @@ function safeBatchAutomation() {{
 
 ---
 
-## 🚀 コピペ5分で完結！全50種の完全版テンプレートパック
-「自分でコードを書く時間すら惜しい」「最初からエラー対策済みの完成品を使いたい」方向けに、全10カテゴリ・50種類のプロンプト＆GASコードを収録した完全版をnoteにて公開しています。
+## 🚀 コピペ5分で完結！全50種の完全版テンプレートパック（先着10部 ¥980）
+「自分でコードを書く時間すら惜しい」「最初からエラー対策済みの完成品を使いたい」方向けに、全10カテゴリ・50種類のプロンプト＆GASコードを収録した完全版を **先着10部限定 ¥980（1レシピ約19円・買い切り）** で公開しています。
 
-👉 **[noteで完全版パック（¥1,980）を見る]({NOTE_URL})**
+👉 **[noteで完全版パック（先着10部 ¥980）を見る]({NOTE_URL})**
 """
         with open(README_PATH, "w", encoding="utf-8") as f:
             f.write(md)

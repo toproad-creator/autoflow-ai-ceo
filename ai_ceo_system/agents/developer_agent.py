@@ -77,16 +77,31 @@ class DeveloperAgent:
 
     def _after_action_recommend_box(self, context_hint: str) -> str:
         top3_label = self._get_top3_short_label()
+        sp_btn = ""
+        sp_path = os.path.join(ROOT_DIR, "ai_ceo_system", "data", "specialist_paid_notes.json")
+        if os.path.exists(sp_path):
+            try:
+                with open(sp_path, "r", encoding="utf-8") as sf:
+                    sp_items = [x for x in json.load(sf).get("items", []) if x.get("url")]
+                if sp_items:
+                    sp_btn = f"""
+              <a href="pro-pack.html" class="shrink-0 bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-black text-xs px-3.5 py-2.5 rounded-lg shadow">
+                🎯 単品¥500キットから選ぶ →
+              </a>"""
+            except Exception:
+                pass
         return f"""
         <div id="afterActionRecommend" class="hidden mt-4 bg-gradient-to-r from-amber-500/20 via-orange-500/15 to-indigo-950 border-2 border-amber-400 rounded-xl p-4 shadow-lg">
           <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <div>
               <div class="text-xs font-black text-amber-300">✅ {context_hint}｜この業務をさらに完全自動化したい方へ</div>
-              <p class="text-xs text-slate-200 mt-1">今とくに需要が高い<strong>【{top3_label}】</strong>など全10業種・50本のエラー対策＆自動実行GASコード完全版を、<strong>先着10部限定 ¥980</strong>（即時閲覧可）で公開中です。</p>
+              <p class="text-xs text-slate-200 mt-1">今とくに需要が高い<strong>【{top3_label}】</strong>向けの<strong>単品¥500キット</strong>や、全10業種・50本の完全版パック（<strong>先着10部 ¥980</strong>・1本約19円）を即時閲覧いただけます。</p>
             </div>
-            <a href="{NOTE_URL}" target="_blank" rel="noopener" class="shrink-0 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs px-4 py-2.5 rounded-lg shadow">
-              ⚡ 完全版(限定¥980)を見る →
-            </a>
+            <div class="flex flex-wrap gap-2 shrink-0">{sp_btn}
+              <a href="{NOTE_URL}" target="_blank" rel="noopener" class="shrink-0 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs px-4 py-2.5 rounded-lg shadow">
+                ⚡ 全50選(限定¥980)を見る →
+              </a>
+            </div>
           </div>
         </div>"""
 

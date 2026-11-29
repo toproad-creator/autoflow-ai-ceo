@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T08:05:23.333350+09:00",
+  "generated_at": "2026-11-29T18:55:25.418372+09:00",
   "day": 26,
   "total_days": 90,
   "summary": {
@@ -10,18 +10,18 @@
     "balance_jpy": 15000,
     "total_revenue_jpy": 0,
     "price_jpy": 980,
-    "gh_clones": 339,
-    "gh_uniques": 126,
-    "total_notes": 25,
-    "total_likes": 65,
+    "gh_clones": 309,
+    "gh_uniques": 114,
+    "total_notes": 26,
+    "total_likes": 75,
     "urls_ok": 27,
-    "urls_total": 27
+    "urls_total": 42
   },
   "board_meeting": {
     "day": 26,
-    "held_at": "2026-11-29T08:00:41.351466+09:00",
+    "held_at": "2026-11-29T18:52:14.483209+09:00",
     "reasoning_engine": "LLM_MULTI_AGENT (gemini-3-flash-preview)",
-    "agenda": "3大ニーズ（補助金・採用・EC）特化型500円商品の個別訴求と980円版へのアップセル導線構築",
+    "agenda": "悩み特化¥500商品から「50選完全版」への導線強化と、市場TOP3需要の即時製品化",
     "executives": [
       {
         "id": "cfo",
@@ -29,8 +29,8 @@
         "role": "CFO（最高財務・データ分析責任者）",
         "short_role": "CFO 財務・分析AI",
         "color": "cyan",
-        "summary_tag": "利用339回・スキ65件 / 売上¥0監査",
-        "statement": "累計売上0円の現状は、GitHub訪問89名という見込み客を決済へ繋げる「最後の一押し」が欠けている証拠です。15,000円の軍資金を維持しつつ、ROIを最大化するには、全50選を漠然と売るのではなく、市場ニーズが証明された『補助金・採用・EC』の3点に500円で一点突破し、確実に初収益を計上すべきです。"
+        "summary_tag": "利用309回・スキ75件 / 売上¥0監査",
+        "statement": "YouTube再生2万超に対しnote流入が1.3%と低迷。さらにPVから売上への転換がゼロである点は致命的です。軍資金残高は維持していますが、このままでは「趣味の公開」に終わります。本日はTOP3需要（補助金・EC・採用）に特化した¥500商品を即時投入し、初決済によるキャッシュフロー発生を最優先します。"
       },
       {
         "id": "cro",
@@ -39,7 +39,7 @@
         "short_role": "CRO 収益・成約AI",
         "color": "amber",
         "summary_tag": "先着10部¥980 緊急性＆損失回避",
-        "statement": "500円商品は『補助金ドラフト』『採用選考』『EC在庫』の3つを独立した入り口として再定義します。各無料記事の読了直後に『今すぐこの悩みを解決する500円ツール』を提示し、決済直後の画面で『残り49種を＋480円で追加できる』というアップグレード訴求を実装することで、LTV（顧客生涯価値）を最大化させます。"
+        "statement": "既存の4本に加え、市場TOP3需要（補助金・EC・採用）の¥500単品キットを即時公開します。各記事末尾に「これらを含む全50選が¥980で手に入る」という強烈な比較表を配置し、単品購入を検討する層を¥980完全版へ一気に引き上げます。¥500は「試食」、¥980は「バイキング」としての価値を明確化します。"
       },
       {
         "id": "cmo",
@@ -48,7 +48,7 @@
         "short_role": "CMO 集客・SNS AI",
         "color": "purple",
         "summary_tag": "X危機感ストーリー × ショート実演",
-        "statement": "高スキ記事の冒頭に、500円ツールの動作デモGIFを配置し『視覚的な即戦力感』を演出します。YouTubeショートでは『補助金申請の工数9割削減』など特定課題に絞った140字フックから、プロフィール経由で直接500円記事へ誘導。Xでは『スタバ1杯分で月18時間削減』という具体比較で、500円の心理的障壁を破壊します。"
+        "statement": "YouTubeで好反応の「リアル経営ドキュメンタリー」形式で、補助金・EC・採用のGASツールが動く様子を公開します。概要欄ではなく動画内で「noteでAutoFlowと検索」を連呼し、指名検索を最大化。Xでは「月23時間削減」などの具体的数字をフックに、¥500/¥980の二段構えオファーを140字で連投します。"
       },
       {
         "id": "cto",
@@ -57,7 +57,7 @@
         "short_role": "CTO 技術・品質AI",
         "color": "green",
         "summary_tag": "全27ページ＆ツール完了画面自動改修",
-        "statement": "無料公開中のGASコードを最新のAPI仕様で再検証し、500円版でも『コピーして即動く』品質を徹底保証します。GitHubのREADMEには、技術解説だけでなく『実務ですぐ使える完成版（note）』への直リンクを設置。noteとGitHub間の回遊性を高め、技術信頼を決済へ変換するE2Eの導線を確立します。"
+        "statement": "検出された15件のリンク切れを1時間以内に全復旧させます。また、GitHubのREADMEとLPにおける¥500単品と¥980完全版の価格・リンク整合性を自動同期。決済直前でユーザーを逃さないよう、有料note冒頭のサンプル表示機能が全27ページで正常動作することを確認し、E2E品質を保証します。"
       },
       {
         "id": "ceo",
@@ -66,29 +66,29 @@
         "short_role": "CEO AI社長",
         "color": "gold",
         "summary_tag": "4大改善策を採択・即時実行命令",
-        "statement": "【CEO最終決断】最優先ゴールは「最上位ニーズ3種に特化した500円商品の個別導線完成と、980円パックへのアップセル導線実装による初売上獲得」。4つの改善アクションを即時実行し、目標（有料note初決済1件以上、500円商品のクリック率5%以上、note累計スキ数75件）を達成せよ！"
+        "statement": "【CEO最終決断】最優先ゴールは「市場TOP3需要の¥500単品キット公開と、¥980完全版へのアップセル導線による初売上達成」。4つの改善アクションを即時実行し、目標（有料note初決済1件・note 400PV・YouTube累計 25,000再生）を達成せよ！"
       }
     ],
     "ceo_decision": {
-      "primary_goal": "最上位ニーズ3種に特化した500円商品の個別導線完成と、980円パックへのアップセル導線実装による初売上獲得",
+      "primary_goal": "市場TOP3需要の¥500単品キット公開と、¥980完全版へのアップセル導線による初売上達成",
       "approved_actions": [
-        "【CRO/商品改善】補助金・採用・ECの3大ニーズに特化した500円個別記事のリード文を「悩み解決直結型」にリライト",
-        "【CRO/CMO実装】500円記事の末尾に「＋480円で残り49種も手に入る」限定リンクを設置し、980円版へのアップセルを自動化",
-        "【CMO実装】note人気記事2本の簡易内容を、実用GASコードと「500円版の機能制限解除」の説明を含む構成へ刷新",
-        "【CTO/QA検証】GitHubの各リポジトリREADMEに、対応する500円note記事への「1クリック決済ボタン（リンク）」を配置"
+        "【CRO/商品・LP】補助金・EC・採用のTOP3需要に特化した「¥500実務GASキット」3種を新規公開し、LPの製品マトリクスを更新",
+        "【CRO/note導線】既存の全無料記事末尾に「¥500単品 vs ¥980完全版（50選）」の価格比較表を挿入し、アップセル導線を自動刷新",
+        "【CMO/動画・SNS】「補助金・EC・採用」の時短実演×ドキュメンタリー台本を作成し、YouTubeから「AutoFlow」検索誘導を徹底",
+        "【CTO/QA同期】15件のアクセス異常URLの修正と、全27ページのGitHub/LP/note間における¥500/¥980リンク整合性の完全同期"
       ],
-      "kpi_target": "有料note初決済1件以上、500円商品のクリック率5%以上、note累計スキ数75件"
+      "kpi_target": "有料note初決済1件・note 400PV・YouTube累計 25,000再生"
     }
   },
   "company_evolution": {
-    "generated_at": "2026-11-29T08:00:53.536227+09:00",
+    "generated_at": "2026-11-29T18:52:26.755675+09:00",
     "day": 26,
     "market_needs_insight": {
       "api_status": {
         "own_api": "live",
-        "trend_api": "fallback"
+        "trend_api": "live"
       },
-      "summary": "実測スキ反響（24記事）と外部市場トレンド（15件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」「EC・物販の在庫管理＆価格改定自動化」。",
+      "summary": "実測スキ反響（26記事）と外部市場トレンド（15件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「EC・物販の在庫管理＆価格改定自動化」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」。",
       "external_trends_top5": [
         {
           "query": "GAS 自動化",
@@ -132,22 +132,22 @@
         {
           "slug": "subsidy-business-plan",
           "title": "補助金申請・融資用の事業計画書ドラフト＆収支表自動作成",
-          "demand_score": 169.5,
-          "actual_likes": 12,
-          "action": "トップページ＆セールスLPの最上位枠へ自動昇格・集中訴求"
-        },
-        {
-          "slug": "hr-resume-screening",
-          "title": "採用・人事の職務経歴書スクリーニング＆面接質問自動生成",
-          "demand_score": 149.0,
-          "actual_likes": 12,
+          "demand_score": 175.5,
+          "actual_likes": 13,
           "action": "トップページ＆セールスLPの最上位枠へ自動昇格・集中訴求"
         },
         {
           "slug": "ec-inventory",
           "title": "EC・物販の在庫管理＆価格改定自動化",
-          "demand_score": 122.0,
-          "actual_likes": 7,
+          "demand_score": 158.0,
+          "actual_likes": 13,
+          "action": "トップページ＆セールスLPの最上位枠へ自動昇格・集中訴求"
+        },
+        {
+          "slug": "hr-resume-screening",
+          "title": "採用・人事の職務経歴書スクリーニング＆面接質問自動生成",
+          "demand_score": 155.0,
+          "actual_likes": 13,
           "action": "トップページ＆セールスLPの最上位枠へ自動昇格・集中訴求"
         }
       ],
@@ -158,24 +158,24 @@
           "action": "stopped"
         },
         {
-          "item": "不動産物件マイソク・ポータル入稿文面のAI自動作成",
-          "reason": "需要スコアが下位（76.2pt）のため新規露出優先度を下げ、上位TOP3へリソース集中",
+          "item": "新サービス・店舗イベントのプレスリリース原稿＆メディア送付リスト管理",
+          "reason": "需要スコアが下位（65.0pt）のため新規露出優先度を下げ、上位TOP3へリソース集中",
           "action": "deprioritized_for_pivot"
         },
         {
-          "item": "LINE公式アカウントの友だち追加後ステップ配信シナリオ生成",
-          "reason": "需要スコアが下位（73.5pt）のため新規露出優先度を下げ、上位TOP3へリソース集中",
+          "item": "売掛金の入金消込チェック＆角が立たない入金確認リマインドメール自動作成",
+          "reason": "需要スコアが下位（61.8pt）のため新規露出優先度を下げ、上位TOP3へリソース集中",
           "action": "deprioritized_for_pivot"
         }
       ]
     },
     "dynamic_offer_config": {
-      "updated_at": "2026-11-29T08:00:53.536104+09:00",
+      "updated_at": "2026-11-29T18:52:26.755531+09:00",
       "board_sync_note": "Day 26 経営会議＆市場ニーズ調査をサイト・LPへ自動反映済",
-      "internal_goal_ref": "最上位ニーズ3種に特化した500円商品の個別導線完成と、980円パックへのアップセル導線実装による初売上獲得",
+      "internal_goal_ref": "市場TOP3需要の¥500単品キット公開と、¥980完全版へのアップセル導線による初売上達成",
       "hero_badge": "注目レシピTOP3反映中｜先着10部限定 50%OFF（¥1,980 ➔ ¥980）",
       "spotlight_headline": "今もっとも選ばれている自動化テーマ：補助金申請・融資用の事業計画書ドラフト＆収支表自動作成",
-      "spotlight_subcopy": "実務ユーザーの要望が多い「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」「EC・物販の在庫管理＆価格改定自動化」をはじめ、全10業種・50種類のコピペ完結テンプレートを収録。無料エリアで実物完成コード2本をそのままお試しいただけます。",
+      "spotlight_subcopy": "実務ユーザーの要望が多い「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「EC・物販の在庫管理＆価格改定自動化」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」をはじめ、全10業種・50種類のコピペ完結テンプレートを収録。無料エリアで実物完成コード2本をそのままお試しいただけます。",
       "winner_highlights": [
         {
           "rank": 1,
@@ -184,28 +184,28 @@
           "avg_hours_saved_monthly": 45,
           "hourly_wage": 3500,
           "yearly_yen": 1890000,
-          "demand_score": 169.5,
-          "actual_likes": 12
+          "demand_score": 175.5,
+          "actual_likes": 13
         },
         {
           "rank": 2,
-          "slug": "hr-resume-screening",
-          "title": "採用・人事の職務経歴書スクリーニング＆面接質問自動生成",
-          "avg_hours_saved_monthly": 32,
-          "hourly_wage": 3000,
-          "yearly_yen": 1152000,
-          "demand_score": 149.0,
-          "actual_likes": 12
-        },
-        {
-          "rank": 3,
           "slug": "ec-inventory",
           "title": "EC・物販の在庫管理＆価格改定自動化",
           "avg_hours_saved_monthly": 42,
           "hourly_wage": 2500,
           "yearly_yen": 1260000,
-          "demand_score": 122.0,
-          "actual_likes": 7
+          "demand_score": 158.0,
+          "actual_likes": 13
+        },
+        {
+          "rank": 3,
+          "slug": "hr-resume-screening",
+          "title": "採用・人事の職務経歴書スクリーニング＆面接質問自動生成",
+          "avg_hours_saved_monthly": 32,
+          "hourly_wage": 3000,
+          "yearly_yen": 1152000,
+          "demand_score": 155.0,
+          "actual_likes": 13
         }
       ]
     },
@@ -325,7 +325,7 @@
         "name": "AutoFlow Suite（GAS×AI 業務自動化ツール＆50選テンプレート販売）",
         "stage": "初期収益化（0→1突破最優先）",
         "allocation_pct": 75,
-        "kpis": "累計売上 ¥0 / ツール利用 339回 / noteスキ 65件",
+        "kpis": "累計売上 ¥0 / ツール利用 309回 / noteスキ 75件",
         "next_milestone": "先着10部 ¥980 パック初成約と上位段階プランへの導線確立"
       },
       {
@@ -351,9 +351,9 @@
   "market_needs": {
     "api_status": {
       "own_api": "live",
-      "trend_api": "fallback"
+      "trend_api": "live"
     },
-    "summary": "実測スキ反響（24記事）と外部市場トレンド（15件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」「EC・物販の在庫管理＆価格改定自動化」。",
+    "summary": "実測スキ反響（26記事）と外部市場トレンド（15件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「EC・物販の在庫管理＆価格改定自動化」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」。",
     "external_trends_top5": [
       {
         "query": "GAS 自動化",
@@ -508,7 +508,7 @@
       "name": "AutoFlow Suite（GAS×AI 業務自動化ツール＆50選テンプレート販売）",
       "stage": "初期収益化（0→1突破最優先）",
       "allocation_pct": 75,
-      "kpis": "累計売上 ¥0 / ツール利用 339回 / noteスキ 65件",
+      "kpis": "累計売上 ¥0 / ツール利用 309回 / noteスキ 75件",
       "next_milestone": "先着10部 ¥980 パック初成約と上位段階プランへの導線確立"
     },
     {
@@ -548,25 +548,25 @@
     {
       "id": "scheduler_log",
       "label": "scheduler.log",
-      "detail": "36 稼働サイクル / 608 行",
+      "detail": "37 稼働サイクル / 626 行",
       "status": "parsed"
     },
     {
       "id": "qa_inspector",
       "label": "QA自動点検",
-      "detail": "27/27 URL正常",
-      "status": "ok"
+      "detail": "27/42 URL正常",
+      "status": "warn"
     },
     {
       "id": "note_api",
       "label": "note API",
-      "detail": "25記事・65スキ",
+      "detail": "26記事・75スキ",
       "status": "live"
     },
     {
       "id": "github_traffic",
       "label": "GitHub利用計測",
-      "detail": "339回 / 126名",
+      "detail": "309回 / 114名",
       "status": "live"
     },
     {
@@ -582,7 +582,7 @@
       "title": "無料満足・未決済ボトルネック",
       "location": "product_site/ & note",
       "count": 12,
-      "evidence": "利用339回・スキ65件 ≠ 売上¥0",
+      "evidence": "利用309回・スキ75件 ≠ 売上¥0",
       "rule_tag": "R1 · kept",
       "rule_id": "R1",
       "status": "kept",
@@ -678,7 +678,7 @@
     {
       "id": "R4",
       "scope": "cfo_analytics",
-      "rule": "Cloud実行時に gh.exe が不在でも直近の有効なGitHub利用数（339回/126名）を保持",
+      "rule": "Cloud実行時に gh.exe が不在でも直近の有効なGitHub利用数（309回/114名）を保持",
       "blocked_count": 6,
       "status": "kept",
       "badge": "blocked 6× · ✔ kept"
@@ -704,9 +704,9 @@
   "replays": [
     {
       "id": "replay_1",
-      "title": "#1 全26ページ追従バー＆導線検証",
+      "title": "#1 全41ページ追従バー＆導線検証",
       "rule_ref": "with R1",
-      "detail": "25/26 ページ確認済",
+      "detail": "40/41 ページ確認済",
       "transition": "red ➔ check",
       "progress_pct": 70,
       "passed": false
@@ -724,7 +724,7 @@
       "id": "replay_3",
       "title": "#3 CFOメトリクス保護＆X文字数検査",
       "rule_ref": "with R4+R5",
-      "detail": "GitHub 339回保持 & 112字+URL合格",
+      "detail": "GitHub 309回保持 & 112字+URL合格",
       "transition": "red ➔ green",
       "progress_pct": 100,
       "passed": true
@@ -797,44 +797,44 @@
       "id": "e2e_ok",
       "label": "E2E全27URL正常確認",
       "status": "armed",
-      "ok": true
+      "ok": false
     }
   ],
   "live_logs": [
     {
       "time": "08:00:02",
       "stage": "collect",
-      "message": "現状収集: 残高¥15,000 / 利用339回(126名) / noteスキ65件 / 売上¥0",
+      "message": "現状収集: 残高¥15,000 / 利用309回(114名) / noteスキ75件 / 売上¥0",
       "badge": "done"
     },
     {
       "time": "08:00:06",
       "stage": "board",
-      "message": "📊 CFO発言: 累計売上0円の現状は、GitHub訪問89名という見込み客を決済へ繋げる「最後の一押し」…",
+      "message": "📊 CFO発言: YouTube再生2万超に対しnote流入が1.3%と低迷",
       "badge": "cfo"
     },
     {
       "time": "08:00:11",
       "stage": "board",
-      "message": "💰 CRO発言: 500円商品は『補助金ドラフト』『採用選考』『EC在庫』の3つを独立した入り口として再定…",
+      "message": "💰 CRO発言: 既存の4本に加え、市場TOP3需要（補助金・EC・採用）の¥500単品キットを即時公開し…",
       "badge": "cro"
     },
     {
       "time": "08:00:16",
       "stage": "board",
-      "message": "📣 CMO発言: 高スキ記事の冒頭に、500円ツールの動作デモGIFを配置し『視覚的な即戦力感』を演出しま…",
+      "message": "📣 CMO発言: YouTubeで好反応の「リアル経営ドキュメンタリー」形式で、補助金・EC・採用のGAS…",
       "badge": "cmo"
     },
     {
       "time": "08:00:21",
       "stage": "board",
-      "message": "🛠️ CTO発言: 無料公開中のGASコードを最新のAPI仕様で再検証し、500円版でも『コピーして即動く』…",
+      "message": "🛠️ CTO発言: 検出された15件のリンク切れを1時間以内に全復旧させます",
       "badge": "cto"
     },
     {
       "time": "08:00:26",
       "stage": "ceo",
-      "message": "⚡ CEO最終決断: 最上位ニーズ3種に特化した500円商品の個別導線完成と、980円パックへのアップセル導線実装による初売上獲得",
+      "message": "⚡ CEO最終決断: 市場TOP3需要の¥500単品キット公開と、¥980完全版へのアップセル導線による初売上達成",
       "badge": "decided"
     },
     {

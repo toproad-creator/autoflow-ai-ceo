@@ -60,7 +60,7 @@ class QAInspectorAgent:
         results = []
         try:
             all_items = []
-            for page_idx in range(1, 5):
+            for page_idx in range(1, 30):
                 req = urllib.request.Request(f"{NOTE_CREATOR_API_URL[:-1]}{page_idx}", headers={"User-Agent": "Mozilla/5.0"})
                 with urllib.request.urlopen(req, timeout=8) as resp:
                     c_data = json.loads(resp.read().decode("utf-8")).get("data", {})
