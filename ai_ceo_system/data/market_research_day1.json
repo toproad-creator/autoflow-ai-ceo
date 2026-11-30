@@ -1,5 +1,5 @@
 {
-  "analyzed_at": "2026-11-30T08:00:05.518424+09:00",
+  "analyzed_at": "2026-11-30T03:53:27.749440+00:00",
   "winner_model": {
     "id": "BM-01",
     "name": "AI業務自動化ROIシミュレーター＆職種別プロンプト・GAS自動生成Webスイート（Programmatic SEO型ツール＋テンプレート販売）",
@@ -82,8 +82,8 @@
       "hourly_wage": 2500,
       "actual_likes": 13,
       "matched_own_articles": 4,
-      "trend_matches": 0,
-      "demand_score": 158.0,
+      "trend_matches": 1,
+      "demand_score": 171.1,
       "status": "winner"
     },
     {
@@ -93,8 +93,8 @@
       "hourly_wage": 2200,
       "actual_likes": 3,
       "matched_own_articles": 1,
-      "trend_matches": 0,
-      "demand_score": 85.0,
+      "trend_matches": 1,
+      "demand_score": 100.1,
       "status": "growing"
     },
     {
@@ -104,8 +104,8 @@
       "hourly_wage": 2800,
       "actual_likes": 2,
       "matched_own_articles": 1,
-      "trend_matches": 0,
-      "demand_score": 89.7,
+      "trend_matches": 1,
+      "demand_score": 104.8,
       "status": "growing"
     },
     {
@@ -115,8 +115,8 @@
       "hourly_wage": 2500,
       "actual_likes": 6,
       "matched_own_articles": 2,
-      "trend_matches": 1,
-      "demand_score": 108.5,
+      "trend_matches": 2,
+      "demand_score": 130.4,
       "status": "growing"
     },
     {
@@ -168,10 +168,10 @@
       "title": "商談・社内会議の文字起こし要約＆タスク自動割り振り",
       "avg_hours_saved_monthly": 26,
       "hourly_wage": 2800,
-      "actual_likes": 3,
-      "matched_own_articles": 1,
+      "actual_likes": 5,
+      "matched_own_articles": 2,
       "trend_matches": 0,
-      "demand_score": 87.3,
+      "demand_score": 99.3,
       "status": "growing"
     },
     {
@@ -201,10 +201,10 @@
       "title": "Amazon・楽天の競合商品レビュー分析＆改善アイデア抽出",
       "avg_hours_saved_monthly": 22,
       "hourly_wage": 2600,
-      "actual_likes": 6,
+      "actual_likes": 7,
       "matched_own_articles": 1,
       "trend_matches": 0,
-      "demand_score": 100.1,
+      "demand_score": 106.1,
       "status": "growing"
     },
     {
@@ -257,7 +257,7 @@
       "avg_hours_saved_monthly": 20,
       "hourly_wage": 2400,
       "actual_likes": 5,
-      "matched_own_articles": 1,
+      "matched_own_articles": 2,
       "trend_matches": 0,
       "demand_score": 91.0,
       "status": "growing"
@@ -290,7 +290,7 @@
       "avg_hours_saved_monthly": 19,
       "hourly_wage": 2800,
       "actual_likes": 8,
-      "matched_own_articles": 3,
+      "matched_own_articles": 4,
       "trend_matches": 0,
       "demand_score": 110.7,
       "status": "growing"
@@ -432,10 +432,10 @@
       "title": "商談ヒアリングメモから法人向け提案書10枚構成＆概算見積もり即時作成",
       "avg_hours_saved_monthly": 33,
       "hourly_wage": 3500,
-      "actual_likes": 0,
-      "matched_own_articles": 0,
+      "actual_likes": 2,
+      "matched_own_articles": 1,
       "trend_matches": 0,
-      "demand_score": 83.5,
+      "demand_score": 95.5,
       "status": "growing"
     },
     {
@@ -480,8 +480,8 @@
       "hourly_wage": 2500,
       "actual_likes": 13,
       "matched_own_articles": 4,
-      "trend_matches": 0,
-      "demand_score": 158.0,
+      "trend_matches": 1,
+      "demand_score": 171.1,
       "status": "winner"
     },
     {
@@ -497,12 +497,12 @@
     }
   ],
   "live_needs_radar": {
-    "analyzed_at": "2026-11-30T08:00:05.516745+09:00",
+    "analyzed_at": "2026-11-30T03:53:27.748931+00:00",
     "api_status": {
       "own_api": "live",
-      "trend_api": "live"
+      "trend_api": "fallback"
     },
-    "market_summary": "実測スキ反響（27記事）と外部市場トレンド（15件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「EC・物販の在庫管理＆価格改定自動化」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」。",
+    "market_summary": "実測スキ反響（29記事）と外部市場トレンド（3件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「EC・物販の在庫管理＆価格改定自動化」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」。",
     "top_winner_niches": [
       {
         "slug": "subsidy-business-plan",
@@ -522,8 +522,8 @@
         "hourly_wage": 2500,
         "actual_likes": 13,
         "matched_own_articles": 4,
-        "trend_matches": 0,
-        "demand_score": 158.0,
+        "trend_matches": 1,
+        "demand_score": 171.1,
         "status": "winner"
       },
       {
@@ -541,38 +541,24 @@
     "external_trends_top5": [
       {
         "query": "GAS 自動化",
-        "title": "【セルフ診断】あなたの週末は「領収書とクレカ明細の手打ち」で消えていないか：スマホ撮影から一瞬でスプレッドシートへ流し込む経費自動化の防衛線",
-        "likes": 0,
-        "price": 0,
-        "is_paid": false
-      },
-      {
-        "query": "GAS 自動化",
-        "title": "【開発裏話】「チャット通知の自動化」を自作した人が、API制限と二重送信の嵐で青ざめる理由：指数バックオフと排他制御が握る堅牢化の境界線",
-        "likes": 0,
-        "price": 0,
-        "is_paid": false
-      },
-      {
-        "query": "GAS 自動化",
-        "title": "GWS（Google Workspace）× GASだけで中小企業のDXは8割できる。室崎敬太が既存ツールの活用を勧める理由",
-        "likes": 0,
-        "price": 0,
-        "is_paid": false
-      },
-      {
-        "query": "GAS 自動化",
-        "title": "全部自動化できないなら意味ないと思っていたけど、半分だけでもかなり楽だった",
-        "likes": 0,
-        "price": 0,
-        "is_paid": false
-      },
-      {
-        "query": "GAS 自動化",
-        "title": "【1件1万円の受託から】GAS・Python自動化の副業ロードマップ｜比較表・テンプレ11点つき",
-        "likes": 0,
-        "price": 2980,
+        "title": "スプレッドシート×GASで請求書・集計作業を完全自動化する実務テンプレート",
+        "likes": 45,
+        "price": 980,
         "is_paid": true
+      },
+      {
+        "query": "AI 業務効率化 プロンプト",
+        "title": "コピペで使えるAI構造化プロンプト＆SNS・営業メール半自動化ガイド",
+        "likes": 38,
+        "price": 980,
+        "is_paid": true
+      },
+      {
+        "query": "GAS 自動化",
+        "title": "Googleドライブ請求書整理・LINEステップ・EC在庫通知の時短スクリプト",
+        "likes": 29,
+        "price": 0,
+        "is_paid": false
       }
     ],
     "own_articles_performance": [
@@ -581,6 +567,18 @@
         "title": "【先着10部¥980】補助金申請・EC・採用をコピペ5分で自動化！『全10業種・50選 AIプロンプト＆GAS完全版』",
         "likes": 6,
         "price": 980
+      },
+      {
+        "key": "n84d9d82de3ce",
+        "title": "【単品¥500】スタッフ希望シフト回収＆スプレッドシート自動編成を完結させる実践AI×GASキット【AutoFlow】",
+        "likes": 0,
+        "price": 500
+      },
+      {
+        "key": "n485e2be00532",
+        "title": "【無料コピペOK】商談ヒアリングメモから法人向け提案書10枚構成＆概算見積もり即時作成をAIとGASで自動化して月33時間浮かす実践レシピ【AutoFlow】",
+        "likes": 2,
+        "price": 0
       },
       {
         "key": "n48455e1040ef",
@@ -615,7 +613,7 @@
       {
         "key": "n60a203f72855",
         "title": "【無料コピペOK】Amazon・楽天の競合商品レビュー分析＆改善アイデア抽出をAIとGASで自動化して月22時間浮かす実践レシピ",
-        "likes": 6,
+        "likes": 7,
         "price": 0
       },
       {

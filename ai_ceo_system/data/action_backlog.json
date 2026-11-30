@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30T08:04:49.916968+09:00",
+  "updated_at": "2026-11-30T03:54:07.842738+00:00",
   "day": 27,
   "previous_pending_count": 0,
   "today_total_actions": 4,
@@ -8,27 +8,27 @@
   "items": [
     {
       "id": "DAY27-ACT1",
-      "action": "【CRO/商品・LP】補助金・採用・ECの有料記事冒頭へ、実際のGAS実行後のスプレッドシート完成図と「実務削減時間」の証拠画像を明記する。",
+      "action": "【CRO/商品・LP】有料記事6本の冒頭に、TOP3需要（補助金申請・採用選考・EC在庫）に完全一致した「実物シート構成図」と「入力・出力項目一覧」をサンプルとして追記",
+      "status": "resolved",
+      "verification_evidence": "Web側LP同期:True / note有料記事冒頭安全同期:skipped_github_actions"
+    },
+    {
+      "id": "DAY27-ACT2",
+      "action": "【CRO/note導線】全有料記事の決済ボタン直前に「購入前FAQ（GAS設定の難易度、更新頻度、商用利用可否）」を設置し、心理的障壁を排除",
       "status": "resolved",
       "verification_evidence": "無料note記事の実用GASコード＆列設計監査:True"
     },
     {
-      "id": "DAY27-ACT2",
-      "action": "【CRO/note導線】「初心者でも5分で設定可能か？」等の購入前FAQを全有料記事の無料公開エリアに追記し、¥500決済の心理障壁を排除する。",
-      "status": "resolved",
-      "verification_evidence": "単品¥500有料note実稼働:5本 / LP＆ツール¥500導線実装:True"
-    },
-    {
       "id": "DAY27-ACT3",
-      "action": "【CMO/動画・SNS】「補助金申請AI化の裏側」ドキュメンタリー動画をYouTubeショートへ投稿し、note指名検索へ1,200再生規模で誘導する。",
+      "action": "【CMO/動画・SNS】YouTubeショート勝ちパターンの「ドキュメンタリー×時短」を適用し、概要欄で『noteでToproadと検索』と指名検索を促す新台本を適用",
       "status": "resolved",
       "verification_evidence": "X 140字整形:True / ショート台本実物監査＆検索誘導:True"
     },
     {
       "id": "DAY27-ACT4",
-      "action": "【CTO/QA同期】LP（pro-pack.html）と全note記事の価格・リンクがTOP3最新構成と一致しているか、自動検針と手動同期を実施する。",
+      "action": "【CTO/QA同期】`pro-pack.html`とnote有料6記事、GitHubのREADMEに記載された「¥500/¥980」の価格表記と特典内容を最新状態に完全同期",
       "status": "resolved",
-      "verification_evidence": "Web側LP同期:True / note有料記事冒頭安全同期:synced"
+      "verification_evidence": "README.md 最新セール価格(¥980)＆単品¥500キット掲載検証:True（公開単品数:5本）"
     }
   ],
   "pending_for_next_board": []
