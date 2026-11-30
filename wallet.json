@@ -5,8 +5,8 @@
   "current_balance": 15000,
   "total_revenue": 0,
   "total_expenses": 0,
-  "day": 27,
-  "last_updated": "2026-11-30T08:00:04.149396+09:00",
+  "day": 28,
+  "last_updated": "2026-12-01T08:00:04.812300+09:00",
   "rules": {
     "min_balance_allowed": 0,
     "auto_stop_on_zero": true

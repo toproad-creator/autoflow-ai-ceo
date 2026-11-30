@@ -1,6 +1,6 @@
 {
-  "day": 27,
-  "timestamp": "2026-11-30T08:00:45.350831+09:00",
+  "day": 28,
+  "timestamp": "2026-12-01T08:00:48.141137+09:00",
   "financials": {
     "initial_balance": 15000,
     "current_balance": 15000,
@@ -19,10 +19,10 @@
       "status": "published",
       "price_jpy": 980,
       "paid_article_likes": 6,
-      "total_published_notes": 27,
-      "total_account_likes": 76,
+      "total_published_notes": 29,
+      "total_account_likes": 80,
       "paywall_active": true,
-      "paid_notes_count": 5,
+      "paid_notes_count": 6,
       "paid_notes_list": [
         {
           "key": "n5d0e28a74f91",
@@ -30,6 +30,13 @@
           "price": 980,
           "likes": 6,
           "url": "https://note.com/toproad_1989/n/n5d0e28a74f91"
+        },
+        {
+          "key": "n84d9d82de3ce",
+          "title": "【単品¥500】スタッフ希望シフト回収＆スプレッドシート自動編成を完結させる実践AI×GASキット【AutoFlow】",
+          "price": 500,
+          "likes": 0,
+          "url": "https://note.com/toproad_1989/n/n84d9d82de3ce"
         },
         {
           "key": "n48455e1040ef",
@@ -61,8 +68,15 @@
         }
       ],
       "total_paid_likes": 7,
-      "free_notes_count": 22,
+      "free_notes_count": 23,
       "top_liked_free_notes": [
+        {
+          "key": "n60a203f72855",
+          "title": "【無料コピペOK】Amazon・楽天の競合商品レビュー分析＆改善アイデア抽出をAIとGASで自動化して月22時間浮かす実践レシピ",
+          "price": 0,
+          "likes": 7,
+          "url": "https://note.com/toproad_1989/n/n60a203f72855"
+        },
         {
           "key": "n45f6c425ee66",
           "title": "【無料コピペOK】補助金申請・融資用の事業計画書ドラフト＆収支表自動作成をAIとGASで自動化して月45時間浮かす実践レシピ",
@@ -76,13 +90,6 @@
           "price": 0,
           "likes": 7,
           "url": "https://note.com/toproad_1989/n/n129393b66060"
-        },
-        {
-          "key": "n60a203f72855",
-          "title": "【無料コピペOK】Amazon・楽天の競合商品レビュー分析＆改善アイデア抽出をAIとGASで自動化して月22時間浮かす実践レシピ",
-          "price": 0,
-          "likes": 6,
-          "url": "https://note.com/toproad_1989/n/n60a203f72855"
         },
         {
           "key": "ncafc405d047e",
@@ -99,23 +106,23 @@
           "url": "https://note.com/toproad_1989/n/nbbe8ff68a0a2"
         }
       ],
-      "likes_delta": 1,
-      "notes_delta": 1
+      "likes_delta": 4,
+      "notes_delta": 2
     },
     "note_dashboard_metrics": {
-      "impressions_28d": 2134,
-      "pageviews_28d": 291,
-      "dashboard_likes_28d": 76,
+      "impressions_28d": 2262,
+      "pageviews_28d": 296,
+      "dashboard_likes_28d": 80,
       "sales_28d_jpy": 0,
       "all_time_sales_jpy": 0,
-      "synced_at": "2026-11-30T08:00:26.132586+09:00",
+      "synced_at": "2026-12-01T08:00:27.063291+09:00",
       "source": "live_dashboard"
     },
     "youtube_live_metrics": {
-      "videos_count": 26,
-      "total_views": 21002,
-      "total_likes": 64,
-      "avg_views_per_video": 808,
+      "videos_count": 27,
+      "total_views": 21241,
+      "total_likes": 65,
+      "avg_views_per_video": 787,
       "winning_concept": "リアル経営ドキュメンタリー回",
       "top_videos": [
         {
@@ -166,17 +173,17 @@
       ]
     },
     "github_traffic_metrics": {
-      "repo_views_14d": 185,
-      "repo_uniques_14d": 89,
-      "clones_14d": 309,
-      "unique_cloners_14d": 114,
-      "human_web_visitors_14d": 89,
+      "repo_views_14d": 1,
+      "repo_uniques_14d": 1,
+      "clones_14d": 276,
+      "unique_cloners_14d": 104,
+      "human_web_visitors_14d": 1,
       "note_automated_clones_included": true
     }
   },
   "traffic_diagnosis": {
-    "bottleneck": "YouTube累計21,002再生に対しnote閲覧は28日間291PV（表示2,134回・スキ76件・Web訪問89名）。動画視聴者が『Toproad / AutoFlow』でnoteへ迷わず到達できる検索指名導線と、人気テーマ『【無料コピペOK】補助金申請・融資用の事業計画書』の¥500/¥980即決訴求が最重要。",
-    "countermeasure": "①YouTube再生上位パターン（リアル経営ドキュメンタリー回）×『Toproad / AutoFlow』検索導線でnote流入を倍増、②高スキ領域の有料商品5本（¥500単品＋¥980完全版）を全無料記事・README・ツールへ直結"
+    "bottleneck": "YouTube累計21,241再生に対しnote閲覧は28日間296PV（表示2,262回・スキ80件・Web訪問1名）。動画視聴者が『Toproad / AutoFlow』でnoteへ迷わず到達できる検索指名導線と、人気テーマ『【無料コピペOK】Amazon・楽天の競合商品レ』の¥500/¥980即決訴求が最重要。",
+    "countermeasure": "①YouTube再生上位パターン（リアル経営ドキュメンタリー回）×『Toproad / AutoFlow』検索導線でnote流入を倍増、②高スキ領域の有料商品6本（¥500単品＋¥980完全版）を全無料記事・README・ツールへ直結"
   },
   "system_health": {
     "wallet_status": "HEALTHY",
