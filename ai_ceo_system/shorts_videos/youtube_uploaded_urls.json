@@ -126,8 +126,8 @@
     "url": "https://youtube.com/shorts/oUYOg5MSVyo",
     "status": "uploaded_public",
     "uploadedAt": "2026-11-14T23:11:11.436Z",
-    "views": 1202,
-    "likes": 4,
+    "views": 1203,
+    "likes": 5,
     "comments": 0,
     "concept": "リアル経営ドキュメンタリー回"
   },
@@ -282,7 +282,7 @@
     "url": "https://youtube.com/shorts/isV6hv3qgLU",
     "status": "uploaded_public",
     "uploadedAt": "2026-11-26T23:11:51.392Z",
-    "views": 310,
+    "views": 312,
     "likes": 1,
     "comments": 0,
     "concept": "時短ノウハウ実演回"
@@ -294,7 +294,7 @@
     "url": "https://youtube.com/shorts/GItrS-LtANk",
     "status": "uploaded_public",
     "uploadedAt": "2026-11-28T23:12:15.906Z",
-    "views": 1171,
+    "views": 1181,
     "likes": 3,
     "comments": 0,
     "concept": "リアル経営ドキュメンタリー回"
@@ -318,7 +318,7 @@
     "url": "https://youtube.com/shorts/Ghy6TWWpGMU",
     "status": "uploaded_public",
     "uploadedAt": "2026-11-29T23:12:00.715Z",
-    "views": 208,
+    "views": 229,
     "likes": 1,
     "comments": 0,
     "concept": "時短ノウハウ実演回"
@@ -329,6 +329,18 @@
     "videoId": "EBcqKxhS4BE",
     "url": "https://youtube.com/shorts/EBcqKxhS4BE",
     "status": "uploaded_public",
-    "uploadedAt": "2026-11-30T23:12:30.680Z"
+    "uploadedAt": "2026-11-30T23:12:30.680Z",
+    "views": 166,
+    "likes": 0,
+    "comments": 0,
+    "concept": "リアル経営ドキュメンタリー回"
+  },
+  {
+    "day": 29,
+    "title": "【Day29】確定申告で死ぬ人とAIで爆速終了させる人の決定的な差。月42時間の損失をゼロにする自動仕分け術 #Shorts",
+    "videoId": "ER0C-PxiMEc",
+    "url": "https://youtube.com/shorts/ER0C-PxiMEc",
+    "status": "uploaded_public",
+    "uploadedAt": "2026-12-01T23:12:37.600Z"
   }
 ]

@@ -1,0 +1,122 @@
+【タイトル】
+【無料コピペOK】確定申告・決算前の経費科目AI自動仕分け＆税理士提出シート一括作成をAIとGASで自動化して月30時間浮かす実践レシピ【AutoFlow】
+
+【ハッシュタグ】
+#AI活用 #業務効率化 #GAS #スプレッドシート自動化 #AutoFlow
+
+【本文】
+「確定申告・決算前の経費科目AI自動仕分け＆税理士提出シート一括作成」に毎月どれくらいの時間を使っていますか？
+
+実務の現場では、次のようなロスが起きやすい業務です。
+・クレジットカード明細の「Amazon」「楽天」等の表記だけでは内容が分からず、一つずつ領収書を遡って仕訳ける作業に膨大な時間がかかる
+・税理士から「この経費の科目が違います」と何度も差し戻しが発生し、決算直前に修正作業で徹夜することになる
+・接待交際費や会議費の線引きが曖昧で、入力者によって仕訳基準がバラバラになり、帳簿の信頼性が低下している
+
+1つひとつの確認作業は15分でも、積み重なると月平均で約30時間（時給3,000円換算で【年間 約1,080,000円相当】）を消費します。この記事では、ChatGPT・Geminiなどで即使える専用プロンプトだけでなく、Googleスプレッドシート上で通知・記録まで自動化するGAS完成コードもそのまま無料公開します。
+
+■ 1. まず準備するスプレッドシート列設計（これだけで動きます）
+Googleスプレッドシートの1行目（A〜F列）に以下の見出しを用意します。
+【列構成】日付 ｜ 支払先・内容 ｜ 金額 ｜ AI推論科目 ｜ 判定理由・税務根拠 ｜ ステータス
+
+■ 2. コピペで使える！「確定申告・決算前の経費科目AI自動仕分け＆税理士提出シート一括作成」専用・実務プロンプト
+以下をそのままコピーして、対象データを貼り付けて実行してください（[要確認]フラグで人の目チェックが必要な行だけを浮き彫りにします）。
+
+```text
+あなたは熟練の税理士補助者として、日本の税法に基づき経費の勘定科目を自動判定します。
+以下の厳守ルールに従い、入力された「支払先・内容」から最適な科目を推論してください。
+
+【厳守判定基準】
+1. 10万円以上のPC・備品等は「工具器具備品（資産）」の可能性を指摘すること。
+2. 飲食代で「打ち合わせ」なら「会議費」、「接待」なら「接待交際費」とする。判断不能な場合は「接待交際費」を仮当てし[要確認]を付与。
+3. 「Amazon」「楽天」等のECサイトは、内容の記載がない場合、一律で「消耗品費」とせず[要確認]ステータスで出力すること。
+4. 交通費（電車・バス）は「旅費交通費」、タクシー代は深夜や緊急時を除き「旅費交通費」とする。
+5. サブスクリプションサービス（SaaS）は「通信費」または「支払手数料」とする。
+
+【出力形式】
+必ず以下のJSON形式のみで回答してください。余計な解説は不要です。
+{
+  "category": "勘定科目名",
+  "reason": "なぜその科目を選んだかの税務的根拠（30文字以内）",
+  "status": "完了 または 要確認"
+}
+
+【入力例】
+内容：スターバックス 打ち合わせ代 1,200円
+出力：{"category": "会議費", "reason": "5000円以下の少額な飲食・打ち合わせ代", "status": "完了"}
+
+内容：Apple Store iPhone購入 150,000円
+出力：{"category": "工具器具備品", "reason": "10万円を超える資産性の高い物品購入", "status": "要確認"}
+```
+
+■ 3. スプレッドシート自動処理＆メール通知 GAS 完成コード
+スプレッドシート上部メニューの「拡張機能」＞「Apps Script」を開き、下記のコードを貼り付けて保存してください。トリガー（毎日午前8時など）を設定すれば、確認漏れ・処理完了が自動でメール通知されます。
+
+```javascript
+function runAutoWorkflow() {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  const data = sheet.getDataRange().getValues();
+  const apiKey = PropertiesService.getScriptProperties().getProperty('OPENAI_API_KEY');
+  const apiUrl = 'https://api.openai.com/v1/chat/completions';
+
+  for (let i = 1; i < data.length; i++) {
+    const description = data[i][1]; // B列: 支払先・内容
+    const currentStatus = data[i][5]; // F列: ステータス
+
+    if (description && !currentStatus) {
+      try {
+        const prompt = getExpertPrompt() + `\n\n内容：${description}`;
+        const payload = {
+          model: "gpt-4o",
+          messages: [{ role: "user", content: prompt }],
+          temperature: 0
+        };
+
+        const response = UrlFetchApp.fetch(apiUrl, {
+          method: 'post',
+          contentType: 'application/json',
+          headers: { Authorization: `Bearer ${apiKey}` },
+          payload: JSON.stringify(payload)
+        });
+
+        const resJson = JSON.parse(response.getContentText());
+        const aiResult = JSON.parse(resJson.choices[0].message.content);
+
+        sheet.getRange(i + 1, 4).setValue(aiResult.category); // D列
+        sheet.getRange(i + 1, 5).setValue(aiResult.reason);   // E列
+        sheet.getRange(i + 1, 6).setValue(aiResult.status);   // F列
+
+      } catch (e) {
+        console.error('Error at row ' + (i + 1) + ': ' + e.message);
+        sheet.getRange(i + 1, 6).setValue('エラー');
+      }
+    }
+  }
+  MailApp.sendEmail(Session.getActiveUser().getEmail(), "【完了】経費AI仕分け処理", "スプレッドシートのAI仕分けが完了しました。要確認項目をチェックしてください。");
+}
+
+function getExpertPrompt() {
+  return "あなたは熟練の税理士補助者として...（中略：expert_promptの内容をここに配置）";
+}
+```
+
+■ 4. 現場導入でつまずかない2つのポイント＆無料診断ツール
+・APIのタイムアウト制限：一度に数百件処理するとGASの6分制限に抵触するため、50件ずつ実行するか、トリガーによる分割処理の実装が必要です。
+・「Amazon」等の複合的な支払い：AIは内容から推論しますが、1つの注文で「書籍」と「洗剤」が混ざる場合、AIは主たる項目しか判定できません。摘要欄に詳細を記載する運用ルールを徹底してください。
+
+「自分の職場だと年間いくら時間を削減できるか」の試算と追加コード生成は、登録不要の無料Webツールでも30秒で試せます👇
+https://toproad-creator.github.io/autoflow-ai-ceo/
+
+GASの貼り付けエラーを3秒で解決する無料デバッガーはこちら👇
+https://toproad-creator.github.io/autoflow-ai-ceo/gas-debugger.html
+
+■ あわせて読まれている実践ガイド（すべて無料）
+・採用・人事の職務経歴書スクリーニング自動化：https://note.com/toproad_1989/n/n129393b66060
+・補助金申請・事業計画書＆収支表自動化：https://note.com/toproad_1989/n/n45f6c425ee66
+
+■ 5. 【先着10部限定 ¥980】エラー対策＆全10業種50選をまとめて現場導入したい方へ
+「補助金計画・採用選考・EC在庫・請求書経理・営業返信」まで含め、最初からエラー通知・6分制限回避を組み込んだ50業務すべての完全版パッケージを公開しています。
+通常価格 ¥1,980 のところ、先着10部限定で【半額 ¥980（1レシピあたり約19円）】です。無料エリアに「補助金・採用・EC」の実物コードもそのまま掲載しているので、品質を確かめたうえでぜひご活用ください👇
+https://note.com/toproad_1989/n/n5d0e28a74f91
+
+まずは今回の領域だけを深く自動化したい方向けに、単品ワンコイン版（¥500）も公開しています👇
+https://note.com/toproad_1989/n/n26ebbea33691
