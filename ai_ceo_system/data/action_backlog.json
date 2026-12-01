@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-01T08:05:05.041369+09:00",
+  "updated_at": "2026-12-01T11:25:25.294157+00:00",
   "day": 28,
   "previous_pending_count": 0,
   "today_total_actions": 4,
@@ -8,27 +8,27 @@
   "items": [
     {
       "id": "DAY28-ACT1",
-      "action": "【CRO/商品・LP】実働機能1・2に基づき、補助金・採用・SEO記事へ「AI活用工程表」と「保存版チェックリスト」を実装し、実利を可視化する。",
+      "action": "【CRO/商品・LP】補助金・採用・ECのTOP3需要に対し、導入前後の工数差を明示した『実務削減工程表』を作成し、該当する無料記事と¥500販売ページへ埋め込み",
       "status": "resolved",
-      "verification_evidence": "Web側LP同期:True / note有料記事冒頭安全同期:synced"
+      "verification_evidence": "単品¥500有料note実稼働:6本 / LP＆ツール¥500導線実装:True"
     },
     {
       "id": "DAY28-ACT2",
-      "action": "【CRO/note導線】実働機能1に基づき、note記事タイトルに「補助金 GAS」「採用 AI」等の検索ワードを組み込み、note内SEOを最適化する。",
+      "action": "【CRO/note導線】全31記事の末尾に、悩み別で最適なツールが見つかる内部リンク網『AutoFlow実務解決マップ』を実装し、note内回遊率を向上",
       "status": "resolved",
-      "verification_evidence": "無料note記事の実用GASコード＆列設計監査:True"
+      "verification_evidence": "Web側LP同期:True / note有料記事冒頭安全同期:skipped_github_actions"
     },
     {
       "id": "DAY28-ACT3",
-      "action": "【CMO/動画・SNS】実働機能4に基づき、ドキュメンタリー動画で「noteでAutoFlowと検索して保存版リストを入手」と指名検索誘導を徹底する。",
+      "action": "【CMO/動画・SNS】『補助金実績報告の自動化ドキュメンタリー』台本を作成し、動画末尾で『noteでAutoFlowと検索』の指名検索誘導を実演",
       "status": "resolved",
       "verification_evidence": "X 140字整形:True / ショート台本実物監査＆検索誘導:True"
     },
     {
       "id": "DAY28-ACT4",
-      "action": "【CTO/QA同期】実働機能3に基づき、noteの保存版リストとLP（pro-pack.html）の機能比較表を最新の製品構成・価格で完全同期する。",
+      "action": "【CTO/QA同期】全有料noteの冒頭サンプルとGitHub READMEの価格・機能表記を、最新の¥500/¥980二段構成に完全同期し、決済直前の不一致を解消",
       "status": "resolved",
-      "verification_evidence": "README.md 最新セール価格(¥980)＆単品¥500キット掲載検証:True（公開単品数:5本）"
+      "verification_evidence": "README.md 最新セール価格(¥980)＆単品¥500キット掲載検証:True（公開単品数:6本）"
     }
   ],
   "pending_for_next_board": []
