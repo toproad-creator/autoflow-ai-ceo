@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02T08:04:12.124374+09:00",
+  "updated_at": "2026-12-02T17:59:14.758787+00:00",
   "day": 29,
   "previous_pending_count": 0,
   "today_total_actions": 4,
@@ -8,25 +8,25 @@
   "items": [
     {
       "id": "DAY29-ACT1",
-      "action": "【CRO/商品・LP】実働機能2に基づく、TOP3需要（補助金等）の500円単品キットへの「実務削減時間」明記と決済直上FAQの最新化",
+      "action": "【CRO/商品・LP】TOP3需要（補助金・採用・EC）に特化した¥500単品キットを完成させ、LPおよびnoteの販売リンクを最新化する。",
       "status": "resolved",
       "verification_evidence": "単品¥500有料note実稼働:6本 / LP＆ツール¥500導線実装:True"
     },
     {
       "id": "DAY29-ACT2",
-      "action": "【CRO/note導線】実働機能1に基づく、全31記事の冒頭への「YouTubeで紹介した自動化GAS」の文言と500円/980円二段リンクの自動刷新",
+      "action": "【CRO/note導線】全無料記事の末尾に『実務GAS完成コード＋列設計図＋二段リンク』を埋め込み、閲覧から購入への導線を最短化する。",
       "status": "resolved",
-      "verification_evidence": "単品¥500有料note実稼働:6本 / LP＆ツール¥500導線実装:True"
+      "verification_evidence": "無料note記事の実用GASコード＆列設計監査:True"
     },
     {
       "id": "DAY29-ACT3",
-      "action": "【CMO/動画・SNS】実働機能4〜5に基づく、YouTubeショート台本への「noteでToproad検索」指示追加と、Xでの実利特化500円オファー投稿",
+      "action": "【CMO/動画・SNS】YouTubeショートで『Toproad/AutoFlow』検索誘導を徹底し、Xで『削減時間』を強調した実利オファーを投稿する。",
       "status": "resolved",
-      "verification_evidence": "単品¥500有料note実稼働:6本 / LP＆ツール¥500導線実装:True"
+      "verification_evidence": "X 140字整形:True / ショート台本実物監査＆検索誘導:True"
     },
     {
       "id": "DAY29-ACT4",
-      "action": "【CTO/QA同期】実働機能3に基づく、LP（pro-pack.html）とGitHubのREADMEへの最新TOP3需要実績とnote決済リンクの同期",
+      "action": "【CTO/QA同期】GitHub READMEとnote全32記事の価格・リンク情報を同期し、決済導線のE2E品質ゲートを通過させる。",
       "status": "resolved",
       "verification_evidence": "README.md 最新セール価格(¥980)＆単品¥500キット掲載検証:True（公開単品数:6本）"
     }
