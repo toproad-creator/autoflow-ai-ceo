@@ -1,5 +1,5 @@
 {
-  "inspected_at": "2026-12-03T08:01:26.147189+09:00",
+  "inspected_at": "2026-12-03T21:56:40.773714+00:00",
   "total_urls_checked": 42,
   "urls_ok_count": 42,
   "broken_urls": [],
@@ -13,6 +13,18 @@
       "likes": 6,
       "price": 980,
       "is_paid": true,
+      "is_thin_boilerplate": false,
+      "healthy": true
+    },
+    {
+      "key": "n71a31cc0c37b",
+      "url": "https://note.com/toproad_1989/n/n71a31cc0c37b",
+      "title": "【無料コピペOK】業務手順メモから新入社員・外注向けマニュアル＆チェッ",
+      "has_thumbnail": true,
+      "clickable_links_count": 6,
+      "likes": 2,
+      "price": 0,
+      "is_paid": false,
       "is_thin_boilerplate": false,
       "healthy": true
     },
@@ -393,19 +405,18 @@
     "status": "skipped_no_playwright"
   },
   "windows_scheduler_check": {
-    "registered": true,
-    "raw_summary": "\nフォルダー\\\nホスト名:                                       DESKTOP-T8LTA9P\nタスク名:                                       \\Antigravity_AI_CEO_Daily\n次回の実行時刻:                                 2026/12/04 8:00:00\n状態:                                           実行中\nログオン モード:                                対話型のみ\n前回の実行時刻:                                 2026/12/03 8:00:01\n前回の結果:                                     267009\n作成者:                                         DESKTOP-T8LTA9P\\山内　裕加里\n実行するタスク:                                 C:\\Users\\yukar\\AppData\\Local\\Programs\\Python\\Python314\\python.exe C:\\Users\\yukar\\Deskt"
+    "status": "cloud_linux_env"
   },
   "github_actions_check": {
     "status": "checked",
-    "run_id": 46935143900,
+    "run_id": 46992911201,
     "latest_conclusion": "success",
-    "updated_at": "2026-12-02T17:59:31Z",
-    "html_url": "https://github.com/toproad-creator/autoflow-ai-ceo/actions/runs/46935143900",
+    "updated_at": "2026-12-02T23:18:22Z",
+    "html_url": "https://github.com/toproad-creator/autoflow-ai-ceo/actions/runs/46992911201",
     "healthy": true
   },
   "detected_issues": [
-    "【最重要課題：未収益】実ユーザー反響は note 32本（累計スキ84件 / 有料7本・スキ7件）・GitHubページ訪問1名（自動clone除く）に対し売上¥0。最上位反応テーマ『【無料コピペOK】Amazon・楽天の競合商』からの¥500単品決済および¥980完全版への納得導線強化が必要です。"
+    "【最重要課題：未収益】実ユーザー反響は note 33本（累計スキ86件 / 有料7本・スキ7件）・GitHubページ訪問1名（自動clone除く）に対し売上¥0。最上位反応テーマ『【無料コピペOK】Amazon・楽天の競合商』からの¥500単品決済および¥980完全版への納得導線強化が必要です。"
   ],
   "overall_healthy": true
 }

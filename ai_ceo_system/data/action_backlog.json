@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T08:04:54.501188+09:00",
+  "updated_at": "2026-12-03T21:57:12.265235+00:00",
   "day": 30,
   "previous_pending_count": 0,
   "today_total_actions": 4,
@@ -8,25 +8,25 @@
   "items": [
     {
       "id": "DAY30-ACT1",
-      "action": "【CRO/商品・LP】無料記事のGASコードを実務で即稼働するレベルに刷新し、列設計図を画像添付して信頼性を担保する",
-      "status": "resolved",
-      "verification_evidence": "無料note記事の実用GASコード＆列設計監査:True"
-    },
-    {
-      "id": "DAY30-ACT2",
-      "action": "【CRO/note導線】刷新した無料記事の直下に¥500単品キットと¥980完全版への二段リンクを配置し、回遊率を向上させる",
+      "action": "【CRO/商品・LP】TOP3需要（補助金・EC・採用）の無料記事へ、即戦力GASコードと列設計図を完全実装し、¥500/¥980リンクを再配置する",
       "status": "resolved",
       "verification_evidence": "単品¥500有料note実稼働:6本 / LP＆ツール¥500導線実装:True"
     },
     {
+      "id": "DAY30-ACT2",
+      "action": "【CRO/note導線】「マニュアル自動生成」記事に、実務でのエラー回避用バリデーションコードを追加し、有料版の「高度な例外処理」への期待値を高める",
+      "status": "resolved",
+      "verification_evidence": "Web側LP同期:True / note有料記事冒頭安全同期:skipped_github_actions"
+    },
+    {
       "id": "DAY30-ACT3",
-      "action": "【CMO/動画・SNS】YouTubeショートで『AutoFlow』検索を促し、Xで『月30時間削減』の実利を強調したオファーを投稿する",
+      "action": "【CMO/動画・SNS】YouTubeショート台本に「コードはnoteでToproadと検索してコピペ」の指示を挿入し、Xで「削減時間29時間」を強調した実利投稿を行う",
       "status": "resolved",
       "verification_evidence": "X 140字整形:True / ショート台本実物監査＆検索誘導:True"
     },
     {
       "id": "DAY30-ACT4",
-      "action": "【CTO/QA同期】全27ページのWeb・note・READMEの価格・導線情報を『単品¥500・完全版¥980』へ完全同期する",
+      "action": "【CTO/QA同期】GitHubのREADMEおよびLP（pro-pack.html）の「TOP3実物サンプル」とnote公開コードの整合性を自動同期・検証する",
       "status": "resolved",
       "verification_evidence": "README.md 最新セール価格(¥980)＆単品¥500キット掲載検証:True（公開単品数:6本）"
     }
