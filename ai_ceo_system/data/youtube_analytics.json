@@ -1,32 +1,32 @@
 {
-  "synced_at": "2026-12-02T23:00:56.534Z",
-  "videos_count": 29,
-  "total_views": 21706,
-  "total_likes": 67,
+  "synced_at": "2026-12-03T23:00:47.778Z",
+  "videos_count": 30,
+  "total_views": 22716,
+  "total_likes": 71,
   "total_comments": 0,
-  "avg_views_per_video": 748,
+  "avg_views_per_video": 757,
   "winning_concept": "リアル経営ドキュメンタリー回",
   "concept_performance": [
     {
       "concept": "リアル経営ドキュメンタリー回",
       "videos_count": 22,
-      "total_views": 19970,
+      "total_views": 19976,
       "avg_views": 908,
       "total_likes": 60
     },
     {
-      "concept": "手作業損失ビフォーアフター比較回",
+      "concept": "時短ノウハウ実演回",
       "videos_count": 4,
-      "total_views": 1027,
-      "avg_views": 257,
-      "total_likes": 4
+      "total_views": 1689,
+      "avg_views": 422,
+      "total_likes": 7
     },
     {
-      "concept": "時短ノウハウ実演回",
-      "videos_count": 3,
-      "total_views": 709,
-      "avg_views": 236,
-      "total_likes": 3
+      "concept": "手作業損失ビフォーアフター比較回",
+      "videos_count": 4,
+      "total_views": 1051,
+      "avg_views": 263,
+      "total_likes": 4
     }
   ],
   "top_videos": [
@@ -35,7 +35,7 @@
       "videoId": "zO8yaQDpqRg",
       "url": "https://youtube.com/shorts/zO8yaQDpqRg",
       "title": "【Day3】人間が寝ている朝8時にAI社長が勝手に起動し、新ツールと集客ページ20本を増殖させていた件 #Shorts",
-      "views": 1575,
+      "views": 1576,
       "likes": 6,
       "concept": "リアル経営ドキュメンタリー回"
     },
@@ -89,7 +89,7 @@
       "videoId": "PkbcQoWbN9c",
       "url": "https://youtube.com/shorts/PkbcQoWbN9c",
       "title": "【Day1】AIに1万5000円渡して完全放置したら勝手にWebサービス作って起業し始めた件 #Shorts",
-      "views": 1269,
+      "views": 1271,
       "likes": 9,
       "concept": "リアル経営ドキュメンタリー回"
     },

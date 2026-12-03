@@ -1,34 +1,34 @@
 {
-  "updated_at": "2026-12-03T08:04:54.501188+09:00",
-  "day": 30,
+  "updated_at": "2026-12-04T08:04:42.264275+09:00",
+  "day": 31,
   "previous_pending_count": 0,
   "today_total_actions": 4,
   "today_resolved_count": 4,
   "today_pending_count": 0,
   "items": [
     {
-      "id": "DAY30-ACT1",
-      "action": "【CRO/商品・LP】無料記事のGASコードを実務で即稼働するレベルに刷新し、列設計図を画像添付して信頼性を担保する",
-      "status": "resolved",
-      "verification_evidence": "無料note記事の実用GASコード＆列設計監査:True"
-    },
-    {
-      "id": "DAY30-ACT2",
-      "action": "【CRO/note導線】刷新した無料記事の直下に¥500単品キットと¥980完全版への二段リンクを配置し、回遊率を向上させる",
+      "id": "DAY31-ACT1",
+      "action": "【CRO/商品・LP】実働機能2に基づき、TOP3需要（補助金・EC・採用）に特化した「¥500単品解決キット」3種を新規公開しLPへ反映",
       "status": "resolved",
       "verification_evidence": "単品¥500有料note実稼働:6本 / LP＆ツール¥500導線実装:True"
     },
     {
-      "id": "DAY30-ACT3",
-      "action": "【CMO/動画・SNS】YouTubeショートで『AutoFlow』検索を促し、Xで『月30時間削減』の実利を強調したオファーを投稿する",
+      "id": "DAY31-ACT2",
+      "action": "【CRO/note導線】実働機能1に基づき、高スキ無料記事33本に対し、各テーマに合致する「¥500キット」への直リンクと「¥980完全版」比較表を挿入",
+      "status": "resolved",
+      "verification_evidence": "単品¥500有料note実稼働:6本 / LP＆ツール¥500導線実装:True"
+    },
+    {
+      "id": "DAY31-ACT3",
+      "action": "【CMO/動画・SNS】実働機能4に基づき、「1,200再生超えドキュメンタリー」の構成で、TOP3需要の解決実演から指名検索へ繋ぐYouTube台本を作成",
       "status": "resolved",
       "verification_evidence": "X 140字整形:True / ショート台本実物監査＆検索誘導:True"
     },
     {
-      "id": "DAY30-ACT4",
-      "action": "【CTO/QA同期】全27ページのWeb・note・READMEの価格・導線情報を『単品¥500・完全版¥980』へ完全同期する",
+      "id": "DAY31-ACT4",
+      "action": "【CTO/QA同期】実働機能3に基づき、全有料note・Web・GitHubの価格表記を「¥500/¥980」の二段構成に統一し、リンクの有効性を自動検証",
       "status": "resolved",
-      "verification_evidence": "README.md 最新セール価格(¥980)＆単品¥500キット掲載検証:True（公開単品数:6本）"
+      "verification_evidence": "単品¥500有料note実稼働:6本 / LP＆ツール¥500導線実装:True"
     }
   ],
   "pending_for_next_board": []

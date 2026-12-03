@@ -1,6 +1,6 @@
 {
-  "day": 30,
-  "timestamp": "2026-12-03T08:00:59.236029+09:00",
+  "day": 31,
+  "timestamp": "2026-12-04T08:00:50.426159+09:00",
   "financials": {
     "initial_balance": 15000,
     "current_balance": 15000,
@@ -19,8 +19,8 @@
       "status": "published",
       "price_jpy": 980,
       "paid_article_likes": 6,
-      "total_published_notes": 32,
-      "total_account_likes": 84,
+      "total_published_notes": 33,
+      "total_account_likes": 86,
       "paywall_active": true,
       "paid_notes_count": 7,
       "paid_notes_list": [
@@ -75,7 +75,7 @@
         }
       ],
       "total_paid_likes": 7,
-      "free_notes_count": 25,
+      "free_notes_count": 26,
       "top_liked_free_notes": [
         {
           "key": "n60a203f72855",
@@ -113,23 +113,23 @@
           "url": "https://note.com/toproad_1989/n/nbbe8ff68a0a2"
         }
       ],
-      "likes_delta": 4,
+      "likes_delta": 2,
       "notes_delta": 1
     },
     "note_dashboard_metrics": {
-      "impressions_28d": 0,
-      "pageviews_28d": 0,
-      "dashboard_likes_28d": 0,
+      "impressions_28d": 2648,
+      "pageviews_28d": 302,
+      "dashboard_likes_28d": 85,
       "sales_28d_jpy": 0,
       "all_time_sales_jpy": 0,
-      "synced_at": "2026-12-03T08:00:35.225832+09:00",
+      "synced_at": "2026-12-04T08:00:29.664291+09:00",
       "source": "live_dashboard"
     },
     "youtube_live_metrics": {
-      "videos_count": 29,
-      "total_views": 21706,
-      "total_likes": 67,
-      "avg_views_per_video": 748,
+      "videos_count": 30,
+      "total_views": 22716,
+      "total_likes": 71,
+      "avg_views_per_video": 757,
       "winning_concept": "リアル経営ドキュメンタリー回",
       "top_videos": [
         {
@@ -137,7 +137,7 @@
           "videoId": "zO8yaQDpqRg",
           "url": "https://youtube.com/shorts/zO8yaQDpqRg",
           "title": "【Day3】人間が寝ている朝8時にAI社長が勝手に起動し、新ツールと集客ページ20本を増殖させていた件 #Shorts",
-          "views": 1575,
+          "views": 1576,
           "likes": 6,
           "concept": "リアル経営ドキュメンタリー回"
         },
@@ -182,14 +182,14 @@
     "github_traffic_metrics": {
       "repo_views_14d": 1,
       "repo_uniques_14d": 1,
-      "clones_14d": 282,
+      "clones_14d": 285,
       "unique_cloners_14d": 108,
       "human_web_visitors_14d": 1,
       "note_automated_clones_included": true
     }
   },
   "traffic_diagnosis": {
-    "bottleneck": "YouTube累計21,706再生に対しnote閲覧は28日間0PV（表示0回・スキ84件・Web訪問1名）。動画視聴者が『Toproad / AutoFlow』でnoteへ迷わず到達できる検索指名導線と、人気テーマ『【無料コピペOK】Amazon・楽天の競合商品レ』の¥500/¥980即決訴求が最重要。",
+    "bottleneck": "YouTube累計22,716再生に対しnote閲覧は28日間302PV（表示2,648回・スキ86件・Web訪問1名）。動画視聴者が『Toproad / AutoFlow』でnoteへ迷わず到達できる検索指名導線と、人気テーマ『【無料コピペOK】Amazon・楽天の競合商品レ』の¥500/¥980即決訴求が最重要。",
     "countermeasure": "①YouTube再生上位パターン（リアル経営ドキュメンタリー回）×『Toproad / AutoFlow』検索導線でnote流入を倍増、②高スキ領域の有料商品7本（¥500単品＋¥980完全版）を全無料記事・README・ツールへ直結"
   },
   "system_health": {
