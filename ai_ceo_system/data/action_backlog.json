@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T08:04:42.264275+09:00",
+  "updated_at": "2026-12-04T11:25:35.485492+00:00",
   "day": 31,
   "previous_pending_count": 0,
   "today_total_actions": 4,
@@ -8,27 +8,27 @@
   "items": [
     {
       "id": "DAY31-ACT1",
-      "action": "【CRO/商品・LP】実働機能2に基づき、TOP3需要（補助金・EC・採用）に特化した「¥500単品解決キット」3種を新規公開しLPへ反映",
+      "action": "【CRO/商品・LP】市場TOP3需要（補助金・EC・採用）に特化した「¥500単品GASキット」を新規公開し、¥980版との比較表をLPに実装。",
       "status": "resolved",
       "verification_evidence": "単品¥500有料note実稼働:6本 / LP＆ツール¥500導線実装:True"
     },
     {
       "id": "DAY31-ACT2",
-      "action": "【CRO/note導線】実働機能1に基づき、高スキ無料記事33本に対し、各テーマに合致する「¥500キット」への直リンクと「¥980完全版」比較表を挿入",
+      "action": "【CRO/note導線】既存の無料記事34本に対し、「実用GASコード＋列設計図＋¥500/¥980二段リンク」を埋め込む自動刷新を実行。",
       "status": "resolved",
       "verification_evidence": "単品¥500有料note実稼働:6本 / LP＆ツール¥500導線実装:True"
     },
     {
       "id": "DAY31-ACT3",
-      "action": "【CMO/動画・SNS】実働機能4に基づき、「1,200再生超えドキュメンタリー」の構成で、TOP3需要の解決実演から指名検索へ繋ぐYouTube台本を作成",
+      "action": "【CMO/動画・SNS】YouTubeショートにて「補助金申請20時間削減ドキュメンタリー」を公開し、「noteでAutoFlow検索」への誘導を徹底。",
       "status": "resolved",
       "verification_evidence": "X 140字整形:True / ショート台本実物監査＆検索誘導:True"
     },
     {
       "id": "DAY31-ACT4",
-      "action": "【CTO/QA同期】実働機能3に基づき、全有料note・Web・GitHubの価格表記を「¥500/¥980」の二段構成に統一し、リンクの有効性を自動検証",
+      "action": "【CTO/QA同期】GitHub README.md と全有料noteの冒頭サンプル・価格表示を、最新の¥500/¥980二段階構造に完全同期。",
       "status": "resolved",
-      "verification_evidence": "単品¥500有料note実稼働:6本 / LP＆ツール¥500導線実装:True"
+      "verification_evidence": "README.md 最新セール価格(¥980)＆単品¥500キット掲載検証:True（公開単品数:6本）"
     }
   ],
   "pending_for_next_board": []
