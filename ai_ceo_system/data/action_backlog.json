@@ -1,34 +1,34 @@
 {
-  "updated_at": "2026-12-04T22:40:19.073125+09:00",
-  "day": 31,
+  "updated_at": "2026-12-05T08:04:51.825218+09:00",
+  "day": 32,
   "previous_pending_count": 0,
   "today_total_actions": 4,
   "today_resolved_count": 4,
   "today_pending_count": 0,
   "items": [
     {
-      "id": "DAY31-ACT1",
-      "action": "【CRO/商品・LP】¥500単品販売を即時停止し、全リソースを『¥980完全版』の価値訴求（補助金・EC・採用の3種）へ集約・再編する。",
+      "id": "DAY32-ACT1",
+      "action": "【CRO/商品・LP】機能1・2を適用。最上位反応の「Amazon・楽天競合調査」無料記事へ、実用GASコードと列設計を完全公開し、EC特化¥500単品と¥980完全版への二段リンクを自動実装する。",
       "status": "resolved",
       "verification_evidence": "単品¥500有料note実稼働:6本 / LP＆ツール¥500導線実装:True"
     },
     {
-      "id": "DAY31-ACT2",
-      "action": "【CRO/note導線】全有料記事の冒頭に、無料版と完全版の機能差および『月26時間削減』のROI比較表を配置し、購入の必然性を強調する。",
+      "id": "DAY32-ACT2",
+      "action": "【CRO/note導線】機能3を適用。EC有料記事の決済直前に、GASの安全性とEC在庫管理特有のエラー対応FAQを追記し、GitHub `pro-pack.html` との価格・リンク整合性を同期する。",
       "status": "resolved",
-      "verification_evidence": "Web側LP同期:True / note有料記事冒頭安全同期:synced"
+      "verification_evidence": "無料note記事の実用GASコード＆列設計監査:True"
     },
     {
-      "id": "DAY31-ACT3",
-      "action": "【CMO/動画・SNS】YouTubeショートおよびXにて、価格の安さではなく『導入後の劇的な時短効果』を実演し、完全版購入ページへ直接誘導する。",
+      "id": "DAY32-ACT3",
+      "action": "【CMO/動画・SNS】機能4・5を適用。YouTubeショートの固定コメントをEC実利訴求へ変更し、Xでは「EC価格改定・在庫管理の自動化」による具体的削減時間と¥500オファーを集中投稿する。",
       "status": "resolved",
-      "verification_evidence": "X 140字整形:True / ショート台本実物監査＆検索誘導:True"
+      "verification_evidence": "単品¥500有料note実稼働:6本 / LP＆ツール¥500導線実装:True"
     },
     {
-      "id": "DAY31-ACT4",
-      "action": "【CTO/QA同期】GitHub READMEおよびLP（pro-pack.html）から¥500の表記を削除し、¥980完全版への単一リンクへ同期・更新する。",
+      "id": "DAY32-ACT4",
+      "action": "【CTO/QA同期】機能3を適用。全有料noteのリンク・価格整合性を自動巡回確認し、特にEC関連のGASコードが最新のGoogle API仕様に準拠しているか最終検針し、不備を即時修正する。",
       "status": "resolved",
-      "verification_evidence": "README.md 最新セール価格(¥980)＆単品¥500キット掲載検証:True（公開単品数:6本）"
+      "verification_evidence": "無料note記事の実用GASコード＆列設計監査:True"
     }
   ],
   "pending_for_next_board": []

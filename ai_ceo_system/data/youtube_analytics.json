@@ -1,30 +1,30 @@
 {
-  "synced_at": "2026-12-03T23:00:47.778Z",
-  "videos_count": 30,
-  "total_views": 22716,
-  "total_likes": 71,
-  "total_comments": 0,
-  "avg_views_per_video": 757,
+  "synced_at": "2026-12-04T23:00:42.609Z",
+  "videos_count": 31,
+  "total_views": 23424,
+  "total_likes": 72,
+  "total_comments": 1,
+  "avg_views_per_video": 756,
   "winning_concept": "リアル経営ドキュメンタリー回",
   "concept_performance": [
     {
       "concept": "リアル経営ドキュメンタリー回",
-      "videos_count": 22,
-      "total_views": 19976,
-      "avg_views": 908,
-      "total_likes": 60
+      "videos_count": 23,
+      "total_views": 20660,
+      "avg_views": 898,
+      "total_likes": 61
     },
     {
       "concept": "時短ノウハウ実演回",
       "videos_count": 4,
-      "total_views": 1689,
-      "avg_views": 422,
+      "total_views": 1712,
+      "avg_views": 428,
       "total_likes": 7
     },
     {
       "concept": "手作業損失ビフォーアフター比較回",
       "videos_count": 4,
-      "total_views": 1051,
+      "total_views": 1052,
       "avg_views": 263,
       "total_likes": 4
     }
@@ -89,7 +89,7 @@
       "videoId": "PkbcQoWbN9c",
       "url": "https://youtube.com/shorts/PkbcQoWbN9c",
       "title": "【Day1】AIに1万5000円渡して完全放置したら勝手にWebサービス作って起業し始めた件 #Shorts",
-      "views": 1271,
+      "views": 1270,
       "likes": 9,
       "concept": "リアル経営ドキュメンタリー回"
     },

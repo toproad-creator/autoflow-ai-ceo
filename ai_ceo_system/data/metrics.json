@@ -1,6 +1,6 @@
 {
-  "day": 31,
-  "timestamp": "2026-12-04T22:33:28.215744+09:00",
+  "day": 32,
+  "timestamp": "2026-12-05T08:00:44.896532+09:00",
   "financials": {
     "initial_balance": 15000,
     "current_balance": 15000,
@@ -113,23 +113,23 @@
           "url": "https://note.com/toproad_1989/n/nbbe8ff68a0a2"
         }
       ],
-      "likes_delta": 3,
-      "notes_delta": 1
+      "likes_delta": 0,
+      "notes_delta": 0
     },
     "note_dashboard_metrics": {
-      "impressions_28d": 2648,
-      "pageviews_28d": 302,
-      "dashboard_likes_28d": 85,
+      "impressions_28d": 2715,
+      "pageviews_28d": 246,
+      "dashboard_likes_28d": 83,
       "sales_28d_jpy": 0,
       "all_time_sales_jpy": 0,
-      "source": "cached",
-      "warning": "BrowserType.launch_persistent_context: Target page, context or browser has been closed\nBrowser logs:\n\n<launching> C:\\Pro"
+      "synced_at": "2026-12-05T08:00:24.774773+09:00",
+      "source": "live_dashboard"
     },
     "youtube_live_metrics": {
-      "videos_count": 30,
-      "total_views": 22716,
-      "total_likes": 71,
-      "avg_views_per_video": 757,
+      "videos_count": 31,
+      "total_views": 23424,
+      "total_likes": 72,
+      "avg_views_per_video": 756,
       "winning_concept": "リアル経営ドキュメンタリー回",
       "top_videos": [
         {
@@ -182,14 +182,14 @@
     "github_traffic_metrics": {
       "repo_views_14d": 1,
       "repo_uniques_14d": 1,
-      "clones_14d": 285,
-      "unique_cloners_14d": 108,
+      "clones_14d": 279,
+      "unique_cloners_14d": 106,
       "human_web_visitors_14d": 1,
       "note_automated_clones_included": true
     }
   },
   "traffic_diagnosis": {
-    "bottleneck": "YouTube累計22,716再生に対しnote閲覧は28日間302PV（表示2,648回・スキ89件・Web訪問1名）。動画視聴者が『Toproad / AutoFlow』でnoteへ迷わず到達できる検索指名導線と、人気テーマ『【無料コピペOK】Amazon・楽天の競合商品レ』の¥500/¥980即決訴求が最重要。",
+    "bottleneck": "YouTube累計23,424再生に対しnote閲覧は28日間246PV（表示2,715回・スキ89件・Web訪問1名）。動画視聴者が『Toproad / AutoFlow』でnoteへ迷わず到達できる検索指名導線と、人気テーマ『【無料コピペOK】Amazon・楽天の競合商品レ』の¥500/¥980即決訴求が最重要。",
     "countermeasure": "①YouTube再生上位パターン（リアル経営ドキュメンタリー回）×『Toproad / AutoFlow』検索導線でnote流入を倍増、②高スキ領域の有料商品7本（¥500単品＋¥980完全版）を全無料記事・README・ツールへ直結"
   },
   "system_health": {
