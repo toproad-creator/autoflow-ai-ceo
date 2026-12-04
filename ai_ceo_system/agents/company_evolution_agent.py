@@ -62,7 +62,8 @@ class CompanyEvolutionAgent:
         """会社の課題と成長段階に応じて、5役員＋専門AI社員を動的に編成する。"""
         top_title = top_winners[0]["title"] if top_winners else "EC・物販＆バックオフィス自動化"
         core_executives = [
-            {"id": "ceo", "role": "CEO（AI社長）", "mission": "全社戦略の最終決断と利益最大化"},
+            {"id": "ceo", "role": "CEO（AI社長・最終裁定）", "mission": "推進案と反対役の根拠を比較審理し最終決断"},
+            {"id": "cco", "role": "CCO（最高監査・反対意見役）", "mission": "同調バイアスを排し、実測データの根拠に基づき推進案の盲点を反証・対案提示"},
             {"id": "cfo", "role": "CFO（財務・分析）", "mission": "売上・残高・アクセス転換率の数値監査"},
             {"id": "cro", "role": "CRO（収益・成約率）", "mission": "LP・購入導線・価格階段の成約率改善"},
             {"id": "cmo", "role": "CMO（集客・発信）", "mission": "note・X・ショート動画からの集客拡大"},
@@ -111,7 +112,7 @@ class CompanyEvolutionAgent:
 
         # 未収益フェーズや技術警告がある場合はさらに緊急サポート担当の診断ステータスを付与
         if any("未収益" in iss for iss in detected_issues) and total_revenue == 0:
-            focus_mode = "0→1突破集中編成（5役員＋4専門AI社員：第1事業成約率改善にリソース75%集中・新規事業先行調査25%）"
+            focus_mode = "0→1突破・対立議論編成（6役員［反対役CCO含む］＋4専門AI社員：成約率改善にリソース75%集中・新規事業25%）"
         else:
             focus_mode = f"拡大・多角化編成（Day {day}：収益拡大＋第2・第3事業育成へリソース再配分）"
 

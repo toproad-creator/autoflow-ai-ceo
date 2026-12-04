@@ -78,6 +78,7 @@ class LearningLoopAgent:
         cro_stmt = _find_stmt("CRO", f"先着10名限定¥{price_jpy}の緊急告知と実演デモを配置し、買う理由を明確化します。")
         cmo_stmt = _find_stmt("CMO", f"XとYouTubeショートで利用{gh_clones}回の実績を発信し、note有料パックへ直結誘導します。")
         cto_stmt = _find_stmt("CTO", "全27ページの導線と実行完了画面の購入ボタンを自動実装し、E2Eテストで品質保証します。")
+        cco_stmt = _find_stmt("CCO", f"スキ{total_likes}件で売上0円である数値根拠から、単なるリンク増設の楽観案に反対。実物サンプル一致とFAQで不安を消すべきです。")
 
         primary_goal = ceo_dec.get("primary_goal") or f"本日23:59までに、note有料パック（¥{price_jpy}）の初決済を最低1件確定させる"
         approved_actions = ceo_dec.get("approved_actions") or [
@@ -123,8 +124,17 @@ class LearningLoopAgent:
                 "role": "CTO/QA（最高技術・品質保証責任者）",
                 "short_role": "CTO 技術・品質AI",
                 "color": "green",
-                "summary_tag": "全27ページ＆ツール完了画面自動改修",
+                "summary_tag": "全ページ＆ツール完了画面自動改修",
                 "statement": cto_stmt,
+            },
+            {
+                "id": "cco",
+                "icon": "⚖️",
+                "role": "CCO（最高監査・反対意見責任者）",
+                "short_role": "CCO 反対意見・監査AI",
+                "color": "rose",
+                "summary_tag": "同調排除・数値根拠による反証と対案",
+                "statement": cco_stmt,
             },
             {
                 "id": "ceo",

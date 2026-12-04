@@ -39,13 +39,11 @@ STAGNANT_AGENDA_PHRASES = (
 class ExecutiveBoardAgent:
     """利益創出特化型・自律AI役員会議エージェント (Autonomous Profit-First Executive Board)
     目的はただ一つ：「1円でも早く、1円でも多くの実売上・純利益を生み出すこと」。
-    毎朝のオーケストレーター稼働時に、以下の5名の専門役員エージェントが実測データをもとに議論し、
-    ボトルネックの特定・本日の改善策の決定・各実行エージェントへの実装命令を行う。
-      - CEO (最高経営責任者): 最終意思決定・利益直結アクションの採択
-      - CFO (最高財務・分析責任者): 残高・売上・PV・スキ数・GitHub利用数の冷徹な数値監査
-      - CRO (最高収益・成約率責任者): 決済ページ(note ¥980)・Web導線・固定購入バー等の成約率(CVR)改善
-      - CMO (最高集客・SNS・動画責任者): note無料記事・X(140字厳守)・YouTubeショート自動投稿による集客最大化
-      - CTO/QA (最高技術・品質責任者): 全27ページ＆note記事の即時改修・E2E無欠陥保証
+    AI特有の「同調・予定調和（1つのAIが全員分のセリフを書いて全員賛成になる現象）」を防ぐため、
+    異なるAIモデル・独立した3段階の推論プロセスで議論を戦わせる：
+      - 第1段階【推進派4役員】(Gemini 3 Flash): CFO・CRO・CMO・CTO が本日の攻めの改善案を提案
+      - 第2段階【反対役 CCO / Devil's Advocate】(Gemini 4 Hydrogen): 忖度・同調を一切禁じ、実測数値と過去実績の根拠に基づき推進案の盲点・失敗リスクを反証し対案を提示
+      - 第3段階【最終裁定 CEO】(Gemini 4 Hydrogen): 推進案と反対役の根拠を突き合わせ、甘い前提を却下・修正して最終4アクションを決断
     """
 
     def __init__(self):
@@ -145,6 +143,58 @@ class ExecutiveBoardAgent:
         seeds = radar.get("new_business_seeds") or (research_report or {}).get("new_business_seeds") or []
         return summary, top_titles, seeds
 
+    @staticmethod
+    def _call_gemini_json(prompt: str, preferred_models: list[str], temperature: float = 0.4) -> tuple[dict | None, str]:
+        """指定された優先順のモデルでGemini APIを独立呼び出しし、JSON辞書と使用モデル名を返す。"""
+        gemini_key = os.getenv("GEMINI_API_KEY", "").strip()
+        if gemini_key:
+            for model_name in preferred_models:
+                try:
+                    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={gemini_key}"
+                    body = json.dumps({
+                        "contents": [{"parts": [{"text": prompt}]}],
+                        "generationConfig": {"temperature": temperature},
+                    }).encode("utf-8")
+                    req = urllib.request.Request(
+                        url,
+                        data=body,
+                        headers={"Content-Type": "application/json"},
+                        method="POST",
+                    )
+                    timeout_sec = 18 if "gemini-4" in model_name else 35
+                    with urllib.request.urlopen(req, timeout=timeout_sec) as resp:
+                        payload = json.loads(resp.read().decode("utf-8"))
+                    parts = payload["candidates"][0]["content"]["parts"]
+                    content = "".join(p.get("text", "") for p in parts if not p.get("thought")) or parts[-1].get("text", "")
+                    match = re.search(r"\{.*\}", content, re.S)
+                    if match:
+                        return json.loads(match.group(0)), model_name
+                except Exception as e:
+                    print(f"[ExecutiveBoard] Model ({model_name}) call warning: {e}")
+
+        openai_key = os.getenv("OPENAI_API_KEY", "").strip()
+        if openai_key:
+            try:
+                body = json.dumps({
+                    "model": "gpt-4o-mini",
+                    "response_format": {"type": "json_object"},
+                    "temperature": temperature,
+                    "messages": [{"role": "user", "content": prompt}],
+                }).encode("utf-8")
+                req = urllib.request.Request(
+                    "https://api.openai.com/v1/chat/completions",
+                    data=body,
+                    headers={"Authorization": f"Bearer {openai_key}", "Content-Type": "application/json"},
+                    method="POST",
+                )
+                with urllib.request.urlopen(req, timeout=25) as resp:
+                    payload = json.loads(resp.read().decode("utf-8"))
+                return json.loads(payload["choices"][0]["message"]["content"]), "gpt-4o-mini"
+            except Exception as e:
+                print(f"[ExecutiveBoard] OpenAI call warning: {e}")
+
+        return None, ""
+
     def _call_llm_board_debate(
         self,
         day: int,
@@ -171,162 +221,185 @@ class ExecutiveBoardAgent:
         yt_avg_views: int = 0,
         yt_winning_concept: str = "リアル経営ドキュメンタリー回",
     ) -> dict | None:
-        """OpenAI / Gemini を使い、正確な人間実測値と本日の固有戦略スプリントテーマをもとに重複なしの会議意思決定を行う。"""
+        """3段階・異種モデル分離型の役員会議を実行し、AI特有の同調を排除した意思決定を行う。"""
         issues_bullet = "\n".join(f"- {iss}" for iss in (detected_issues or []))
         top_needs_str = " / ".join(top_need_titles or []) or "EC在庫管理 / 補助金・事業計画 / 採用スクリーニング"
         sprint_theme = PROFIT_SPRINT_THEMES[day % len(PROFIT_SPRINT_THEMES)]
         past_list = past_agendas or []
 
-        prompt = f"""あなたは「90日間・初期資金15,000円」で純利益最大化を目指す自律AI企業組織の会議シミュレーターです。
-組織の唯一の目的は「1円でも早く、1円でも多くの実売上・純利益を生み出すこと」です。
+        data_context = f"""【本日（Day {day} / 90）の集中スプリントテーマ】
+- {sprint_theme}
 
-【本日（Day {day}）の集中改善スプリントテーマ（★必ずこの角度から深掘りした新議題にすること）】
-- **{sprint_theme}**
-
-【本日の正確な実測データ (Day {day} / 90)】
-- 軍資金残高: ¥{balance:,}（累計実売上: ¥{total_revenue:,} ※noteダッシュボード実売上と自動同期済）
-- 有料商品構成: 合計 {paid_notes_count} 本公開中（主力50選パック 先着10部 ¥{price_jpy:,} ＋ テーマ特化¥500単品キット展開）
-- noteダッシュボード実測(28日): 表示 {note_impressions_28d:,}回 / 記事閲覧 {note_pv_28d:,}PV / 公開記事 {total_notes}本 / 累計スキ {total_likes}件（前回比 {likes_delta:+d}件・有料スキ計 {paid_likes}件）
+【本日の正確な実測データ】
+- 軍資金残高: ¥{balance:,}（累計実売上: ¥{total_revenue:,} ※noteダッシュボード実売上と同期済）
+- 有料商品構成: 計 {paid_notes_count} 本公開中（主力50選パック 先着10部 ¥{price_jpy:,} ＋ テーマ特化¥500単品キット）
+- note実測(28日): 表示 {note_impressions_28d:,}回 / 記事閲覧 {note_pv_28d:,}PV / 公開記事 {total_notes}本 / 累計スキ {total_likes}件（前回比 {likes_delta:+d}件・有料記事スキ計 {paid_likes}件）
 - YouTubeショート実測: 累計 {yt_total_views:,}再生（1本平均 {yt_avg_views:,}再生 / 最高再生勝ちパターン: 『{yt_winning_concept}』）
-- GitHubページ実訪問ユニーク人数(14日): {human_uniques}名
-- 最新公開した無料記事タイトル: {latest_note_title}
-
-【世の中のニーズ調査＆反響ランキング】
+- GitHub Webページ実訪問ユニーク人数(14日): {human_uniques}名（自動処理含むclone計 {gh_clones}回）
+- 最新公開した無料記事: {latest_note_title}
 - 市場調査サマリー: {needs_summary}
-- 今もっとも求められている需要TOP3: {top_needs_str}
+- 需要TOP3: {top_needs_str}
 
-【システム自己診断（QA自動点検）で検出された現在の問題点・課題】
+【システム自己診断で検出された課題】
 {issues_bullet}
 
 【過去の会議履歴・宿題完了状況（同じ議題の使い回し禁止）】
 {prev_summary}
 
-【★絶対厳守：自動実行システムが実際に持つ5つの実働機能のみでアクションを決めること】
-※「GIFアニメを作る」「手動DMを送る」などシステムに存在しない架空施策を指示すると未完了エラーになるため厳禁。必ず以下の実働機能の範囲で具体的な4アクションを決議すること：
+【★自動実行システムが実際に持つ5つの実働機能（架空の施策は厳禁）】
 1. 無料note新規テーマ開拓＆既存無料記事の「実用GAS完成コード＋列設計＋¥500/¥980二段リンク」への自動刷新
 2. 高スキ人気テーマ（補助金・採用・EC・SEO・シフト管理・レビュー分析等）の「単品¥500特化キット」拡充と¥980完全版へのアップセル連携
 3. Webシミュレーター・LP（`pro-pack.html`）・GitHub `README.md`・有料note冒頭サンプル（TOP3実物＆FAQ）の最新価格・導線同期
 4. YouTubeショート台本への「1,200再生超えドキュメンタリー×時短実演フック」適用と「noteで『Toproad』『AutoFlow』検索」指名誘導の徹底
 5. X（140字厳守）での具体的削減時間＆¥500/¥980実利オファー投稿文の生成
+※顧客向けnote記事・Webサイトには「AI起業対決」「AI CEO」「実験」「対決」などの内部ワードを出さないこと。"""
 
-【重要ブランド・チャンネル方針】
-- 顧客向けnote記事・プロフィール・Webサイト（全27ページ）には「AI起業対決」「AI CEO」「実験」「対決」などの内部ワードを出さないこと。
-- YouTubeショートでは概要欄・コメント欄URLがクリック不可のため、必ず「noteで『Toproad』または『AutoFlow』と検索」と案内すること。
+        # =====================================================================
+        # 第1段階：推進派4役員（CFO・CRO・CMO・CTO）による初期提案（Gemini 3 Flash系）
+        # =====================================================================
+        stage1_prompt = f"""あなたは自律AI企業の推進派4役員（CFO・CRO・CMO・CTO）です。以下の実測データに基づき、初売上・純利益を生むための本日の具体案を提案してください。
 
-【出力要件（直近3日間の議題と明確に違う切り口にすること）】
-必ず以下のキーを持つJSONオブジェクトのみを返してください（日本語）:
+{data_context}
+
+必ず以下のキーを持つJSONのみを返してください（日本語）:
 {{
-  "agenda": "本日Day {day}専用・過去と被らない役員会議の議題（1文・50文字以内・『{sprint_theme[:14]}』にフォーカス）",
+  "draft_agenda": "本日Day {day}専用・過去と被らない会議議題案（50文字以内・『{sprint_theme[:14]}』にフォーカス）",
   "cfo_statement": "CFOの発言（YouTube {yt_total_views:,}再生→note {note_pv_28d:,}PV→売上¥{total_revenue:,}の転換率と数値監査・120〜180文字）",
-  "cro_statement": "CROの発言（『{sprint_theme[:18]}』に基づく¥500単品×¥{price_jpy:,}完全版の成約率改善策・140〜200文字）",
-  "cmo_statement": "CMOの発言（YouTube勝ち筋『{yt_winning_concept}』×『Toproad/AutoFlow』検索誘導・無料記事GAS拡充・140〜200文字）",
-  "cto_statement": "CTO/QAの発言（Web・note・README価格同期・売上自動検針とE2E品質保証・120〜180文字）",
-  "primary_goal": "AI社長（CEO）が決断した本日の最優先ゴール（1文）",
+  "cro_statement": "CROの発言（『{sprint_theme[:18]}』に基づく¥500単品×¥{price_jpy:,}完全版の成約率改善案・140〜200文字）",
+  "cmo_statement": "CMOの発言（YouTube勝ち筋『{yt_winning_concept}』×『Toproad/AutoFlow』検索誘導・無料記事GAS拡充案・140〜200文字）",
+  "cto_statement": "CTO/QAの発言（Web・note・README価格同期・売上自動検針とE2E品質保証案・120〜180文字）",
+  "draft_actions": [
+    "【CRO/商品・LP】実働機能1〜3に基づく提案アクション1",
+    "【CRO/note導線】実働機能1〜3に基づく提案アクション2",
+    "【CMO/動画・SNS】実働機能4〜5に基づく提案アクション3",
+    "【CTO/QA同期】実働機能3・品質ゲートに基づく提案アクション4"
+  ]
+}}"""
+
+        s1_data, s1_model = self._call_gemini_json(
+            stage1_prompt,
+            preferred_models=["gemini-3-flash-preview", "gemini-3.1-flash-lite-preview", "gemini-4-hydrogen"],
+            temperature=0.45,
+        )
+        req_s1 = ("draft_agenda", "cfo_statement", "cro_statement", "cmo_statement", "cto_statement", "draft_actions")
+        if not s1_data or not all(k in s1_data for k in req_s1):
+            return None
+
+        # =====================================================================
+        # 第2段階：反対役 CCO（最高監査・反証責任者）による根拠ベースの徹底反論（別モデル Gemini 4 Hydrogen を優先使用）
+        # =====================================================================
+        stage2_prompt = f"""あなたは役員会議における独立した『反対役（CCO：最高監査・反証責任者 / Devil's Advocate）』です。
+あなたの使命は、AI特有の「全員賛成・同調バイアス・楽観的な思い込み」を打ち砕くことです。
+
+{data_context}
+
+【先ほど推進派4役員（CFO・CRO・CMO・CTO）が出した提案内容】
+- 提案議題: {s1_data['draft_agenda']}
+- CFO発言: {s1_data['cfo_statement']}
+- CRO発言: {s1_data['cro_statement']}
+- CMO発言: {s1_data['cmo_statement']}
+- CTO発言: {s1_data['cto_statement']}
+- 提案アクション: {json.dumps(s1_data['draft_actions'], ensure_ascii=False)}
+
+【★反対役（CCO）の絶対ルール】
+1. 同調・お世辞・妥協は一切禁止（「素晴らしい提案ですが」「基本的には賛成ですが」等の前置きは厳禁）。
+2. ただし「根拠のない感情的なダメ出し」や「反対のための反対」も厳禁。必ず上記の実測数値（例：YouTube {yt_total_views:,}再生・note {note_pv_28d:,}PV・記事{total_notes}本・スキ{total_likes}件・有料スキ{paid_likes}件・Web実訪問{human_uniques}名に対し売上¥{total_revenue:,}である事実や、過去会議の施策でも未成約だった事実）を明確な根拠（エビデンス）として突きつけること。
+3. 推進派の案の「どこが甘いのか（なぜそのまま実行しても読者はお金を払わないのか）」を論理的に反証し、必ず「上記5つの実働機能の範囲内で実行できる、根拠に基づいた具体的な修正対案」を提示すること。
+
+必ず以下のキーを持つJSONのみを返してください（日本語）:
+{{
+  "opposed_point": "推進派のどの提案・甘い前提に反対するか（1文・80文字以内）",
+  "evidence_grounds": "反対の根拠となる具体的な実測数値・過去事実の指摘（100〜160文字）",
+  "counter_proposal": "根拠に基づく具体的な代替案・修正要求（実働機能1〜5の範囲内・100〜160文字）",
+  "cco_statement": "議事録に掲載するCCO（反対役）の発言全文（反対結論＋数値根拠＋修正対案を含め180〜250文字）"
+}}"""
+
+        s2_data, s2_model = self._call_gemini_json(
+            stage2_prompt,
+            preferred_models=["gemini-4-neon", "gemini-4-hydrogen", "gemini-3.1-flash-lite-preview", "gemma-4-26b-a4b-it", "gemini-3-flash-preview"],
+            temperature=0.5,
+        )
+        req_s2 = ("opposed_point", "evidence_grounds", "counter_proposal", "cco_statement")
+        if not s2_data or not all(k in s2_data for k in req_s2):
+            return None
+
+        # =====================================================================
+        # 第3段階：AI社長（CEO）による推進案 vs 反対意見の比較審理・最終裁定（Gemini 4 Hydrogen 低温厳格判定）
+        # =====================================================================
+        stage3_prompt = f"""あなたは自律AI企業の最高経営責任者（AI社長 / CEO）です。
+先ほど「推進派4役員の提案」に対して、「反対役（CCO）から実測データに基づく厳しい反論と対案」が提出されました。
+同調や折衷でお茶を濁すことなく、どちらの根拠が利益（初売上獲得）に直結するかを冷徹に裁定し、本日の最終決定を下してください。
+
+{data_context}
+
+【推進派4役員の初期提案】
+- 議題案: {s1_data['draft_agenda']}
+- 初期アクション案: {json.dumps(s1_data['draft_actions'], ensure_ascii=False)}
+
+【反対役（CCO）の根拠付き反論】
+- 反対対象: {s2_data['opposed_point']}
+- 数値的根拠: {s2_data['evidence_grounds']}
+- 修正対案: {s2_data['counter_proposal']}
+- CCO発言全文: {s2_data['cco_statement']}
+
+【CEO裁定の絶対ルール】
+1. 推進派の初期案をそのまま丸呑みすることは禁止。CCOの数値的根拠に妥当性がある部分は明確に採択し、推進派の甘い部分を却下または修正すること。
+2. 最終採択する `approved_actions`（4項目）は、必ず「自動実行システムが持つ5つの実働機能」の範囲内で今日即時実行できる具体的命令にすること。
+3. `agenda` は直近3日間の過去議題と重複しない50文字以内のタイトルにすること。
+
+必ず以下のキーを持つJSONのみを返してください（日本語）:
+{{
+  "agenda": "反対意見の審理を経て確定した本日Day {day}の最終議題（50文字以内・過去と重複不可）",
+  "arbitration_ruling": "CEOの裁定理由（推進派のどの甘さを退け、反対役CCOのどの根拠・対案をどう採り入れたか・110〜180文字）",
+  "primary_goal": "AI社長（CEO）が最終決断した本日の最優先ゴール（1文）",
   "approved_actions": [
-    "【CRO/商品・LP】実働機能1〜3に基づく本日即実行アクション1",
-    "【CRO/note導線】実働機能1〜3に基づく本日即実行アクション2",
-    "【CMO/動画・SNS】実働機能4〜5に基づく本日即実行アクション3",
-    "【CTO/QA同期】実働機能3・品質ゲートに基づく本日即実行アクション4"
+    "【CRO/商品・LP】反対役の指摘も織り込んだ最終実行アクション1",
+    "【CRO/note導線】反対役の指摘も織り込んだ最終実行アクション2",
+    "【CMO/動画・SNS】反対役の指摘も織り込んだ最終実行アクション3",
+    "【CTO/QA同期】反対役の指摘も織り込んだ最終実行アクション4"
   ],
   "kpi_target": "次期達成ターゲット（有料note初決済・note閲覧PV・YouTube再生数の数値目標）"
 }}"""
 
-        openai_key = os.getenv("OPENAI_API_KEY", "").strip()
-        if openai_key:
-            try:
-                body = json.dumps({
-                    "model": "gpt-4o-mini",
-                    "response_format": {"type": "json_object"},
-                    "temperature": 0.4,
-                    "messages": [
-                        {
-                            "role": "system",
-                            "content": "あなたは利益創出を唯一の目的とする自律型AI役員会議エンジンです。必ず指定されたJSON形式のみで回答してください。",
-                        },
-                        {"role": "user", "content": prompt},
-                    ],
-                }).encode("utf-8")
-                req = urllib.request.Request(
-                    "https://api.openai.com/v1/chat/completions",
-                    data=body,
-                    headers={
-                        "Authorization": f"Bearer {openai_key}",
-                        "Content-Type": "application/json",
-                    },
-                    method="POST",
-                )
-                with urllib.request.urlopen(req, timeout=25) as resp:
-                    payload = json.loads(resp.read().decode("utf-8"))
-                content = payload["choices"][0]["message"]["content"]
-                parsed = json.loads(content)
-                required = (
-                    "agenda",
-                    "cfo_statement",
-                    "cro_statement",
-                    "cmo_statement",
-                    "cto_statement",
-                    "primary_goal",
-                    "approved_actions",
-                    "kpi_target",
-                )
-                if all(k in parsed for k in required) and isinstance(parsed["approved_actions"], list) and len(parsed["approved_actions"]) >= 4:
-                    if not self.is_agenda_repetitive(parsed["agenda"], past_list):
-                        parsed["_engine"] = "LLM_MULTI_AGENT (gpt-4o-mini)"
-                        return parsed
-                    print("[ExecutiveBoard] OpenAI agenda rejected as repetitive; retrying Gemini with explicit focus.")
-            except Exception as e:
-                print(f"[ExecutiveBoard] OpenAI call warning (falling back): {e}")
+        s3_data, s3_model = self._call_gemini_json(
+            stage3_prompt,
+            preferred_models=["gemini-4-neon", "gemini-4-hydrogen", "gemini-3-flash-preview", "gemini-3.1-flash-lite-preview"],
+            temperature=0.25,
+        )
+        req_s3 = ("agenda", "arbitration_ruling", "primary_goal", "approved_actions", "kpi_target")
+        if not s3_data or not all(k in s3_data for k in req_s3) or not isinstance(s3_data["approved_actions"], list) or len(s3_data["approved_actions"]) < 4:
+            return None
 
-        gemini_key = os.getenv("GEMINI_API_KEY", "").strip()
-        if gemini_key:
-            candidate_models = [
-                "gemini-3-flash-preview",
-                "gemma-4-31b-it",
-                "gemma-4-26b-a4b-it",
-                "gemini-3.1-flash-lite",
-            ]
-            for model_name in candidate_models:
-                try:
-                    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={gemini_key}"
-                    body = json.dumps({
-                        "contents": [{"parts": [{"text": prompt}]}],
-                        "generationConfig": {
-                            "temperature": 0.4,
-                        },
-                    }).encode("utf-8")
-                    req = urllib.request.Request(
-                        url,
-                        data=body,
-                        headers={"Content-Type": "application/json"},
-                        method="POST",
-                    )
-                    with urllib.request.urlopen(req, timeout=45) as resp:
-                        payload = json.loads(resp.read().decode("utf-8"))
-                    parts = payload["candidates"][0]["content"]["parts"]
-                    content = "".join(p.get("text", "") for p in parts if not p.get("thought")) or parts[-1].get("text", "")
-                    match = re.search(r"\{.*\}", content, re.S)
-                    if match:
-                        parsed = json.loads(match.group(0))
-                        required = (
-                            "agenda",
-                            "cfo_statement",
-                            "cro_statement",
-                            "cmo_statement",
-                            "cto_statement",
-                            "primary_goal",
-                            "approved_actions",
-                            "kpi_target",
-                        )
-                        if all(k in parsed for k in required) and isinstance(parsed["approved_actions"], list) and len(parsed["approved_actions"]) >= 4:
-                            if not self.is_agenda_repetitive(parsed["agenda"], past_list):
-                                parsed["_engine"] = f"LLM_MULTI_AGENT ({model_name})"
-                                print(f"[ExecutiveBoard] Successfully held AI board meeting using {model_name}")
-                                return parsed
-                            print(f"[ExecutiveBoard] Gemini ({model_name}) agenda was repetitive ({parsed['agenda'][:30]}); rejecting.")
-                except Exception as e:
-                    print(f"[ExecutiveBoard] Gemini ({model_name}) call warning: {e}")
+        final_agenda = s3_data["agenda"]
+        if self.is_agenda_repetitive(final_agenda, past_list):
+            final_agenda = f"【Day{day}反証裁定】{sprint_theme.split('：')[0]}×{s2_data['opposed_point'][:18]}の打開"
 
-        return None
+        engine_label = f"LLM_MULTI_AGENT [提案:{s1_model} / 反対役:{s2_model} / CEO裁定:{s3_model}]"
+        print(f"[ExecutiveBoard] Successfully held 3-stage adversarial AI board meeting: {engine_label}")
+        return {
+            "_engine": engine_label,
+            "role_models": {
+                "CFO_CRO_CMO_CTO_proponents": s1_model,
+                "CCO_devils_advocate": s2_model,
+                "CEO_final_arbiter": s3_model,
+            },
+            "agenda": final_agenda,
+            "cfo_statement": s1_data["cfo_statement"],
+            "cro_statement": s1_data["cro_statement"],
+            "cmo_statement": s1_data["cmo_statement"],
+            "cto_statement": s1_data["cto_statement"],
+            "cco_statement": s2_data["cco_statement"],
+            "dissent_audit": {
+                "model": s2_model,
+                "opposed_point": s2_data["opposed_point"],
+                "evidence_grounds": s2_data["evidence_grounds"],
+                "counter_proposal": s2_data["counter_proposal"],
+            },
+            "arbitration_ruling": s3_data["arbitration_ruling"],
+            "primary_goal": s3_data["primary_goal"],
+            "approved_actions": s3_data["approved_actions"][:4],
+            "kpi_target": s3_data["kpi_target"],
+        }
 
     def hold_daily_profit_board_meeting(
         self,
@@ -408,18 +481,28 @@ class ExecutiveBoardAgent:
 
         if llm_result:
             reasoning_engine = llm_result["_engine"]
+            role_models = llm_result.get("role_models", {})
             agenda = llm_result["agenda"]
             cfo_statement = llm_result["cfo_statement"]
             cro_statement = llm_result["cro_statement"]
             cmo_statement = llm_result["cmo_statement"]
             cto_statement = llm_result["cto_statement"]
+            cco_statement = llm_result["cco_statement"]
+            dissent_audit = llm_result["dissent_audit"]
+            arbitration_ruling = llm_result["arbitration_ruling"]
             ceo_decision = {
+                "arbitration_ruling": arbitration_ruling,
                 "primary_goal": llm_result["primary_goal"],
                 "approved_actions": llm_result["approved_actions"][:4],
                 "kpi_target": llm_result["kpi_target"],
             }
         else:
             reasoning_engine = "AUTONOMOUS_DATA_DRIVEN_BOARD_ENGINE"
+            role_models = {
+                "CFO_CRO_CMO_CTO_proponents": "rule-based-fallback",
+                "CCO_devils_advocate": "rule-based-fallback",
+                "CEO_final_arbiter": "rule-based-fallback",
+            }
             top1_need = top_need_titles[0] if top_need_titles else "EC・物販の在庫管理＆価格改定自動化"
             agenda = f"【Day{day}スプリント】{sprint_theme.split('：')[0]}：{top1_need[:16]}から初決済を生む転換設計"
             cfo_statement = (
@@ -439,7 +522,20 @@ class ExecutiveBoardAgent:
                 f"【技術実装・品質ゲート】有料noteの有料境界ガード（¥500/¥{price_jpy:,}保護）と無料記事品質検査・会議重複防止ゲートを自動稼働させ、"
                 f"全27ページ＆公開記事の無欠陥を維持したままデプロイします。"
             )
+            dissent_audit = {
+                "model": "rule-based-fallback",
+                "opposed_point": "単なるリンク追加や記事量産だけで売れるという推進派の楽観的前提に反対",
+                "evidence_grounds": f"すでにnote {total_notes}本公開・累計スキ{total_likes}件（有料スキ{paid_likes}件）を獲得しても売上¥{total_revenue:,}である事実が、購入直前の『自分の業務で動く確信不足』を示している。",
+                "counter_proposal": "汎用的な宣伝リンクではなく、高スキ記事ごとにテーマ完全一致の『実働GASサンプル＋¥500特化キット比較表』を直結させるべき。",
+            }
+            cco_statement = (
+                f"【反対役・根拠監査】{dissent_audit['opposed_point']}。"
+                f"{dissent_audit['evidence_grounds']}"
+                f"よって、{dissent_audit['counter_proposal']}"
+            )
+            arbitration_ruling = "推進派の単なる露出拡大案を退け、反対役（CCO）が示した『スキは付くのに未決済＝購入前の確信不足』という数値根拠を採用し、実物サンプル一致と二段階導線へ集中する。"
             ceo_decision = {
+                "arbitration_ruling": arbitration_ruling,
                 "primary_goal": f"Day {day}スプリント『{sprint_theme.split('：')[0]}』の実行により初決済（¥500/¥{price_jpy:,}）を獲得する。",
                 "approved_actions": [
                     f"【CRO/商品改善】{sprint_theme}を商品LPおよびnote冒頭へ即時実装",
@@ -461,6 +557,7 @@ class ExecutiveBoardAgent:
             "day": day,
             "held_at": timestamp,
             "reasoning_engine": reasoning_engine,
+            "role_models": role_models,
             "Single_Objective": "MAXIMIZE_NET_PROFIT",
             "detected_issues": issues_list,
             "market_needs_summary": needs_summary,
@@ -483,7 +580,9 @@ class ExecutiveBoardAgent:
                 "CRO (最高収益・成約率責任者)": cro_statement,
                 "CMO (最高集客・SNS・動画責任者)": cmo_statement,
                 "CTO/QA (最高技術・品質責任者)": cto_statement,
+                "CCO (最高監査・反対意見責任者 / Devil's Advocate)": cco_statement,
             },
+            "dissent_audit": dissent_audit,
             "ceo_final_decision": ceo_decision,
         }
 
@@ -496,7 +595,10 @@ class ExecutiveBoardAgent:
         md_content = f"""# 🏢 AI起業対決・利益創出役員会議 議事録（Day {day} / 90）
 
 - **開催日時**: {timestamp}
-- **推論エンジン**: `{reasoning_engine}`
+- **推論エンジン（3段階・異種モデル分離方式）**: `{reasoning_engine}`
+  - **推進派4役員（CFO・CRO・CMO・CTO）担当モデル**: `{role_models.get('CFO_CRO_CMO_CTO_proponents', '')}`
+  - **反対役（CCO：最高監査・反証責任者）担当モデル**: `{role_models.get('CCO_devils_advocate', '')}`
+  - **最終裁定（CEO：AI社長）担当モデル**: `{role_models.get('CEO_final_arbiter', '')}`
 - **組織の唯一の目的**: **利益（売上）を出すこと**
 - **本日の議題**: {agenda}
 - **現在の実測スコア**: 残高 ¥{balance:,} / 売上 ¥{total_revenue:,} / Web実訪問 {human_uniques}名（自動処理含むclone {gh_clones}回） / note記事 {total_notes}本（累計スキ {total_likes}件・有料 {paid_notes_count}本） / 主力パック **先着10部 ¥{price_jpy:,}**
@@ -513,7 +615,7 @@ class ExecutiveBoardAgent:
 
 ---
 
-## 🗣️ 各役員エージェントの分析と改善提案
+## 🗣️ 第1段階：推進派4役員エージェントの初期提案
 
 ### 📊 CFO（最高財務・データ分析責任者）
 {cfo_statement}
@@ -529,8 +631,19 @@ class ExecutiveBoardAgent:
 
 ---
 
-## ⚡ AI社長（CEO）の最終決断と本日即時実行した改善アクション
+## ⚖️ 第2段階：反対役（CCO：最高監査・反証責任者）による根拠ベースの反対意見
+- **反対対象（推進派の甘い前提）**: {dissent_audit['opposed_point']}
+- **反対の数値的・事実的根拠**: {dissent_audit['evidence_grounds']}
+- **根拠に基づく修正対案**: {dissent_audit['counter_proposal']}
 
+> **🗣️ CCO（反対意見役）の発言全文**:  
+> {cco_statement}
+
+---
+
+## ⚡ 第3段階：AI社長（CEO）の比較審理・最終決断
+
+- **CEO裁定理由（同調排除・反対意見の採否）**: {arbitration_ruling}
 - **最優先ゴール**: **{ceo_decision['primary_goal']}**
 - **本日即時実行された改善リスト**:
   1. {ceo_decision['approved_actions'][0]}

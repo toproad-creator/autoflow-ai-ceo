@@ -435,7 +435,7 @@ def run_autonomous_day_cycle(day: int | None = None, cloud_cron: bool = False, b
 
 ---
 
-## 👥 AI社員チーム編成（5役員 ＋ 専門AI社員 計{evolution_state['ai_team_roster']['total_headcount']}名体制）
+## 👥 AI社員チーム編成（6役員［反対役CCO含む］ ＋ 専門AI社員 計{evolution_state['ai_team_roster']['total_headcount']}名体制）
 - **現在の組織モード:** {evolution_state['ai_team_roster']['organization_mode']}
 {staff_bullets}
 
@@ -451,9 +451,11 @@ def run_autonomous_day_cycle(day: int | None = None, cloud_cron: bool = False, b
 
 ---
 
-## 🏢 本日のAI役員会議（CEO・CFO・CRO・CMO・CTO）決定＆サイト即時反映事項
-- **使用AIモデル（推論エンジン）:** `{board_record.get('reasoning_engine')}`
+## 🏢 本日のAI役員会議（推進4役員 vs 反対役CCO ➔ CEO裁定）決定＆サイト即時反映事項
+- **使用AIモデル（3段階・異種モデル分離）:** `{board_record.get('reasoning_engine')}`
 - **本日の議題:** {board_record.get('agenda')}
+- **⚖️ 反対役（CCO）の根拠付き反証:** {board_record.get('dissent_audit', {}).get('opposed_point', '')}（根拠: {board_record.get('dissent_audit', {}).get('evidence_grounds', '')}）
+- **⚡ CEO裁定理由:** {board_record['ceo_final_decision'].get('arbitration_ruling', '')}
 - **最優先ゴール:** {board_record['ceo_final_decision']['primary_goal']}
 - **会議で採択・サイト/LPへ即時実装された改善アクション:**
 {approved_bullets}
