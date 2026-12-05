@@ -255,6 +255,14 @@ def run_autonomous_day_cycle(day: int | None = None, cloud_cron: bool = False, b
         except Exception as e:
             log_step(f"[7.15/9 Free Note Upgrade] Warning: {e}")
 
+        # 7.16 旧リンク誤爆（補助金キット n26ebbea33691 への誤誘導）の段階的クリーンアップ
+        try:
+            from repair_free_note_links import repair_mismatched_links
+            rep_res = repair_mismatched_links(limit=4)
+            log_step(f"[7.16/9 Link Repair] Status: {rep_res.get('status')} | Repaired: {rep_res.get('count', 0)}")
+        except Exception as e:
+            log_step(f"[7.16/9 Link Repair] Warning: {e}")
+
     # Re-fetch published notes so new daily post is reflected in X & status_log
     published_notes = fetch_all_published_notes() or published_notes
     latest_free_note = pick_latest_free_note(published_notes)

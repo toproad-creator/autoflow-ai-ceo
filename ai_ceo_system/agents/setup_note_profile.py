@@ -18,11 +18,12 @@ from thumbnail_generator import NoteThumbnailGenerator
 PROFILE_DIR = os.path.join(ROOT_DIR, "ai_ceo_system", "data", "note_browser_profile")
 DATA_DIR = os.path.join(ROOT_DIR, "ai_ceo_system", "data")
 WEB_TOOL_URL = "https://toproad-creator.github.io/autoflow-ai-ceo/"
+PAID_FLAGSHIP_URL = "https://note.com/toproad_1989/n/n5d0e28a74f91"
 
 PROFILE_BIO_140 = (
-    "【AutoFlow公式】GAS×生成AIで、コピペ5分で使える業務自動化レシピと無料Webツールを公開中。"
-    "補助金・採用・EC等の時短コード完全版（¥500〜¥980）も配信しています👇 "
-    f"{WEB_TOOL_URL}"
+    "【Toproad / AutoFlow公式】固定費0円で毎朝動く自律AIメディア運用と、"
+    "コピペ5分で使えるGAS×AI自動化コードを発信中。限定¥980完全版＆固定記事はこちら👇 "
+    f"{PAID_FLAGSHIP_URL}"
 )
 
 
@@ -69,11 +70,14 @@ def ensure_logged_in(page, target_url: str) -> bool:
     return True
 
 
-def inspect_and_update_profile(inspect_only: bool = False) -> dict:
-    gen = NoteThumbnailGenerator()
-    avatar_path = gen.generate_profile_avatar()
-    header_path = gen.generate_profile_header()
-    print(f"[SetupNoteProfile] Images ready: avatar={avatar_path}, header={header_path}")
+def inspect_and_update_profile(inspect_only: bool = False, bio_only: bool = False) -> dict:
+    avatar_path = ""
+    header_path = ""
+    if not bio_only:
+        gen = NoteThumbnailGenerator()
+        avatar_path = gen.generate_profile_avatar()
+        header_path = gen.generate_profile_header()
+        print(f"[SetupNoteProfile] Images ready: avatar={avatar_path}, header={header_path}")
 
     with sync_playwright() as p:
         context = p.chromium.launch_persistent_context(
@@ -170,69 +174,69 @@ def inspect_and_update_profile(inspect_only: bool = False) -> dict:
         bio_box.press_sequentially(PROFILE_BIO_140, delay=10)
         time.sleep(1)
 
-        # 3. 次にヘッダー画像をアップロード（#headerImage）し、ロック解除まで完全に待つ
-        header_input = page.locator('#headerImage')
-        if header_input.count() > 0:
-            header_input.set_input_files(header_path)
-            time.sleep(2.5)
-            confirm_crop_modal()
-            wait_form_unlocked()
-
-        # 4. 次にアイコン画像をアップロード（丸アイコンをクリック → モーダル操作 → ロック解除まで待つ）
         avatar_uploaded = False
-        nick_box = nick_input.bounding_box()
-        if nick_box:
-            target_x = nick_box["x"] - 80
-            target_y = nick_box["y"] + 25
-            print(f"[SetupNoteProfile] Opening avatar modal at ({target_x}, {target_y})...")
-            page.mouse.click(target_x, target_y)
-            time.sleep(2.5)
-
-            modal = page.locator('[data-name="modal"]').last
-            if modal.is_visible(timeout=5000):
-                modal_dom = modal.evaluate(
-                    """(m) => ({
-                        files: m.querySelectorAll('input[type="file"]').length,
-                        buttons: Array.from(m.querySelectorAll('button')).map((b, i) => ({
-                            i,
-                            text: (b.innerText || '').trim(),
-                            aria: b.getAttribute('aria-label') || '',
-                            cls: (b.className || '').slice(0, 40)
-                        }))
-                    })"""
-                )
-                print("[SetupNoteProfile] Avatar modal DOM:", json.dumps(modal_dom, ensure_ascii=False))
-
-                modal_file = modal.locator('input[type="file"]').first
-                if modal_file.count() > 0:
-                    modal_file.set_input_files(avatar_path)
-                    avatar_uploaded = True
-                    time.sleep(2.5)
-                    confirm_crop_modal()
-                    wait_form_unlocked()
-                else:
-                    # モーダル内のカメラ＋アイコン（アップロードボタン）を探す
-                    first_icon_btn = modal.locator('button').first
-                    if first_icon_btn.count() > 0:
-                        try:
-                            with page.expect_file_chooser(timeout=6000) as fc_info:
-                                first_icon_btn.click()
-                            fc_info.value.set_files(avatar_path)
-                            avatar_uploaded = True
-                            time.sleep(2.5)
-                            confirm_crop_modal()
-                            wait_form_unlocked()
-                        except Exception as e:
-                            print(f"[SetupNoteProfile] Modal icon click warning: {e}")
-
-            if page.locator('[data-name="modal"]').last.is_visible(timeout=1500):
+        if not bio_only:
+            # 3. 次にヘッダー画像をアップロード（#headerImage）し、ロック解除まで完全に待つ
+            header_input = page.locator('#headerImage')
+            if header_input.count() > 0:
+                header_input.set_input_files(header_path)
+                time.sleep(2.5)
                 confirm_crop_modal()
-            if page.locator('[data-name="modal"]').last.is_visible(timeout=1000):
-                cancel_btn = page.locator('[data-name="modal"] button:has-text("キャンセル")').last
-                if cancel_btn.is_visible(timeout=1000):
-                    cancel_btn.click()
-                    time.sleep(1.5)
-            wait_form_unlocked()
+                wait_form_unlocked()
+
+            # 4. 次にアイコン画像をアップロード（丸アイコンをクリック → モーダル操作 → ロック解除まで待つ）
+            nick_box = nick_input.bounding_box()
+            if nick_box:
+                target_x = nick_box["x"] - 80
+                target_y = nick_box["y"] + 25
+                print(f"[SetupNoteProfile] Opening avatar modal at ({target_x}, {target_y})...")
+                page.mouse.click(target_x, target_y)
+                time.sleep(2.5)
+
+                modal = page.locator('[data-name="modal"]').last
+                if modal.is_visible(timeout=5000):
+                    modal_dom = modal.evaluate(
+                        """(m) => ({
+                            files: m.querySelectorAll('input[type="file"]').length,
+                            buttons: Array.from(m.querySelectorAll('button')).map((b, i) => ({
+                                i,
+                                text: (b.innerText || '').trim(),
+                                aria: b.getAttribute('aria-label') || '',
+                                cls: (b.className || '').slice(0, 40)
+                            }))
+                        })"""
+                    )
+                    print("[SetupNoteProfile] Avatar modal DOM:", json.dumps(modal_dom, ensure_ascii=False))
+
+                    modal_file = modal.locator('input[type="file"]').first
+                    if modal_file.count() > 0:
+                        modal_file.set_input_files(avatar_path)
+                        avatar_uploaded = True
+                        time.sleep(2.5)
+                        confirm_crop_modal()
+                        wait_form_unlocked()
+                    else:
+                        first_icon_btn = modal.locator('button').first
+                        if first_icon_btn.count() > 0:
+                            try:
+                                with page.expect_file_chooser(timeout=6000) as fc_info:
+                                    first_icon_btn.click()
+                                fc_info.value.set_files(avatar_path)
+                                avatar_uploaded = True
+                                time.sleep(2.5)
+                                confirm_crop_modal()
+                                wait_form_unlocked()
+                            except Exception as e:
+                                print(f"[SetupNoteProfile] Modal icon click warning: {e}")
+
+                if page.locator('[data-name="modal"]').last.is_visible(timeout=1500):
+                    confirm_crop_modal()
+                if page.locator('[data-name="modal"]').last.is_visible(timeout=1000):
+                    cancel_btn = page.locator('[data-name="modal"] button:has-text("キャンセル")').last
+                    if cancel_btn.is_visible(timeout=1000):
+                        cancel_btn.click()
+                        time.sleep(1.5)
+                wait_form_unlocked()
 
         # 5. 自己紹介文が維持されているか再確認し、ページ右下の「保存」ボタンをクリック
         if bio_box.input_value(timeout=5000).strip() != PROFILE_BIO_140.strip():
@@ -266,5 +270,6 @@ def inspect_and_update_profile(inspect_only: bool = False) -> dict:
 
 if __name__ == "__main__":
     inspect_only = "--inspect" in sys.argv
-    res = inspect_and_update_profile(inspect_only=inspect_only)
+    bio_only = "--bio-only" in sys.argv
+    res = inspect_and_update_profile(inspect_only=inspect_only, bio_only=bio_only)
     print(json.dumps({"status": res.get("status"), "public_profile": fetch_public_profile()}, ensure_ascii=False, indent=2))

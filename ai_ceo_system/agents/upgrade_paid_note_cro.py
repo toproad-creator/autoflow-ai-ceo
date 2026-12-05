@@ -202,8 +202,8 @@ def build_high_converting_free_preview_html(top_winners: list[dict] | None = Non
 def _build_top3_title(top_winners: list[dict] | None = None) -> str:
     winners = _resolve_top_winners(top_winners)
     short_tags = [_sanitize_note_copy(w.get("title", "")).split("・")[0][:6] for w in winners[:3]]
-    tag_str = "・".join([t for t in short_tags if t]) or "補助金・採用・EC"
-    return f"【先着10部¥980】{tag_str}をコピペ5分で自動化！『全10業種・50選 AIプロンプト＆GAS完全版』"
+    tag_str = "・".join([t for t in short_tags if t]) or "補助金・EC・採用"
+    return f"【Toproad公式・先着10部¥980】AutoFlow完全版｜{tag_str}をコピペ5分で自動化する全50選AI×GASパック"
 
 
 def update_paid_note_and_price(top_winners: list[dict] | None = None) -> dict:
@@ -405,7 +405,7 @@ def update_paid_note_and_price(top_winners: list[dict] | None = None) -> dict:
 
         sync_record = {
             "synced_at": datetime.now().astimezone().isoformat(),
-            "preview_schema_version": 2,
+            "preview_schema_version": 3,
             "top3_slugs": [w.get("slug", "") for w in winners[:3]],
             "top3_titles": [_sanitize_note_copy(w.get("title", "")) for w in winners[:3]],
             "title_applied": new_title,
@@ -429,7 +429,7 @@ def sync_paid_note_safely_if_needed(top_winners: list[dict] | None = None, force
         try:
             with open(PAID_NOTE_SYNC_STATE_PATH, "r", encoding="utf-8") as f:
                 prev = json.load(f)
-            if prev.get("status") == "synced" and prev.get("top3_slugs") == target_slugs and prev.get("preview_schema_version", 1) >= 2:
+            if prev.get("status") == "synced" and prev.get("top3_slugs") == target_slugs and prev.get("preview_schema_version", 1) >= 3:
                 return {
                     "status": "already_synced_with_current_top3",
                     "top3_slugs": target_slugs,

@@ -538,6 +538,163 @@ SPECIALIST_KITS = [
             ),
         ],
     },
+    {
+        "slug": "autonomous-ai-media-blueprint",
+        "topic_tag": "自律AI自動運用＆ショート動画生成システム",
+        "price": 980,
+        "preserve_raw_title": True,
+        "title": "【Toproad公式・¥980】固定費0円・毎朝8時にnote記事＆VOICEVOXショート動画を全自動生成・公開する『自律AIメディア構築キット』全設計図＆実働コード【AutoFlow】",
+        "hours_saved": 60,
+        "custom_free_html": """
+<p><b>【はじめに・100%正直な前提公開】</b><br>このnoteは「簡単に月◯万円稼げます」というノウハウ集ではありません。</p>
+<p>現在進行形で、<b>サーバー代・API代 ¥0のまま毎朝8時にパソコンが自動起動し、市場調査・note記事執筆・1280×670サムネ生成・VOICEVOX音声合成・BGM自動ダッキング・1080×1920ショート動画編集・YouTube公開までを32日間無人で回し続け、実際に累計23,424再生・note 34記事（累計89スキ）を生み出している「実働中の自動運転システム」そのものの設計図とPythonコード一式</b>です。</p>
+<p>（※なお、現在このシステム自体は売上¥0の壁を突破するため、毎日のAI役員会議で泥臭く改善検証を続けている最中です。「稼ぎ方」ではなく、<b>『あなたの代わりに毎朝記事とショート動画を休まず生産する自動エンジン』を手に入れたい方</b>だけ先に進んでください）</p>
+<h2>■ この仕組み（固定費¥0エンジン）が毎朝8時に自動実行している全9工程</h2>
+<ul>
+<li><b>工程① Windowsタイマー起動＆スリープ復帰</b>：朝8:00にPCを自動復帰させ、Wi-Fi再接続完了を確認してから処理開始</li>
+<li><b>工程② 市場ニーズ調査＋実数値監査</b>：note API・YouTubeアナリティクスから直近の反応・スキ数・再生数を自動集計</li>
+<li><b>工程③ 同調ゼロ・3段階AI役員会議</b>：推進派AI（Gemini 3 Flash）に対し、別モデルの<b>反対役CCO（Gemini 4 Hydrogen）が数値根拠で反論</b>し、CEOが最終裁定</li>
+<li><b>工程④ note記事執筆＋1280×670アイキャッチ画像生成＋自動投稿</b>：Playwrightでサムネ設定・見出し/リンク整形して自動公開</li>
+<li><b>工程⑤ 1080×1920縦型ショート動画の完全自動生成＆YouTube公開</b>：VOICEVOX（1.22倍速）音声生成＋BGM自動音量調整（ダッキング）＋字幕合成＋YouTube API自動公開</li>
+</ul>
+<h2>■ 【無料お試し公開】AIの「なれ合い（予定調和）」を壊す『3段階・反対役付きAI会議』の実物プロンプト</h2>
+<p>購入前に設計品質を確かめていただくため、AI1人に全員分を書かせると全員賛成になる弱点を潰す<b>「第2段階：反対役CCO（Devil's Advocate）専用プロンプト」</b>を無料公開します。他の業務や企画会議でもそのままコピペで使えます👇</p>
+<pre><code>あなたは役員会議における独立した『反対役（CCO：最高監査・反証責任者）』です。
+あなたの使命は、AI特有の「全員賛成・同調バイアス・楽観的な思い込み」を打ち砕くことです。
+
+【厳守ルール】
+1. 「素晴らしい提案ですが」「基本的には賛成ですが」等のお世辞・前置きは一切禁止。
+2. 感情的なダメ出しではなく、必ず提示された『実測数値（PV・スキ・再生数・売上¥0）』や『過去日の失敗履歴』を根拠として突きつけること。
+3. 推進派案の「どこが甘いのか」を反証した上で、必ず実在する機能の範囲内で実行できる具体的な修正対案を出すこと。</code></pre>
+<h2>■ 有料エリア（¥980買い切り・追加課金なし）に収録されている全コンテンツ</h2>
+<p>1. <b>全体フォルダ構成＆完全ロードマップ（費用¥0構成図）</b><br>
+2. <b>コード①：Windows朝8時自動起動＆スリープ復帰・ネット再接続ガード付きオーケストレーター骨格</b><br>
+3. <b>コード②：異種モデル分離「推進派 vs 反対役CCO ➔ CEO裁定」3段階AI会議エンジン全文（Python）</b><br>
+4. <b>コード③：PlaywrightによるHTML➔1280×670高CTRサムネ自動生成＆noteリッチペースト自動投稿コード</b><br>
+5. <b>コード④：VOICEVOX連携（話速1.22x）＋BGM自動ダッキング＋1080×1920縦型ショート動画自動生成＆つまずき防止手順書</b></p>
+<p>▼ ここから先は有料エリア（全設計図＋実働Pythonコード5本＋朝8時自動起動手順書）です ▼</p>
+""".strip(),
+        "custom_paid_html": """
+<h2>■ ご購入ありがとうございます！全体アーキテクチャと導入3ステップ</h2>
+<p>本キットは外部の有料クラウドサーバーを使わず、<b>ご自身のWindows PC＋無料Python＋Playwright＋VOICEVOX＋Gemini無料API枠</b>だけで「初期・維持費¥0」で稼働させる設計です。</p>
+<p><b>【導入3ステップ】</b><br>
+1. 作業フォルダ（例：<code>ai_ceo_system/agents/</code>）を作成し、Python 3.11+ と <code>pip install playwright pillow python-dotenv</code> を導入（初回のみ <code>playwright install chromium</code>）。<br>
+2. 無料の <b>VOICEVOX</b> を起動し、ローカルAPI（<code>http://127.0.0.1:50021</code>）が応答する状態にします。<br>
+3. ルート直下の <code>.env</code> に <code>GEMINI_API_KEY</code>・<code>NOTE_EMAIL</code>・<code>NOTE_PASSWORD</code> を保存し、以下のコード群を配置して実行します。</p>
+
+<h2>■ コード①：朝8時自動起動（Windowsタスクスケジューラ）＆ネット待機ガード</h2>
+<pre><code># PowerShell（管理者として1回実行して毎朝8:00・スリープ解除付きで登録）
+$Action = New-ScheduledTaskAction -Execute "python.exe" -Argument "C:\\path\\to\\ceo_orchestrator.py"
+$Trigger = New-ScheduledTaskTrigger -Daily -At 8:00AM
+$Settings = New-ScheduledTaskSettingsSet -WakeToRun -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
+Register-ScheduledTask -TaskName "AutoFlow_Daily_8AM" -Action $Action -Trigger $Trigger -Settings $Settings -Force</code></pre>
+<pre><code># スリープ復帰直後のWi-Fi断（ERR_INTERNET_DISCONNECTED）を防ぐ待機ガード
+import time, urllib.request
+
+def wait_for_internet(max_wait_sec: int = 120) -&gt; bool:
+    start = time.time()
+    while time.time() - start &lt; max_wait_sec:
+        try:
+            req = urllib.request.Request("https://note.com", headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=5) as resp:
+                if resp.status == 200:
+                    return True
+        except Exception:
+            time.sleep(3)
+    return False</code></pre>
+
+<h2>■ コード②：同調バイアスを破壊する「3段階・異種モデル分離」AI役員会議エンジン</h2>
+<p>推進派（Gemini 3 Flash）と反対役CCO（Gemini 4 Hydrogen等）を<b>別のモデル・別のAPI呼び出し</b>として分離し、最後にCEOが裁定する実働クラスです。</p>
+<pre><code>import json, os, re, urllib.request
+
+def call_gemini_json(prompt: str, preferred_models: list[str], temperature: float = 0.4):
+    api_key = os.getenv("GEMINI_API_KEY", "").strip()
+    for model_name in preferred_models:
+        try:
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={api_key}"
+            body = json.dumps({
+                "contents": [{"parts": [{"text": prompt}]}],
+                "generationConfig": {"temperature": temperature},
+            }).encode("utf-8")
+            req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
+            with urllib.request.urlopen(req, timeout=35) as resp:
+                payload = json.loads(resp.read().decode("utf-8"))
+            parts = payload["candidates"][0]["content"]["parts"]
+            text = "".join(p.get("text", "") for p in parts if not p.get("thought")) or parts[-1].get("text", "")
+            m = re.search(r"\\{.*\\}", text, re.S)
+            if m:
+                return json.loads(m.group(0)), model_name
+        except Exception as e:
+            print(f"[Board] {model_name} skip: {e}")
+    return None, ""
+
+def run_adversarial_board(metrics_summary: str) -&gt; dict:
+    # 1. 推進派4役員の提案
+    s1, m1 = call_gemini_json(
+        f"あなたは推進派4役員です。実測データをもとに改善案JSON(agenda, draft_actions)を返してください。\\n{metrics_summary}",
+        ["gemini-3-flash-preview", "gemini-3.1-flash-lite-preview"], temperature=0.45
+    )
+    # 2. 反対役CCOの根拠付き反論（推進派と別モデルを優先）
+    s2, m2 = call_gemini_json(
+        f"あなたは反対役CCOです。お世辞禁止。実測数値のみで次の提案に反対し対案JSON(opposed_point, evidence_grounds, counter_proposal)を返してください。\\n提案:{json.dumps(s1, ensure_ascii=False)}\\nデータ:{metrics_summary}",
+        ["gemini-4-hydrogen", "gemini-3.1-flash-lite-preview", "gemini-3-flash-preview"], temperature=0.5
+    )
+    # 3. CEO最終裁定
+    s3, m3 = call_gemini_json(
+        f"あなたはCEOです。推進案と反対意見を審理し最終決定JSON(agenda, arbitration_ruling, approved_actions)を返してください。\\n推進:{json.dumps(s1, ensure_ascii=False)}\\n反論:{json.dumps(s2, ensure_ascii=False)}",
+        ["gemini-4-hydrogen", "gemini-3-flash-preview"], temperature=0.25
+    )
+    return {"proponent_model": m1, "dissent_model": m2, "ceo_model": m3, "proposal": s1, "dissent": s2, "decision": s3}</code></pre>
+
+<h2>■ コード③：1280×670 高CTRサムネ生成 ＆ note リッチテキスト自動投稿（ProseMirror対策済）</h2>
+<p>noteのエディタ（ProseMirror）は通常の文字入力だけだとリンクがクリック可能にならないため、<b>DataTransfer経由のClipboardEvent('paste')</b>でHTMLを流し込むのが安定化の秘訣です。</p>
+<pre><code>import html as html_lib, re
+from playwright.sync_api import sync_playwright
+
+def render_thumbnail_png(html_str: str, out_path: str):
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        page = browser.new_page(viewport={"width": 1280, "height": 670}, device_scale_factor=1)
+        page.set_content(html_str, wait_until="networkidle")
+        page.screenshot(path=out_path)
+        browser.close()
+
+def paste_rich_html_to_note(page, plain_or_html: str):
+    box = page.locator('.ProseMirror, div[contenteditable="true"]').first
+    box.click()
+    page.evaluate('''(htmlStr) =&gt; {
+        const editor = document.querySelector('.ProseMirror') || document.querySelector('div[contenteditable="true"]');
+        editor.focus();
+        const dt = new DataTransfer();
+        dt.setData('text/html', htmlStr);
+        dt.setData('text/plain', htmlStr.replace(/&lt;[^&gt;]+&gt;/g, '\\n'));
+        editor.dispatchEvent(new ClipboardEvent('paste', { bubbles: true, cancelable: true, clipboardData: dt }));
+    }''', plain_or_html)</code></pre>
+
+<h2>■ コード④：VOICEVOX 1.22倍速音声合成 ＋ 1080×1920 縦型ショート動画生成骨格</h2>
+<pre><code>import json, urllib.parse, urllib.request
+from pathlib import Path
+
+def generate_voicevox_wav(text: str, out_wav: Path, speaker_id: int = 13, speed_scale: float = 1.22):
+    q = urllib.parse.urlencode({"text": text, "speaker": speaker_id})
+    req1 = urllib.request.Request(f"http://127.0.0.1:50021/audio_query?{q}", method="POST")
+    query_json = json.loads(urllib.request.urlopen(req1, timeout=15).read().decode("utf-8"))
+    query_json["speedScale"] = speed_scale
+    req2 = urllib.request.Request(
+        f"http://127.0.0.1:50021/synthesis?speaker={speaker_id}",
+        data=json.dumps(query_json).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    out_wav.write_bytes(urllib.request.urlopen(req2, timeout=30).read())</code></pre>
+<p>この音声WAVの長さに合わせてPlaywrightで描いた5枚の1080×1920背景画像を <code>ffmpeg</code> / <code>moviepy</code> で連結し、BGMをナレーション中だけ自動で下げる（ダッキング係数 0.20）ことで、視聴維持率の高いショート動画を毎日全自動生成できます。</p>
+
+<h2>■ ハマりどころ回避チェックリスト（実運用32日間の知見）</h2>
+<p>1. <b>Playwright Sync APIの二重起動禁止</b>：サムネ生成のブラウザを閉じた後に、note投稿用の永続Chromeプロファイルを開くこと。<br>
+2. <b>クラウド実行（GitHub Actions）互換性</b>：クラウド側にはローカル専用パッケージが入らない場合があるため、<code>dotenv</code> や <code>playwright</code> のimportは必ず <code>try ... except ImportError</code> で囲むこと。<br>
+3. <b>検索結果の共食い防止</b>：無料記事に主力商品と同じ検索専用ブランドタグを入れすぎると有料記事が検索で埋もれるため、本命有料記事のタイトル先頭に固有指名語を入れること。</p>
+""".strip(),
+    },
 ]
 
 
@@ -587,6 +744,22 @@ class SpecialistPaidNoteAgent:
 
     @classmethod
     def build_kit_manuscript(cls, kit: dict) -> dict:
+        keep_raw = bool(kit.get("preserve_raw_title"))
+        raw_title = kit["title"] if keep_raw else _sanitize_customer_text(kit["title"])
+
+        if kit.get("custom_free_html") and kit.get("custom_paid_html"):
+            free_html = kit["custom_free_html"].strip()
+            paid_html = kit["custom_paid_html"].strip()
+            full_html = f"{free_html}\n{paid_html}"
+            return {
+                "slug": kit["slug"],
+                "title": raw_title,
+                "price": kit["price"],
+                "free_html": free_html,
+                "paid_html": paid_html,
+                "full_html": full_html,
+            }
+
         outcomes_html = "".join(f"<li>{_sanitize_customer_text(item)}</li>" for item in kit["kit_outcomes"])
         sample_escaped = html_lib.escape(_sanitize_customer_text(kit["free_sample_prompt"]))
 

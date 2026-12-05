@@ -93,15 +93,17 @@ class NoteAutoPublisherAgent:
 
     @staticmethod
     def _load_specialist_match(slug: str) -> dict | None:
+        """記事のslugと完全一致（または同一EC領域）する単品¥500キットのみを返す。無関係な補助金キットへの誤フォールバックを厳禁とする。"""
+        alias_map = {
+            "ec-customer-support": "ec-inventory",
+        }
+        target_slug = alias_map.get(slug, slug)
         if os.path.exists(SPECIALIST_STATE_PATH):
             try:
                 with open(SPECIALIST_STATE_PATH, "r", encoding="utf-8") as f:
                     items = json.load(f).get("items", [])
                 for it in items:
-                    if it.get("url") and (it.get("slug") == slug):
-                        return it
-                for it in items:
-                    if it.get("url"):
+                    if it.get("url") and it.get("slug") == target_slug:
                         return it
             except Exception:
                 pass
@@ -248,7 +250,8 @@ note読者が無料で読んで「ここまで具体的で即動くなら、有�
         hrs = niche.get("avg_hours_saved_monthly", 30)
         wage = niche.get("hourly_wage", 2500)
         yearly_yen = hrs * 12 * wage
-        title = _sanitize_customer_note(f"【無料コピペOK】{n_title}をAIとGASで自動化して月{hrs}時間浮かす実践レシピ【AutoFlow】")
+        # 無料記事が「AutoFlow」「Toproad」検索結果を独占して有料商品を埋没させないよう、無料記事タイトルにはブランド名を付けない
+        title = _sanitize_customer_note(f"【無料コピペOK】{n_title}をAIとGASで自動化して月{hrs}時間浮かす実践レシピ")
 
         parts = self._generate_llm_practitioner_article(niche) or self._build_rich_fallback_article_parts(niche)
         pains_md = "\n".join(f"・{_sanitize_customer_note(p)}" for p in parts["pain_points"][:3])

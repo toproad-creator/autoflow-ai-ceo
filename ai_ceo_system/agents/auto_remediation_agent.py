@@ -3,6 +3,7 @@ import os
 import py_compile
 import re
 import sys
+import urllib.request
 from datetime import datetime
 from pathlib import Path
 
@@ -364,13 +365,15 @@ class AutoRemediationAgent:
                 status = "resolved" if readme_has_980 else "pending"
                 evidence = f"README.md 最新セール価格(¥980)＆単品¥500キット掲載検証:{readme_has_980}（公開単品数:{sp_count}本）"
             elif "500" in act_lower or "単品" in act_lower or "ワンコイン" in act_lower:
-                ok_500 = (sp_count >= 3) and lp_has_500 and checks["web_funnel"]["ok"]
+                link_ok = checks["business_quality_audit"].get("specialist_links_matched", False)
+                ok_500 = (sp_count >= 3) and lp_has_500 and checks["web_funnel"]["ok"] and link_ok
                 status = "resolved" if ok_500 else "pending"
-                evidence = f"単品¥500有料note実稼働:{sp_count}本 / LP＆ツール¥500導線実装:{lp_has_500}"
+                evidence = f"単品¥500有料note実稼働:{sp_count}本 / LP＆ツール¥500導線実装:{lp_has_500} / 高スキ無料記事リンク一致:{link_ok}"
             elif "リライト" in act_lower or "簡易" in act_lower or "無料記事" in act_lower or "gas" in act_lower:
                 fn_ok = checks["business_quality_audit"].get("free_note_rich_code", False)
-                status = "resolved" if fn_ok else "pending"
-                evidence = f"無料note記事の実用GASコード＆列設計監査:{fn_ok}"
+                link_ok = checks["business_quality_audit"].get("specialist_links_matched", False)
+                status = "resolved" if (fn_ok and link_ok) else "pending"
+                evidence = f"無料note記事の実用GASコード＆列設計監査:{fn_ok} / 高スキ無料記事リンク一致:{link_ok}"
             elif "ショート" in act_lower or "youtube" in act_lower or "動画" in act_lower or "x" in act_lower:
                 sx_ok = checks["x_posts"]["ok"] and checks["business_quality_audit"].get("short_script_valid", False)
                 status = "resolved" if sx_ok else "pending"
@@ -609,6 +612,34 @@ class AutoRemediationAgent:
                 campaign_data[k] = MarketerAgent._enforce_x_limit(fixed_body, url_line, max_body_chars=112)
             auto_fixed.append(f"X投稿文の助詞途切れ({', '.join(x_unnatural)})を完結表現へ自動修正")
 
+        # 4.5 人気無料記事の単品¥500リンク誤爆（関係ない補助金記事 n26ebbea33691 への誤リンク）実地検査
+        link_match_ok = True
+        link_mismatch_reasons = []
+        link_expectations = [
+            ("n60a203f72855", "nc879221c3023", "Amazon・楽天レビュー分析"),
+            ("n129393b66060", "nfc0f1324e42d", "採用・人事スクリーニング"),
+        ]
+        for free_key, expected_kit_key, label in link_expectations:
+            try:
+                req = urllib.request.Request(
+                    f"https://note.com/api/v3/notes/{free_key}",
+                    headers={"User-Agent": "Mozilla/5.0"},
+                )
+                with urllib.request.urlopen(req, timeout=8) as resp:
+                    b_html = json.loads(resp.read().decode("utf-8")).get("data", {}).get("body", "") or ""
+                if "n26ebbea33691" in b_html or expected_kit_key not in b_html:
+                    link_match_ok = False
+                    link_mismatch_reasons.append(f"{label}({free_key})->期待:{expected_kit_key}")
+            except Exception as e:
+                link_mismatch_reasons.append(f"{free_key}:warn({e})")
+
+        if not link_match_ok:
+            proposals.append({
+                "category": "人気無料記事のリンク誤爆検知",
+                "status": "needs_attention",
+                "detail": f"テーマ不一致の¥500キットリンクを検出: {', '.join(link_mismatch_reasons)}",
+            })
+
         # 5. 本日の数値・成果物から導いた自律改善インサイト
         top1_title = (evolution_state.get("selection_and_focus", {}).get("winners_top3") or [{}])[0].get("title", "補助金・事業計画")
         proposals.extend([
@@ -640,8 +671,10 @@ class AutoRemediationAgent:
             "board_agenda_reason": board_agenda_reason,
             "free_note_rich_code": free_note_ok,
             "free_note_reason": free_note_reason,
+            "specialist_links_matched": link_match_ok,
+            "specialist_link_mismatches": link_mismatch_reasons,
             "auto_fixed": auto_fixed,
-            "ok": sim_ok and script_ok and board_agenda_ok and free_note_ok,
+            "ok": sim_ok and script_ok and board_agenda_ok and free_note_ok and link_match_ok,
         }
         return audit_chk, proposals
 
