@@ -649,9 +649,9 @@ def run_adversarial_board(metrics_summary: str) -&gt; dict:
 <h2>■ コード③：1280×670 高CTRサムネ生成 ＆ note リッチテキスト自動投稿（ProseMirror対策済）</h2>
 <p>noteのエディタ（ProseMirror）は通常の文字入力だけだとリンクがクリック可能にならないため、<b>DataTransfer経由のClipboardEvent('paste')</b>でHTMLを流し込むのが安定化の秘訣です。</p>
 <pre><code>import html as html_lib, re
-from playwright.sync_api import sync_playwright
 
 def render_thumbnail_png(html_str: str, out_path: str):
+    from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
         page = browser.new_page(viewport={"width": 1280, "height": 670}, device_scale_factor=1)
