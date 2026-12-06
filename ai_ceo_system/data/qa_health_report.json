@@ -1,7 +1,7 @@
 {
-  "inspected_at": "2026-12-06T03:39:02.278072+00:00",
-  "total_urls_checked": 43,
-  "urls_ok_count": 43,
+  "inspected_at": "2026-12-06T16:54:48.615664+09:00",
+  "total_urls_checked": 47,
+  "urls_ok_count": 47,
   "broken_urls": [],
   "live_note_articles_check": [
     {
@@ -69,7 +69,7 @@
       "url": "https://note.com/toproad_1989/n/n71a31cc0c37b",
       "title": "【無料コピペOK】業務手順メモから新入社員・外注向けマニュアル＆チェッ",
       "has_thumbnail": true,
-      "clickable_links_count": 6,
+      "clickable_links_count": 7,
       "likes": 2,
       "price": 0,
       "is_paid": false,
@@ -81,7 +81,7 @@
       "url": "https://note.com/toproad_1989/n/n23ac73e21cb7",
       "title": "【無料コピペOK】確定申告・決算前の経費科目AI自動仕分け＆税理士提出",
       "has_thumbnail": true,
-      "clickable_links_count": 6,
+      "clickable_links_count": 7,
       "likes": 4,
       "price": 0,
       "is_paid": false,
@@ -153,7 +153,7 @@
       "url": "https://note.com/toproad_1989/n/n23077d6945ea",
       "title": "【無料コピペOK】電子帳簿保存法・領収書PDFの取引日＆金額AI自動リ",
       "has_thumbnail": true,
-      "clickable_links_count": 6,
+      "clickable_links_count": 7,
       "likes": 4,
       "price": 0,
       "is_paid": false,
@@ -357,7 +357,7 @@
       "url": "https://note.com/toproad_1989/n/n45f6c425ee66",
       "title": "【無料コピペOK】補助金申請・融資用の事業計画書ドラフト＆収支表自動作",
       "has_thumbnail": true,
-      "clickable_links_count": 6,
+      "clickable_links_count": 7,
       "likes": 7,
       "price": 0,
       "is_paid": false,
@@ -441,7 +441,7 @@
       "url": "https://note.com/toproad_1989/n/n70171b631e61",
       "title": "【無料コピペOK】EC・物販の在庫管理＆価格改定自動化をAIとGASで",
       "has_thumbnail": true,
-      "clickable_links_count": 7,
+      "clickable_links_count": 8,
       "likes": 5,
       "price": 0,
       "is_paid": false,
@@ -450,17 +450,50 @@
     }
   ],
   "browser_e2e": {
-    "status": "skipped_no_playwright"
+    "status": "passed",
+    "js_console_errors": [],
+    "tools_tested": {
+      "index_tool": {
+        "title": "AutoFlow AI | 30秒で業務削減額を算出＆自動化プロンプト/GASコード即時生成ツール",
+        "rendered_ok": true,
+        "note_cta_count": 5
+      },
+      "prompt_builder_tool": {
+        "title": "AutoPrompt Studio | 1行の指示を「深津式・構造化プロンプト」へ0秒変換する無料ジェネレーター",
+        "interactive_buttons": 1,
+        "note_cta_count": 5
+      },
+      "gas_debugger_tool": {
+        "title": "AutoFix AI | Google Apps Script(GAS)エラー＆AIプロンプト3秒診断・自動修正ツール",
+        "interactive_buttons": 1,
+        "note_cta_count": 5
+      },
+      "free_templates_page": {
+        "title": "無料サンプル5選 vs 完全版50選 | AutoFlow AI プロンプト＆GAS自動化レシピ",
+        "sample_copy_buttons": 5,
+        "note_cta_count": 4
+      },
+      "free_tools_hub": {
+        "title": "設定不要・無料登録で使えるおすすめ業務自動化サービス比較 | AutoFlow",
+        "a8_links_count": 2,
+        "note_cta_count": 1
+      },
+      "sales_lp": {
+        "title": "AutoFlow Pro Pack | 全職種対応50種AIプロンプト＆GAS自動化テンプレート完全版 (先着10部限定 ¥980)",
+        "note_cta_count": 3
+      }
+    }
   },
   "windows_scheduler_check": {
-    "status": "cloud_linux_env"
+    "registered": true,
+    "raw_summary": "\nFolder: \\\nHostName:                             DESKTOP-T8LTA9P\nTaskName:                             \\Antigravity_AI_CEO_Daily\nNext Run Time:                        2026/12/07 8:00:00\nStatus:                               Ready\nLogon Mode:                           Interactive only\nLast Run Time:                        2026/12/06 10:12:44\nLast Result:                          0\nAuthor:                               DESKTOP-T8LTA9P\\山内　裕加里\nTask To Run:                          C:\\Users\\yukar\\AppData\\Local\\Programs\\Python\\Python314\\python.exe C:\\Users\\yukar\\Desktop\\Frontier_clone\\ai_ceo_system\\"
   },
   "github_actions_check": {
     "status": "checked",
-    "run_id": 47600212565,
+    "run_id": 47624969835,
     "latest_conclusion": "success",
-    "updated_at": "2026-12-06T02:52:34Z",
-    "html_url": "https://github.com/toproad-creator/autoflow-ai-ceo/actions/runs/47600212565",
+    "updated_at": "2026-12-06T07:54:16Z",
+    "html_url": "https://github.com/toproad-creator/autoflow-ai-ceo/actions/runs/47624969835",
     "healthy": true
   },
   "detected_issues": [

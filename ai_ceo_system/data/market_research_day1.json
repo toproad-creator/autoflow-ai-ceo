@@ -1,5 +1,5 @@
 {
-  "analyzed_at": "2026-12-06T16:47:10.378016+09:00",
+  "analyzed_at": "2026-12-06T16:54:21.402481+09:00",
   "winner_model": {
     "id": "BM-01",
     "name": "AI業務自動化ROIシミュレーター＆職種別プロンプト・GAS自動生成Webスイート（Programmatic SEO型ツール＋テンプレート販売）",
@@ -583,12 +583,12 @@
     }
   ],
   "live_needs_radar": {
-    "analyzed_at": "2026-12-06T16:47:10.374721+09:00",
+    "analyzed_at": "2026-12-06T16:54:21.399235+09:00",
     "api_status": {
       "own_api": "live",
-      "trend_api": "fallback"
+      "trend_api": "live"
     },
-    "market_summary": "実測スキ反響（37記事）と外部市場トレンド（3件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「EC・物販の在庫管理＆価格改定自動化」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」。",
+    "market_summary": "実測スキ反響（37記事）と外部市場トレンド（15件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「EC・物販の在庫管理＆価格改定自動化」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」。",
     "top_winner_niches": [
       {
         "slug": "subsidy-business-plan",
@@ -630,22 +630,36 @@
     "external_trends_top5": [
       {
         "query": "GAS 自動化",
-        "title": "スプレッドシート×GASで請求書・集計作業を完全自動化する実務テンプレート",
-        "likes": 45,
-        "price": 980,
-        "is_paid": true
+        "title": "GWS（Google Workspace）× GASだけで中小企業のDXは8割できる。室崎敬太が既存ツールの活用を勧める理由",
+        "likes": 0,
+        "price": 0,
+        "is_paid": false
       },
       {
-        "query": "AI 業務効率化 プロンプト",
-        "title": "コピペで使えるAI構造化プロンプト＆SNS・営業メール半自動化ガイド",
-        "likes": 38,
-        "price": 980,
+        "query": "GAS 自動化",
+        "title": "【1件1万円の受託から】GAS・Python自動化の副業ロードマップ｜比較表・テンプレ11点つき",
+        "likes": 0,
+        "price": 2980,
         "is_paid": true
       },
       {
         "query": "GAS 自動化",
-        "title": "Googleドライブ請求書整理・LINEステップ・EC在庫通知の時短スクリプト",
-        "likes": 29,
+        "title": "【3,000円から出せる】ココナラGAS自動化代行の全手順｜出品文ひな形つき",
+        "likes": 0,
+        "price": 298,
+        "is_paid": true
+      },
+      {
+        "query": "GAS 自動化",
+        "title": "『プログラミングができない…』でも月3万円稼ぐ｜フォーム自動化代行の全手順",
+        "likes": 0,
+        "price": 298,
+        "is_paid": true
+      },
+      {
+        "query": "GAS 自動化",
+        "title": "GASの自動化を「職場に合わせて」使い続けたい人へ。月500円のメンバーシップ「GAS職場の自動化ラボ」",
+        "likes": 0,
         "price": 0,
         "is_paid": false
       }
