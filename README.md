@@ -13,6 +13,7 @@
 - 🎯 **[【単品¥500】SEO記事の構成案・見出し設計＆FAQ構造化データを量産する実践AI×GASキット【AutoFlow】（単品 ¥500）](https://note.com/toproad_1989/n/n48455e1040ef)**
 - 🎯 **[【単品¥500】スタッフ希望シフト回収＆スプレッドシート自動編成を完結させる実践AI×GASキット【AutoFlow】（単品 ¥500）](https://note.com/toproad_1989/n/n84d9d82de3ce)**
 - 🎯 **[【単品¥500】Amazon・楽天の競合レビュー感情分析＆商品改善タスク抽出を自動化するAI×GASキット【AutoFlow】（単品 ¥500）](https://note.com/toproad_1989/n/nc879221c3023)**
+- 🎯 **[【Toproad公式・¥980】固定費0円・毎朝8時にnote記事＆VOICEVOXショート動画を全自動生成・公開する『自律AIメディア構築キット』全設計図＆実働コード【AutoFlow】（単品 ¥980）](https://note.com/toproad_1989/n/n4a80f91b6198)**
 
 ---
 

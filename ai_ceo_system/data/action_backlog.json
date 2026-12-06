@@ -1,34 +1,34 @@
 {
-  "updated_at": "2026-12-05T08:04:51.825218+09:00",
-  "day": 32,
+  "updated_at": "2026-12-06T10:20:17.512416+09:00",
+  "day": 33,
   "previous_pending_count": 0,
   "today_total_actions": 4,
   "today_resolved_count": 4,
   "today_pending_count": 0,
   "items": [
     {
-      "id": "DAY32-ACT1",
-      "action": "【CRO/商品・LP】機能1・2を適用。最上位反応の「Amazon・楽天競合調査」無料記事へ、実用GASコードと列設計を完全公開し、EC特化¥500単品と¥980完全版への二段リンクを自動実装する。",
+      "id": "DAY33-ACT1",
+      "action": "【CRO/商品・LP】需要TOP3（補助金・EC・採用）の記事に「GAS実行後の削減時間報告」を促す参加型フックを追記し、¥500/¥980の二段リンクへ誘導する",
       "status": "resolved",
-      "verification_evidence": "単品¥500有料note実稼働:6本 / LP＆ツール¥500導線実装:True"
+      "verification_evidence": "単品¥500有料note実稼働:7本 / LP＆ツール¥500導線実装:True / 高スキ無料記事リンク一致:True"
     },
     {
-      "id": "DAY32-ACT2",
-      "action": "【CRO/note導線】機能3を適用。EC有料記事の決済直前に、GASの安全性とEC在庫管理特有のエラー対応FAQを追記し、GitHub `pro-pack.html` との価格・リンク整合性を同期する。",
+      "id": "DAY33-ACT2",
+      "action": "【CRO/note導線】全36記事の末尾に、note内検索に頼らない「GitHub LP（pro-pack.html）」への直通リンクを設置し、決済ページへの最短経路を確保する",
       "status": "resolved",
-      "verification_evidence": "無料note記事の実用GASコード＆列設計監査:True"
+      "verification_evidence": "Web側LP同期:True / note有料記事冒頭安全同期:synced"
     },
     {
-      "id": "DAY32-ACT3",
-      "action": "【CMO/動画・SNS】機能4・5を適用。YouTubeショートの固定コメントをEC実利訴求へ変更し、Xでは「EC価格改定・在庫管理の自動化」による具体的削減時間と¥500オファーを集中投稿する。",
+      "id": "DAY33-ACT3",
+      "action": "【CMO/動画・SNS】YouTubeショートの誘導先を「note検索」から「プロフィール欄のGitHub LP」へ変更し、補助金ドラフト自動生成の実演から即時流入を図る",
       "status": "resolved",
-      "verification_evidence": "単品¥500有料note実稼働:6本 / LP＆ツール¥500導線実装:True"
+      "verification_evidence": "X 140字整形:True / ショート台本実物監査＆検索誘導:True"
     },
     {
-      "id": "DAY32-ACT4",
-      "action": "【CTO/QA同期】機能3を適用。全有料noteのリンク・価格整合性を自動巡回確認し、特にEC関連のGASコードが最新のGoogle API仕様に準拠しているか最終検針し、不備を即時修正する。",
+      "id": "DAY33-ACT4",
+      "action": "【CTO/QA同期】GitHub READMEとLP、note有料記事冒頭のFAQを、最新の『実行報告特典』を含む¥500/¥980構成に完全同期し、離脱ポイントを排除する",
       "status": "resolved",
-      "verification_evidence": "無料note記事の実用GASコード＆列設計監査:True"
+      "verification_evidence": "README.md 最新セール価格(¥980)＆単品¥500キット掲載検証:True（公開単品数:7本）"
     }
   ],
   "pending_for_next_board": []
