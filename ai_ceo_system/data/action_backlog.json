@@ -3,8 +3,8 @@
   "day": 33,
   "previous_pending_count": 0,
   "today_total_actions": 4,
-  "today_resolved_count": 4,
-  "today_pending_count": 0,
+  "today_resolved_count": 3,
+  "today_pending_count": 1,
   "items": [
     {
       "id": "DAY33-ACT1",
@@ -31,5 +31,12 @@
       "verification_evidence": "README.md 最新セール価格(¥980)＆単品¥500キット掲載検証:True（公開単品数:7本）"
     }
   ],
-  "pending_for_next_board": []
+  "pending_for_next_board": [
+    {
+      "id": "DAY32-ACT1",
+      "action": "【CRO/商品・LP】実働機能2を使い、TOP3（補助金・EC・採用）の有料記事冒頭に、静止画ではなく「Before/Afterの実働デモGIF」を配置し、導入後の劇的変化を視覚化する。",
+      "status": "pending",
+      "verification_evidence": "未実装の表現フォーマットを含むため自動完了扱いせず保留（現行テキスト＆コード導線で代替中）"
+    }
+  ]
 }

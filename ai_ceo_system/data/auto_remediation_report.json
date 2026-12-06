@@ -98,8 +98,15 @@
   ],
   "backlog_summary": {
     "total": 4,
-    "resolved": 4,
-    "pending": 0
+    "resolved": 3,
+    "pending": 1
   },
-  "pending_for_next_board": []
+  "pending_for_next_board": [
+    {
+      "id": "DAY32-ACT1",
+      "action": "【CRO/商品・LP】実働機能2を使い、TOP3（補助金・EC・採用）の有料記事冒頭に、静止画ではなく「Before/Afterの実働デモGIF」を配置し、導入後の劇的変化を視覚化する。",
+      "status": "pending",
+      "verification_evidence": "未実装の表現フォーマットを含むため自動完了扱いせず保留（現行テキスト＆コード導線で代替中）"
+    }
+  ]
 }
