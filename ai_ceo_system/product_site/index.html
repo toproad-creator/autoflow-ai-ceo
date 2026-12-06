@@ -16,6 +16,36 @@
     body { font-family: 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif; background: #0f172a; color: #f8fafc; }
     .glass { background: rgba(30, 41, 59, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(148, 163, 184, 0.2); }
     .gradient-text { background: linear-gradient(135deg, #38bdf8, #818cf8, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    
+    .a8-cta-wrap { display: block; width: 100%; }
+    .a8-cta-wrap a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      background: linear-gradient(90deg, #10b981, #34d399);
+      color: #020617;
+      font-weight: 900;
+      font-size: 0.85rem;
+      padding: 0.8rem 1.25rem;
+      border-radius: 0.75rem;
+      text-decoration: none;
+      text-align: center;
+      line-height: 1.4;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .a8-cta-wrap a:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+    .a8-cta-wrap img {
+      width: 1px;
+      height: 1px;
+      border: 0;
+      display: inline;
+    }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -34,6 +64,7 @@
     </div>
     <nav class="flex flex-wrap items-center gap-3 text-xs font-bold">
       <a href="index.html" class="text-sky-400 hover:underline">📊 削減額シミュレーター</a>
+      <a href="free-tools.html" class="text-emerald-300 hover:underline">🆓 無料おすすめツール比較</a>
       <a href="prompt-builder.html" class="text-purple-400 hover:underline">✨ プロンプト自動設計 (NEW)</a>
       <a href="gas-debugger.html" class="text-emerald-400 hover:underline">🛠️ GASエラー3秒診断</a>
       <a href="free-templates.html" class="text-slate-200 hover:underline">🎁 無料サンプル5選</a>
@@ -128,6 +159,9 @@
               <p class="text-xs text-slate-200 mt-1">今とくに需要が高い<strong>【補助金申請・EC・採用】</strong>向けの<strong>単品¥500キット</strong>や、全10業種・50本の完全版パック（<strong>先着10部 ¥980</strong>・1本約19円）を即時閲覧いただけます。</p>
             </div>
             <div class="flex flex-wrap gap-2 shrink-0">
+              <a href="free-tools.html" class="shrink-0 bg-sky-400 hover:bg-sky-300 text-slate-950 font-black text-xs px-3.5 py-2.5 rounded-lg shadow">
+                🆓 無料登録で使える公式ツール比較 →
+              </a>
               <a href="pro-pack.html" class="shrink-0 bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-black text-xs px-3.5 py-2.5 rounded-lg shadow">
                 🎯 単品¥500キットから選ぶ →
               </a>
@@ -155,6 +189,58 @@
         </div>
       </div>
     </div>
+
+    
+    <!-- Affiliate Official Tools Recommendation (PR) -->
+    <section class="mb-12 bg-gradient-to-br from-slate-900 via-emerald-950/25 to-slate-950 border border-emerald-500/35 rounded-2xl p-6 md:p-8 shadow-2xl">
+      <div class="flex flex-wrap justify-between items-end mb-5 gap-3">
+        <div>
+          <span class="inline-block bg-slate-800 text-slate-200 border border-slate-600 text-[11px] font-bold px-2.5 py-0.5 rounded mb-2">【PR】提携サービスのご案内（広告を含みます）</span>
+          <h2 class="text-xl md:text-2xl font-extrabold text-white">🆓 設定・プログラミング不要！無料登録からすぐ使える定番サービス</h2>
+          <p class="text-xs text-slate-300 mt-1">「自分でコードを書くより、まずは無料アカウントで今日から業務をラクにしたい」という方向けの公式ツール・外注窓口です。</p>
+        </div>
+        <a href="free-tools.html" class="text-xs font-bold text-emerald-300 hover:underline shrink-0">🎯 用途別おすすめツール診断ページを見る →</a>
+      </div>
+      <div class="grid md:grid-cols-2 gap-5">
+        
+        <div class="bg-slate-900/90 border border-emerald-500/35 rounded-2xl p-6 flex flex-col justify-between shadow-xl">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[11px] font-bold px-2.5 py-0.5 rounded-full">無料お試し登録OK｜確定申告・経理自動化の定番</span>
+              <span class="text-[10px] font-bold text-slate-400 border border-slate-700 px-2 py-0.5 rounded">PR</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-white mb-2">マネーフォワード クラウド確定申告</h3>
+            <p class="text-xs text-sky-300 font-bold mb-2">おすすめ：領収書整理・請求書発行・確定申告・収支管理の手作業をゼロにしたい個人事業主・副業の方</p>
+            <p class="text-xs text-slate-300 leading-relaxed mb-5">銀行口座やクレジットカードと自動連携し、日々の仕訳から確定申告書類の作成までクラウド上で自動化。自前でコードを保守する手間なく、まずは無料会員登録から使い勝手を試せます。</p>
+          </div>
+          <div>
+            <div class="text-[11px] font-bold text-emerald-300 mb-1.5">▼ 公式サイトで無料会員登録して試す</div>
+            <div class="a8-cta-wrap">
+              <a href="https://px.a8.net/svt/ejp?a8mat=4BIINW+52S49M+4JGQ+BX3J6" rel="nofollow">自動化でカンタンに書類作成 マネーフォワード クラウド確定申告</a>
+<img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BIINW+52S49M+4JGQ+BX3J6" alt="">
+            </div>
+          </div>
+        </div>
+        <div class="bg-slate-900/90 border border-emerald-500/35 rounded-2xl p-6 flex flex-col justify-between shadow-xl">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[11px] font-bold px-2.5 py-0.5 rounded-full">無料会員登録OK｜苦手作業をプロへスポット外注</span>
+              <span class="text-[10px] font-bold text-slate-400 border border-slate-700 px-2 py-0.5 rounded">PR</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-white mb-2">ココナラ</h3>
+            <p class="text-xs text-sky-300 font-bold mb-2">おすすめ：ツール構築・Web制作・動画編集・記事作成・デザインなどを専門家に任せて本業へ集中したい方</p>
+            <p class="text-xs text-slate-300 leading-relaxed mb-5">日本最大級のスキルマーケット。自分で何十時間もかけて作業する代わりに、実績あるプロを検索・比較して必要な分だけ依頼できます。会員登録・プロ検索は完全無料です。</p>
+          </div>
+          <div>
+            <div class="text-[11px] font-bold text-emerald-300 mb-1.5">▼ 無料で会員登録してプロの実績・相場を見る</div>
+            <div class="a8-cta-wrap">
+              <a href="https://px.a8.net/svt/ejp?a8mat=4BIINW+5B46QI+2PEO+1HL85U" rel="nofollow">ココナラ</a>
+<img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BIINW+5B46QI+2PEO+1HL85U" alt="">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- High Demand Top 3 Selection & Focus -->
     <section class="mb-12">

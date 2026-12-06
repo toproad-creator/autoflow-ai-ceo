@@ -1,10 +1,10 @@
 {
-  "analyzed_at": "2026-12-06T10:13:46.849816+09:00",
+  "analyzed_at": "2026-12-06T11:49:02.798814+09:00",
   "api_status": {
     "own_api": "live",
-    "trend_api": "fallback"
+    "trend_api": "live"
   },
-  "market_summary": "実測スキ反響（36記事）と外部市場トレンド（15件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「EC・物販の在庫管理＆価格改定自動化」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」。",
+  "market_summary": "実測スキ反響（37記事）と外部市場トレンド（15件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「EC・物販の在庫管理＆価格改定自動化」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」。",
   "top_winner_niches": [
     {
       "slug": "subsidy-business-plan",
@@ -43,16 +43,16 @@
   "external_trends_top5": [
     {
       "query": "GAS 自動化",
-      "title": "スプレッドシート×GASで請求書・集計作業を完全自動化する実務テンプレート",
-      "likes": 45,
-      "price": 980,
-      "is_paid": true
+      "title": "GWS（Google Workspace）× GASだけで中小企業のDXは8割できる。室崎敬太が既存ツールの活用を勧める理由",
+      "likes": 0,
+      "price": 0,
+      "is_paid": false
     },
     {
-      "query": "AI 業務効率化 プロンプト",
-      "title": "コピペで使えるAI構造化プロンプト＆SNS・営業メール半自動化ガイド",
-      "likes": 38,
-      "price": 980,
+      "query": "GAS 自動化",
+      "title": "【1件1万円の受託から】GAS・Python自動化の副業ロードマップ｜比較表・テンプレ11点つき",
+      "likes": 0,
+      "price": 2980,
       "is_paid": true
     },
     {
@@ -83,6 +83,12 @@
       "title": "【Toproad公式・先着10部¥980】AutoFlow完全版｜補助金申請・EC・採用をコピペ5分で自動化する全50選AI×GASパック",
       "likes": 7,
       "price": 980
+    },
+    {
+      "key": "na1be86c95ee8",
+      "title": "【無料コピペOK】YouTube・SNSコメント欄の質問自動収集＆次回企画ネタ帳スプレッドシート化をAIとGASで自動化して月22時間浮かす実践レシピ",
+      "likes": 1,
+      "price": 0
     },
     {
       "key": "n4a80f91b6198",

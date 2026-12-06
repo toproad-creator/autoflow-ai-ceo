@@ -2,6 +2,8 @@ import json
 import os
 from datetime import datetime
 
+from affiliate_manager import a8_button_styles_css, render_dual_affiliate_section_html
+
 ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PRODUCT_DIR = os.path.join(ROOT_DIR, "ai_ceo_system", "product_site")
 PRIVATE_DATA_DIR = os.path.join(ROOT_DIR, "ai_ceo_system", "data")
@@ -267,6 +269,9 @@ class ProductPackagerAgent:
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AutoFlow Pro Pack | 全職種対応50種AIプロンプト＆GAS自動化テンプレート完全版 (先着10部限定 ¥980)</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    {a8_button_styles_css()}
+  </style>
 </head>
 <body class="bg-slate-950 text-slate-100 font-sans min-h-screen">
   <header class="border-b border-slate-800 py-4 px-6 max-w-5xl mx-auto flex justify-between items-center">
@@ -317,6 +322,8 @@ class ProductPackagerAgent:
       </div>
       <p class="text-center text-xs text-slate-400 mt-4">…ほか全10カテゴリ・計50種類のプロンプト＆GASコードをnote有料エリアにて即時提供（無料試し読みエリアに実物2本＋全50リスト公開中！）</p>
     </div>
+
+    {render_dual_affiliate_section_html("free-tools.html")}
 
     <!-- Checkout CTA Box -->
     <div class="bg-gradient-to-br from-slate-900 to-indigo-950 border-2 border-amber-400/60 rounded-2xl p-8 text-center max-w-2xl mx-auto shadow-2xl">

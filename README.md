@@ -1,10 +1,11 @@
 # ⚡ AutoFlow AI | 業務削減額シミュレーター＆AIプロンプト/GAS自動生成スイート
 
 👉 **1. 業務削減額シミュレーター（メイン）：** [https://toproad-creator.github.io/autoflow-ai-ceo/](https://toproad-creator.github.io/autoflow-ai-ceo/)  
-✨ **2. 構造化プロンプト自動設計スタジオ：** [https://toproad-creator.github.io/autoflow-ai-ceo/prompt-builder.html](https://toproad-creator.github.io/autoflow-ai-ceo/prompt-builder.html)  
-🛠️ **3. GASエラー3秒診断＆自動修正ツール：** [https://toproad-creator.github.io/autoflow-ai-ceo/gas-debugger.html](https://toproad-creator.github.io/autoflow-ai-ceo/gas-debugger.html)  
-🎁 **4. 無料サンプル5選＆比較ページ：** [https://toproad-creator.github.io/autoflow-ai-ceo/free-templates.html](https://toproad-creator.github.io/autoflow-ai-ceo/free-templates.html)  
-🔥 **5. 全10業種・50選 プロンプト＆GAS完全版パック（先着10部限定 ¥980 / 定価¥1,980）：** [https://note.com/toproad_1989/n/n5d0e28a74f91](https://note.com/toproad_1989/n/n5d0e28a74f91)
+🆓 **2. 設定不要・無料おすすめ業務自動化サービス比較：** [https://toproad-creator.github.io/autoflow-ai-ceo/free-tools.html](https://toproad-creator.github.io/autoflow-ai-ceo/free-tools.html)  
+✨ **3. 構造化プロンプト自動設計スタジオ：** [https://toproad-creator.github.io/autoflow-ai-ceo/prompt-builder.html](https://toproad-creator.github.io/autoflow-ai-ceo/prompt-builder.html)  
+🛠️ **4. GASエラー3秒診断＆自動修正ツール：** [https://toproad-creator.github.io/autoflow-ai-ceo/gas-debugger.html](https://toproad-creator.github.io/autoflow-ai-ceo/gas-debugger.html)  
+🎁 **5. 無料サンプル5選＆比較ページ：** [https://toproad-creator.github.io/autoflow-ai-ceo/free-templates.html](https://toproad-creator.github.io/autoflow-ai-ceo/free-templates.html)  
+🔥 **6. 全10業種・50選 プロンプト＆GAS完全版パック（先着10部限定 ¥980 / 定価¥1,980）：** [https://note.com/toproad_1989/n/n5d0e28a74f91](https://note.com/toproad_1989/n/n5d0e28a74f91)
 
 ## 🎯 悩み別・ワンコイン（¥500）即戦力キット（1クリック導入）
 - 🎯 **[【単品¥500】補助金申請・融資の事業計画書＆5カ年収支表をコピペ自動作成する実践AI×GASキット（単品 ¥500）](https://note.com/toproad_1989/n/n26ebbea33691)**

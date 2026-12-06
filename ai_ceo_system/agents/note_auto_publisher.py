@@ -38,6 +38,7 @@ SPECIALIST_STATE_PATH = os.path.join(DATA_DIR, "specialist_paid_notes.json")
 PAID_NOTE_URL = "https://note.com/toproad_1989/n/n5d0e28a74f91"
 BLUEPRINT_NOTE_URL = "https://note.com/toproad_1989/n/n4a80f91b6198"
 WEB_TOOL_URL = "https://toproad-creator.github.io/autoflow-ai-ceo/"
+FREE_TOOLS_HUB_URL = "https://toproad-creator.github.io/autoflow-ai-ceo/free-tools.html"
 NOTE_CREATOR_API_URL = "https://note.com/api/v2/creators/toproad_1989/contents?kind=note&page=1"
 THIN_BOILERPLATE_MARKER = "スプレッドシートへそのまま貼り付け可能なタブ区切り（TSV）形式で構造化して出力してください"
 
@@ -305,6 +306,9 @@ Googleスプレッドシートの1行目（A〜F列）に以下の見出しを�
 
 「自分の職場だと年間いくら時間を削減できるか」の試算と追加コード生成は、登録不要の無料Webツールでも30秒で試せます👇
 {WEB_TOOL_URL}
+
+「自前でGASを組むより、無料会員登録からすぐ使える定番クラウド会計（確定申告・経理自動化）やプロへのスポット外注サービスを比較して選びたい」という方向けの無料おすすめサービス診断はこちら👇
+{FREE_TOOLS_HUB_URL}
 
 GASの貼り付けエラーを3秒で解決する無料デバッガーはこちら👇
 https://toproad-creator.github.io/autoflow-ai-ceo/gas-debugger.html

@@ -2,6 +2,13 @@ import json
 import os
 from datetime import datetime
 
+from affiliate_manager import (
+    a8_button_styles_css,
+    load_active_offers,
+    render_dual_affiliate_section_html,
+    render_single_topic_affiliate_card_html,
+)
+
 ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PRODUCT_DIR = os.path.join(ROOT_DIR, "ai_ceo_system", "product_site")
 DATA_DIR = os.path.join(ROOT_DIR, "ai_ceo_system", "data")
@@ -47,6 +54,7 @@ class DeveloperAgent:
         debugger_file = self._build_gas_debugger_tool()
         prompt_builder_file = self._build_prompt_studio_tool()
         free_samples_file = self._build_free_samples_funnel()
+        free_tools_file = self._build_free_tools_hub()
         seo_files = self._build_programmatic_seo_pages(niches)
         sitemap_file = self._build_sitemap(niches)
         rss_file = self._build_rss_feed(niches)
@@ -58,7 +66,8 @@ class DeveloperAgent:
             "second_tool": debugger_file,
             "third_tool": prompt_builder_file,
             "free_samples_lp": free_samples_file,
-            "tools_count": 4,
+            "free_tools_hub": free_tools_file,
+            "tools_count": 5,
             "seo_pages_built": len(seo_files),
             "seo_files": seo_files,
             "sitemap": sitemap_file,
@@ -97,7 +106,10 @@ class DeveloperAgent:
               <div class="text-xs font-black text-amber-300">✅ {context_hint}｜この業務をさらに完全自動化したい方へ</div>
               <p class="text-xs text-slate-200 mt-1">今とくに需要が高い<strong>【{top3_label}】</strong>向けの<strong>単品¥500キット</strong>や、全10業種・50本の完全版パック（<strong>先着10部 ¥980</strong>・1本約19円）を即時閲覧いただけます。</p>
             </div>
-            <div class="flex flex-wrap gap-2 shrink-0">{sp_btn}
+            <div class="flex flex-wrap gap-2 shrink-0">
+              <a href="free-tools.html" class="shrink-0 bg-sky-400 hover:bg-sky-300 text-slate-950 font-black text-xs px-3.5 py-2.5 rounded-lg shadow">
+                🆓 無料登録で使える公式ツール比較 →
+              </a>{sp_btn}
               <a href="{NOTE_URL}" target="_blank" rel="noopener" class="shrink-0 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs px-4 py-2.5 rounded-lg shadow">
                 ⚡ 全50選(限定¥980)を見る →
               </a>
@@ -122,6 +134,7 @@ class DeveloperAgent:
     </div>
     <nav class="flex flex-wrap items-center gap-3 text-xs font-bold">
       <a href="index.html" class="text-sky-400 hover:underline">📊 削減額シミュレーター</a>
+      <a href="free-tools.html" class="text-emerald-300 hover:underline">🆓 無料おすすめツール比較</a>
       <a href="prompt-builder.html" class="text-purple-400 hover:underline">✨ プロンプト自動設計 (NEW)</a>
       <a href="gas-debugger.html" class="text-emerald-400 hover:underline">🛠️ GASエラー3秒診断</a>
       <a href="free-templates.html" class="text-slate-200 hover:underline">🎁 無料サンプル5選</a>
@@ -196,6 +209,7 @@ class DeveloperAgent:
     body {{ font-family: 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif; background: #0f172a; color: #f8fafc; }}
     .glass {{ background: rgba(30, 41, 59, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(148, 163, 184, 0.2); }}
     .gradient-text {{ background: linear-gradient(135deg, #38bdf8, #818cf8, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }}
+    {a8_button_styles_css()}
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -288,6 +302,8 @@ class DeveloperAgent:
         </div>
       </div>
     </div>
+
+    {render_dual_affiliate_section_html("free-tools.html")}
 
     <!-- High Demand Top 3 Selection & Focus -->
     <section class="mb-12">
@@ -757,6 +773,99 @@ function checkEcPriceMargin() {{
             f.write(html)
         return out_path
 
+    def _build_free_tools_hub(self) -> str:
+        offers = load_active_offers()
+        offer_cards_html = ""
+        for offer in offers:
+            cat = offer.get("category", "all")
+            offer_cards_html += f"""
+      <div class="offer-card bg-slate-900 border border-emerald-500/40 rounded-2xl p-6 flex flex-col justify-between shadow-xl" data-cat="{cat}">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold px-3 py-1 rounded-full">{offer.get('badge', '')}</span>
+            <span class="text-[11px] font-bold text-slate-400 border border-slate-700 px-2 py-0.5 rounded">PR</span>
+          </div>
+          <h2 class="text-xl font-extrabold text-white mb-2">{offer.get('name', '')}</h2>
+          <p class="text-xs font-bold text-sky-300 mb-3">🎯 向いている方：{offer.get('target_persona', '')}</p>
+          <p class="text-sm text-slate-300 leading-relaxed mb-5">{offer.get('summary', '')}</p>
+        </div>
+        <div>
+          <div class="text-xs font-bold text-emerald-300 mb-2">{offer.get('button_caption', '▼ 無料で試す')}</div>
+          <div class="a8-cta-wrap">
+            {offer['raw_a8_html']}
+          </div>
+        </div>
+      </div>"""
+
+        html = f"""<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>設定不要・無料登録で使えるおすすめ業務自動化サービス比較 | AutoFlow</title>
+  <meta name="description" content="コード不要で今すぐ無料登録から試せる定番クラウド確定申告ツール・スキル外注サービスを目的別に比較できます。" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    {a8_button_styles_css()}
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans min-h-screen flex flex-col pb-20">
+  {self._nav_header()}
+  <main class="max-w-5xl mx-auto w-full px-6 py-10 flex-1">
+    <div class="text-center mb-8">
+      <span class="inline-block bg-slate-800 text-slate-200 border border-slate-600 text-xs font-bold px-3 py-1 rounded-full mb-3">【PR】本ページは提携サービスのプロモーション（広告）を含みます</span>
+      <h1 class="text-3xl md:text-4xl font-extrabold mb-3">🆓 設定いらず・無料会員登録からすぐ使える<br class="hidden sm:inline" />定番業務効率化サービス診断</h1>
+      <p class="text-slate-400 text-sm max-w-2xl mx-auto">
+        「自分でプログラムを書くより、まずは費用0円の無料アカウントですぐに作業をラクにしたい」という方向けに、目的別の公式サービスを厳選しました。
+      </p>
+    </div>
+
+    <div class="flex flex-wrap justify-center gap-2 mb-8">
+      <button type="button" onclick="filterOffers('all')" id="btn-all" class="filter-btn bg-emerald-400 text-slate-950 font-black text-xs px-4 py-2.5 rounded-xl transition">✨ すべて表示</button>
+      <button type="button" onclick="filterOffers('accounting')" id="btn-accounting" class="filter-btn bg-slate-800 text-slate-200 hover:bg-slate-700 font-bold text-xs px-4 py-2.5 rounded-xl border border-slate-700 transition">🧾 経理・確定申告・請求書を自動化したい</button>
+      <button type="button" onclick="filterOffers('outsourcing')" id="btn-outsourcing" class="filter-btn bg-slate-800 text-slate-200 hover:bg-slate-700 font-bold text-xs px-4 py-2.5 rounded-xl border border-slate-700 transition">🤝 作業・制作・開発をプロに任せたい</button>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6 mb-12">
+      {offer_cards_html}
+    </div>
+
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <span class="text-xs font-bold text-sky-400">スプレッドシート(GAS)で自前自動化したい方向け</span>
+        <h3 class="text-base font-extrabold text-white mt-1">📊 無料シミュレーター＆全50選完全版パックも公開中</h3>
+        <p class="text-xs text-slate-400 mt-1">ご自身のGoogleスプレッドシート上で定型作業を自動化したい場合は、無料ツールまたは全50種パックもご活用ください。</p>
+      </div>
+      <div class="flex flex-wrap gap-2 shrink-0">
+        <a href="index.html" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 font-bold text-xs px-4 py-2.5 rounded-lg">📊 無料シミュレーター →</a>
+        <a href="{NOTE_URL}" target="_blank" rel="noopener" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs px-4 py-2.5 rounded-lg">🔥 全50選(限定¥980) →</a>
+      </div>
+    </div>
+  </main>
+  <script>
+    function filterOffers(cat) {{
+      const cards = document.querySelectorAll('.offer-card');
+      cards.forEach(c => {{
+        const cCat = c.getAttribute('data-cat');
+        c.style.display = (cat === 'all' || cCat === cat) ? 'flex' : 'none';
+      }});
+      ['all', 'accounting', 'outsourcing'].forEach(id => {{
+        const btn = document.getElementById('btn-' + id);
+        if (!btn) return;
+        btn.className = (id === cat)
+          ? 'filter-btn bg-emerald-400 text-slate-950 font-black text-xs px-4 py-2.5 rounded-xl transition'
+          : 'filter-btn bg-slate-800 text-slate-200 hover:bg-slate-700 font-bold text-xs px-4 py-2.5 rounded-xl border border-slate-700 transition';
+      }});
+    }}
+  </script>
+</body>
+</html>
+"""
+        out_path = os.path.join(PRODUCT_DIR, "free-tools.html")
+        with open(out_path, "w", encoding="utf-8") as f:
+            f.write(html)
+        return out_path
+
     def _build_gas_debugger_tool(self) -> str:
         html = f"""<!DOCTYPE html>
 <html lang="ja">
@@ -886,6 +995,9 @@ function checkEcPriceMargin() {{
   <title>{title}のAIプロンプト＆GAS自動化方法で年間{yearly_yen:,}円削減 | AutoFlow AI</title>
   <meta name="description" content="{title}をAIとGoogle Apps Script(GAS)で完全自動化する方法。月間平均{hours}時間、年間{yearly_yen:,}円相当の業務コストを削減する無料プロンプト＆シミュレーター。" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    {a8_button_styles_css()}
+  </style>
   <script type="application/ld+json">
   {{
     "@context": "https://schema.org",
@@ -932,6 +1044,7 @@ function checkEcPriceMargin() {{
       </a>
     </div>
   </div>
+  {render_single_topic_affiliate_card_html(slug, title, "../free-tools.html")}
   <script>
     function copyStarter(btn) {{
       const text = document.getElementById('starterPrompt').textContent;
@@ -954,6 +1067,7 @@ function checkEcPriceMargin() {{
     def _build_sitemap(self, niches: list) -> str:
         urls = [
             f"{BASE_URL}/index.html",
+            f"{BASE_URL}/free-tools.html",
             f"{BASE_URL}/prompt-builder.html",
             f"{BASE_URL}/gas-debugger.html",
             f"{BASE_URL}/free-templates.html",

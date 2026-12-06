@@ -144,6 +144,13 @@ class QAInspectorAgent:
                 "note_cta_count": page.locator(f'a[href*="{PAID_NOTE_URL}"]').count()
             }
 
+            page.goto(f"{BASE_URL}/free-tools.html", wait_until="networkidle", timeout=30000)
+            e2e_results["free_tools_hub"] = {
+                "title": page.title(),
+                "a8_links_count": page.locator('a[href*="px.a8.net"]').count(),
+                "note_cta_count": page.locator(f'a[href*="{PAID_NOTE_URL}"]').count()
+            }
+
             page.goto(f"{BASE_URL}/pro-pack.html", wait_until="networkidle", timeout=30000)
             e2e_results["sales_lp"] = {
                 "title": page.title(),
@@ -301,6 +308,7 @@ class QAInspectorAgent:
     def run_full_inspection(self, niches: list[dict]) -> dict:
         core_urls = [
             f"{BASE_URL}/",
+            f"{BASE_URL}/free-tools.html",
             f"{BASE_URL}/prompt-builder.html",
             f"{BASE_URL}/gas-debugger.html",
             f"{BASE_URL}/free-templates.html",

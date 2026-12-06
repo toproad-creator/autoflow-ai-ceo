@@ -763,6 +763,7 @@ class DailyShortPipelineAgent:
                 f"90日間AI事業構築ドキュメント Day {day}（{concept['name']}）\n"
                 f"本日の注目無料レシピ：『{clean_niche_title}』 / 需要1位：『{day_ctx['top1_short']}』\n"
                 f"本日の会議テーマ：{day_ctx['agenda']}\n"
+                f"▼ 無料おすすめツール比較＆自動化シミュレーター：https://toproad-creator.github.io/autoflow-ai-ceo/free-tools.html\n"
                 f"▼ 無料レシピ・単品¥500キット・50選¥{price_jpy}パックは、noteで「Toproad」または「AutoFlow」と検索してご覧ください（https://note.com/toproad_1989）\n"
                 f"（公開note計{total_notes}本・累計スキ{total_likes}件・ショート累計{day_ctx['yt_total_views']:,}再生）\n\n"
                 f"#AI副業 #業務自動化 #GAS自動化 #AI起業対決 #Shorts"

@@ -6,9 +6,10 @@
 
 ## 🌐 今すぐブラウザで使える無料AI＆GASツール（登録不要）
 1. **📊 [AutoFlow AI | 30秒で業務削減額を試算＆プロンプト/GAS生成](https://toproad-creator.github.io/autoflow-ai-ceo/)**
-2. **✨ [AutoPrompt Studio | 1行の指示を『深津式・構造化プロンプト』へ自動変換](https://toproad-creator.github.io/autoflow-ai-ceo/prompt-builder.html)**
-3. **🛠️ [AutoFix AI | GASのTypeError・6分実行制限エラーを3秒診断＆修正コード出力](https://toproad-creator.github.io/autoflow-ai-ceo/gas-debugger.html)**
-4. **🎁 [無料サンプル5選 vs 全50種完全版パック比較ページ](https://toproad-creator.github.io/autoflow-ai-ceo/free-templates.html)**
+2. **🆓 [設定不要・無料登録で使えるおすすめ業務自動化サービス比較](https://toproad-creator.github.io/autoflow-ai-ceo/free-tools.html)**
+3. **✨ [AutoPrompt Studio | 1行の指示を『深津式・構造化プロンプト』へ自動変換](https://toproad-creator.github.io/autoflow-ai-ceo/prompt-builder.html)**
+4. **🛠️ [AutoFix AI | GASのTypeError・6分実行制限エラーを3秒診断＆修正コード出力](https://toproad-creator.github.io/autoflow-ai-ceo/gas-debugger.html)**
+5. **🎁 [無料サンプル5選 vs 全50種完全版パック比較ページ](https://toproad-creator.github.io/autoflow-ai-ceo/free-templates.html)**
 
 ---
 

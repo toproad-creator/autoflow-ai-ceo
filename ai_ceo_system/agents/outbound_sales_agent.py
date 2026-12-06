@@ -41,6 +41,7 @@ class OutboundSalesAgent:
 
         urls = [
             f"{BASE_URL}/index.html",
+            f"{BASE_URL}/free-tools.html",
             f"{BASE_URL}/prompt-builder.html",
             f"{BASE_URL}/gas-debugger.html",
             f"{BASE_URL}/free-templates.html",
@@ -108,9 +109,10 @@ class OutboundSalesAgent:
 
 ## 🌐 今すぐブラウザで使える無料AI＆GASツール（登録不要）
 1. **📊 [AutoFlow AI | 30秒で業務削減額を試算＆プロンプト/GAS生成]({BASE_URL}/)**
-2. **✨ [AutoPrompt Studio | 1行の指示を『深津式・構造化プロンプト』へ自動変換]({BASE_URL}/prompt-builder.html)**
-3. **🛠️ [AutoFix AI | GASのTypeError・6分実行制限エラーを3秒診断＆修正コード出力]({BASE_URL}/gas-debugger.html)**
-4. **🎁 [無料サンプル5選 vs 全50種完全版パック比較ページ]({BASE_URL}/free-templates.html)**
+2. **🆓 [設定不要・無料登録で使えるおすすめ業務自動化サービス比較]({BASE_URL}/free-tools.html)**
+3. **✨ [AutoPrompt Studio | 1行の指示を『深津式・構造化プロンプト』へ自動変換]({BASE_URL}/prompt-builder.html)**
+4. **🛠️ [AutoFix AI | GASのTypeError・6分実行制限エラーを3秒診断＆修正コード出力]({BASE_URL}/gas-debugger.html)**
+5. **🎁 [無料サンプル5選 vs 全50種完全版パック比較ページ]({BASE_URL}/free-templates.html)**
 
 ---
 
@@ -226,10 +228,11 @@ function safeBatchAutomation() {{
         md = f"""# ⚡ AutoFlow AI | 業務削減額シミュレーター＆AIプロンプト/GAS自動生成スイート
 
 👉 **1. 業務削減額シミュレーター（メイン）：** [{BASE_URL}/]({BASE_URL}/)  
-✨ **2. 構造化プロンプト自動設計スタジオ：** [{BASE_URL}/prompt-builder.html]({BASE_URL}/prompt-builder.html)  
-🛠️ **3. GASエラー3秒診断＆自動修正ツール：** [{BASE_URL}/gas-debugger.html]({BASE_URL}/gas-debugger.html)  
-🎁 **4. 無料サンプル5選＆比較ページ：** [{BASE_URL}/free-templates.html]({BASE_URL}/free-templates.html)  
-🔥 **5. 全10業種・50選 プロンプト＆GAS完全版パック（先着10部限定 ¥980 / 定価¥1,980）：** [{NOTE_URL}]({NOTE_URL})
+🆓 **2. 設定不要・無料おすすめ業務自動化サービス比較：** [{BASE_URL}/free-tools.html]({BASE_URL}/free-tools.html)  
+✨ **3. 構造化プロンプト自動設計スタジオ：** [{BASE_URL}/prompt-builder.html]({BASE_URL}/prompt-builder.html)  
+🛠️ **4. GASエラー3秒診断＆自動修正ツール：** [{BASE_URL}/gas-debugger.html]({BASE_URL}/gas-debugger.html)  
+🎁 **5. 無料サンプル5選＆比較ページ：** [{BASE_URL}/free-templates.html]({BASE_URL}/free-templates.html)  
+🔥 **6. 全10業種・50選 プロンプト＆GAS完全版パック（先着10部限定 ¥980 / 定価¥1,980）：** [{NOTE_URL}]({NOTE_URL})
 {sp_section}
 ---
 
