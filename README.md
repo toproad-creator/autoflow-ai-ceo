@@ -21,7 +21,7 @@
 ## 💡 AutoFlow AI Suite とは？
 毎日のルーティン業務（データ転記・在庫価格チェック・SNS投稿作成・請求書整理・営業メール作成など）の作業時間を選ぶだけで、**「年間いくら人件費・時間を削減できるか」を0秒で試算**し、そのままコピペで使える**構造化AIプロンプト**と**Google Apps Script (GAS) 自動実行コード**を生成する無料Webツールスイートです。
 
-## 📂 業種別AI＆GAS自動化レシピ一覧（全35業種）
+## 📂 業種別AI＆GAS自動化レシピ一覧（全39業種）
 - [EC・物販の在庫管理＆価格改定自動化（月平均42時間削減）](https://toproad-creator.github.io/autoflow-ai-ceo/usecases/ec-inventory.html)
 - [X/Threads 毎日投稿＆バズ構文自動生成（月平均30時間削減）](https://toproad-creator.github.io/autoflow-ai-ceo/usecases/sns-content.html)
 - [BtoB営業リスト抽出＆パーソナライズ文面自動化（月平均35時間削減）](https://toproad-creator.github.io/autoflow-ai-ceo/usecases/sales-email.html)
@@ -57,6 +57,10 @@
 - [商談ヒアリングメモから法人向け提案書10枚構成＆概算見積もり即時作成（月平均33時間削減）](https://toproad-creator.github.io/autoflow-ai-ceo/usecases/b2b-proposal-slide-outline.html)
 - [社内・顧客からの頻出質問ログをAI分類し自動回答ナレッジシートを構築（月平均27時間削減）](https://toproad-creator.github.io/autoflow-ai-ceo/usecases/faq-chatbot-sheet.html)
 - [確定申告・決算前の経費科目AI自動仕分け＆税理士提出シート一括作成（月平均30時間削減）](https://toproad-creator.github.io/autoflow-ai-ceo/usecases/tax-year-end-checklist.html)
+- [個人事業主・副業の青色申告65万円控除＆経費レシート自動仕訳（月平均36時間削減）](https://toproad-creator.github.io/autoflow-ai-ceo/usecases/freelance-blue-tax-return.html)
+- [事業用クレカ・銀行明細の月次自動消込＆確定申告データ作成（月平均28時間削減）](https://toproad-creator.github.io/autoflow-ai-ceo/usecases/credit-bank-statement-sync.html)
+- [会社員副業の20万円確定申告ライン判定＆按分経費スプレッドシート管理（月平均22時間削減）](https://toproad-creator.github.io/autoflow-ai-ceo/usecases/side-hustle-expense-tracker.html)
+- [LPデザイン・動画編集の外注依頼シート自動作成＆プロ発注コスト比較（月平均30時間削減）](https://toproad-creator.github.io/autoflow-ai-ceo/usecases/creative-task-outsourcing-spec.html)
 
 ---
 

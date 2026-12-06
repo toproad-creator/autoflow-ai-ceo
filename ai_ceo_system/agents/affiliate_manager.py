@@ -15,6 +15,7 @@ FALLBACK_OFFERS = [
         "badge": "無料お試し登録OK｜確定申告・経理自動化の定番",
         "target_persona": "領収書整理・請求書発行・確定申告・収支管理の手作業をゼロにしたい個人事業主・副業の方",
         "summary": "銀行口座やクレジットカードと自動連携し、日々の仕訳から確定申告書類の作成までクラウド上で自動化。自前でコードを保守する手間なく、まずは無料会員登録から使い勝手を試せます。",
+        "diy_limit_reason": "スプレッドシート集計は自作できても、『銀行口座・クレカ明細の自動取得』『インボイス・電子帳簿保存法要件』『e-Tax確定申告書類の作成』を個人コードで保守し続けるのは困難です。そこだけは最初から無料お試しできる公式クラウド会計に任せるのが最も確実です。",
         "button_caption": "▼ 公式サイトで無料会員登録して試す",
         "raw_a8_html": (
             '<a href="https://px.a8.net/svt/ejp?a8mat=4BIINW+52S49M+4JGQ+BX3J6" rel="nofollow">'
@@ -32,6 +33,7 @@ FALLBACK_OFFERS = [
         "badge": "無料会員登録OK｜苦手作業をプロへスポット外注",
         "target_persona": "ツール構築・Web制作・動画編集・記事作成・デザインなどを専門家に任せて本業へ集中したい方",
         "summary": "日本最大級のスキルマーケット。自分で何十時間もかけて作業する代わりに、実績あるプロを検索・比較して必要な分だけ依頼できます。会員登録・プロ検索は完全無料です。",
+        "diy_limit_reason": "定型文作成はAIで自動化できても、『LPデザイン・バナー制作・動画編集・複雑なシステム構築』をゼロから自作すると何十時間も本業が止まります。無料会員登録だけでプロの実績・見積もりを比較し、苦手領域だけスポット依頼する方が圧倒的に早く回収できます。",
         "button_caption": "▼ 無料で会員登録してプロの実績・相場を見る",
         "raw_a8_html": (
             '<a href="https://px.a8.net/svt/ejp?a8mat=4BIINW+5B46QI+2PEO+1HL85U" rel="nofollow">ココナラ</a>\n'
@@ -138,6 +140,14 @@ def render_dual_affiliate_section_html(free_tools_href: str = "free-tools.html")
 
     cards_html = ""
     for offer in offers[:2]:
+        diy_reason = offer.get("diy_limit_reason", "")
+        diy_box = (
+            f'<div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 mb-4">'
+            f'<div class="text-[11px] font-bold text-amber-300 mb-1">💡 なぜ自作ではなく公式の無料登録がおすすめ？</div>'
+            f'<p class="text-[11px] text-slate-300 leading-relaxed">{diy_reason}</p>'
+            f'</div>'
+            if diy_reason else ""
+        )
         cards_html += f"""
         <div class="bg-slate-900/90 border border-emerald-500/35 rounded-2xl p-6 flex flex-col justify-between shadow-xl">
           <div>
@@ -147,7 +157,8 @@ def render_dual_affiliate_section_html(free_tools_href: str = "free-tools.html")
             </div>
             <h3 class="text-lg font-extrabold text-white mb-2">{offer.get('name', '')}</h3>
             <p class="text-xs text-sky-300 font-bold mb-2">おすすめ：{offer.get('target_persona', '')}</p>
-            <p class="text-xs text-slate-300 leading-relaxed mb-5">{offer.get('summary', '')}</p>
+            <p class="text-xs text-slate-300 leading-relaxed mb-3">{offer.get('summary', '')}</p>
+            {diy_box}
           </div>
           <div>
             <div class="text-[11px] font-bold text-emerald-300 mb-1.5">{offer.get('button_caption', '▼ 無料で試す')}</div>
@@ -184,6 +195,12 @@ def render_single_topic_affiliate_card_html(
     if not ordered:
         return ""
     offer = ordered[0]
+    diy_reason = offer.get("diy_limit_reason", "")
+    diy_note = (
+        f'<p class="text-[11px] text-amber-200/90 bg-slate-950/80 border border-slate-800 rounded-lg p-3 mb-4 leading-relaxed">'
+        f'<strong class="text-amber-300">💡 なぜ自作ではなく公式の無料登録がおすすめ？：</strong>{diy_reason}</p>'
+        if diy_reason else ""
+    )
     return f"""
   <div class="bg-gradient-to-br from-slate-900 to-emerald-950/30 border border-emerald-500/40 rounded-2xl p-6 mb-6">
     <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
@@ -191,7 +208,8 @@ def render_single_topic_affiliate_card_html(
       <span class="text-xs font-bold text-emerald-300">{offer.get('badge', '')}</span>
     </div>
     <h2 class="text-lg font-extrabold text-white mt-2 mb-2">🆓 コード設定なしで今すぐ無料から使える定番サービス：{offer.get('name', '')}</h2>
-    <p class="text-xs text-slate-300 leading-relaxed mb-4">{offer.get('summary', '')}</p>
+    <p class="text-xs text-slate-300 leading-relaxed mb-3">{offer.get('summary', '')}</p>
+    {diy_note}
     <div class="max-w-md mb-3">
       <div class="text-[11px] font-bold text-emerald-300 mb-1.5">{offer.get('button_caption', '▼ 無料で試す')}</div>
       <div class="a8-cta-wrap">

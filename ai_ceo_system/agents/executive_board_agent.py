@@ -7,6 +7,8 @@ import urllib.error
 import urllib.request
 from datetime import datetime
 
+from affiliate_manager import load_active_offers
+
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
@@ -26,6 +28,7 @@ PROFIT_SPRINT_THEMES = (
     "成約直前の不安ゼロ化：有料記事冒頭サンプルをTOP3実物（補助金・採用・EC）へ一致させFAQ強化",
     "note内回遊＆検索SEO最大化：高スキ記事（採用・補助金・SEO）の内部リンク＆保存したくなる実践表強化",
     "外部チャネルのクリック開通：YouTubeショートのプロフィール検索誘導×Xの実利フック検証",
+    "アフィリエイト成約最大化：『自作GASの限界（銀行連携・e-Tax・専門制作）』を正直に示し読者負担¥0の無料公式サービス（確定申告・外注）へ納得誘導する",
 )
 
 STAGNANT_AGENDA_PHRASES = (
@@ -226,6 +229,8 @@ class ExecutiveBoardAgent:
         top_needs_str = " / ".join(top_need_titles or []) or "EC在庫管理 / 補助金・事業計画 / 採用スクリーニング"
         sprint_theme = PROFIT_SPRINT_THEMES[day % len(PROFIT_SPRINT_THEMES)]
         past_list = past_agendas or []
+        active_offers = load_active_offers()
+        offer_names_str = "・".join(o.get("name", "") for o in active_offers) or "マネーフォワード クラウド確定申告・ココナラ"
 
         data_context = f"""【本日（Day {day} / 90）の集中スプリントテーマ】
 - {sprint_theme}
@@ -233,6 +238,7 @@ class ExecutiveBoardAgent:
 【本日の正確な実測データ】
 - 軍資金残高: ¥{balance:,}（累計実売上: ¥{total_revenue:,} ※noteダッシュボード実売上と同期済）
 - 有料商品構成: 計 {paid_notes_count} 本公開中（主力50選パック 先着10部 ¥{price_jpy:,} ＋ テーマ特化¥500単品キット）
+- アフィリエイト収益部門（A8.net稼働中）: 有効 {len(active_offers)} 案件（{offer_names_str}：マネーフォワード確定申告［新規無料登録¥1,500］・ココナラ［無料会員登録¥100／初購入¥2,500］を専用比較ハブ free-tools.html にて展開中、さらに DMM生成AI CAMP［¥2,257］・freee予約［¥3,000］が審査待ち）
 - note実測(28日): 表示 {note_impressions_28d:,}回 / 記事閲覧 {note_pv_28d:,}PV / 公開記事 {total_notes}本 / 累計スキ {total_likes}件（前回比 {likes_delta:+d}件・有料記事スキ計 {paid_likes}件）
 - YouTubeショート実測: 累計 {yt_total_views:,}再生（1本平均 {yt_avg_views:,}再生 / 最高再生勝ちパターン: 『{yt_winning_concept}』）
 - GitHub Webページ実訪問ユニーク人数(14日): {human_uniques}名（自動処理含むclone計 {gh_clones}回）
@@ -246,32 +252,33 @@ class ExecutiveBoardAgent:
 【過去の会議履歴・宿題完了状況（同じ議題の使い回し禁止）】
 {prev_summary}
 
-【★自動実行システムが実際に持つ5つの実働機能（架空の施策は厳禁）】
-1. 無料note新規テーマ開拓＆既存無料記事の「実用GAS完成コード＋列設計＋¥500/¥980二段リンク」への自動刷新
+【★自動実行システムが実際に持つ6つの実働機能（架空の施策は厳禁）】
+1. 無料note新規テーマ開拓＆既存無料記事の「実用GAS完成コード＋列設計＋¥500/¥980二段リンク＋自作の限界からfree-tools.htmlへの納得誘導」自動刷新
 2. 高スキ人気テーマ（補助金・採用・EC・SEO・シフト管理・レビュー分析等）の「単品¥500特化キット」拡充と¥980完全版へのアップセル連携
-3. Webシミュレーター・LP（`pro-pack.html`）・GitHub `README.md`・有料note冒頭サンプル（TOP3実物＆FAQ）の最新価格・導線同期
-4. YouTubeショート台本への「1,200再生超えドキュメンタリー×時短実演フック」適用と「noteで『Toproad』『AutoFlow』検索」指名誘導の徹底
-5. X（140字厳守）での具体的削減時間＆¥500/¥980実利オファー投稿文の生成
-※顧客向けnote記事・Webサイトには「AI起業対決」「AI CEO」「実験」「対決」などの内部ワードを出さないこと。"""
+3. Webシミュレーター・LP（`pro-pack.html`）・専用アフィリエイト比較ハブ（`free-tools.html`：セール帯なしの1ゴール構成）・GitHub `README.md`・有料note冒頭サンプルの同期
+4. YouTubeショート台本への「1,200再生超えドキュメンタリー×時短実演フック」適用と「noteで『Toproad』『AutoFlow』検索」指名誘導＋free-tools.html誘導の徹底
+5. X（140字厳守）での具体的削減時間＆¥500/¥980実利・無料公式ツールオファー投稿文の生成
+6. アフィリエイト収益部門（free-tools.html）：確定申告・経理・外注など提携案件直結テーマの重点開拓と、無料note記事・全SEOページからの「自作GASの限界 → 読者負担¥0の無料公式サービス比較」納得誘導
+※顧客向けnote記事・Webサイトには「AI起業対決」「AI CEO」「実験」「対決」などの内部ワードを出さないこと。note本文にA8直リンク（px.a8.net）は貼らず必ず free-tools.html を経由させること。"""
 
         # =====================================================================
         # 第1段階：推進派4役員（CFO・CRO・CMO・CTO）による初期提案（Gemini 3 Flash系）
         # =====================================================================
-        stage1_prompt = f"""あなたは自律AI企業の推進派4役員（CFO・CRO・CMO・CTO）です。以下の実測データに基づき、初売上・純利益を生むための本日の具体案を提案してください。
+        stage1_prompt = f"""あなたは自律AI企業の推進派4役員（CFO・CRO・CMO・CTO）です。以下の実測データに基づき、有料note販売とアフィリエイト収益部門（読者負担¥0の無料登録）の両輪で初売上・純利益を生むための本日の具体案を提案してください。
 
 {data_context}
 
 必ず以下のキーを持つJSONのみを返してください（日本語）:
 {{
   "draft_agenda": "本日Day {day}専用・過去と被らない会議議題案（50文字以内・『{sprint_theme[:14]}』にフォーカス）",
-  "cfo_statement": "CFOの発言（YouTube {yt_total_views:,}再生→note {note_pv_28d:,}PV→売上¥{total_revenue:,}の転換率と数値監査・120〜180文字）",
-  "cro_statement": "CROの発言（『{sprint_theme[:18]}』に基づく¥500単品×¥{price_jpy:,}完全版の成約率改善案・140〜200文字）",
-  "cmo_statement": "CMOの発言（YouTube勝ち筋『{yt_winning_concept}』×『Toproad/AutoFlow』検索誘導・無料記事GAS拡充案・140〜200文字）",
-  "cto_statement": "CTO/QAの発言（Web・note・README価格同期・売上自動検針とE2E品質保証案・120〜180文字）",
+  "cfo_statement": "CFOの発言（YouTube {yt_total_views:,}再生→note {note_pv_28d:,}PV→売上¥{total_revenue:,}の転換率、及び有料課金と無料登録アフィリエイト¥1,500比較の数値監査・120〜180文字）",
+  "cro_statement": "CROの発言（『{sprint_theme[:18]}』に基づく有料note［¥500/¥{price_jpy:,}］とアフィリエイト部門［free-tools.html無料登録］の両面成約率改善案・140〜200文字）",
+  "cmo_statement": "CMOの発言（YouTube勝ち筋『{yt_winning_concept}』×『Toproad/AutoFlow』検索誘導・確定申告/外注テーマ記事からのfree-tools.html誘導案・140〜200文字）",
+  "cto_statement": "CTO/QAの発言（Web・free-tools.html・note・README価格同期・品質ゲートによるE2E保証案・120〜180文字）",
   "draft_actions": [
     "【CRO/商品・LP】実働機能1〜3に基づく提案アクション1",
-    "【CRO/note導線】実働機能1〜3に基づく提案アクション2",
-    "【CMO/動画・SNS】実働機能4〜5に基づく提案アクション3",
+    "【CRO/アフィリエイト】実働機能6に基づくfree-tools.html・無料登録誘導アクション2",
+    "【CMO/動画・note】実働機能1,4,5,6に基づく集客・過去記事更新アクション3",
     "【CTO/QA同期】実働機能3・品質ゲートに基づく提案アクション4"
   ]
 }}"""
@@ -304,13 +311,13 @@ class ExecutiveBoardAgent:
 【★反対役（CCO）の絶対ルール】
 1. 同調・お世辞・妥協は一切禁止（「素晴らしい提案ですが」「基本的には賛成ですが」等の前置きは厳禁）。
 2. ただし「根拠のない感情的なダメ出し」や「反対のための反対」も厳禁。必ず上記の実測数値（例：YouTube {yt_total_views:,}再生・note {note_pv_28d:,}PV・記事{total_notes}本・スキ{total_likes}件・有料スキ{paid_likes}件・Web実訪問{human_uniques}名に対し売上¥{total_revenue:,}である事実や、過去会議の施策でも未成約だった事実）を明確な根拠（エビデンス）として突きつけること。
-3. 推進派の案の「どこが甘いのか（なぜそのまま実行しても読者はお金を払わないのか）」を論理的に反証し、必ず「上記5つの実働機能の範囲内で実行できる、根拠に基づいた具体的な修正対案」を提示すること。
+3. 推進派の案の「どこが甘いのか（なぜそのまま実行しても読者はお金を払わない／無料サービスにも登録しないのか。例：自作ツールを勧めた直後に他社アフィリエイトを勧める矛盾や、比較ページ内の有料バナーによる離脱など）」を論理的に反証し、必ず「上記6つの実働機能の範囲内で実行できる、根拠に基づいた具体的な修正対案」を提示すること。
 
 必ず以下のキーを持つJSONのみを返してください（日本語）:
 {{
   "opposed_point": "推進派のどの提案・甘い前提に反対するか（1文・80文字以内）",
   "evidence_grounds": "反対の根拠となる具体的な実測数値・過去事実の指摘（100〜160文字）",
-  "counter_proposal": "根拠に基づく具体的な代替案・修正要求（実働機能1〜5の範囲内・100〜160文字）",
+  "counter_proposal": "根拠に基づく具体的な代替案・修正要求（実働機能1〜6の範囲内・100〜160文字）",
   "cco_statement": "議事録に掲載するCCO（反対役）の発言全文（反対結論＋数値根拠＋修正対案を含め180〜250文字）"
 }}"""
 
@@ -344,7 +351,7 @@ class ExecutiveBoardAgent:
 
 【CEO裁定の絶対ルール】
 1. 推進派の初期案をそのまま丸呑みすることは禁止。CCOの数値的根拠に妥当性がある部分は明確に採択し、推進派の甘い部分を却下または修正すること。
-2. 最終採択する `approved_actions`（4項目）は、必ず「自動実行システムが持つ5つの実働機能」の範囲内で今日即時実行できる具体的命令にすること。
+2. 最終採択する `approved_actions`（4項目）は、必ず「自動実行システムが持つ6つの実働機能」の範囲内で今日即時実行できる具体的命令にすること（有料noteとアフィリエイト部門の両方を含むこと）。
 3. `agenda` は直近3日間の過去議題と重複しない50文字以内のタイトルにすること。
 
 必ず以下のキーを持つJSONのみを返してください（日本語）:
@@ -354,11 +361,11 @@ class ExecutiveBoardAgent:
   "primary_goal": "AI社長（CEO）が最終決断した本日の最優先ゴール（1文）",
   "approved_actions": [
     "【CRO/商品・LP】反対役の指摘も織り込んだ最終実行アクション1",
-    "【CRO/note導線】反対役の指摘も織り込んだ最終実行アクション2",
-    "【CMO/動画・SNS】反対役の指摘も織り込んだ最終実行アクション3",
+    "【CRO/アフィリエイト】反対役の指摘も織り込んだfree-tools.html・無料登録納得導線アクション2",
+    "【CMO/動画・note】反対役の指摘も織り込んだ最終実行アクション3",
     "【CTO/QA同期】反対役の指摘も織り込んだ最終実行アクション4"
   ],
-  "kpi_target": "次期達成ターゲット（有料note初決済・note閲覧PV・YouTube再生数の数値目標）"
+  "kpi_target": "次期達成ターゲット（有料note初決済・アフィリエイト無料登録発生件数・note閲覧PV・YouTube再生数の数値目標）"
 }}"""
 
         s3_data, s3_model = self._call_gemini_json(
@@ -515,42 +522,44 @@ class ExecutiveBoardAgent:
                 f"需要1位『{top1_need}』を含むTOP3の完全実物サンプルとFAQを揃え、単品¥500キットと50選¥{price_jpy:,}パックの二段構えで初決済を狙います。"
             )
             cmo_statement = (
-                f"【集客・記事・動画導線】無料note記事を『即動く実務プロンプト＋GAS完成コード』仕様へ順次刷新し信頼度を高めます。"
-                f"YouTubeショートではタップ可能なチャンネルプロフィール誘導を徹底し、note内検索＆高スキ記事からの回遊を増やします。"
+                f"【集客・記事・動画導線】無料note記事を『即動く実務プロンプト＋GAS完成コード＋自作の限界解説』仕様へ刷新し、"
+                f"読者負担¥0の専用比較ページ free-tools.html（マネーフォワード確定申告・ココナラ）への納得導線を強化します。"
             )
             cto_statement = (
-                f"【技術実装・品質ゲート】有料noteの有料境界ガード（¥500/¥{price_jpy:,}保護）と無料記事品質検査・会議重複防止ゲートを自動稼働させ、"
-                f"全27ページ＆公開記事の無欠陥を維持したままデプロイします。"
+                f"【技術実装・品質ゲート】有料noteの有料境界ガード（¥500/¥{price_jpy:,}保護）と専用比較ページ free-tools.html（セール帯排除済）、"
+                f"全Webページ・公開記事の無欠陥を維持したままデプロイします。"
             )
             dissent_audit = {
                 "model": "rule-based-fallback",
-                "opposed_point": "単なるリンク追加や記事量産だけで売れるという推進派の楽観的前提に反対",
-                "evidence_grounds": f"すでにnote {total_notes}本公開・累計スキ{total_likes}件（有料スキ{paid_likes}件）を獲得しても売上¥{total_revenue:,}である事実が、購入直前の『自分の業務で動く確信不足』を示している。",
-                "counter_proposal": "汎用的な宣伝リンクではなく、高スキ記事ごとにテーマ完全一致の『実働GASサンプル＋¥500特化キット比較表』を直結させるべき。",
+                "opposed_point": "有料noteの販売とアフィリエイト紹介を無秩序に混ぜるだけではどちらも売れない点に反対",
+                "evidence_grounds": f"note {total_notes}本公開・累計スキ{total_likes}件でも未購入なのは、読者が無名アカウントへの課金より『負担¥0で安心な公式無料お試し』を求めているため。",
+                "counter_proposal": "自作GASの限界（銀行連携・e-Tax・専門制作）を正直に示した上で、セール帯を外した専用ページ free-tools.html へ納得誘導すべき。",
             }
             cco_statement = (
                 f"【反対役・根拠監査】{dissent_audit['opposed_point']}。"
                 f"{dissent_audit['evidence_grounds']}"
                 f"よって、{dissent_audit['counter_proposal']}"
             )
-            arbitration_ruling = "推進派の単なる露出拡大案を退け、反対役（CCO）が示した『スキは付くのに未決済＝購入前の確信不足』という数値根拠を採用し、実物サンプル一致と二段階導線へ集中する。"
+            arbitration_ruling = "推進派の案を修正し、反対役（CCO）が示した『無名アカウントへの課金ハードル』を踏まえ、自作の限界解説から負担¥0の公式サービス比較(free-tools.html)と有料noteの二段収益化へ集中する。"
             ceo_decision = {
                 "arbitration_ruling": arbitration_ruling,
-                "primary_goal": f"Day {day}スプリント『{sprint_theme.split('：')[0]}』の実行により初決済（¥500/¥{price_jpy:,}）を獲得する。",
+                "primary_goal": f"Day {day}スプリント：アフィリエイト部門（free-tools.html無料登録）と有料note（¥500/¥{price_jpy:,}）の両輪で初成果を獲得する。",
                 "approved_actions": [
                     f"【CRO/商品改善】{sprint_theme}を商品LPおよびnote冒頭へ即時実装",
-                    f"【CMO/記事品質】人気スキ上位の無料記事へ実務専用プロンプト＋GAS完成コードを組み込み信頼度を向上",
-                    "【CMO/導線開通】YouTubeショート台本の非クリック誘導を禁止し、プロフィール欄URL・検索導線へ切り替え",
-                    "【CTO/QA検証】品質監査ゲートで会議重複・無料記事ボリューム・有料ライン保護を全自動検証",
+                    "【CRO/アフィリエイト】free-tools.htmlの1ゴール設計を維持し確定申告・外注テーマからの無料登録成約率を向上",
+                    f"【CMO/記事品質】人気スキ上位の無料記事へ実務専用プロンプト＋GAS完成コード＋free-tools.html誘導を組み込み信頼度を向上",
+                    "【CTO/QA検証】品質監査ゲートで会議重複・無料記事ボリューム・A8タグ保護・有料ライン保護を全自動検証",
                 ],
-                "kpi_target": f"初決済1件以上、note累計スキ {total_likes}件 → {total_likes + 8}件、有料スキ {paid_likes}件拡大",
+                "kpi_target": f"アフィリエイト初成果(¥1,500)または有料note初決済1件、note累計スキ {total_likes}件 → {total_likes + 8}件",
             }
 
+        active_offers_cnt = len(load_active_offers())
         specialist_reports = [
             f"🔍 市場ニーズ調査AI: {needs_summary}",
             "🎯 セールスコピー改善AI: 顧客向け全ページから実験・対決表現を排除しつつ需要TOP3訴求へ差し替え",
             f"💎 LTV・商品階段設計AI: 無料¥0 → 入門完全版¥{price_jpy:,} → 上位ビジネス導入¥4,980の3段階導線を設計",
-            f"🚀 新規事業開発AI: 第1事業黒字化と並行し、次期収益の柱（{len(new_business_seeds)}件）の市場検証を進行",
+            f"🤝 アフィリエイト収益最適化AI: 読者負担¥0の提携{active_offers_cnt}案件（確定申告クラウド・スキル外注）を専用ハブ free-tools.html へ集約し成約率を改善",
+            f"🚀 新規事業開発AI: 第1・第2事業と並行し、次期収益の柱（{len(new_business_seeds)}件）の市場検証を進行",
         ]
 
         meeting_record = {

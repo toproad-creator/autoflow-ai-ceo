@@ -225,10 +225,188 @@ def repair_mismatched_links(limit: int = 8) -> dict:
     }
 
 
+FREE_TOOLS_HUB_URL = "https://toproad-creator.github.io/autoflow-ai-ceo/free-tools.html"
+AFFILIATE_PRIORITY_KEYWORDS = ("確定申告", "青色申告", "領収書", "請求書", "電子帳簿", "補助金", "経費", "EC", "外注", "クレカ", "会計")
+
+
+def find_notes_missing_free_tools_hub(limit: int = 5) -> list[dict]:
+    """公開済みの無料note(price == 0)から、まだ free-tools.html 誘導が入っていない記事を高親和性＆スキ数順で返す。"""
+    notes = []
+    for p in range(1, 30):
+        req = urllib.request.Request(
+            f"https://note.com/api/v2/creators/toproad_1989/contents?kind=note&page={p}",
+            headers={"User-Agent": "Mozilla/5.0"},
+        )
+        with urllib.request.urlopen(req, timeout=8) as resp:
+            d = json.loads(resp.read().decode("utf-8")).get("data", {})
+        notes.extend(d.get("contents", []))
+        if d.get("isLastPage", True) or not d.get("contents"):
+            break
+
+    targets = []
+    for c in notes:
+        if (c.get("price") or 0) > 0:
+            continue
+        k = c.get("key")
+        if not k or k == "n5d0e28a74f91":
+            continue
+        name = c.get("name") or ""
+        try:
+            req = urllib.request.Request(f"https://note.com/api/v3/notes/{k}", headers={"User-Agent": "Mozilla/5.0"})
+            body = json.loads(urllib.request.urlopen(req, timeout=8).read().decode("utf-8")).get("data", {}).get("body", "") or ""
+        except Exception:
+            continue
+        if "free-tools.html" not in body and len(body) > 400:
+            is_acct = any(kw in name for kw in AFFILIATE_PRIORITY_KEYWORDS)
+            targets.append({
+                "key": k,
+                "title": name,
+                "likes": c.get("likeCount", 0) or 0,
+                "is_accounting_affinity": is_acct,
+            })
+
+    targets.sort(key=lambda x: (1 if x["is_accounting_affinity"] else 0, x["likes"]), reverse=True)
+    return targets[:limit]
+
+
+def _inject_hub_block_html(orig_html: str, is_accounting: bool) -> str:
+    if "free-tools.html" in orig_html:
+        return orig_html
+
+    if is_accounting:
+        bridge_html = (
+            '<p>※正直にお伝えすると、手元シート内の集計は上のGASで十分自動化できますが、'
+            '「銀行口座・クレカ明細の自動取り込み」「電子帳簿保存法対応」「e-Tax向けの確定申告書類作成」までを個人コードで保守するのは現実的ではありません。'
+            '外部連携まで丸ごと自動化したい場合は、無料会員登録から試せる公式クラウド会計サービスと使い分けるのが一番失敗しません👇</p>'
+            f'<p><a href="{FREE_TOOLS_HUB_URL}" target="_blank" rel="noopener">{FREE_TOOLS_HUB_URL}</a></p>'
+        )
+    else:
+        bridge_html = (
+            '<p>※正直にお伝えすると、定型作業の自動化スクリプトは自作できても、'
+            '「LP・画像デザイン・動画編集・複雑なツール構築」までゼロから自分で作ろうとすると本業の時間が大きく削られてしまいます。'
+            '苦手な専門作業だけは、無料会員登録で実績と相場を比較できるプロ外注窓口と上手に使い分けるのが近道です👇</p>'
+            f'<p><a href="{FREE_TOOLS_HUB_URL}" target="_blank" rel="noopener">{FREE_TOOLS_HUB_URL}</a></p>'
+        )
+
+    m = re.search(r"<h2[^>]*>■\s*5\.", orig_html)
+    if m:
+        idx = m.start()
+        return orig_html[:idx] + bridge_html + "<p><br></p>" + orig_html[idx:]
+    return orig_html + "<p><br></p>" + bridge_html
+
+
+def inject_free_tools_hub_into_existing_notes(limit: int = 5) -> dict:
+    """公開済みの人気無料note(price == 0)へ、自作の限界から free-tools.html への納得誘導を安全に追加する。"""
+    if os.getenv("GITHUB_ACTIONS", "").lower() == "true" or sync_playwright is None:
+        return {"status": "skipped", "updated": []}
+
+    targets = find_notes_missing_free_tools_hub(limit=limit)
+    if not targets:
+        return {"status": "all_free_notes_already_have_hub", "count": 0, "updated": []}
+
+    email = os.getenv("NOTE_EMAIL", "").strip()
+    password = os.getenv("NOTE_PASSWORD", "").strip()
+    updated = []
+
+    with sync_playwright() as p:
+        context = p.chromium.launch_persistent_context(
+            user_data_dir=PROFILE_DIR,
+            channel="chrome",
+            headless=False,
+            args=["--disable-blink-features=AutomationControlled", "--start-maximized"],
+            no_viewport=True,
+        )
+        page = context.pages[0] if context.pages else context.new_page()
+
+        for tgt in targets:
+            key = tgt["key"]
+            edit_url = f"https://editor.note.com/notes/{key}/edit/"
+            print(f"[InjectFreeToolsHub] Updating {key} (likes={tgt['likes']}): {tgt['title'][:28]}...")
+            page.goto(edit_url, wait_until="domcontentloaded", timeout=30000)
+            time.sleep(4)
+            if "login" in page.url and email and password:
+                inputs = page.locator("input")
+                if inputs.count() >= 2:
+                    inputs.nth(0).click()
+                    inputs.nth(0).press_sequentially(email, delay=40)
+                    time.sleep(0.5)
+                    inputs.nth(1).click()
+                    inputs.nth(1).press_sequentially(password, delay=40)
+                    time.sleep(1.0)
+                    page.locator('button:has-text("ログイン")').first.click()
+                    time.sleep(7)
+                    page.goto(edit_url, wait_until="domcontentloaded", timeout=30000)
+                    time.sleep(4)
+
+            if "login" in page.url:
+                print("[InjectFreeToolsHub] Not logged in, stopping.")
+                break
+
+            body_box = page.locator('.ProseMirror, div[contenteditable="true"]').first
+            body_box.wait_for(state="visible", timeout=20000)
+            orig_html = page.evaluate(
+                """() => {
+                    const ed = document.querySelector('.ProseMirror') || document.querySelector('div[contenteditable="true"]');
+                    return ed ? ed.innerHTML : '';
+                }"""
+            )
+            if len(orig_html) <= 500 or "free-tools.html" in orig_html:
+                continue
+
+            updated_html = _inject_hub_block_html(orig_html, tgt["is_accounting_affinity"])
+            body_box.click()
+            time.sleep(0.4)
+            page.keyboard.press("Control+A")
+            time.sleep(0.3)
+            page.keyboard.press("Backspace")
+            time.sleep(0.5)
+            page.evaluate(
+                """(htmlStr) => {
+                    const editor = document.querySelector('.ProseMirror') || document.querySelector('div[contenteditable="true"]');
+                    editor.focus();
+                    const dt = new DataTransfer();
+                    dt.setData('text/html', htmlStr);
+                    dt.setData('text/plain', htmlStr.replace(/<[^>]+>/g, '\\n'));
+                    editor.dispatchEvent(new ClipboardEvent('paste', {
+                        bubbles: true,
+                        cancelable: true,
+                        clipboardData: dt
+                    }));
+                }""",
+                updated_html,
+            )
+            time.sleep(2.5)
+
+            page.locator('button:has-text("公開に進む")').first.click()
+            time.sleep(3.5)
+            final_btn = page.locator('button:has-text("更新する"), button:has-text("投稿する")').first
+            if final_btn.is_visible(timeout=5000):
+                final_btn.click()
+                time.sleep(5)
+
+            updated.append({
+                "key": key,
+                "likes": tgt["likes"],
+                "title": tgt["title"],
+                "url": f"https://note.com/toproad_1989/n/{key}",
+            })
+
+        context.close()
+
+    return {
+        "status": "updated" if updated else "no_updates_applied",
+        "count": len(updated),
+        "updated": updated,
+    }
+
+
 if __name__ == "__main__":
     lim = 8
     for a in sys.argv[1:]:
         if a.startswith("--limit="):
             lim = int(a.split("=", 1)[1])
-    res = repair_mismatched_links(limit=lim)
+    if "--inject-hub" in sys.argv:
+        res = inject_free_tools_hub_into_existing_notes(limit=lim if lim != 8 else 5)
+    else:
+        res = repair_mismatched_links(limit=lim)
     print(json.dumps(res, ensure_ascii=False, indent=2))

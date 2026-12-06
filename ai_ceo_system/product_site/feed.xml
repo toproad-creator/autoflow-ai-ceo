@@ -215,5 +215,29 @@
       <guid>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/tax-year-end-checklist.html</guid>
       <description>確定申告・決算前の経費科目AI自動仕分け＆税理士提出シート一括作成を構造化プロンプトとGoogle Apps Scriptで自動化する手順と無料テンプレート。</description>
     </item>
+    <item>
+      <title>個人事業主・副業の青色申告65万円控除＆経費レシート自動仕訳のAIプロンプト＆GAS自動化レシピ（年間1,296,000円削減）</title>
+      <link>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/freelance-blue-tax-return.html</link>
+      <guid>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/freelance-blue-tax-return.html</guid>
+      <description>個人事業主・副業の青色申告65万円控除＆経費レシート自動仕訳を構造化プロンプトとGoogle Apps Scriptで自動化する手順と無料テンプレート。</description>
+    </item>
+    <item>
+      <title>事業用クレカ・銀行明細の月次自動消込＆確定申告データ作成のAIプロンプト＆GAS自動化レシピ（年間974,400円削減）</title>
+      <link>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/credit-bank-statement-sync.html</link>
+      <guid>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/credit-bank-statement-sync.html</guid>
+      <description>事業用クレカ・銀行明細の月次自動消込＆確定申告データ作成を構造化プロンプトとGoogle Apps Scriptで自動化する手順と無料テンプレート。</description>
+    </item>
+    <item>
+      <title>会社員副業の20万円確定申告ライン判定＆按分経費スプレッドシート管理のAIプロンプト＆GAS自動化レシピ（年間712,800円削減）</title>
+      <link>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/side-hustle-expense-tracker.html</link>
+      <guid>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/side-hustle-expense-tracker.html</guid>
+      <description>会社員副業の20万円確定申告ライン判定＆按分経費スプレッドシート管理を構造化プロンプトとGoogle Apps Scriptで自動化する手順と無料テンプレート。</description>
+    </item>
+    <item>
+      <title>LPデザイン・動画編集の外注依頼シート自動作成＆プロ発注コスト比較のAIプロンプト＆GAS自動化レシピ（年間1,116,000円削減）</title>
+      <link>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/creative-task-outsourcing-spec.html</link>
+      <guid>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/creative-task-outsourcing-spec.html</guid>
+      <description>LPデザイン・動画編集の外注依頼シート自動作成＆プロ発注コスト比較を構造化プロンプトとGoogle Apps Scriptで自動化する手順と無料テンプレート。</description>
+    </item>
   </channel>
 </rss>

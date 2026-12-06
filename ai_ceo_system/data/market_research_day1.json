@@ -1,5 +1,5 @@
 {
-  "analyzed_at": "2026-12-06T11:52:36.980085+09:00",
+  "analyzed_at": "2026-12-06T16:47:10.378016+09:00",
   "winner_model": {
     "id": "BM-01",
     "name": "AI業務自動化ROIシミュレーター＆職種別プロンプト・GAS自動生成Webスイート（Programmatic SEO型ツール＋テンプレート販売）",
@@ -83,6 +83,7 @@
       "actual_likes": 14,
       "matched_own_articles": 4,
       "trend_matches": 0,
+      "affiliate_synergy": false,
       "demand_score": 164.0,
       "status": "winner"
     },
@@ -94,6 +95,7 @@
       "actual_likes": 4,
       "matched_own_articles": 2,
       "trend_matches": 0,
+      "affiliate_synergy": false,
       "demand_score": 91.0,
       "status": "growing"
     },
@@ -105,6 +107,7 @@
       "actual_likes": 2,
       "matched_own_articles": 1,
       "trend_matches": 0,
+      "affiliate_synergy": false,
       "demand_score": 89.7,
       "status": "growing"
     },
@@ -116,7 +119,8 @@
       "actual_likes": 6,
       "matched_own_articles": 2,
       "trend_matches": 0,
-      "demand_score": 101.0,
+      "affiliate_synergy": true,
+      "demand_score": 119.0,
       "status": "growing"
     },
     {
@@ -127,6 +131,7 @@
       "actual_likes": 6,
       "matched_own_articles": 4,
       "trend_matches": 0,
+      "affiliate_synergy": false,
       "demand_score": 113.9,
       "status": "growing"
     },
@@ -138,6 +143,7 @@
       "actual_likes": 1,
       "matched_own_articles": 1,
       "trend_matches": 0,
+      "affiliate_synergy": false,
       "demand_score": 76.2,
       "status": "growing"
     },
@@ -149,6 +155,7 @@
       "actual_likes": 14,
       "matched_own_articles": 3,
       "trend_matches": 0,
+      "affiliate_synergy": false,
       "demand_score": 161.0,
       "status": "winner"
     },
@@ -160,6 +167,7 @@
       "actual_likes": 3,
       "matched_own_articles": 1,
       "trend_matches": 0,
+      "affiliate_synergy": false,
       "demand_score": 77.4,
       "status": "growing"
     },
@@ -171,6 +179,7 @@
       "actual_likes": 5,
       "matched_own_articles": 2,
       "trend_matches": 0,
+      "affiliate_synergy": false,
       "demand_score": 99.3,
       "status": "growing"
     },
@@ -182,6 +191,7 @@
       "actual_likes": 6,
       "matched_own_articles": 2,
       "trend_matches": 0,
+      "affiliate_synergy": false,
       "demand_score": 114.3,
       "status": "growing"
     },
@@ -193,6 +203,7 @@
       "actual_likes": 1,
       "matched_own_articles": 1,
       "trend_matches": 0,
+      "affiliate_synergy": false,
       "demand_score": 72.3,
       "status": "growing"
     },
@@ -204,6 +215,7 @@
       "actual_likes": 8,
       "matched_own_articles": 2,
       "trend_matches": 0,
+      "affiliate_synergy": false,
       "demand_score": 112.1,
       "status": "growing"
     },
@@ -215,6 +227,7 @@
       "actual_likes": 1,
       "matched_own_articles": 1,
       "trend_matches": 0,
+      "affiliate_synergy": false,
       "demand_score": 73.5,
       "status": "growing"
     },
@@ -226,6 +239,7 @@
       "actual_likes": 4,
       "matched_own_articles": 1,
       "trend_matches": 0,
+      "affiliate_synergy": false,
       "demand_score": 95.1,
       "status": "growing"
     },
@@ -237,6 +251,7 @@
       "actual_likes": 14,
       "matched_own_articles": 4,
       "trend_matches": 0,
+      "affiliate_synergy": false,
       "demand_score": 181.5,
       "status": "winner"
     },
@@ -248,6 +263,7 @@
       "actual_likes": 2,
       "matched_own_articles": 1,
       "trend_matches": 0,
+      "affiliate_synergy": false,
       "demand_score": 78.3,
       "status": "growing"
     },
@@ -259,6 +275,7 @@
       "actual_likes": 5,
       "matched_own_articles": 2,
       "trend_matches": 0,
+      "affiliate_synergy": false,
       "demand_score": 91.0,
       "status": "growing"
     },
@@ -270,7 +287,8 @@
       "actual_likes": 3,
       "matched_own_articles": 1,
       "trend_matches": 0,
-      "demand_score": 90.0,
+      "affiliate_synergy": true,
+      "demand_score": 100.0,
       "status": "growing"
     },
     {
@@ -281,6 +299,7 @@
       "actual_likes": 2,
       "matched_own_articles": 1,
       "trend_matches": 0,
+      "affiliate_synergy": false,
       "demand_score": 77.3,
       "status": "growing"
     },
@@ -292,6 +311,7 @@
       "actual_likes": 9,
       "matched_own_articles": 5,
       "trend_matches": 0,
+      "affiliate_synergy": false,
       "demand_score": 116.7,
       "status": "growing"
     },
@@ -303,7 +323,8 @@
       "actual_likes": 4,
       "matched_own_articles": 1,
       "trend_matches": 0,
-      "demand_score": 88.9,
+      "affiliate_synergy": true,
+      "demand_score": 106.9,
       "status": "growing"
     },
     {
@@ -314,6 +335,7 @@
       "actual_likes": 0,
       "matched_own_articles": 1,
       "trend_matches": 0,
+      "affiliate_synergy": false,
       "demand_score": 80.1,
       "status": "growing"
     },
@@ -325,8 +347,9 @@
       "actual_likes": 0,
       "matched_own_articles": 0,
       "trend_matches": 0,
+      "affiliate_synergy": false,
       "demand_score": 67.4,
-      "status": "growing"
+      "status": "pivot_candidate"
     },
     {
       "slug": "seminar-webinar-funnel",
@@ -336,6 +359,7 @@
       "actual_likes": 2,
       "matched_own_articles": 1,
       "trend_matches": 0,
+      "affiliate_synergy": false,
       "demand_score": 83.0,
       "status": "growing"
     },
@@ -347,6 +371,7 @@
       "actual_likes": 1,
       "matched_own_articles": 1,
       "trend_matches": 0,
+      "affiliate_synergy": false,
       "demand_score": 76.6,
       "status": "growing"
     },
@@ -358,7 +383,8 @@
       "actual_likes": 2,
       "matched_own_articles": 1,
       "trend_matches": 0,
-      "demand_score": 83.1,
+      "affiliate_synergy": true,
+      "demand_score": 93.1,
       "status": "growing"
     },
     {
@@ -369,6 +395,7 @@
       "actual_likes": 0,
       "matched_own_articles": 0,
       "trend_matches": 0,
+      "affiliate_synergy": false,
       "demand_score": 65.0,
       "status": "pivot_candidate"
     },
@@ -380,8 +407,9 @@
       "actual_likes": 0,
       "matched_own_articles": 0,
       "trend_matches": 0,
-      "demand_score": 61.8,
-      "status": "pivot_candidate"
+      "affiliate_synergy": true,
+      "demand_score": 79.8,
+      "status": "growing"
     },
     {
       "slug": "youtube-comment-faq",
@@ -391,6 +419,7 @@
       "actual_likes": 2,
       "matched_own_articles": 2,
       "trend_matches": 0,
+      "affiliate_synergy": false,
       "demand_score": 75.3,
       "status": "growing"
     },
@@ -402,7 +431,8 @@
       "actual_likes": 0,
       "matched_own_articles": 0,
       "trend_matches": 0,
-      "demand_score": 66.7,
+      "affiliate_synergy": true,
+      "demand_score": 76.7,
       "status": "growing"
     },
     {
@@ -413,6 +443,7 @@
       "actual_likes": 0,
       "matched_own_articles": 0,
       "trend_matches": 0,
+      "affiliate_synergy": false,
       "demand_score": 60.8,
       "status": "pivot_candidate"
     },
@@ -424,6 +455,7 @@
       "actual_likes": 0,
       "matched_own_articles": 0,
       "trend_matches": 0,
+      "affiliate_synergy": false,
       "demand_score": 69.2,
       "status": "growing"
     },
@@ -435,6 +467,7 @@
       "actual_likes": 2,
       "matched_own_articles": 1,
       "trend_matches": 0,
+      "affiliate_synergy": false,
       "demand_score": 95.5,
       "status": "growing"
     },
@@ -446,6 +479,7 @@
       "actual_likes": 0,
       "matched_own_articles": 0,
       "trend_matches": 0,
+      "affiliate_synergy": false,
       "demand_score": 69.3,
       "status": "growing"
     },
@@ -457,7 +491,56 @@
       "actual_likes": 4,
       "matched_own_articles": 1,
       "trend_matches": 0,
-      "demand_score": 99.0,
+      "affiliate_synergy": true,
+      "demand_score": 117.0,
+      "status": "growing"
+    },
+    {
+      "slug": "freelance-blue-tax-return",
+      "title": "個人事業主・副業の青色申告65万円控除＆経費レシート自動仕訳",
+      "avg_hours_saved_monthly": 36,
+      "hourly_wage": 3000,
+      "actual_likes": 4,
+      "matched_own_articles": 1,
+      "trend_matches": 0,
+      "affiliate_synergy": true,
+      "demand_score": 123.0,
+      "status": "growing"
+    },
+    {
+      "slug": "credit-bank-statement-sync",
+      "title": "事業用クレカ・銀行明細の月次自動消込＆確定申告データ作成",
+      "avg_hours_saved_monthly": 28,
+      "hourly_wage": 2900,
+      "actual_likes": 4,
+      "matched_own_articles": 1,
+      "trend_matches": 0,
+      "affiliate_synergy": true,
+      "demand_score": 114.1,
+      "status": "growing"
+    },
+    {
+      "slug": "side-hustle-expense-tracker",
+      "title": "会社員副業の20万円確定申告ライン判定＆按分経費スプレッドシート管理",
+      "avg_hours_saved_monthly": 22,
+      "hourly_wage": 2700,
+      "actual_likes": 4,
+      "matched_own_articles": 1,
+      "trend_matches": 1,
+      "affiliate_synergy": true,
+      "demand_score": 114.3,
+      "status": "growing"
+    },
+    {
+      "slug": "creative-task-outsourcing-spec",
+      "title": "LPデザイン・動画編集の外注依頼シート自動作成＆プロ発注コスト比較",
+      "avg_hours_saved_monthly": 30,
+      "hourly_wage": 3100,
+      "actual_likes": 2,
+      "matched_own_articles": 1,
+      "trend_matches": 0,
+      "affiliate_synergy": true,
+      "demand_score": 98.0,
       "status": "growing"
     }
   ],
@@ -470,6 +553,7 @@
       "actual_likes": 14,
       "matched_own_articles": 4,
       "trend_matches": 0,
+      "affiliate_synergy": false,
       "demand_score": 181.5,
       "status": "winner"
     },
@@ -481,6 +565,7 @@
       "actual_likes": 14,
       "matched_own_articles": 4,
       "trend_matches": 0,
+      "affiliate_synergy": false,
       "demand_score": 164.0,
       "status": "winner"
     },
@@ -492,12 +577,13 @@
       "actual_likes": 14,
       "matched_own_articles": 3,
       "trend_matches": 0,
+      "affiliate_synergy": false,
       "demand_score": 161.0,
       "status": "winner"
     }
   ],
   "live_needs_radar": {
-    "analyzed_at": "2026-12-06T11:52:36.977460+09:00",
+    "analyzed_at": "2026-12-06T16:47:10.374721+09:00",
     "api_status": {
       "own_api": "live",
       "trend_api": "live"
@@ -512,6 +598,7 @@
         "actual_likes": 14,
         "matched_own_articles": 4,
         "trend_matches": 0,
+        "affiliate_synergy": false,
         "demand_score": 181.5,
         "status": "winner"
       },
@@ -523,6 +610,7 @@
         "actual_likes": 14,
         "matched_own_articles": 4,
         "trend_matches": 0,
+        "affiliate_synergy": false,
         "demand_score": 164.0,
         "status": "winner"
       },
@@ -534,6 +622,7 @@
         "actual_likes": 14,
         "matched_own_articles": 3,
         "trend_matches": 0,
+        "affiliate_synergy": false,
         "demand_score": 161.0,
         "status": "winner"
       }

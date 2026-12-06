@@ -198,6 +198,10 @@ class ResearcherAgent:
             {"slug": "b2b-proposal-slide-outline", "title": "商談ヒアリングメモから法人向け提案書10枚構成＆概算見積もり即時作成", "avg_hours_saved_monthly": 33, "hourly_wage": 3500},
             {"slug": "faq-chatbot-sheet", "title": "社内・顧客からの頻出質問ログをAI分類し自動回答ナレッジシートを構築", "avg_hours_saved_monthly": 27, "hourly_wage": 2700},
             {"slug": "tax-year-end-checklist", "title": "確定申告・決算前の経費科目AI自動仕分け＆税理士提出シート一括作成", "avg_hours_saved_monthly": 30, "hourly_wage": 3000},
+            {"slug": "freelance-blue-tax-return", "title": "個人事業主・副業の青色申告65万円控除＆経費レシート自動仕訳", "avg_hours_saved_monthly": 36, "hourly_wage": 3000},
+            {"slug": "credit-bank-statement-sync", "title": "事業用クレカ・銀行明細の月次自動消込＆確定申告データ作成", "avg_hours_saved_monthly": 28, "hourly_wage": 2900},
+            {"slug": "side-hustle-expense-tracker", "title": "会社員副業の20万円確定申告ライン判定＆按分経費スプレッドシート管理", "avg_hours_saved_monthly": 22, "hourly_wage": 2700},
+            {"slug": "creative-task-outsourcing-spec", "title": "LPデザイン・動画編集の外注依頼シート自動作成＆プロ発注コスト比較", "avg_hours_saved_monthly": 30, "hourly_wage": 3100},
         ]
 
         live_signals = self._fetch_live_note_signals()
@@ -288,7 +292,15 @@ class ResearcherAgent:
             "competitor-lp-analysis": ["ランディングページ", "競合LP", "ABテスト"],
             "google-meta-ads-copy": ["Google広告", "Meta広告", "広告見出し"],
             "weekly-kpi-slack-bot": ["週次売上KPI", "Slack", "Chatwork", "週次レポート"],
+            "tax-year-end-checklist": ["確定申告", "決算", "経費科目", "税理士"],
+            "freelance-blue-tax-return": ["青色申告", "65万円控除", "経費レシート", "確定申告"],
+            "credit-bank-statement-sync": ["クレカ", "銀行明細", "消込", "確定申告"],
+            "side-hustle-expense-tracker": ["副業", "20万円", "確定申告", "按分経費"],
+            "creative-task-outsourcing-spec": ["外注", "LPデザイン", "動画編集", "発注"],
         }
+
+        accounting_synergy_kws = ("確定申告", "青色申告", "請求書", "領収書", "電子帳簿", "経費", "クレカ", "銀行明細", "売掛", "会計", "仕訳")
+        outsourcing_synergy_kws = ("外注", "相見積もり", "発注", "LP", "デザイン", "動画編集", "バナー")
 
         own_articles = live_signals.get("own_articles", [])
         ext_trends = live_signals.get("external_trends", [])
@@ -314,12 +326,20 @@ class ResearcherAgent:
                     trend_matches += 1
                     trend_likes_boost += min(30, int(tr.get("likes", 0) or 0) // 2)
 
+            title_str = copy_item.get("title", "")
+            aff_boost = 0.0
+            if any(ak in title_str for ak in accounting_synergy_kws):
+                aff_boost = 18.0
+            elif any(ok in title_str for ok in outsourcing_synergy_kws):
+                aff_boost = 10.0
+
             monthly_value_score = round((copy_item["avg_hours_saved_monthly"] * copy_item["hourly_wage"]) / 3000, 1)
-            demand_score = round(45.0 + monthly_value_score + (actual_likes * 6.0) + (trend_matches * 7.5) + trend_likes_boost * 0.4, 1)
+            demand_score = round(45.0 + monthly_value_score + (actual_likes * 6.0) + (trend_matches * 7.5) + trend_likes_boost * 0.4 + aff_boost, 1)
 
             copy_item["actual_likes"] = actual_likes
             copy_item["matched_own_articles"] = matched_own
             copy_item["trend_matches"] = trend_matches
+            copy_item["affiliate_synergy"] = aff_boost > 0
             copy_item["demand_score"] = demand_score
             copy_item["status"] = "growing"
             scored.append(copy_item)
@@ -354,7 +374,7 @@ class ResearcherAgent:
 
         existing_titles_str = "\n".join(f"- {p['title']}" for p in merged[-25:])
         prompt = f"""あなたは日本の中小企業・個人事業主向けの業務効率化リサーチャーです。
-以下の既存テーマと一切重複しない、Googleスプレッドシート(GAS)とAIで自動化需要が非常に高い新しい実務テーマを6個考案し、JSONのみで返してください。
+以下の既存テーマと一切重複しない、Googleスプレッドシート(GAS)とAIで自動化需要が非常に高く、特に「確定申告・経費精算・請求書・クリエイティブ外注管理」など無料登録型クラウド会計やスキルマーケットとも相性が良い新しい実務テーマを6個考案し、JSONのみで返してください。
 
 【既存テーマ（重複禁止）】
 {existing_titles_str}

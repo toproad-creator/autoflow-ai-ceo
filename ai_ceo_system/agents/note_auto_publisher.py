@@ -23,6 +23,8 @@ try:
 except ImportError:
     NoteThumbnailGenerator = None
 
+from affiliate_manager import ACCOUNTING_KEYWORDS
+
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
@@ -276,6 +278,23 @@ note読者が無料で読んで「ここまで具体的で即動くなら、有�
             "・補助金申請・事業計画書＆収支表自動化：https://note.com/toproad_1989/n/n45f6c425ee66\n"
         )
 
+        haystack = f"{niche.get('slug', '')} {n_title}".lower()
+        is_accounting = any(kw in haystack for kw in ACCOUNTING_KEYWORDS)
+        if is_accounting:
+            affiliate_bridge_md = (
+                "※正直にお伝えすると、上のGASは「手元シート内の集計やチェック」には非常に有効ですが、"
+                "銀行口座・クレジットカード明細の自動取り込み、電子帳簿保存法の要件対応、e-Tax向けの確定申告書作成までを個人コードで保守し続けるのは現実的ではありません。\n"
+                "外部連携や確定申告まで一気に丸投げしたい場合は、無料会員登録から試せる公式クラウド会計ツール（マネーフォワード クラウド確定申告など）と使い分けるのが一番失敗しません👇\n"
+                f"{FREE_TOOLS_HUB_URL}"
+            )
+        else:
+            affiliate_bridge_md = (
+                "※正直にお伝えすると、定型テキストやシート集計は上のコードで自動化できても、"
+                "「LPデザイン・バナー制作・動画編集・複雑な業務システム構築」までゼロから自作しようとすると何十時間も本業が止まってしまいます。\n"
+                "コード作成や制作作業そのものをプロにスポット依頼したい場合は、無料会員登録だけで相場比較できるスキル外注窓口も上手に使い分けるのが近道です👇\n"
+                f"{FREE_TOOLS_HUB_URL}"
+            )
+
         body = f"""「{n_title}」に毎月どれくらいの時間を使っていますか？
 
 実務の現場では、次のようなロスが起きやすい業務です。
@@ -307,8 +326,7 @@ Googleスプレッドシートの1行目（A〜F列）に以下の見出しを�
 「自分の職場だと年間いくら時間を削減できるか」の試算と追加コード生成は、登録不要の無料Webツールでも30秒で試せます👇
 {WEB_TOOL_URL}
 
-「自前でGASを組むより、無料会員登録からすぐ使える定番クラウド会計（確定申告・経理自動化）やプロへのスポット外注サービスを比較して選びたい」という方向けの無料おすすめサービス診断はこちら👇
-{FREE_TOOLS_HUB_URL}
+{affiliate_bridge_md}
 
 GASの貼り付けエラーを3秒で解決する無料デバッガーはこちら👇
 https://toproad-creator.github.io/autoflow-ai-ceo/gas-debugger.html

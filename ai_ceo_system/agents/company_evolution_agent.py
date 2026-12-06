@@ -108,13 +108,21 @@ class CompanyEvolutionAgent:
                     else "初売上突破を受け、第2事業（BtoB契約・補助金監査）のプロトタイプ投入準備を開始"
                 ),
             },
+            {
+                "id": "affiliate_revenue_ai",
+                "badge": "🤝 専門採用 #5",
+                "role": "アフィリエイト収益・提携最適化AI",
+                "hired_reason": "無名アカウントでの有料課金ハードルを補完し、読者負担¥0の無料登録（確定申告クラウド・プロ外注）で確実な紹介報酬を獲得するため",
+                "status": "active",
+                "today_task": "専用比較ページ(free-tools.html)の1ゴール設計維持と、確定申告・経理・外注テーマからの納得誘導を統括",
+            },
         ]
 
         # 未収益フェーズや技術警告がある場合はさらに緊急サポート担当の診断ステータスを付与
         if any("未収益" in iss for iss in detected_issues) and total_revenue == 0:
-            focus_mode = "0→1突破・対立議論編成（6役員［反対役CCO含む］＋4専門AI社員：成約率改善にリソース75%集中・新規事業25%）"
+            focus_mode = "0→1突破・対立議論編成（6役員［反対役CCO含む］＋5専門AI社員：有料note＆無料登録アフィリエイト両輪集中）"
         else:
-            focus_mode = f"拡大・多角化編成（Day {day}：収益拡大＋第2・第3事業育成へリソース再配分）"
+            focus_mode = f"拡大・多角化編成（Day {day}：収益拡大＋アフィリエイト＆新規事業育成へリソース再配分）"
 
         return {
             "organization_mode": focus_mode,
@@ -138,16 +146,23 @@ class CompanyEvolutionAgent:
                 "pillar": "第1の柱（現在の主力事業）",
                 "name": "AutoFlow Suite（GAS×AI 業務自動化ツール＆50選テンプレート販売）",
                 "stage": pillar1_stage,
-                "allocation_pct": 75 if total_revenue == 0 else 55,
+                "allocation_pct": 65 if total_revenue == 0 else 50,
                 "kpis": f"累計売上 ¥{total_revenue:,} / ツール利用 {gh_clones}回 / noteスキ {total_likes}件",
-                "next_milestone": "先着10部 ¥980 パック初成約と上位段階プランへの導線確立" if total_revenue == 0 else "月次安定黒字化＆上位¥4,980プラン成約",
-            }
+                "next_milestone": "先着10部 ¥980 パック・単品¥500初成約と導線確立" if total_revenue == 0 else "月次安定黒字化＆上位¥4,980プラン成約",
+            },
+            {
+                "id": "BIZ-02",
+                "pillar": "第2の柱（本稼働中・アフィリエイト収益部門）",
+                "name": "無料登録型クラウド会計＆スキル外注比較メディア（A8提携稼働中）",
+                "stage": "本稼働中（読者負担¥0での初成果獲得フェーズ）",
+                "allocation_pct": 25 if total_revenue == 0 else 30,
+                "target_price_jpy": 1500,
+                "reason": "マネーフォワード確定申告（無料登録¥1,500）・ココナラ提携済。有料記事購入に至らない読者層を負担¥0の公式サービス紹介で収益化する。",
+            },
         ]
 
-        for i, seed in enumerate(new_business_seeds[:2], start=2):
-            alloc = 15 if i == 2 else 10
-            if total_revenue > 0:
-                alloc = 25 if i == 2 else 20
+        for i, seed in enumerate(new_business_seeds[:1], start=3):
+            alloc = 10 if total_revenue == 0 else 20
             portfolio.append({
                 "id": f"BIZ-0{i}",
                 "pillar": seed.get("pillar", f"第{i}の柱（新規事業）"),

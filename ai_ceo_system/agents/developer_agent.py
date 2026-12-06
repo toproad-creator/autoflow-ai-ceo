@@ -117,8 +117,25 @@ class DeveloperAgent:
           </div>
         </div>"""
 
-    def _nav_header(self) -> str:
+    def _nav_header(self, clean_affiliate_mode: bool = False) -> str:
         top3_label = self._get_top3_short_label()
+        if clean_affiliate_mode:
+            return """
+  <header class="border-b border-slate-800 py-4 px-6 flex flex-wrap justify-between items-center max-w-6xl mx-auto w-full gap-4">
+    <div class="flex items-center gap-3">
+      <a href="index.html" class="flex items-center gap-2">
+        <span class="bg-sky-500 text-slate-950 font-black px-2.5 py-1 rounded text-sm">GAS × AI</span>
+        <span class="text-xl font-bold tracking-tight text-white">AutoFlow <span class="text-sky-400">Suite</span></span>
+      </a>
+    </div>
+    <nav class="flex flex-wrap items-center gap-3 text-xs font-bold">
+      <a href="free-tools.html" class="text-emerald-300 hover:underline">🆓 無料おすすめツール比較</a>
+      <a href="index.html" class="text-sky-400 hover:underline">📊 削減額シミュレーター</a>
+      <a href="prompt-builder.html" class="text-purple-400 hover:underline">✨ プロンプト自動設計</a>
+      <a href="gas-debugger.html" class="text-emerald-400 hover:underline">🛠️ GASエラー3秒診断</a>
+      <a href="free-templates.html" class="text-slate-200 hover:underline">🎁 無料サンプル5選</a>
+    </nav>
+  </header>"""
         return f"""
   <div class="bg-gradient-to-r from-amber-500/20 via-rose-500/20 to-indigo-500/20 border-b border-amber-400/40 py-2 px-4 text-center text-xs">
     <span class="font-black text-amber-300">🔥 【先着10部限定枠・50%OFF】</span>
@@ -778,6 +795,15 @@ function checkEcPriceMargin() {{
         offer_cards_html = ""
         for offer in offers:
             cat = offer.get("category", "all")
+            diy_reason = offer.get("diy_limit_reason", "")
+            diy_block = (
+                f"""
+          <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3.5 mb-5">
+            <div class="text-xs font-bold text-amber-300 mb-1">💡 なぜ自作ではなく公式の無料登録がおすすめ？</div>
+            <p class="text-xs text-slate-300 leading-relaxed">{diy_reason}</p>
+          </div>"""
+                if diy_reason else ""
+            )
             offer_cards_html += f"""
       <div class="offer-card bg-slate-900 border border-emerald-500/40 rounded-2xl p-6 flex flex-col justify-between shadow-xl" data-cat="{cat}">
         <div>
@@ -787,7 +813,7 @@ function checkEcPriceMargin() {{
           </div>
           <h2 class="text-xl font-extrabold text-white mb-2">{offer.get('name', '')}</h2>
           <p class="text-xs font-bold text-sky-300 mb-3">🎯 向いている方：{offer.get('target_persona', '')}</p>
-          <p class="text-sm text-slate-300 leading-relaxed mb-5">{offer.get('summary', '')}</p>
+          <p class="text-sm text-slate-300 leading-relaxed mb-4">{offer.get('summary', '')}</p>{diy_block}
         </div>
         <div>
           <div class="text-xs font-bold text-emerald-300 mb-2">{offer.get('button_caption', '▼ 無料で試す')}</div>
@@ -809,15 +835,41 @@ function checkEcPriceMargin() {{
     {a8_button_styles_css()}
   </style>
 </head>
-<body class="bg-slate-950 text-slate-100 font-sans min-h-screen flex flex-col pb-20">
-  {self._nav_header()}
+<body class="bg-slate-950 text-slate-100 font-sans min-h-screen flex flex-col">
+  {self._nav_header(clean_affiliate_mode=True)}
   <main class="max-w-5xl mx-auto w-full px-6 py-10 flex-1">
     <div class="text-center mb-8">
       <span class="inline-block bg-slate-800 text-slate-200 border border-slate-600 text-xs font-bold px-3 py-1 rounded-full mb-3">【PR】本ページは提携サービスのプロモーション（広告）を含みます</span>
       <h1 class="text-3xl md:text-4xl font-extrabold mb-3">🆓 設定いらず・無料会員登録からすぐ使える<br class="hidden sm:inline" />定番業務効率化サービス診断</h1>
       <p class="text-slate-400 text-sm max-w-2xl mx-auto">
-        「自分でプログラムを書くより、まずは費用0円の無料アカウントですぐに作業をラクにしたい」という方向けに、目的別の公式サービスを厳選しました。
+        当サイトでは無料のAIプロンプト＆GASレシピも公開していますが、すべてを自作するより<strong>「銀行・確定申告連携」や「専門作業」は公式の無料サービスに任せた方が圧倒的に早くて確実</strong>です。
       </p>
+    </div>
+
+    <!-- 失敗しない使い分け基準 -->
+    <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 mb-8 overflow-x-auto">
+      <h2 class="text-base md:text-lg font-extrabold text-white mb-3">📊 失敗しない使い分け基準（自作スクリプト vs 公式無料サービス）</h2>
+      <table class="w-full text-left text-xs md:text-sm border-collapse">
+        <thead>
+          <tr class="border-b border-slate-800 text-slate-400">
+            <th class="py-2.5 px-3">やりたい業務</th>
+            <th class="py-2.5 px-3">自作GAS＆AIが向いている領域</th>
+            <th class="py-2.5 px-3 text-emerald-300 font-black">公式の無料登録サービスに任せるべき領域</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800/70">
+          <tr>
+            <td class="py-2.5 px-3 font-bold text-slate-100">経理・請求書・確定申告</td>
+            <td class="py-2.5 px-3 text-slate-300">社内メモの仕分け・簡易集計</td>
+            <td class="py-2.5 px-3 text-emerald-300 font-bold">銀行・クレカ明細の自動取得、インボイス・電子帳簿対応、e-Tax確定申告（マネーフォワード等）</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 px-3 font-bold text-slate-100">制作・動画・開発の自動化</td>
+            <td class="py-2.5 px-3 text-slate-300">定型メール・文章下書きの作成</td>
+            <td class="py-2.5 px-3 text-emerald-300 font-bold">LP・画像デザイン・動画編集・複雑なシステム構築のスポット外注（ココナラ等）</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
 
     <div class="flex flex-wrap justify-center gap-2 mb-8">
@@ -830,15 +882,15 @@ function checkEcPriceMargin() {{
       {offer_cards_html}
     </div>
 
-    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div>
-        <span class="text-xs font-bold text-sky-400">スプレッドシート(GAS)で自前自動化したい方向け</span>
-        <h3 class="text-base font-extrabold text-white mt-1">📊 無料シミュレーター＆全50選完全版パックも公開中</h3>
-        <p class="text-xs text-slate-400 mt-1">ご自身のGoogleスプレッドシート上で定型作業を自動化したい場合は、無料ツールまたは全50種パックもご活用ください。</p>
+        <span class="text-xs font-bold text-sky-400">スプレッドシート(GAS)で社内業務を自前自動化したい方へ</span>
+        <h3 class="text-sm font-bold text-white mt-1">📊 無料シミュレーター＆コピペ用GASテンプレート集も公開中</h3>
+        <p class="text-xs text-slate-400 mt-1">社内向けの細かな自動化レシピを使いたい場合は、無料ツールまたはnoteの完全版レシピ集をご覧ください。</p>
       </div>
       <div class="flex flex-wrap gap-2 shrink-0">
-        <a href="index.html" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 font-bold text-xs px-4 py-2.5 rounded-lg">📊 無料シミュレーター →</a>
-        <a href="{NOTE_URL}" target="_blank" rel="noopener" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs px-4 py-2.5 rounded-lg">🔥 全50選(限定¥980) →</a>
+        <a href="index.html" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 font-bold text-xs px-4 py-2 rounded-lg">📊 無料ツールへ →</a>
+        <a href="{NOTE_URL}" target="_blank" rel="noopener" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-xs px-4 py-2 rounded-lg">📦 全50種GASレシピ集を見る →</a>
       </div>
     </div>
   </main>
