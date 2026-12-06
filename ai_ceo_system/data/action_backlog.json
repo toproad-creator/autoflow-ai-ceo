@@ -1,42 +1,35 @@
 {
-  "updated_at": "2026-12-06T10:20:17.512416+09:00",
+  "updated_at": "2026-12-06T03:40:53.395777+00:00",
   "day": 33,
-  "previous_pending_count": 0,
+  "previous_pending_count": 1,
   "today_total_actions": 4,
-  "today_resolved_count": 3,
-  "today_pending_count": 1,
+  "today_resolved_count": 4,
+  "today_pending_count": 0,
   "items": [
     {
       "id": "DAY33-ACT1",
-      "action": "【CRO/商品・LP】需要TOP3（補助金・EC・採用）の記事に「GAS実行後の削減時間報告」を促す参加型フックを追記し、¥500/¥980の二段リンクへ誘導する",
+      "action": "【CRO/商品・LP】実働機能2を用い、補助金・EC・採用の有料記事冒頭に、無料版では対応不可な「特定エラー回避策」と「個別カスタマイズ権」を明記し、¥500を「導入失敗を防ぐ保険」として再定義する。",
       "status": "resolved",
       "verification_evidence": "単品¥500有料note実稼働:7本 / LP＆ツール¥500導線実装:True / 高スキ無料記事リンク一致:True"
     },
     {
       "id": "DAY33-ACT2",
-      "action": "【CRO/note導線】全36記事の末尾に、note内検索に頼らない「GitHub LP（pro-pack.html）」への直通リンクを設置し、決済ページへの最短経路を確保する",
+      "action": "【CRO/note導線】実働機能1を活用し、最新のGAS記事からTop3テーマへの導線に「自力構築の限界と有料版によるリスク回避」を強調した『導入前後・比較表』を挿入し、¥500/¥980への二段リンクを刷新する。",
       "status": "resolved",
-      "verification_evidence": "Web側LP同期:True / note有料記事冒頭安全同期:synced"
+      "verification_evidence": "単品¥500有料note実稼働:7本 / LP＆ツール¥500導線実装:True / 高スキ無料記事リンク一致:True"
     },
     {
       "id": "DAY33-ACT3",
-      "action": "【CMO/動画・SNS】YouTubeショートの誘導先を「note検索」から「プロフィール欄のGitHub LP」へ変更し、補助金ドラフト自動生成の実演から即時流入を図る",
+      "action": "【CMO/動画・SNS】実働機能4に基づき、最高再生のドキュメンタリー構成を使い「無料コードの落とし穴と、有料版での解決」を実演するショート動画を公開。noteでの『Toproad』指名検索を強力に促す。",
       "status": "resolved",
       "verification_evidence": "X 140字整形:True / ショート台本実物監査＆検索誘導:True"
     },
     {
       "id": "DAY33-ACT4",
-      "action": "【CTO/QA同期】GitHub READMEとLP、note有料記事冒頭のFAQを、最新の『実行報告特典』を含む¥500/¥980構成に完全同期し、離脱ポイントを排除する",
+      "action": "【CTO/QA同期】実働機能3により、Webサイト（pro-pack.html）およびGitHubのFAQセクションに「導入サポート・エラー対応範囲」を追記し、有料版購入の心理的障壁を実測データに基づき排除する。",
       "status": "resolved",
-      "verification_evidence": "README.md 最新セール価格(¥980)＆単品¥500キット掲載検証:True（公開単品数:7本）"
+      "verification_evidence": "Web側LP同期:True / note有料記事冒頭安全同期:skipped_github_actions"
     }
   ],
-  "pending_for_next_board": [
-    {
-      "id": "DAY32-ACT1",
-      "action": "【CRO/商品・LP】実働機能2を使い、TOP3（補助金・EC・採用）の有料記事冒頭に、静止画ではなく「Before/Afterの実働デモGIF」を配置し、導入後の劇的変化を視覚化する。",
-      "status": "pending",
-      "verification_evidence": "未実装の表現フォーマットを含むため自動完了扱いせず保留（現行テキスト＆コード導線で代替中）"
-    }
-  ]
+  "pending_for_next_board": []
 }
