@@ -36,6 +36,7 @@ SCREENSHOT_PATH = os.path.join(DATA_DIR, "note_autopost_latest.png")
 UPGRADED_STATE_PATH = os.path.join(DATA_DIR, "upgraded_free_notes_state.json")
 SPECIALIST_STATE_PATH = os.path.join(DATA_DIR, "specialist_paid_notes.json")
 PAID_NOTE_URL = "https://note.com/toproad_1989/n/n5d0e28a74f91"
+BLUEPRINT_NOTE_URL = "https://note.com/toproad_1989/n/n4a80f91b6198"
 WEB_TOOL_URL = "https://toproad-creator.github.io/autoflow-ai-ceo/"
 NOTE_CREATOR_API_URL = "https://note.com/api/v2/creators/toproad_1989/contents?kind=note&page=1"
 THIN_BOILERPLATE_MARKER = "スプレッドシートへそのまま貼り付け可能なタブ区切り（TSV）形式で構造化して出力してください"
@@ -313,7 +314,11 @@ https://toproad-creator.github.io/autoflow-ai-ceo/gas-debugger.html
 「補助金計画・採用選考・EC在庫・請求書経理・営業返信」まで含め、最初からエラー通知・6分制限回避を組み込んだ50業務すべての完全版パッケージを公開しています。
 通常価格 ¥1,980 のところ、先着10部限定で【半額 ¥980（1レシピあたり約19円）】です。無料エリアに「補助金・採用・EC」の実物コードもそのまま掲載しているので、品質を確かめたうえでぜひご活用ください👇
 {PAID_NOTE_URL}
-{specialist_cta}"""
+{specialist_cta}
+■ 6. 毎朝8時に記事＆ショート動画を全自動生成している『自律AIメディア構築キット（¥980）』はこちら
+サーバー代・API代0円で、市場調査・記事執筆・サムネ生成・VOICEVOX動画公開までを無人で回している実働コード一式も公開中です👇
+{BLUEPRINT_NOTE_URL}
+"""
 
         raw_tags = parts.get("domain_hashtags") or ["AI活用", "業務効率化", "GAS", "スプレッドシート", "AutoFlow"]
         hashtags = [_sanitize_customer_note(str(h)).replace("#", "").strip() for h in raw_tags[:4] if str(h).strip()]

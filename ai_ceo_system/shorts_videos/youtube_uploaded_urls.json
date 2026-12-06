@@ -354,7 +354,7 @@
     "url": "https://youtube.com/shorts/r49fEf5eUUY",
     "status": "uploaded_public",
     "uploadedAt": "2026-12-02T23:15:12.143Z",
-    "views": 1002,
+    "views": 1003,
     "likes": 4,
     "comments": 0,
     "concept": "時短ノウハウ実演回"
@@ -366,8 +366,8 @@
     "url": "https://youtube.com/shorts/bwXowG783ZA",
     "status": "uploaded_public",
     "uploadedAt": "2026-12-03T23:13:14.282Z",
-    "views": 685,
-    "likes": 1,
+    "views": 713,
+    "likes": 2,
     "comments": 1,
     "concept": "リアル経営ドキュメンタリー回"
   },
@@ -377,6 +377,22 @@
     "videoId": "gwNGHbH9ajE",
     "url": "https://youtube.com/shorts/gwNGHbH9ajE",
     "status": "uploaded_public",
-    "uploadedAt": "2026-12-04T23:16:35.710Z"
+    "uploadedAt": "2026-12-04T23:16:35.710Z",
+    "views": 56,
+    "likes": 0,
+    "comments": 0,
+    "concept": "手作業損失ビフォーアフター比較回"
+  },
+  {
+    "day": 33,
+    "title": "【Day33】まだ手動でコメント返信してるの？月42時間の無駄をコピペ30秒で消し去るAI自動収集術がエグすぎる #Shorts",
+    "videoId": "ig9uyoXvn0A",
+    "url": "https://youtube.com/shorts/ig9uyoXvn0A",
+    "status": "uploaded_public",
+    "uploadedAt": "2026-12-06T02:12:20.084Z",
+    "views": 2,
+    "likes": 0,
+    "comments": 0,
+    "concept": "時短ノウハウ実演回"
   }
 ]

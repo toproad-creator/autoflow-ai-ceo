@@ -179,7 +179,7 @@ class CFOAnalyticsAgent:
         def _parse_cards(txt: str) -> dict | None:
             norm = re.sub(r"\s+", " ", txt)
             m = re.search(
-                r"インプレッション\s+([\d,]+|-)\s+ページビュー\s+([\d,]+|-)\s+スキ\s+([\d,]+|-)\s+コメント\s+(?:[\d,]+|-)\s+売上\s+([\d,]+|-)\s*円",
+                r"インプレッション\s+([\d,]+)\s+ページビュー\s+([\d,]+)\s+スキ\s+([\d,]+)\s+コメント\s+(?:[\d,]+|-)\s+売上\s+([\d,]+)\s*円",
                 norm,
             )
             if not m:
@@ -204,7 +204,13 @@ class CFOAnalyticsAgent:
                 )
                 page = ctx.pages[0] if ctx.pages else ctx.new_page()
                 page.goto("https://note.com/dashboard", wait_until="networkidle", timeout=25000)
-                time.sleep(1.5)
+                try:
+                    page.wait_for_function(
+                        "() => /インプレッション\\s+[0-9,]+/.test(document.body.innerText)",
+                        timeout=8000,
+                    )
+                except Exception:
+                    time.sleep(2.5)
                 if "login" in page.url:
                     ctx.close()
                     return default_res
@@ -223,7 +229,11 @@ class CFOAnalyticsAgent:
                     pass
                 ctx.close()
 
-            if cards_28d:
+            if cards_28d and not (
+                cards_28d["impressions"] == 0
+                and cards_28d["pageviews"] == 0
+                and cached.get("impressions_28d", 0) > 0
+            ):
                 return {
                     "impressions_28d": cards_28d["impressions"],
                     "pageviews_28d": cards_28d["pageviews"],
@@ -235,6 +245,8 @@ class CFOAnalyticsAgent:
                 }
         except Exception as e:
             default_res["warning"] = str(e)[:120]
+        if cached.get("impressions_28d", 0) > 0:
+            default_res["source"] = "cached_valid"
         return default_res
 
     def sync_wallet_with_live_revenue(self, wallet: dict, live_total_sales_jpy: int, day: int) -> dict:

@@ -91,6 +91,7 @@ def build_high_converting_free_preview_html(top_winners: list[dict] | None = Non
 
     html = f"""
 <p><b>🔥【先着10部限定・50%OFFセール開催中！】</b><br>リリース記念として、通常価格 <b>¥1,980 ➔ 先着10部限定【¥980（1レシピあたり約19円）】</b> で公開しています！（※10部完売時点で ¥1,480 ➔ 定価 ¥1,980 へ段階的に値上げします）</p>
+<p><b>🤖【YouTubeショートを見てお越しの方へ】</b><br>毎朝8時にnote記事・サムネ画像・VOICEVOXショート動画を固定費0円で全自動生成＆公開している「自律AIメディア構築キット（実働コード一式・¥980）」をお探しの場合は、こちらの専門キットをご覧ください👇<br><a href="https://note.com/toproad_1989/n/n4a80f91b6198" target="_blank" rel="noopener">https://note.com/toproad_1989/n/n4a80f91b6198</a></p>
 <p><b>📈 いま特に読者から強く求められている「3大自動化テーマ」を完全収録！</b><br>① <b>{top1}</b><br>② <b>{top2}</b><br>③ <b>{top3}</b><br>需要が集中しているこの3大領域の即戦力セットはもちろん、<b>経理・営業・SNS・YouTube・店舗集客まで全10業種・50種類すべて</b>をそのまま手に入れていただけます。</p>
 <p>もし1日60分の手作業を月22日続けている場合、時給2,500円換算で<b>【年間 607,200円（約243時間）】</b>を定型作業に費やしていることになります。本パックは、コピペ5分で今日から稼働させられる「構造化AIプロンプト50本」＋「Google Apps Script (GAS) 自動実行コード50本」を1つにまとめた実務資産パッケージです。</p>
 <h2>■ なぜ「普通のChatGPTの使い方」では業務が減らないのか？</h2>
@@ -405,7 +406,7 @@ def update_paid_note_and_price(top_winners: list[dict] | None = None) -> dict:
 
         sync_record = {
             "synced_at": datetime.now().astimezone().isoformat(),
-            "preview_schema_version": 3,
+            "preview_schema_version": 4,
             "top3_slugs": [w.get("slug", "") for w in winners[:3]],
             "top3_titles": [_sanitize_note_copy(w.get("title", "")) for w in winners[:3]],
             "title_applied": new_title,
@@ -429,7 +430,7 @@ def sync_paid_note_safely_if_needed(top_winners: list[dict] | None = None, force
         try:
             with open(PAID_NOTE_SYNC_STATE_PATH, "r", encoding="utf-8") as f:
                 prev = json.load(f)
-            if prev.get("status") == "synced" and prev.get("top3_slugs") == target_slugs and prev.get("preview_schema_version", 1) >= 3:
+            if prev.get("status") == "synced" and prev.get("top3_slugs") == target_slugs and prev.get("preview_schema_version", 1) >= 4:
                 return {
                     "status": "already_synced_with_current_top3",
                     "top3_slugs": target_slugs,

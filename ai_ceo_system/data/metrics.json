@@ -1,6 +1,6 @@
 {
   "day": 33,
-  "timestamp": "2026-12-06T10:15:00.687466+09:00",
+  "timestamp": "2026-12-06T11:16:39.639913+09:00",
   "financials": {
     "initial_balance": 15000,
     "current_balance": 15000,
@@ -19,7 +19,7 @@
       "status": "published",
       "price_jpy": 980,
       "paid_article_likes": 7,
-      "total_published_notes": 36,
+      "total_published_notes": 37,
       "total_account_likes": 92,
       "paywall_active": true,
       "paid_notes_count": 8,
@@ -82,7 +82,7 @@
         }
       ],
       "total_paid_likes": 8,
-      "free_notes_count": 28,
+      "free_notes_count": 29,
       "top_liked_free_notes": [
         {
           "key": "n60a203f72855",
@@ -120,23 +120,22 @@
           "url": "https://note.com/toproad_1989/n/nbbe8ff68a0a2"
         }
       ],
-      "likes_delta": 3,
-      "notes_delta": 2
+      "likes_delta": 0,
+      "notes_delta": 1
     },
     "note_dashboard_metrics": {
-      "impressions_28d": 0,
-      "pageviews_28d": 0,
-      "dashboard_likes_28d": 0,
+      "impressions_28d": 2715,
+      "pageviews_28d": 246,
+      "dashboard_likes_28d": 89,
       "sales_28d_jpy": 0,
       "all_time_sales_jpy": 0,
-      "synced_at": "2026-12-06T10:14:32.488835+09:00",
-      "source": "live_dashboard"
+      "source": "cached_valid"
     },
     "youtube_live_metrics": {
-      "videos_count": 31,
-      "total_views": 23424,
-      "total_likes": 72,
-      "avg_views_per_video": 756,
+      "videos_count": 33,
+      "total_views": 23511,
+      "total_likes": 73,
+      "avg_views_per_video": 712,
       "winning_concept": "リアル経営ドキュメンタリー回",
       "top_videos": [
         {
@@ -196,7 +195,7 @@
     }
   },
   "traffic_diagnosis": {
-    "bottleneck": "YouTube累計23,424再生に対しnote閲覧は28日間0PV（表示0回・スキ92件・Web訪問1名）。動画視聴者が『Toproad / AutoFlow』でnoteへ迷わず到達できる検索指名導線と、人気テーマ『【無料コピペOK】Amazon・楽天の競合商品レ』の¥500/¥980即決訴求が最重要。",
+    "bottleneck": "YouTube累計23,511再生に対しnote閲覧は28日間0PV（表示0回・スキ92件・Web訪問1名）。動画視聴者が『Toproad / AutoFlow』でnoteへ迷わず到達できる検索指名導線と、人気テーマ『【無料コピペOK】Amazon・楽天の競合商品レ』の¥500/¥980即決訴求が最重要。",
     "countermeasure": "①YouTube再生上位パターン（リアル経営ドキュメンタリー回）×『Toproad / AutoFlow』検索導線でnote流入を倍増、②高スキ領域の有料商品8本（¥500単品＋¥980完全版）を全無料記事・README・ツールへ直結"
   },
   "system_health": {
