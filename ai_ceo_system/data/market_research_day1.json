@@ -1,5 +1,5 @@
 {
-  "analyzed_at": "2026-12-06T11:49:02.800327+09:00",
+  "analyzed_at": "2026-12-06T11:52:36.980085+09:00",
   "winner_model": {
     "id": "BM-01",
     "name": "AI業務自動化ROIシミュレーター＆職種別プロンプト・GAS自動生成Webスイート（Programmatic SEO型ツール＋テンプレート販売）",
@@ -497,7 +497,7 @@
     }
   ],
   "live_needs_radar": {
-    "analyzed_at": "2026-12-06T11:49:02.798814+09:00",
+    "analyzed_at": "2026-12-06T11:52:36.977460+09:00",
     "api_status": {
       "own_api": "live",
       "trend_api": "live"
