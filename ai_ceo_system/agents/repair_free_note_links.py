@@ -1,3 +1,4 @@
+import html as html_lib
 import json
 import os
 import re
@@ -400,12 +401,145 @@ def inject_free_tools_hub_into_existing_notes(limit: int = 5) -> dict:
     }
 
 
+def _load_board_note_angle() -> str:
+    evo_path = os.path.join(DATA_DIR, "company_evolution_state.json")
+    if os.path.exists(evo_path):
+        try:
+            with open(evo_path, "r", encoding="utf-8") as f:
+                raw = json.load(f).get("dynamic_offer_config", {}).get("board_directives", {}).get("note_persuasion_angle", "")
+            for src, dst in (("実証実験", "導入検証"), ("実験", "検証"), ("対決", "比較")):
+                raw = raw.replace(src, dst)
+            for term in ("AI起業対決", "AI CEO", "実験ログ", "実験台"):
+                raw = raw.replace(term, "")
+            return raw.strip()
+        except Exception:
+            pass
+    return ""
+
+
+def apply_board_angle_to_note(note_key: str, angle_text: str = "") -> dict:
+    """公開済みの指定無料note(price == 0)へ、本日の会議が定めた導入判断ポイント(angle)を安全に反映する。"""
+    if os.getenv("GITHUB_ACTIONS", "").lower() == "true" or sync_playwright is None:
+        return {"status": "skipped", "note_key": note_key}
+
+    resolved_angle = (angle_text or _load_board_note_angle()).strip()
+    if not resolved_angle:
+        return {"status": "no_angle_provided", "note_key": note_key}
+
+    try:
+        req = urllib.request.Request(f"https://note.com/api/v3/notes/{note_key}", headers={"User-Agent": "Mozilla/5.0"})
+        ndata = json.loads(urllib.request.urlopen(req, timeout=8).read().decode("utf-8")).get("data", {})
+        if (ndata.get("price") or 0) > 0:
+            return {"status": "aborted_paid_note", "note_key": note_key}
+    except Exception:
+        pass
+
+    escaped_angle = html_lib.escape(resolved_angle)
+    angle_p = f"<p><strong>📌 実務導入のポイント：</strong>{escaped_angle}</p>"
+    email = os.getenv("NOTE_EMAIL", "").strip()
+    password = os.getenv("NOTE_PASSWORD", "").strip()
+
+    with sync_playwright() as p:
+        context = p.chromium.launch_persistent_context(
+            user_data_dir=PROFILE_DIR,
+            channel="chrome",
+            headless=False,
+            args=["--disable-blink-features=AutomationControlled", "--start-maximized"],
+            no_viewport=True,
+        )
+        page = context.pages[0] if context.pages else context.new_page()
+        edit_url = f"https://editor.note.com/notes/{note_key}/edit/"
+        page.goto(edit_url, wait_until="domcontentloaded", timeout=30000)
+        time.sleep(4)
+        if "login" in page.url and email and password:
+            inputs = page.locator("input")
+            if inputs.count() >= 2:
+                inputs.nth(0).click()
+                inputs.nth(0).press_sequentially(email, delay=40)
+                time.sleep(0.5)
+                inputs.nth(1).click()
+                inputs.nth(1).press_sequentially(password, delay=40)
+                time.sleep(1.0)
+                page.locator('button:has-text("ログイン")').first.click()
+                time.sleep(7)
+                page.goto(edit_url, wait_until="domcontentloaded", timeout=30000)
+                time.sleep(4)
+
+        if "login" in page.url:
+            context.close()
+            return {"status": "not_logged_in", "note_key": note_key}
+
+        body_box = page.locator('.ProseMirror, div[contenteditable="true"]').first
+        body_box.wait_for(state="visible", timeout=20000)
+        orig_html = page.evaluate(
+            """() => {
+                const ed = document.querySelector('.ProseMirror') || document.querySelector('div[contenteditable="true"]');
+                return ed ? ed.innerHTML : '';
+            }"""
+        )
+        if len(orig_html) <= 500:
+            context.close()
+            return {"status": "aborted_short_body", "note_key": note_key}
+
+        if "📌 実務導入のポイント：" in orig_html:
+            updated_html = re.sub(r"<p[^>]*>.*?📌 実務導入のポイント：.*?</p>", angle_p, orig_html, count=1, flags=re.S)
+        else:
+            m_hub = re.search(r"<p[^>]*>[^<]*※正直にお伝えすると", orig_html)
+            if m_hub:
+                idx = m_hub.start()
+                updated_html = orig_html[:idx] + angle_p + orig_html[idx:]
+            else:
+                updated_html = orig_html + "<p><br></p>" + angle_p
+
+        body_box.click()
+        time.sleep(0.4)
+        page.keyboard.press("Control+A")
+        time.sleep(0.3)
+        page.keyboard.press("Backspace")
+        time.sleep(0.5)
+        page.evaluate(
+            """(htmlStr) => {
+                const editor = document.querySelector('.ProseMirror') || document.querySelector('div[contenteditable="true"]');
+                editor.focus();
+                const dt = new DataTransfer();
+                dt.setData('text/html', htmlStr);
+                dt.setData('text/plain', htmlStr.replace(/<[^>]+>/g, '\\n'));
+                editor.dispatchEvent(new ClipboardEvent('paste', {
+                    bubbles: true,
+                    cancelable: true,
+                    clipboardData: dt
+                }));
+            }""",
+            updated_html,
+        )
+        time.sleep(2.5)
+        page.locator('button:has-text("公開に進む")').first.click()
+        time.sleep(3.5)
+        final_btn = page.locator('button:has-text("更新する"), button:has-text("投稿する")').first
+        if final_btn.is_visible(timeout=5000):
+            final_btn.click()
+            time.sleep(5)
+        context.close()
+
+    return {
+        "status": "angle_applied",
+        "note_key": note_key,
+        "url": f"https://note.com/toproad_1989/n/{note_key}",
+        "angle": resolved_angle,
+    }
+
+
 if __name__ == "__main__":
     lim = 8
-    for a in sys.argv[1:]:
+    target_key = ""
+    for i, a in enumerate(sys.argv[1:], start=1):
         if a.startswith("--limit="):
             lim = int(a.split("=", 1)[1])
-    if "--inject-hub" in sys.argv:
+        elif a == "--apply-angle" and i < len(sys.argv) - 1:
+            target_key = sys.argv[i + 1]
+    if target_key:
+        res = apply_board_angle_to_note(target_key)
+    elif "--inject-hub" in sys.argv:
         res = inject_free_tools_hub_into_existing_notes(limit=lim if lim != 8 else 5)
     else:
         res = repair_mismatched_links(limit=lim)

@@ -1,6 +1,6 @@
 {
-  "executed_at": "2026-12-06T03:40:53.395964+00:00",
-  "day": 33,
+  "executed_at": "2026-12-07T10:05:38.729171+09:00",
+  "day": 34,
   "all_gates_passed": true,
   "detected_issues_input_count": 1,
   "checks": {
@@ -12,7 +12,7 @@
     },
     "clean_html": {
       "task": "顧客向け全Webページ（command-center除く）内部ワード0件検査＆自動浄化",
-      "checked_count": 41,
+      "checked_count": 45,
       "auto_cleaned_files": [],
       "ok": true,
       "remaining_violations": []
@@ -24,8 +24,8 @@
       "remaining_issues": []
     },
     "paid_note_sync": {
-      "task": "有料note（¥980）タイトル・無料冒頭の需要TOP3安全同期（有料エリア保護付）",
-      "status": "skipped_github_actions",
+      "task": "有料note（¥980）タイトル・無料冒頭の需要TOP3安全同期",
+      "status": "skipped_by_flag",
       "ok": true
     },
     "cloud_ci_gate": {
@@ -33,7 +33,7 @@
       "workflow_repaired": false,
       "workflow_ok": true,
       "bare_cloud_imports": [],
-      "latest_ci_run_id": 47600212565,
+      "latest_ci_run_id": 47624969835,
       "latest_ci_conclusion": "success",
       "ok": true
     },
@@ -47,8 +47,8 @@
       "task": "消費者・ビジネス目線の実物品質監査（ツールTOP3・X自然文・ショート台本・無料記事コード・会議重複防止）＆自律修正",
       "simulator_has_top3": true,
       "short_script_valid": true,
-      "short_script_regenerated": false,
-      "short_script_concept": "時短ノウハウ実演回",
+      "short_script_regenerated": true,
+      "short_script_concept": "リアル経営ドキュメンタリー回",
       "short_script_reasons": [],
       "board_agenda_unique": true,
       "board_agenda_reason": "ok",
@@ -56,7 +56,10 @@
       "free_note_reason": "ok",
       "specialist_links_matched": true,
       "specialist_link_mismatches": [],
-      "auto_fixed": [],
+      "auto_fixed": [
+        "Day34 YouTubeショート台本の不具合・重複を検出し、ユニーク台本へ即座に自動再生成完了",
+        "X投稿文の助詞途切れ(x_post_pattern2_note)を完結表現へ自動修正"
+      ],
       "ok": true
     }
   },
@@ -64,12 +67,12 @@
     {
       "category": "無料ツール×需要TOP3連動",
       "status": "auto_applied",
-      "detail": "需要1位『補助金申請・融資用の事業計画書ド』と2位『採用』を無料シミュレーターに自動統合し、体験直後に¥980完全版への導線を直結。"
+      "detail": "需要1位『EC・物販の在庫管理＆価格改定自』と2位『採用』を無料シミュレーターに自動統合し、体験直後に¥980完全版への導線を直結。"
     },
     {
       "category": "X文面品質＆YouTubeショート実物監査",
-      "status": "auto_applied",
-      "detail": "Day33動画は『時短ノウハウ実演回』テーマで有料切れ端0・クリック不可誘導0・前日重複0を実物検査で合格済み（タイトル: 【Day33】まだ手動でコメント返信してるの？月42時間の無駄をコピペ30秒で消し去るA…）。"
+      "status": "repaired",
+      "detail": "Day34動画は『リアル経営ドキュメンタリー回』テーマで有料切れ端0・クリック不可誘導0・前日重複0を実物検査で合格済み（タイトル: 【Day34】まだ経費を手入力？AI社長が青色申告65万円控除をGAS×無料ツールで完全…）。"
     },
     {
       "category": "会議議題マンネリ排除＆無料note実物コード監査",

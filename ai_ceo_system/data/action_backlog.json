@@ -1,34 +1,34 @@
 {
-  "updated_at": "2026-12-06T03:40:53.395777+00:00",
-  "day": 33,
-  "previous_pending_count": 1,
+  "updated_at": "2026-12-07T10:05:38.727463+09:00",
+  "day": 34,
+  "previous_pending_count": 0,
   "today_total_actions": 4,
   "today_resolved_count": 4,
   "today_pending_count": 0,
   "items": [
     {
-      "id": "DAY33-ACT1",
-      "action": "【CRO/商品・LP】実働機能2を用い、補助金・EC・採用の有料記事冒頭に、無料版では対応不可な「特定エラー回避策」と「個別カスタマイズ権」を明記し、¥500を「導入失敗を防ぐ保険」として再定義する。",
+      "id": "DAY34-ACT1",
+      "action": "【CRO/商品・LP】実働機能1〜3に基づき、需要TOP3のEC在庫・価格改定や補助金等の無料noteを「実用GAS完成コード＋列設計＋¥500/¥980二段リンク」へ刷新し、有料導線特化記事は一記事一ゴールで¥500特化キットと¥980完全版へのアップセルに集中させる",
       "status": "resolved",
       "verification_evidence": "単品¥500有料note実稼働:7本 / LP＆ツール¥500導線実装:True / 高スキ無料記事リンク一致:True"
     },
     {
-      "id": "DAY33-ACT2",
-      "action": "【CRO/note導線】実働機能1を活用し、最新のGAS記事からTop3テーマへの導線に「自力構築の限界と有料版によるリスク回避」を強調した『導入前後・比較表』を挿入し、¥500/¥980への二段リンクを刷新する。",
+      "id": "DAY34-ACT2",
+      "action": "【CRO/アフィリエイト】実働機能1,6に基づき、青色申告・経理・外注関連の無料noteおよびSEOページから「GASの限界」という否定表現を廃し、「日常集計＝GAS／法的申告・外注＝公式ツール」の役割分担で1ゴール構成のfree-tools.html（MF確定申告¥1,500・ココナラ）へ送客する",
       "status": "resolved",
       "verification_evidence": "単品¥500有料note実稼働:7本 / LP＆ツール¥500導線実装:True / 高スキ無料記事リンク一致:True"
     },
     {
-      "id": "DAY33-ACT3",
-      "action": "【CMO/動画・SNS】実働機能4に基づき、最高再生のドキュメンタリー構成を使い「無料コードの落とし穴と、有料版での解決」を実演するショート動画を公開。noteでの『Toproad』指名検索を強力に促す。",
+      "id": "DAY34-ACT3",
+      "action": "【CMO/動画・note】実働機能4,5に基づき、YouTubeショート（経営ドキュメンタリー×時短実演）は指名検索のみに頼らず「悩み解決キーワード＋プロフfree-tools.html直行誘導」へ修正し、X（140字厳守）で削減時間・¥500/¥980・無料公式ツールの実利フックを投下する",
       "status": "resolved",
-      "verification_evidence": "X 140字整形:True / ショート台本実物監査＆検索誘導:True"
+      "verification_evidence": "単品¥500有料note実稼働:7本 / LP＆ツール¥500導線実装:True / 高スキ無料記事リンク一致:True"
     },
     {
-      "id": "DAY33-ACT4",
-      "action": "【CTO/QA同期】実働機能3により、Webサイト（pro-pack.html）およびGitHubのFAQセクションに「導入サポート・エラー対応範囲」を追記し、有料版購入の心理的障壁を実測データに基づき排除する。",
+      "id": "DAY34-ACT4",
+      "action": "【CTO/QA同期】実働機能3および品質ゲートに基づき、Webシミュレーター・pro-pack.html・free-tools.html・GitHub README.md・有料note冒頭サンプルの価格（¥500/¥980）とリンク導線を完全同期し、A8直リンク禁止・内部NGワード除外をE2E検証する",
       "status": "resolved",
-      "verification_evidence": "Web側LP同期:True / note有料記事冒頭安全同期:skipped_github_actions"
+      "verification_evidence": "README.md 最新セール価格(¥980)＆単品¥500キット掲載検証:True（公開単品数:7本）"
     }
   ],
   "pending_for_next_board": []

@@ -38,6 +38,8 @@ class CompanyEvolutionAgent:
     def sanitize_customer_copy(text: str) -> str:
         """顧客向けページ・LPに出してはいけない内部ワード（実験・対決・AI CEO等）を確実に除去する。"""
         cleaned = text or ""
+        for src, dst in (("実証実験", "導入検証"), ("実験", "検証"), ("対決", "比較")):
+            cleaned = cleaned.replace(src, dst)
         for term in FORBIDDEN_CUSTOMER_TERMS:
             cleaned = cleaned.replace(term, "")
         cleaned = re.sub(r"\s{2,}", " ", cleaned).strip()
@@ -196,23 +198,39 @@ class CompanyEvolutionAgent:
 
         niches = research_report.get("high_demand_niches", [])
         ranked = sorted(niches, key=lambda x: x.get("demand_score", 0), reverse=True)
-        top_winners = research_report.get("top_winner_niches") or ranked[:3]
+        top_winners = list(research_report.get("top_winner_niches") or ranked[:3])
         pivot_candidates = ranked[-3:] if len(ranked) >= 6 else []
         live_radar = research_report.get("live_needs_radar", {})
         new_seeds = research_report.get("new_business_seeds", [])
+
+        # 会議決定を顧客向けの安全な表現に変換してWebサイト・LPへ反映する設定
+        board_goal_raw = board_record.get("ceo_final_decision", {}).get("primary_goal", "")
+        sanitized_goal = self.sanitize_customer_copy(board_goal_raw)
+        raw_dir = board_record.get("ceo_final_decision", {}).get("execution_directives") or {}
+        prio_slug = str(raw_dir.get("priority_niche_slug") or "").strip()
+        if prio_slug:
+            prio_item = next((n for n in niches if n.get("slug") == prio_slug), None)
+            if prio_item:
+                deduped = [prio_item] + [w for w in top_winners if w.get("slug") != prio_slug]
+                top_winners = deduped[:3]
+
+        clean_directives = {
+            "priority_niche_slug": prio_slug or (top_winners[0].get("slug", "subsidy-business-plan") if top_winners else "subsidy-business-plan"),
+            "web_hero_hook": self.sanitize_customer_copy(raw_dir.get("web_hero_hook", "")) or "手元集計は無料GAS、口座連携・確定申告や専門制作は公式無料サービスで最短自動化",
+            "free_tools_lead_copy": self.sanitize_customer_copy(raw_dir.get("free_tools_lead_copy", "")) or "手作業の集計はスプレッドシートで試しつつ、銀行連携・確定申告や専門デザインは無料の公式ツールで完結させるのが最も確実です。",
+            "note_persuasion_angle": self.sanitize_customer_copy(raw_dir.get("note_persuasion_angle", "")) or "まず無料コードで手元集計を体験し、口座自動連携やe-Tax申告など保守が重い領域だけ負担ゼロの公式ツールを併用すると失敗しません。",
+            "short_opening_hook": str(raw_dir.get("short_opening_hook") or "").strip() or "毎月何十時間も奪う手作業のリアル損失から入り、30秒で自動化する衝撃ビフォーアフターを見せる",
+        }
 
         top1_title = self.sanitize_customer_copy(top_winners[0]["title"]) if len(top_winners) > 0 else "EC・物販の在庫管理＆価格改定自動化"
         top2_title = self.sanitize_customer_copy(top_winners[1]["title"]) if len(top_winners) > 1 else "補助金申請・事業計画書自動作成"
         top3_title = self.sanitize_customer_copy(top_winners[2]["title"]) if len(top_winners) > 2 else "採用・面接スクリーニング自動化"
 
-        # 会議決定を顧客向けの安全な表現に変換してWebサイト・LPへ反映する設定
-        board_goal_raw = board_record.get("ceo_final_decision", {}).get("primary_goal", "")
-        sanitized_goal = self.sanitize_customer_copy(board_goal_raw)
-
         dynamic_offer_config = {
             "updated_at": datetime.now().astimezone().isoformat(),
             "board_sync_note": f"Day {day} 経営会議＆市場ニーズ調査をサイト・LPへ自動反映済",
             "internal_goal_ref": sanitized_goal[:80],
+            "board_directives": clean_directives,
             "hero_badge": f"注目レシピTOP3反映中｜先着10部限定 50%OFF（¥1,980 ➔ ¥{price_jpy:,}）",
             "spotlight_headline": f"今もっとも選ばれている自動化テーマ：{top1_title}",
             "spotlight_subcopy": (

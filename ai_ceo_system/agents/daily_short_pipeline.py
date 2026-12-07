@@ -233,6 +233,11 @@ class DailyShortPipelineAgent:
         staff_count = evo.get("ai_team_roster", {}).get("total_headcount", 9)
         agenda = (meeting.get("agenda") or f"需要1位「{top1_short}」強化と初売上達成").strip()
         goal = (meeting.get("ceo_final_decision", {}).get("primary_goal") or "先着10部¥980の初決済突破").strip()
+        exec_dir = meeting.get("ceo_final_decision", {}).get("execution_directives") or {}
+        short_opening_hook = (
+            exec_dir.get("short_opening_hook")
+            or "手作業の損失時間と自動化の劇的ビフォーアフターで冒頭2秒の離脱を阻止する"
+        ).strip()
         return {
             "top1_short": top1_short,
             "top1_title": top1_title,
@@ -240,6 +245,7 @@ class DailyShortPipelineAgent:
             "staff_count": staff_count,
             "agenda": agenda,
             "goal": goal,
+            "short_opening_hook": short_opening_hook,
             "prev_narrations": prev_narrations,
             "recent_titles": recent_titles,
             "yt_winners_text": yt_winners_text,
@@ -329,10 +335,11 @@ class DailyShortPipelineAgent:
 - 本日の主役テーマ（1動画＝1テーマで最後まで一貫させる）: 『{clean_niche_title}』（AI+GASで月{day_ctx['hours_saved']}時間削減見込み）
 - 本日のAI役員会議（{day_ctx['staff_count']}名体制）議題: {day_ctx['agenda'][:60]}
 - 最優先目標: {day_ctx['goal'][:50]}
+- ★本日のAI社長(CEO)直接演出命令（Scene 1のフックと全体構成へ必ず反映）: {day_ctx['short_opening_hook']}
 - note公開記事: {metrics_ctx['total_notes']}本（累計スキ{metrics_ctx['total_likes']}件）
 - 案内する導線（動画のテーマに自然に合う方を選ぶ）：
   * ① 負担¥0の無料活用ルート：自作GASでできる範囲の限界（銀行連携・e-Tax確定申告やデザイン・動画外注など）と、登録無料で使える公式おすすめサービス比較（概要欄またはnoteで「Toproad」検索からアクセス可）
-  * ② 本命有料キットルート：固定費0円・朝8時自動運用の『自律AIメディア構築キット（¥980）』＆全50選パック（先着10部 ¥{price_jpy:,}）
+  * ② 本命有料キットルート：固定費0円・朝8時自動運用の『自律AIメディア構築キット（¥980）』＆全50選パック（先着10部 ¥{metrics_ctx['price_jpy']:,}）
 
 【絶対厳守ルール】
 1. ★1動画＝1テーマ厳守：1本の動画（50秒）に「解約防止」「EC」「補助金」など複数の別テーマを絶対に混ぜないこと！Scene 1〜Scene 5まで本日の主役テーマ『{clean_niche_title}』（またはAI役員会議の対立ドラマ1本）だけに最初から最後まで一貫させ、視聴者が迷わず「noteで『Toproad』と検索」したくなる一本道の構成にすること。
@@ -366,7 +373,7 @@ class DailyShortPipelineAgent:
 }}"""
 
         prev_titles_set = set(day_ctx["recent_titles"])
-        for model_name in ("gemini-3-flash-preview", "gemma-4-31b-it", "gemini-3.1-flash-lite"):
+        for model_name in ("gemini-4-hydrogen", "gemini-3-flash-preview", "gemma-4-31b-it", "gemini-3.1-flash-lite"):
             try:
                 url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={gemini_key}"
                 body = json.dumps({
@@ -374,7 +381,8 @@ class DailyShortPipelineAgent:
                     "generationConfig": {"temperature": 0.65},
                 }).encode("utf-8")
                 req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
-                with urllib.request.urlopen(req, timeout=28) as resp:
+                req_timeout = 55 if "gemini-4" in model_name else 28
+                with urllib.request.urlopen(req, timeout=req_timeout) as resp:
                     payload = json.loads(resp.read().decode("utf-8"))
                 parts = payload["candidates"][0]["content"]["parts"]
                 content = "".join(p.get("text", "") for p in parts if not p.get("thought")) or parts[-1].get("text", "")

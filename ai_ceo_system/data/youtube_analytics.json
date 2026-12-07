@@ -1,31 +1,31 @@
 {
-  "synced_at": "2026-12-06T07:47:55.301Z",
-  "videos_count": 33,
-  "total_views": 24347,
+  "synced_at": "2026-12-07T01:16:53.207Z",
+  "videos_count": 34,
+  "total_views": 24449,
   "total_likes": 73,
-  "total_comments": 1,
-  "avg_views_per_video": 738,
+  "total_comments": 2,
+  "avg_views_per_video": 719,
   "winning_concept": "リアル経営ドキュメンタリー回",
   "concept_performance": [
     {
       "concept": "リアル経営ドキュメンタリー回",
-      "videos_count": 23,
+      "videos_count": 24,
       "total_views": 20688,
-      "avg_views": 899,
+      "avg_views": 862,
       "total_likes": 62
     },
     {
       "concept": "時短ノウハウ実演回",
       "videos_count": 5,
-      "total_views": 2549,
-      "avg_views": 510,
+      "total_views": 2648,
+      "avg_views": 530,
       "total_likes": 7
     },
     {
       "concept": "手作業損失ビフォーアフター比較回",
       "videos_count": 5,
-      "total_views": 1110,
-      "avg_views": 222,
+      "total_views": 1113,
+      "avg_views": 223,
       "total_likes": 4
     }
   ],

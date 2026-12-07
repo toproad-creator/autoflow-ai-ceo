@@ -233,7 +233,7 @@ def run_autonomous_day_cycle(day: int | None = None, cloud_cron: bool = False, b
         try:
             from note_auto_publisher import NoteAutoPublisherAgent
             note_publisher = NoteAutoPublisherAgent()
-            note_pub_result = note_publisher.publish_daily_lead_if_needed(day=day, niches=ranked_niches)
+            note_pub_result = note_publisher.publish_daily_lead_if_needed(day=day, niches=ranked_niches, board_record=board_record)
             log_step(f"[7/9 CMO Note Publisher] Status: {note_pub_result.get('status')} | URL: {note_pub_result.get('url', '')}")
         except Exception as e:
             log_step(f"[7/9 CMO Note Publisher] Warning: {e}\n{traceback.format_exc()}")
@@ -472,6 +472,7 @@ def run_autonomous_day_cycle(day: int | None = None, cloud_cron: bool = False, b
 - **⚖️ 反対役（CCO）の根拠付き反証:** {board_record.get('dissent_audit', {}).get('opposed_point', '')}（根拠: {board_record.get('dissent_audit', {}).get('evidence_grounds', '')}）
 - **⚡ CEO裁定理由:** {board_record['ceo_final_decision'].get('arbitration_ruling', '')}
 - **最優先ゴール:** {board_record['ceo_final_decision']['primary_goal']}
+- **本日の直接反映ディレクティブ:** 優先テーマ `{board_record['ceo_final_decision'].get('execution_directives', {}).get('priority_niche_slug', '')}` ／ Webキャッチ「{board_record['ceo_final_decision'].get('execution_directives', {}).get('web_hero_hook', '')}」
 - **会議で採択・サイト/LPへ即時実装された改善アクション:**
 {approved_bullets}
 - **詳細議事録ファイル:** `ai_ceo_system/data/board_meetings/latest_board_meeting.md`

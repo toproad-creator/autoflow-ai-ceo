@@ -20,6 +20,8 @@ NOTE_URL = "https://note.com/toproad_1989/n/n5d0e28a74f91"
 
 def _sanitize_customer_text(text: str) -> str:
     cleaned = text or ""
+    for src, dst in (("実証実験", "導入検証"), ("実験", "検証"), ("対決", "比較")):
+        cleaned = cleaned.replace(src, dst)
     for term in ("AI起業対決", "AI CEO", "実験ログ", "実験台", "実験", "対決"):
         cleaned = cleaned.replace(term, "")
     return cleaned.strip()
@@ -173,6 +175,8 @@ class DeveloperAgent:
     def _build_main_webapp(self, niches: list) -> str:
         evo_state = self._load_evolution_state()
         offer_cfg = evo_state.get("dynamic_offer_config", {})
+        b_dir = offer_cfg.get("board_directives") or {}
+        hero_hook = _sanitize_customer_text(b_dir.get("web_hero_hook", "")) or "手元集計は無料GAS、口座連携・確定申告や専門制作は公式無料サービスで最短自動化"
         ranked_fallback = sorted(niches, key=lambda x: x.get("demand_score", 0), reverse=True)[:3]
         winners = offer_cfg.get("winner_highlights") or [
             {
@@ -241,6 +245,7 @@ class DeveloperAgent:
       <p class="text-slate-400 max-w-2xl mx-auto text-sm md:text-base">
         職種と作業時間を選ぶだけで、年間削減コスト（ROI）の算出と同時に、今日からコピペで使える<strong>「構造化AIプロンプト」</strong>と<strong>「Google Apps Script (GAS) 自動実行コード」</strong>を即時出力します。
       </p>
+      <div id="boardLiveDirective" class="mt-4 inline-block bg-sky-500/15 border border-sky-400/40 text-sky-200 text-xs md:text-sm font-bold px-4 py-2 rounded-xl">🎯 注目ポイント：{hero_hook}</div>
     </div>
 
     <!-- Main Interactive Simulator & Generator -->
@@ -791,6 +796,12 @@ function checkEcPriceMargin() {{
         return out_path
 
     def _build_free_tools_hub(self) -> str:
+        evo_state = self._load_evolution_state()
+        b_dir = evo_state.get("dynamic_offer_config", {}).get("board_directives") or {}
+        lead_copy = _sanitize_customer_text(b_dir.get("free_tools_lead_copy", "")) or (
+            "当サイトでは無料のAIプロンプト＆GASレシピも公開していますが、すべてを自作するより"
+            "「銀行・確定申告連携」や「専門作業」は公式の無料サービスに任せた方が圧倒的に早くて確実です。"
+        )
         offers = load_active_offers()
         offer_cards_html = ""
         for offer in offers:
@@ -841,8 +852,8 @@ function checkEcPriceMargin() {{
     <div class="text-center mb-8">
       <span class="inline-block bg-slate-800 text-slate-200 border border-slate-600 text-xs font-bold px-3 py-1 rounded-full mb-3">【PR】本ページは提携サービスのプロモーション（広告）を含みます</span>
       <h1 class="text-3xl md:text-4xl font-extrabold mb-3">🆓 設定いらず・無料会員登録からすぐ使える<br class="hidden sm:inline" />定番業務効率化サービス診断</h1>
-      <p class="text-slate-400 text-sm max-w-2xl mx-auto">
-        当サイトでは無料のAIプロンプト＆GASレシピも公開していますが、すべてを自作するより<strong>「銀行・確定申告連携」や「専門作業」は公式の無料サービスに任せた方が圧倒的に早くて確実</strong>です。
+      <p id="boardFreeToolsLead" class="text-slate-300 text-sm max-w-2xl mx-auto leading-relaxed">
+        {lead_copy}
       </p>
     </div>
 

@@ -114,17 +114,29 @@ class NoteAutoPublisherAgent:
         return None
 
     @staticmethod
-    def _generate_llm_practitioner_article(niche: dict) -> dict | None:
+    def _load_board_directives() -> dict:
+        evo_path = os.path.join(DATA_DIR, "company_evolution_state.json")
+        if os.path.exists(evo_path):
+            try:
+                with open(evo_path, "r", encoding="utf-8") as f:
+                    return json.load(f).get("dynamic_offer_config", {}).get("board_directives", {}) or {}
+            except Exception:
+                pass
+        return {}
+
+    @staticmethod
+    def _generate_llm_practitioner_article(niche: dict, note_angle: str = "") -> dict | None:
         gemini_key = os.getenv("GEMINI_API_KEY", "").strip()
         if not gemini_key:
             return None
 
         n_title = _sanitize_customer_note(niche.get("title", "業務自動化"))
         hrs = niche.get("avg_hours_saved_monthly", 30)
+        angle_block = f"\n【本日の重点解説切り口（必ずこの視点と具体性を本文・失敗罠へ活かすこと）】\n{note_angle}\n" if note_angle else ""
         prompt = f"""あなたは業務自動化コンサルタント兼Google Apps Scriptエンジニアです。
 note読者が無料で読んで「ここまで具体的で即動くなら、有料パックも間違いなく価値がある」と感動する実務解説コンテンツをJSONで出力してください。
 
-【テーマ】{n_title}（想定削減：月{hrs}時間）
+【テーマ】{n_title}（想定削減：月{hrs}時間）{angle_block}
 
 【禁止事項】
 - 「AI起業対決」「AI CEO」「実験」という語は一切使わないこと。
@@ -140,7 +152,7 @@ note読者が無料で読んで「ここまで具体的で即動くなら、有�
   "domain_hashtags": ["AI活用", "業務効率化", "GAS", "スプレッドシート自動化", "テーマ別タグ"]
 }}"""
 
-        for model_name in ("gemini-3-flash-preview", "gemma-4-31b-it", "gemini-3.1-flash-lite"):
+        for model_name in ("gemini-4-hydrogen", "gemini-3-flash-preview", "gemma-4-31b-it", "gemini-3.1-flash-lite"):
             try:
                 url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={gemini_key}"
                 body = json.dumps({
@@ -148,7 +160,8 @@ note読者が無料で読んで「ここまで具体的で即動くなら、有�
                     "generationConfig": {"temperature": 0.45},
                 }).encode("utf-8")
                 req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
-                with urllib.request.urlopen(req, timeout=30) as resp:
+                req_timeout = 55 if "gemini-4" in model_name else 30
+                with urllib.request.urlopen(req, timeout=req_timeout) as resp:
                     payload = json.loads(resp.read().decode("utf-8"))
                 parts = payload["candidates"][0]["content"]["parts"]
                 content = "".join(p.get("text", "") for p in parts if not p.get("thought")) or parts[-1].get("text", "")
@@ -257,7 +270,9 @@ note読者が無料で読んで「ここまで具体的で即動くなら、有�
         # 無料記事が「AutoFlow」「Toproad」検索結果を独占して有料商品を埋没させないよう、無料記事タイトルにはブランド名を付けない
         title = _sanitize_customer_note(f"【無料コピペOK】{n_title}をAIとGASで自動化して月{hrs}時間浮かす実践レシピ")
 
-        parts = self._generate_llm_practitioner_article(niche) or self._build_rich_fallback_article_parts(niche)
+        b_dir = self._load_board_directives()
+        note_angle = _sanitize_customer_note(b_dir.get("note_persuasion_angle", ""))
+        parts = self._generate_llm_practitioner_article(niche, note_angle=note_angle) or self._build_rich_fallback_article_parts(niche)
         pains_md = "\n".join(f"・{_sanitize_customer_note(p)}" for p in parts["pain_points"][:3])
         cols_str = " ｜ ".join(_sanitize_customer_note(c) for c in parts["sheet_columns"][:6])
         pitfalls_md = "\n".join(f"・{_sanitize_customer_note(p)}" for p in parts["pitfalls"][:3])
@@ -280,8 +295,10 @@ note読者が無料で読んで「ここまで具体的で即動くなら、有�
 
         haystack = f"{niche.get('slug', '')} {n_title}".lower()
         is_accounting = any(kw in haystack for kw in ACCOUNTING_KEYWORDS)
+        angle_prefix = f"📌 導入判断のポイント：{note_angle}\n\n" if note_angle else ""
         if is_accounting:
             affiliate_bridge_md = (
+                f"{angle_prefix}"
                 "※正直にお伝えすると、上のGASは「手元シート内の集計やチェック」には非常に有効ですが、"
                 "銀行口座・クレジットカード明細の自動取り込み、電子帳簿保存法の要件対応、e-Tax向けの確定申告書作成までを個人コードで保守し続けるのは現実的ではありません。\n"
                 "外部連携や確定申告まで一気に丸投げしたい場合は、無料会員登録から試せる公式クラウド会計ツール（マネーフォワード クラウド確定申告など）と使い分けるのが一番失敗しません👇\n"
@@ -289,6 +306,7 @@ note読者が無料で読んで「ここまで具体的で即動くなら、有�
             )
         else:
             affiliate_bridge_md = (
+                f"{angle_prefix}"
                 "※正直にお伝えすると、定型テキストやシート集計は上のコードで自動化できても、"
                 "「LPデザイン・バナー制作・動画編集・複雑な業務システム構築」までゼロから自作しようとすると何十時間も本業が止まってしまいます。\n"
                 "コード作成や制作作業そのものをプロにスポット依頼したい場合は、無料会員登録だけで相場比較できるスキル外注窓口も上手に使い分けるのが近道です👇\n"
@@ -819,7 +837,7 @@ https://toproad-creator.github.io/autoflow-ai-ceo/gas-debugger.html
         t = t.split("をAIとGASで")[0].split("をChatGPT")[0]
         return re.sub(r"[\s・＆&/／：:「」『』（）()]+", "", t).lower()[:18]
 
-    def publish_daily_lead_if_needed(self, day: int, niches: list[dict]) -> dict:
+    def publish_daily_lead_if_needed(self, day: int, niches: list[dict], board_record: dict | None = None) -> dict:
         existing = self.fetch_published_titles()
         today_str = datetime.now().astimezone().strftime("%Y-%m-%d")
         for item in existing:
@@ -833,8 +851,14 @@ https://toproad-creator.github.io/autoflow-ai-ceo/gas-debugger.html
         existing_titles = {item["title"] for item in existing}
         existing_cores = {self._normalize_topic_core(item["title"]) for item in existing if item.get("title")}
 
+        prio_slug = (
+            ((board_record or {}).get("ceo_final_decision", {}).get("execution_directives") or {}).get("priority_niche_slug")
+            or self._load_board_directives().get("priority_niche_slug", "")
+        )
+        ordered_niches = sorted(niches, key=lambda x: 0 if x.get("slug") == prio_slug else 1)
+
         target_niche = None
-        for n in niches:
+        for n in ordered_niches:
             cand_core = self._normalize_topic_core(n["title"])
             cand_title_v1 = f"【無料コピペOK】{n['title']}をAIとGASで自動化して月{n['avg_hours_saved_monthly']}時間浮かす実践レシピ"
             cand_title_v2 = f"{cand_title_v1}【AutoFlow】"

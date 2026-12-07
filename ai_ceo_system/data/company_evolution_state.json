@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-06T16:48:46.609168+09:00",
-  "day": 33,
+  "generated_at": "2026-12-07T10:04:31.455064+09:00",
+  "day": 34,
   "market_needs_insight": {
     "api_status": {
       "own_api": "live",
       "trend_api": "live"
     },
-    "summary": "実測スキ反響（37記事）と外部市場トレンド（15件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「EC・物販の在庫管理＆価格改定自動化」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」。",
+    "summary": "実測スキ反響（38記事）と外部市場トレンド（15件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」「EC・物販の在庫管理＆価格改定自動化」。",
     "external_trends_top5": [
       {
         "query": "GAS 自動化",
@@ -24,15 +24,36 @@
       },
       {
         "query": "GAS 自動化",
-        "title": "Googleドライブ請求書整理・LINEステップ・EC在庫通知の時短スクリプト",
-        "likes": 29,
+        "title": "業務自動化ツールはどれを選ぶ？GAS・Zapier・Make・n8nを初心者向けに比較【詳細プロンプト付き】",
+        "likes": 0,
         "price": 0,
         "is_paid": false
+      },
+      {
+        "query": "GAS 自動化",
+        "title": "【3,000円から出せる】ココナラGAS自動化代行の全手順｜出品文ひな形つき",
+        "likes": 0,
+        "price": 298,
+        "is_paid": true
+      },
+      {
+        "query": "GAS 自動化",
+        "title": "『プログラミングができない…』でも月3万円稼ぐ｜フォーム自動化代行の全手順",
+        "likes": 0,
+        "price": 298,
+        "is_paid": true
       }
     ]
   },
   "selection_and_focus": {
     "winners_top3": [
+      {
+        "slug": "ec-inventory",
+        "title": "EC・物販の在庫管理＆価格改定自動化",
+        "demand_score": 164.0,
+        "actual_likes": 14,
+        "action": "トップページ＆セールスLPの最上位枠へ自動昇格・集中訴求"
+      },
       {
         "slug": "subsidy-business-plan",
         "title": "補助金申請・融資用の事業計画書ドラフト＆収支表自動作成",
@@ -41,17 +62,10 @@
         "action": "トップページ＆セールスLPの最上位枠へ自動昇格・集中訴求"
       },
       {
-        "slug": "ec-inventory",
-        "title": "EC・物販の在庫管理＆価格改定自動化",
-        "demand_score": 177.1,
-        "actual_likes": 14,
-        "action": "トップページ＆セールスLPの最上位枠へ自動昇格・集中訴求"
-      },
-      {
         "slug": "hr-resume-screening",
         "title": "採用・人事の職務経歴書スクリーニング＆面接質問自動生成",
-        "demand_score": 161.0,
-        "actual_likes": 14,
+        "demand_score": 167.0,
+        "actual_likes": 15,
         "action": "トップページ＆セールスLPの最上位枠へ自動昇格・集中訴求"
       }
     ],
@@ -74,15 +88,32 @@
     ]
   },
   "dynamic_offer_config": {
-    "updated_at": "2026-12-06T16:48:46.608439+09:00",
-    "board_sync_note": "Day 33 経営会議＆市場ニーズ調査をサイト・LPへ自動反映済",
-    "internal_goal_ref": "高スキ記事群を目的別選択フローと内部リンク網で統合して読者の迷いを断ち切り、有料note初決済とアフィリエイト無料登録を本日中に確定させること。",
+    "updated_at": "2026-12-07T10:04:31.454090+09:00",
+    "board_sync_note": "Day 34 経営会議＆市場ニーズ調査をサイト・LPへ自動反映済",
+    "internal_goal_ref": "一記事一ゴールの役割明確化と摩擦のない直接誘導を徹底し、有料note（¥500/¥980）およびfree-tools.html経由のアフィリエイト無料登録の初成",
+    "board_directives": {
+      "priority_niche_slug": "ec-inventory",
+      "web_hero_hook": "コピペで動くGAS時短術と信頼の公式ツールで、毎日の手間を削減する実務自動化ハブ",
+      "free_tools_lead_copy": "日々の集計はGASで自動化し、確定申告の法的対応や専門外注は公式ツールに任せるのが最短ルートです。初期費用¥0で始められる厳選サービスを比較できます。",
+      "note_persuasion_angle": "GASを「毎日の単純作業を削る時短ツール」、公式サービスを「法令順守や専門作業の安全網」と役割分担させ、読者が迷わず行動できる一記事一ゴールの解説構成にする。",
+      "short_opening_hook": "まだ手作業で在庫と経費を追ってるの？1日2時間浮く自動化の裏側とプロフの無料ツール一覧を見せる"
+    },
     "hero_badge": "注目レシピTOP3反映中｜先着10部限定 50%OFF（¥1,980 ➔ ¥980）",
-    "spotlight_headline": "今もっとも選ばれている自動化テーマ：補助金申請・融資用の事業計画書ドラフト＆収支表自動作成",
-    "spotlight_subcopy": "実務ユーザーの要望が多い「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「EC・物販の在庫管理＆価格改定自動化」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」をはじめ、全10業種・50種類のコピペ完結テンプレートを収録。無料エリアで実物完成コード2本をそのままお試しいただけます。",
+    "spotlight_headline": "今もっとも選ばれている自動化テーマ：EC・物販の在庫管理＆価格改定自動化",
+    "spotlight_subcopy": "実務ユーザーの要望が多い「EC・物販の在庫管理＆価格改定自動化」「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」をはじめ、全10業種・50種類のコピペ完結テンプレートを収録。無料エリアで実物完成コード2本をそのままお試しいただけます。",
     "winner_highlights": [
       {
         "rank": 1,
+        "slug": "ec-inventory",
+        "title": "EC・物販の在庫管理＆価格改定自動化",
+        "avg_hours_saved_monthly": 42,
+        "hourly_wage": 2500,
+        "yearly_yen": 1260000,
+        "demand_score": 164.0,
+        "actual_likes": 14
+      },
+      {
+        "rank": 2,
         "slug": "subsidy-business-plan",
         "title": "補助金申請・融資用の事業計画書ドラフト＆収支表自動作成",
         "avg_hours_saved_monthly": 45,
@@ -92,24 +123,14 @@
         "actual_likes": 14
       },
       {
-        "rank": 2,
-        "slug": "ec-inventory",
-        "title": "EC・物販の在庫管理＆価格改定自動化",
-        "avg_hours_saved_monthly": 42,
-        "hourly_wage": 2500,
-        "yearly_yen": 1260000,
-        "demand_score": 177.1,
-        "actual_likes": 14
-      },
-      {
         "rank": 3,
         "slug": "hr-resume-screening",
         "title": "採用・人事の職務経歴書スクリーニング＆面接質問自動生成",
         "avg_hours_saved_monthly": 32,
         "hourly_wage": 3000,
         "yearly_yen": 1152000,
-        "demand_score": 161.0,
-        "actual_likes": 14
+        "demand_score": 167.0,
+        "actual_likes": 15
       }
     ]
   },
@@ -134,7 +155,7 @@
       "price_label": "限定 ¥980（定価 ¥1,980 / 先着10部）",
       "target": "エラー対策済みの実用コード50本を今すぐ現場導入したい方",
       "features": [
-        "需要TOP3（補助金申請・融資用の事業計画等）含む全50本収録",
+        "需要TOP3（EC・物販の在庫管理＆価格改等）含む全50本収録",
         "エラーリトライ・通知連携付きの完成GASコード",
         "購入前に無料部分で実物2本＆全50一覧を確認可能"
       ],
@@ -199,7 +220,7 @@
         "role": "市場ニーズ調査AI",
         "hired_reason": "「何が求められているか」を外の市場データから毎日特定し、企画の空回りを防ぐため",
         "status": "active",
-        "today_task": "noteトレンドと実測スキを分析し「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」など上位3需要を特定"
+        "today_task": "noteトレンドと実測スキを分析し「EC・物販の在庫管理＆価格改定自動化」など上位3需要を特定"
       },
       {
         "id": "copy_optimizer_ai",
@@ -242,7 +263,7 @@
       "name": "AutoFlow Suite（GAS×AI 業務自動化ツール＆50選テンプレート販売）",
       "stage": "初期収益化（0→1突破最優先）",
       "allocation_pct": 65,
-      "kpis": "累計売上 ¥0 / ツール利用 261回 / noteスキ 93件",
+      "kpis": "累計売上 ¥0 / ツール利用 275回 / noteスキ 97件",
       "next_milestone": "先着10部 ¥980 パック・単品¥500初成約と導線確立"
     },
     {

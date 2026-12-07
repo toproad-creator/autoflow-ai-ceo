@@ -180,6 +180,12 @@ class ProductPackagerAgent:
         ]
 
         hero_badge = _sanitize_customer_text(offer_cfg.get("hero_badge", "🔥 先着10部限定 50%OFFセール開催中（¥1,980 ➔ ¥980）"))
+        b_dir = offer_cfg.get("board_directives") or {}
+        hero_hook_clean = _sanitize_customer_text(b_dir.get("web_hero_hook", ""))
+        hero_hook_badge = (
+            f'<div class="mt-3 inline-block bg-sky-500/15 border border-sky-400/40 text-sky-200 text-xs font-bold px-3.5 py-1.5 rounded-lg">🎯 {hero_hook_clean}</div>'
+            if hero_hook_clean else ""
+        )
         spotlight_sub = _sanitize_customer_text(
             offer_cfg.get(
                 "spotlight_subcopy",
@@ -288,6 +294,7 @@ class ProductPackagerAgent:
       <p class="text-slate-400 max-w-2xl mx-auto text-sm md:text-base">
         {spotlight_sub}
       </p>
+      {hero_hook_badge}
     </div>
 
     <!-- 最近のニーズ調査で特に選ばれている注目レシピ TOP3 -->

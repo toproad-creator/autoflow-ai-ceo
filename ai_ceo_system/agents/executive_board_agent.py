@@ -3,6 +3,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 from datetime import datetime
@@ -152,28 +153,40 @@ class ExecutiveBoardAgent:
         gemini_key = os.getenv("GEMINI_API_KEY", "").strip()
         if gemini_key:
             for model_name in preferred_models:
-                try:
-                    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={gemini_key}"
-                    body = json.dumps({
-                        "contents": [{"parts": [{"text": prompt}]}],
-                        "generationConfig": {"temperature": temperature},
-                    }).encode("utf-8")
-                    req = urllib.request.Request(
-                        url,
-                        data=body,
-                        headers={"Content-Type": "application/json"},
-                        method="POST",
-                    )
-                    timeout_sec = 18 if "gemini-4" in model_name else 35
-                    with urllib.request.urlopen(req, timeout=timeout_sec) as resp:
-                        payload = json.loads(resp.read().decode("utf-8"))
-                    parts = payload["candidates"][0]["content"]["parts"]
-                    content = "".join(p.get("text", "") for p in parts if not p.get("thought")) or parts[-1].get("text", "")
-                    match = re.search(r"\{.*\}", content, re.S)
-                    if match:
-                        return json.loads(match.group(0)), model_name
-                except Exception as e:
-                    print(f"[ExecutiveBoard] Model ({model_name}) call warning: {e}")
+                timeout_sec = 65 if "gemini-4" in model_name else 45
+                for attempt in range(2):
+                    try:
+                        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={gemini_key}"
+                        body = json.dumps({
+                            "contents": [{"parts": [{"text": prompt}]}],
+                            "generationConfig": {"temperature": temperature},
+                        }).encode("utf-8")
+                        req = urllib.request.Request(
+                            url,
+                            data=body,
+                            headers={"Content-Type": "application/json"},
+                            method="POST",
+                        )
+                        with urllib.request.urlopen(req, timeout=timeout_sec) as resp:
+                            payload = json.loads(resp.read().decode("utf-8"))
+                        parts = payload["candidates"][0]["content"]["parts"]
+                        content = "".join(p.get("text", "") for p in parts if not p.get("thought")) or parts[-1].get("text", "")
+                        match = re.search(r"\{.*\}", content, re.S)
+                        if match:
+                            return json.loads(match.group(0)), model_name
+                        break
+                    except urllib.error.HTTPError as e:
+                        print(f"[ExecutiveBoard] Model ({model_name} try {attempt + 1}) call warning: {e}")
+                        if e.code in (429, 503) and attempt == 0:
+                            time.sleep(2.5)
+                            continue
+                        break
+                    except Exception as e:
+                        print(f"[ExecutiveBoard] Model ({model_name} try {attempt + 1}) call warning: {e}")
+                        if attempt == 0:
+                            time.sleep(2.5)
+                            continue
+                        break
 
         openai_key = os.getenv("OPENAI_API_KEY", "").strip()
         if openai_key:
@@ -223,6 +236,7 @@ class ExecutiveBoardAgent:
         yt_total_views: int = 0,
         yt_avg_views: int = 0,
         yt_winning_concept: str = "リアル経営ドキュメンタリー回",
+        available_niches: list[dict] | None = None,
     ) -> dict | None:
         """3段階・異種モデル分離型の役員会議を実行し、AI特有の同調を排除した意思決定を行う。"""
         issues_bullet = "\n".join(f"- {iss}" for iss in (detected_issues or []))
@@ -231,6 +245,10 @@ class ExecutiveBoardAgent:
         past_list = past_agendas or []
         active_offers = load_active_offers()
         offer_names_str = "・".join(o.get("name", "") for o in active_offers) or "マネーフォワード クラウド確定申告・ココナラ"
+        ranked_cand = sorted(available_niches or [], key=lambda x: x.get("demand_score", 0), reverse=True)
+        cand_slugs_list = [f"{n.get('slug')}（{n.get('title', '')[:24]}）" for n in ranked_cand[:10] if n.get("slug")]
+        candidate_slugs_str = ", ".join(cand_slugs_list) or "freelance-blue-tax-return, accounting-invoice, subsidy-business-plan, ec-inventory"
+        valid_slug_set = {n.get("slug") for n in (available_niches or []) if n.get("slug")}
 
         data_context = f"""【本日（Day {day} / 90）の集中スプリントテーマ】
 - {sprint_theme}
@@ -285,8 +303,8 @@ class ExecutiveBoardAgent:
 
         s1_data, s1_model = self._call_gemini_json(
             stage1_prompt,
-            preferred_models=["gemini-3-flash-preview", "gemini-3.1-flash-lite-preview", "gemini-4-hydrogen"],
-            temperature=0.45,
+            preferred_models=["gemini-4-hydrogen", "gemini-3.6-flash", "gemma-4-31b-it", "gemini-3-flash-preview"],
+            temperature=0.55,
         )
         req_s1 = ("draft_agenda", "cfo_statement", "cro_statement", "cmo_statement", "cto_statement", "draft_actions")
         if not s1_data or not all(k in s1_data for k in req_s1):
@@ -323,8 +341,8 @@ class ExecutiveBoardAgent:
 
         s2_data, s2_model = self._call_gemini_json(
             stage2_prompt,
-            preferred_models=["gemini-4-neon", "gemini-4-hydrogen", "gemini-3.1-flash-lite-preview", "gemma-4-26b-a4b-it", "gemini-3-flash-preview"],
-            temperature=0.5,
+            preferred_models=["gemini-4-hydrogen", "gemini-3.6-flash", "gemma-4-31b-it", "gemini-3-flash-preview"],
+            temperature=0.60,
         )
         req_s2 = ("opposed_point", "evidence_grounds", "counter_proposal", "cco_statement")
         if not s2_data or not all(k in s2_data for k in req_s2):
@@ -365,17 +383,37 @@ class ExecutiveBoardAgent:
     "【CMO/動画・note】反対役の指摘も織り込んだ最終実行アクション3",
     "【CTO/QA同期】反対役の指摘も織り込んだ最終実行アクション4"
   ],
-  "kpi_target": "次期達成ターゲット（有料note初決済・アフィリエイト無料登録発生件数・note閲覧PV・YouTube再生数の数値目標）"
+  "kpi_target": "次期達成ターゲット（有料note初決済・アフィリエイト無料登録発生件数・note閲覧PV・YouTube再生数の数値目標）",
+  "execution_directives": {{
+    "priority_niche_slug": "次の候補slugから本日最優先で攻める1つをそのまま選択: {candidate_slugs_str}",
+    "web_hero_hook": "トップページ(index.html)とLPに即座に表示する顧客向けキャッチコピー（30〜52文字・『実験』『対決』『AI CEO』等の内部語句は絶対禁止）",
+    "free_tools_lead_copy": "比較ページ(free-tools.html)冒頭に表示する、読者が納得して無料公式ツール（確定申告・外注）を試したくなるリード文（55〜105文字・内部語句禁止）",
+    "note_persuasion_angle": "note無料記事の解説パートに盛り込む、本日の会議で決めた具体的な納得切り口（55〜105文字・内部語句禁止）",
+    "short_opening_hook": "本日のYouTubeショート冒頭でスクロールを止める具体的な演出・問いかけ方針（35〜65文字）"
+  }}
 }}"""
 
         s3_data, s3_model = self._call_gemini_json(
             stage3_prompt,
-            preferred_models=["gemini-4-neon", "gemini-4-hydrogen", "gemini-3-flash-preview", "gemini-3.1-flash-lite-preview"],
+            preferred_models=["gemini-4-hydrogen", "gemini-3.6-flash", "gemma-4-31b-it", "gemini-3-flash-preview"],
             temperature=0.25,
         )
         req_s3 = ("agenda", "arbitration_ruling", "primary_goal", "approved_actions", "kpi_target")
         if not s3_data or not all(k in s3_data for k in req_s3) or not isinstance(s3_data["approved_actions"], list) or len(s3_data["approved_actions"]) < 4:
             return None
+
+        default_slug = ranked_cand[0].get("slug", "subsidy-business-plan") if ranked_cand else "subsidy-business-plan"
+        raw_dir = s3_data.get("execution_directives") if isinstance(s3_data.get("execution_directives"), dict) else {}
+        chosen_slug = str(raw_dir.get("priority_niche_slug") or "").strip().split("（")[0].strip()
+        if valid_slug_set and chosen_slug not in valid_slug_set:
+            chosen_slug = default_slug
+        exec_directives = {
+            "priority_niche_slug": chosen_slug or default_slug,
+            "web_hero_hook": str(raw_dir.get("web_hero_hook") or "").strip() or "手元集計は無料GAS、口座連携・確定申告や専門制作は公式無料サービスで最短自動化",
+            "free_tools_lead_copy": str(raw_dir.get("free_tools_lead_copy") or "").strip() or "手作業の集計はスプレッドシートで試しつつ、銀行連携・確定申告や専門デザインは無料の公式ツールで完結させるのが最も確実です。",
+            "note_persuasion_angle": str(raw_dir.get("note_persuasion_angle") or "").strip() or "まず無料コードで手元集計を体験し、口座自動連携やe-Tax申告など保守が重い領域だけ負担ゼロの公式ツールを併用すると失敗しません。",
+            "short_opening_hook": str(raw_dir.get("short_opening_hook") or "").strip() or "毎月何十時間も奪う手作業のリアル損失から入り、30秒で自動化する衝撃ビフォーアフターを見せる",
+        }
 
         final_agenda = s3_data["agenda"]
         if self.is_agenda_repetitive(final_agenda, past_list):
@@ -406,6 +444,7 @@ class ExecutiveBoardAgent:
             "primary_goal": s3_data["primary_goal"],
             "approved_actions": s3_data["approved_actions"][:4],
             "kpi_target": s3_data["kpi_target"],
+            "execution_directives": exec_directives,
         }
 
     def hold_daily_profit_board_meeting(
@@ -484,6 +523,7 @@ class ExecutiveBoardAgent:
             yt_total_views=yt_total_views,
             yt_avg_views=yt_avg_views,
             yt_winning_concept=yt_winning_concept,
+            available_niches=(research_report or {}).get("high_demand_niches", []),
         )
 
         if llm_result:
@@ -502,6 +542,7 @@ class ExecutiveBoardAgent:
                 "primary_goal": llm_result["primary_goal"],
                 "approved_actions": llm_result["approved_actions"][:4],
                 "kpi_target": llm_result["kpi_target"],
+                "execution_directives": llm_result.get("execution_directives", {}),
             }
         else:
             reasoning_engine = "AUTONOMOUS_DATA_DRIVEN_BOARD_ENGINE"
@@ -551,6 +592,13 @@ class ExecutiveBoardAgent:
                     "【CTO/QA検証】品質監査ゲートで会議重複・無料記事ボリューム・A8タグ保護・有料ライン保護を全自動検証",
                 ],
                 "kpi_target": f"アフィリエイト初成果(¥1,500)または有料note初決済1件、note累計スキ {total_likes}件 → {total_likes + 8}件",
+                "execution_directives": {
+                    "priority_niche_slug": "freelance-blue-tax-return",
+                    "web_hero_hook": "手元集計は無料GAS、口座連携・確定申告や専門制作は公式無料サービスで最短自動化",
+                    "free_tools_lead_copy": "手作業の集計はスプレッドシートで試しつつ、銀行連携・確定申告や専門デザインは無料の公式ツールで完結させるのが最も確実です。",
+                    "note_persuasion_angle": "まず無料コードで手元集計を体験し、口座自動連携やe-Tax申告など保守が重い領域だけ負担ゼロの公式ツールを併用すると失敗しません。",
+                    "short_opening_hook": "毎月何十時間も奪う手作業のリアル損失から入り、30秒で自動化する衝撃ビフォーアフターを見せる",
+                },
             }
 
         active_offers_cnt = len(load_active_offers())
@@ -660,6 +708,13 @@ class ExecutiveBoardAgent:
   3. {ceo_decision['approved_actions'][2]}
   4. {ceo_decision['approved_actions'][3]}
 - **次期達成ターゲット**: {ceo_decision['kpi_target']}
+
+### 🎯 本日のサイト・記事・動画へ直結反映された具体ディレクティブ
+- **最優先テーマ (`priority_niche_slug`)**: `{ceo_decision.get('execution_directives', {}).get('priority_niche_slug', '')}`
+- **Webトップ＆LPキャッチコピー**: {ceo_decision.get('execution_directives', {}).get('web_hero_hook', '')}
+- **無料ツール比較ページ (`free-tools.html`) リード文**: {ceo_decision.get('execution_directives', {}).get('free_tools_lead_copy', '')}
+- **note記事 納得切り口**: {ceo_decision.get('execution_directives', {}).get('note_persuasion_angle', '')}
+- **YouTubeショート 冒頭フック方針**: {ceo_decision.get('execution_directives', {}).get('short_opening_hook', '')}
 """
         with open(LATEST_BOARD_MD, "w", encoding="utf-8") as f:
             f.write(md_content)

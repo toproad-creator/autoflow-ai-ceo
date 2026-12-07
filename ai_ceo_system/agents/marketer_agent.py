@@ -133,7 +133,7 @@ class MarketerAgent:
   "post3_reply": "▼ Day{day}の改善ログ（{reply_label}）で始まるリプライ連結用の本文（102文字以内）"
 }}"""
 
-        for model_name in ("gemini-3-flash-preview", "gemma-4-31b-it", "gemini-3.1-flash-lite"):
+        for model_name in ("gemini-4-hydrogen", "gemini-3-flash-preview", "gemma-4-31b-it", "gemini-3.1-flash-lite"):
             try:
                 url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={gemini_key}"
                 body = json.dumps({
@@ -141,7 +141,8 @@ class MarketerAgent:
                     "generationConfig": {"temperature": 0.45},
                 }).encode("utf-8")
                 req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
-                with urllib.request.urlopen(req, timeout=20) as resp:
+                req_timeout = 45 if "gemini-4" in model_name else 20
+                with urllib.request.urlopen(req, timeout=req_timeout) as resp:
                     payload = json.loads(resp.read().decode("utf-8"))
                 parts = payload["candidates"][0]["content"]["parts"]
                 content = "".join(p.get("text", "") for p in parts if not p.get("thought")) or parts[-1].get("text", "")
