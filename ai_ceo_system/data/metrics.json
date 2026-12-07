@@ -1,6 +1,6 @@
 {
   "day": 34,
-  "timestamp": "2026-12-07T10:00:08.554169+09:00",
+  "timestamp": "2026-12-07T03:55:41.680070+00:00",
   "financials": {
     "initial_balance": 15000,
     "current_balance": 15000,
@@ -10,9 +10,9 @@
     "runway_days": "INFINITE (Zero-Cost Architecture)"
   },
   "product_kpis": {
-    "deployed_tools_count": 5,
+    "deployed_tools_count": 4,
     "programmatic_seo_pages": 39,
-    "total_public_urls": 46,
+    "total_public_urls": 45,
     "note_live_metrics": {
       "paid_note_key": "n5d0e28a74f91",
       "paid_note_url": "https://note.com/toproad_1989/n/n5d0e28a74f91",
@@ -20,7 +20,7 @@
       "price_jpy": 980,
       "paid_article_likes": 7,
       "total_published_notes": 38,
-      "total_account_likes": 97,
+      "total_account_likes": 98,
       "paywall_active": true,
       "paid_notes_count": 8,
       "paid_notes_list": [
@@ -121,7 +121,7 @@
         }
       ],
       "likes_delta": 1,
-      "notes_delta": 1
+      "notes_delta": 0
     },
     "note_dashboard_metrics": {
       "impressions_28d": 2715,
@@ -129,13 +129,13 @@
       "dashboard_likes_28d": 89,
       "sales_28d_jpy": 0,
       "all_time_sales_jpy": 0,
-      "source": "cached_valid"
+      "source": "cached"
     },
     "youtube_live_metrics": {
-      "videos_count": 33,
+      "videos_count": 34,
       "total_views": 24449,
       "total_likes": 73,
-      "avg_views_per_video": 741,
+      "avg_views_per_video": 719,
       "winning_concept": "リアル経営ドキュメンタリー回",
       "top_videos": [
         {
@@ -195,7 +195,7 @@
     }
   },
   "traffic_diagnosis": {
-    "bottleneck": "YouTube累計24,449再生に対しnote閲覧は28日間246PV（表示2,715回・スキ97件・Web訪問1名）。動画視聴者が『Toproad / AutoFlow』でnoteへ迷わず到達できる検索指名導線と、人気テーマ『【無料コピペOK】Amazon・楽天の競合商品レ』の¥500/¥980即決訴求が最重要。",
+    "bottleneck": "YouTube累計24,449再生に対しnote閲覧は28日間246PV（表示2,715回・スキ98件・Web訪問1名）。動画視聴者が『Toproad / AutoFlow』でnoteへ迷わず到達できる検索指名導線と、人気テーマ『【無料コピペOK】Amazon・楽天の競合商品レ』の¥500/¥980即決訴求が最重要。",
     "countermeasure": "①YouTube再生上位パターン（リアル経営ドキュメンタリー回）×『Toproad / AutoFlow』検索導線でnote流入を倍増、②高スキ領域の有料商品8本（¥500単品＋¥980完全版）を全無料記事・README・ツールへ直結"
   },
   "system_health": {
