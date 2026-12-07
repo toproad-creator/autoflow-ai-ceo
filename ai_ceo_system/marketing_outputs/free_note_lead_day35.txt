@@ -1,0 +1,160 @@
+【タイトル】
+【無料コピペOK】会社員副業の20万円確定申告ライン判定＆按分経費スプレッドシート管理をAIとGASで自動化して月22時間浮かす実践レシピ
+
+【ハッシュタグ】
+#AI活用 #業務効率化 #GAS #スプレッドシート自動化 #AutoFlow
+
+【本文】
+「会社員副業の20万円確定申告ライン判定＆按分経費スプレッドシート管理」に毎月どれくらいの時間を使っていますか？
+
+実務の現場では、次のようなロスが起きやすい業務です。
+・本業が忙しく、副業の売上や経費レシートを年末まで放置した結果、12月時点で『副業所得20万円ライン』を超えているか分からず、確定申告が必要か判断できずに焦る（月22時間の集計・確認ロス）。
+・自宅家賃・光熱費・スマホ通信費など、プライベートと副業が混ざる『家事按分経費』の計算基準が毎回ブレてしまい、税務署に説明できる合理的な根拠データがスプレッドシートに残らない。
+・『所得20万円以下なら申告不要』と思い込んで経費計上や記帳をサボり、実は住民税の申告漏れリスクや、思わぬ臨時収入で20万円を1円でも超えて無申告加算税の対象になるリスクを抱えている。
+
+1つひとつの確認作業は15分でも、積み重なると月平均で約22時間（時給2,700円換算で【年間 約712,800円相当】）を消費します。この記事では、ChatGPT・Geminiなどで即使える専用プロンプトだけでなく、Googleスプレッドシート上で通知・記録まで自動化するGAS完成コードもそのまま無料公開します。
+
+■ 1. まず準備するスプレッドシート列設計（これだけで動きます）
+Googleスプレッドシートの1行目（A〜F列）に以下の見出しを用意します。
+【列構成】A列: 取引日 ｜ B列: 収支区分（売上/経費） ｜ C列: 取引内容・摘要 ｜ D列: 支払・入金金額（税込） ｜ E列: 事業按分率（%） ｜ F列: 判定ステータス・算入額
+
+■ 2. コピペで使える！「会社員副業の20万円確定申告ライン判定＆按分経費スプレッドシート管理」専用・実務プロンプト
+以下をそのままコピーして、対象データを貼り付けて実行してください（[要確認]フラグで人の目チェックが必要な行だけを浮き彫りにします）。
+
+```text
+あなたは日本の所得税法・住民税の実務と副業記帳に精通した業務自動化コンサルタントです。
+これから入力する副業の取引明細・レシートテキストを解析し、会社員副業の「所得20万円確定申告ライン判定」用のスプレッドシートデータへ構造化してください。
+
+# 厳守判定基準
+1. 収支区分は必ず「売上」または「経費」のいずれかに分類すること（売上は按分率100%固定）。
+2. 所得税の確定申告要否は「副業の年間売上合計 － 按分後の実質経費合計（所得）が200,000円を超えるか」で判定するため、経費の過大計上を防ぐこと。
+3. 自宅家賃・水道光熱費・インターネット通信費などの家事関連費は、副業の作業時間・面積割合を想定した保守的な按分率（例：通信費30%、家賃20%）を提案し、私的利用分を必ず除外すること。
+4. 10万円以上のPC・機材購入は原則「固定資産（減価償却対象）」となるため、一括経費算入を避けること。
+
+# 例外時の[要確認]ルール
+- 取引内容から事業との関連性が明確に読み取れない飲食費・交際費・衣服費・10万円以上の備品、または日付・金額が欠損している明細については、E列の按分率を暫定「0」とし、F列に必ず「[要確認] 事業関連性・減価償却の根拠確認が必要」と出力すること。
+
+# 出力形式（タブ区切り・スプレッドシートA〜F列貼付用）
+A列: 取引日（YYYY-MM-DD） | B列: 収支区分 | C列: 取引内容・摘要 | D列: 税込金額（半角数字のみ） | E列: 按分率（0〜100の数値のみ） | F列: 判定ステータス
+
+# 入力例
+「2026/02/14 光回線月額利用料 5,500円 クレカ引き落とし」「2026/02/18 友人とのカフェ打ち合わせ 3,200円」「2026/02/20 クラウドソーシングデザイン報酬入金 45,000円」
+```
+
+■ 3. スプレッドシート自動処理＆メール通知 GAS 完成コード
+スプレッドシート上部メニューの「拡張機能」＞「Apps Script」を開き、下記のコードを貼り付けて保存してください。トリガー（毎日午前8時など）を設定すれば、確認漏れ・処理完了が自動でメール通知されます。
+
+```javascript
+function runAutoWorkflow() {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  const data = sheet.getDataRange().getValues();
+  const ALERT_EMAIL = Session.getActiveUser().getEmail();
+  const TAX_THRESHOLD = 200000;
+  const WARNING_LINE = 160000;
+
+  let totalSales = 0;
+  let totalExpenses = 0;
+  let unconfirmedCount = 0;
+
+  try {
+    for (let i = 1; i < data.length; i++) {
+      const rowNum = i + 1;
+      const dateVal = data[i][0];
+      const category = String(data[i][1]).trim();
+      const desc = String(data[i][2]).trim();
+      const amount = Number(data[i][3]);
+      let ratio = Number(data[i][4]);
+      const status = String(data[i][5]).trim();
+
+      if (!dateVal && !desc && isNaN(amount)) continue;
+
+      if (!category || isNaN(amount) || amount < 0) {
+        sheet.getRange(rowNum, 6).setValue('[要確認] 区分または金額エラー');
+        unconfirmedCount++;
+        continue;
+      }
+
+      if (status.indexOf('[要確認]') !== -1) {
+        unconfirmedCount++;
+        continue;
+      }
+
+      if (category === '売上') {
+        ratio = 100;
+        sheet.getRange(rowNum, 5).setValue(ratio);
+        totalSales += amount;
+        sheet.getRange(rowNum, 6).setValue('確定（売上算入: ' + amount + '円）');
+      } else if (category === '経費') {
+        if (isNaN(ratio) || ratio < 0 || ratio > 100) {
+          sheet.getRange(rowNum, 6).setValue('[要確認] 按分率(0-100)不正');
+          unconfirmedCount++;
+          continue;
+        }
+        if (amount >= 100000 && ratio > 0) {
+          sheet.getRange(rowNum, 6).setValue('[要確認] 10万円以上(資産計上確認)');
+          unconfirmedCount++;
+          continue;
+        }
+        const effectiveExpense = Math.floor(amount * (ratio / 100));
+        totalExpenses += effectiveExpense;
+        sheet.getRange(rowNum, 6).setValue('算入済（按分後: ' + effectiveExpense + '円）');
+      } else {
+        sheet.getRange(rowNum, 6).setValue('[要確認] 収支区分は売上/経費のみ');
+        unconfirmedCount++;
+      }
+    }
+
+    const netIncome = totalSales - totalExpenses;
+    let lineStatus = '20万円以下（所得税申告不要圏内 ※住民税申告は要確認）';
+    if (netIncome > TAX_THRESHOLD) {
+      lineStatus = '【確定申告必須】20万円超過（現在所得: ' + netIncome + '円）';
+    } else if (netIncome >= WARNING_LINE) {
+      lineStatus = '【警戒ライン】16万円到達（あと' + (TAX_THRESHOLD - netIncome) + '円で申告必須）';
+    }
+
+    if (netIncome >= WARNING_LINE || unconfirmedCount > 0) {
+      const subject = '【副業20万円判定アラート】現在の推定所得: ' + netIncome.toLocaleString() + '円';
+      const body = '副業収支自動集計レポート\n\n'
+        + '・累計売上: ' + totalSales.toLocaleString() + '円\n'
+        + '・按分後経費合計: ' + totalExpenses.toLocaleString() + '円\n'
+        + '・推定副業所得: ' + netIncome.toLocaleString() + '円\n'
+        + '・判定結果: ' + lineStatus + '\n'
+        + '・要確認フラグ件数: ' + unconfirmedCount + '件\n\n'
+        + 'スプレッドシートを確認し、[要確認]行の按分根拠を整備してください。';
+      MailApp.sendEmail(ALERT_EMAIL, subject, body);
+    }
+  } catch (e) {
+    Logger.log('Workflow Error: ' + e.message);
+    MailApp.sendEmail(ALERT_EMAIL, '【GASエラー通知】副業管理シート処理中断', 'エラー詳細: ' + e.message);
+  }
+}
+```
+
+■ 4. 現場導入でつまずかない2つのポイント＆無料診断ツール
+・【GASの限界と銀行連携・e-Taxの罠】Google Apps Scriptはスプレッドシート上の按分計算や20万円ラインの予実アラートには無類の強さを発揮しますが、銀行口座・クレジットカードの自動明細API連携、電子帳簿保存法のタイムスタンプ要件、e-Tax（確定申告書B・青色申告決算書）のXML生成・電子送信まではGAS単体で実装できません。無理にスクレイピングを組むと規約違反やメンテナンス地獄に陥るため、GASは「毎月の20万円ライン監視と按分下書き」と割り切り、実際の申告や口座自動取込はクラウド会計ソフト（freee・マネーフォワード・やよいの白色/青色申告オンライン等）の無料プラン・公式機能比較表を確認して併用するのが最も安全な実務設計です。
+・【所得税20万円以下でも『住民税申告』と『按分根拠』が漏れる罠】副業所得が20万円以下で所得税の確定申告が不要になったとしても、自治体への『住民税の申告』は利益が1円でも出れば原則必要です。また、通信費や家賃の按分率を根拠なく『とりあえず50%』に設定すると税務調査で否認されるリスクがあるため、スプレッドシートの別タブに『週の作業時間比率（例：本業40h＋プライベート時間に対し副業15h）』や『自宅間取りの業務スペース面積比率』を必ず記録しておきましょう。
+
+「自分の職場だと年間いくら時間を削減できるか」の試算と追加コード生成は、登録不要の無料Webツールでも30秒で試せます👇
+https://toproad-creator.github.io/autoflow-ai-ceo/
+
+📌 導入判断のポイント：確定申告・外注記事は銀行連携やe-Tax等のGAS限界を明示し無料公式比較へ直結、EC・業務自動化記事は余計な比較を排しコピペ即戦力と有料キットへ迷わず直結させる徹底分業設計。
+
+※正直にお伝えすると、上のGASは「手元シート内の集計やチェック」には非常に有効ですが、銀行口座・クレジットカード明細の自動取り込み、電子帳簿保存法の要件対応、e-Tax向けの確定申告書作成までを個人コードで保守し続けるのは現実的ではありません。
+外部連携や確定申告まで一気に丸投げしたい場合は、無料会員登録から試せる公式クラウド会計ツール（マネーフォワード クラウド確定申告など）と使い分けるのが一番失敗しません👇
+https://toproad-creator.github.io/autoflow-ai-ceo/free-tools.html
+
+GASの貼り付けエラーを3秒で解決する無料デバッガーはこちら👇
+https://toproad-creator.github.io/autoflow-ai-ceo/gas-debugger.html
+
+■ あわせて読まれている実践ガイド（すべて無料）
+・採用・人事の職務経歴書スクリーニング自動化：https://note.com/toproad_1989/n/n129393b66060
+・補助金申請・事業計画書＆収支表自動化：https://note.com/toproad_1989/n/n45f6c425ee66
+
+■ 5. 【先着10部限定 ¥980】エラー対策＆全10業種50選をまとめて現場導入したい方へ
+「補助金計画・採用選考・EC在庫・請求書経理・営業返信」まで含め、最初からエラー通知・6分制限回避を組み込んだ50業務すべての完全版パッケージを公開しています。
+通常価格 ¥1,980 のところ、先着10部限定で【半額 ¥980（1レシピあたり約19円）】です。無料エリアに「補助金・採用・EC」の実物コードもそのまま掲載しているので、品質を確かめたうえでぜひご活用ください👇
+https://note.com/toproad_1989/n/n5d0e28a74f91
+
+■ 6. 毎朝8時に記事＆ショート動画を全自動生成している『自律AIメディア構築キット（¥980）』はこちら
+サーバー代・API代0円で、市場調査・記事執筆・サムネ生成・VOICEVOX動画公開までを無人で回している実働コード一式も公開中です👇
+https://note.com/toproad_1989/n/n4a80f91b6198

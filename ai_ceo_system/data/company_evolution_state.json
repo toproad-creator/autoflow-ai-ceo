@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-07T10:04:31.455064+09:00",
-  "day": 34,
+  "generated_at": "2026-12-08T08:02:55.444088+09:00",
+  "day": 35,
   "market_needs_insight": {
     "api_status": {
       "own_api": "live",
@@ -8,6 +8,20 @@
     },
     "summary": "実測スキ反響（38記事）と外部市場トレンド（15件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」「EC・物販の在庫管理＆価格改定自動化」。",
     "external_trends_top5": [
+      {
+        "query": "GAS 自動化",
+        "title": "コピペで動いた、で終わってない？ Gemini×GAS・HTMLで「長く使える仕組み」を作るコツ",
+        "likes": 0,
+        "price": 0,
+        "is_paid": false
+      },
+      {
+        "query": "GAS 自動化",
+        "title": "業務自動化ツールはどれを選ぶ？GAS・Zapier・Make・n8nを初心者向けに比較【詳細プロンプト付き】",
+        "likes": 0,
+        "price": 0,
+        "is_paid": false
+      },
       {
         "query": "GAS 自動化",
         "title": "GWS（Google Workspace）× GASだけで中小企業のDXは8割できる。室崎敬太が既存ツールの活用を勧める理由",
@@ -24,21 +38,7 @@
       },
       {
         "query": "GAS 自動化",
-        "title": "業務自動化ツールはどれを選ぶ？GAS・Zapier・Make・n8nを初心者向けに比較【詳細プロンプト付き】",
-        "likes": 0,
-        "price": 0,
-        "is_paid": false
-      },
-      {
-        "query": "GAS 自動化",
         "title": "【3,000円から出せる】ココナラGAS自動化代行の全手順｜出品文ひな形つき",
-        "likes": 0,
-        "price": 298,
-        "is_paid": true
-      },
-      {
-        "query": "GAS 自動化",
-        "title": "『プログラミングができない…』でも月3万円稼ぐ｜フォーム自動化代行の全手順",
         "likes": 0,
         "price": 298,
         "is_paid": true
@@ -48,10 +48,10 @@
   "selection_and_focus": {
     "winners_top3": [
       {
-        "slug": "ec-inventory",
-        "title": "EC・物販の在庫管理＆価格改定自動化",
-        "demand_score": 164.0,
-        "actual_likes": 14,
+        "slug": "freelance-blue-tax-return",
+        "title": "個人事業主・副業の青色申告65万円控除＆経費レシート自動仕訳",
+        "demand_score": 135.0,
+        "actual_likes": 6,
         "action": "トップページ＆セールスLPの最上位枠へ自動昇格・集中訴求"
       },
       {
@@ -64,8 +64,8 @@
       {
         "slug": "hr-resume-screening",
         "title": "採用・人事の職務経歴書スクリーニング＆面接質問自動生成",
-        "demand_score": 167.0,
-        "actual_likes": 15,
+        "demand_score": 180.5,
+        "actual_likes": 16,
         "action": "トップページ＆セールスLPの最上位枠へ自動昇格・集中訴求"
       }
     ],
@@ -88,29 +88,29 @@
     ]
   },
   "dynamic_offer_config": {
-    "updated_at": "2026-12-07T10:04:31.454090+09:00",
-    "board_sync_note": "Day 34 経営会議＆市場ニーズ調査をサイト・LPへ自動反映済",
-    "internal_goal_ref": "一記事一ゴールの役割明確化と摩擦のない直接誘導を徹底し、有料note（¥500/¥980）およびfree-tools.html経由のアフィリエイト無料登録の初成",
+    "updated_at": "2026-12-08T08:02:55.443683+09:00",
+    "board_sync_note": "Day 35 経営会議＆市場ニーズ調査をサイト・LPへ自動反映済",
+    "internal_goal_ref": "確定申告・外注系導線を『無料公式サービス直結』、EC競合・TOP3導線を『¥500/¥980有料決済専念』へ完全分離し、本日中にアフィリエイト無料登録と有料no",
     "board_directives": {
-      "priority_niche_slug": "ec-inventory",
-      "web_hero_hook": "コピペで動くGAS時短術と信頼の公式ツールで、毎日の手間を削減する実務自動化ハブ",
-      "free_tools_lead_copy": "日々の集計はGASで自動化し、確定申告の法的対応や専門外注は公式ツールに任せるのが最短ルートです。初期費用¥0で始められる厳選サービスを比較できます。",
-      "note_persuasion_angle": "GASを「毎日の単純作業を削る時短ツール」、公式サービスを「法令順守や専門作業の安全網」と役割分担させ、読者が迷わず行動できる一記事一ゴールの解説構成にする。",
-      "short_opening_hook": "まだ手作業で在庫と経費を追ってるの？1日2時間浮く自動化の裏側とプロフの無料ツール一覧を見せる"
+      "priority_niche_slug": "freelance-blue-tax-return",
+      "web_hero_hook": "実務はコピペGASで時短、銀行連携や確定申告は無料公式ツールで安心完結。",
+      "free_tools_lead_copy": "銀行口座の自動連携やe-Tax申告、高度な専門制作は自作プログラムでは限界があります。無理に自作せず、まずは初期費用¥0で試せる公式サービスで安全・確実に手放しましょう。",
+      "note_persuasion_angle": "確定申告・外注記事は銀行連携やe-Tax等のGAS限界を明示し無料公式比較へ直結、EC・業務自動化記事は余計な比較を排しコピペ即戦力と有料キットへ迷わず直結させる徹底分業設計。",
+      "short_opening_hook": "『まだ青色申告の仕訳を手打ちしてるの？』リアル開発画面を見せつつ月36時間削減と無料ツールの使い分けを3秒で提示"
     },
     "hero_badge": "注目レシピTOP3反映中｜先着10部限定 50%OFF（¥1,980 ➔ ¥980）",
-    "spotlight_headline": "今もっとも選ばれている自動化テーマ：EC・物販の在庫管理＆価格改定自動化",
-    "spotlight_subcopy": "実務ユーザーの要望が多い「EC・物販の在庫管理＆価格改定自動化」「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」をはじめ、全10業種・50種類のコピペ完結テンプレートを収録。無料エリアで実物完成コード2本をそのままお試しいただけます。",
+    "spotlight_headline": "今もっとも選ばれている自動化テーマ：個人事業主・副業の青色申告65万円控除＆経費レシート自動仕訳",
+    "spotlight_subcopy": "実務ユーザーの要望が多い「個人事業主・副業の青色申告65万円控除＆経費レシート自動仕訳」「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」をはじめ、全10業種・50種類のコピペ完結テンプレートを収録。無料エリアで実物完成コード2本をそのままお試しいただけます。",
     "winner_highlights": [
       {
         "rank": 1,
-        "slug": "ec-inventory",
-        "title": "EC・物販の在庫管理＆価格改定自動化",
-        "avg_hours_saved_monthly": 42,
-        "hourly_wage": 2500,
-        "yearly_yen": 1260000,
-        "demand_score": 164.0,
-        "actual_likes": 14
+        "slug": "freelance-blue-tax-return",
+        "title": "個人事業主・副業の青色申告65万円控除＆経費レシート自動仕訳",
+        "avg_hours_saved_monthly": 36,
+        "hourly_wage": 3000,
+        "yearly_yen": 1296000,
+        "demand_score": 135.0,
+        "actual_likes": 6
       },
       {
         "rank": 2,
@@ -129,8 +129,8 @@
         "avg_hours_saved_monthly": 32,
         "hourly_wage": 3000,
         "yearly_yen": 1152000,
-        "demand_score": 167.0,
-        "actual_likes": 15
+        "demand_score": 180.5,
+        "actual_likes": 16
       }
     ]
   },
@@ -155,7 +155,7 @@
       "price_label": "限定 ¥980（定価 ¥1,980 / 先着10部）",
       "target": "エラー対策済みの実用コード50本を今すぐ現場導入したい方",
       "features": [
-        "需要TOP3（EC・物販の在庫管理＆価格改等）含む全50本収録",
+        "需要TOP3（個人事業主・副業の青色申告6等）含む全50本収録",
         "エラーリトライ・通知連携付きの完成GASコード",
         "購入前に無料部分で実物2本＆全50一覧を確認可能"
       ],
@@ -220,7 +220,7 @@
         "role": "市場ニーズ調査AI",
         "hired_reason": "「何が求められているか」を外の市場データから毎日特定し、企画の空回りを防ぐため",
         "status": "active",
-        "today_task": "noteトレンドと実測スキを分析し「EC・物販の在庫管理＆価格改定自動化」など上位3需要を特定"
+        "today_task": "noteトレンドと実測スキを分析し「個人事業主・副業の青色申告65万円控除＆経費レシート自動仕訳」など上位3需要を特定"
       },
       {
         "id": "copy_optimizer_ai",
@@ -263,7 +263,7 @@
       "name": "AutoFlow Suite（GAS×AI 業務自動化ツール＆50選テンプレート販売）",
       "stage": "初期収益化（0→1突破最優先）",
       "allocation_pct": 65,
-      "kpis": "累計売上 ¥0 / ツール利用 275回 / noteスキ 97件",
+      "kpis": "累計売上 ¥0 / ツール利用 304回 / noteスキ 98件",
       "next_milestone": "先着10部 ¥980 パック・単品¥500初成約と導線確立"
     },
     {

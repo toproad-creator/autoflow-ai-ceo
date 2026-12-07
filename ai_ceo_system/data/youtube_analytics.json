@@ -1,24 +1,24 @@
 {
-  "synced_at": "2026-12-07T01:16:53.207Z",
+  "synced_at": "2026-12-07T23:00:49.171Z",
   "videos_count": 34,
-  "total_views": 24449,
-  "total_likes": 73,
+  "total_views": 24671,
+  "total_likes": 74,
   "total_comments": 2,
-  "avg_views_per_video": 719,
+  "avg_views_per_video": 726,
   "winning_concept": "リアル経営ドキュメンタリー回",
   "concept_performance": [
     {
       "concept": "リアル経営ドキュメンタリー回",
       "videos_count": 24,
-      "total_views": 20688,
-      "avg_views": 862,
-      "total_likes": 62
+      "total_views": 20813,
+      "avg_views": 867,
+      "total_likes": 63
     },
     {
       "concept": "時短ノウハウ実演回",
       "videos_count": 5,
-      "total_views": 2648,
-      "avg_views": 530,
+      "total_views": 2745,
+      "avg_views": 549,
       "total_likes": 7
     },
     {
@@ -89,7 +89,7 @@
       "videoId": "PkbcQoWbN9c",
       "url": "https://youtube.com/shorts/PkbcQoWbN9c",
       "title": "【Day1】AIに1万5000円渡して完全放置したら勝手にWebサービス作って起業し始めた件 #Shorts",
-      "views": 1270,
+      "views": 1271,
       "likes": 9,
       "concept": "リアル経営ドキュメンタリー回"
     },

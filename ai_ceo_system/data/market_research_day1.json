@@ -1,5 +1,5 @@
 {
-  "analyzed_at": "2026-12-07T09:59:39.776610+09:00",
+  "analyzed_at": "2026-12-08T08:00:07.011322+09:00",
   "winner_model": {
     "id": "BM-01",
     "name": "AI業務自動化ROIシミュレーター＆職種別プロンプト・GAS自動生成Webスイート（Programmatic SEO型ツール＋テンプレート販売）",
@@ -152,11 +152,11 @@
       "title": "採用・人事の職務経歴書スクリーニング＆面接質問自動生成",
       "avg_hours_saved_monthly": 32,
       "hourly_wage": 3000,
-      "actual_likes": 15,
+      "actual_likes": 16,
       "matched_own_articles": 4,
-      "trend_matches": 0,
+      "trend_matches": 1,
       "affiliate_synergy": false,
-      "demand_score": 167.0,
+      "demand_score": 180.5,
       "status": "winner"
     },
     {
@@ -500,11 +500,11 @@
       "title": "個人事業主・副業の青色申告65万円控除＆経費レシート自動仕訳",
       "avg_hours_saved_monthly": 36,
       "hourly_wage": 3000,
-      "actual_likes": 5,
+      "actual_likes": 6,
       "matched_own_articles": 2,
       "trend_matches": 0,
       "affiliate_synergy": true,
-      "demand_score": 129.0,
+      "demand_score": 135.0,
       "status": "growing"
     },
     {
@@ -524,11 +524,11 @@
       "title": "会社員副業の20万円確定申告ライン判定＆按分経費スプレッドシート管理",
       "avg_hours_saved_monthly": 22,
       "hourly_wage": 2700,
-      "actual_likes": 5,
+      "actual_likes": 6,
       "matched_own_articles": 2,
       "trend_matches": 1,
       "affiliate_synergy": true,
-      "demand_score": 120.3,
+      "demand_score": 126.3,
       "status": "growing"
     },
     {
@@ -562,11 +562,11 @@
       "title": "採用・人事の職務経歴書スクリーニング＆面接質問自動生成",
       "avg_hours_saved_monthly": 32,
       "hourly_wage": 3000,
-      "actual_likes": 15,
+      "actual_likes": 16,
       "matched_own_articles": 4,
-      "trend_matches": 0,
+      "trend_matches": 1,
       "affiliate_synergy": false,
-      "demand_score": 167.0,
+      "demand_score": 180.5,
       "status": "winner"
     },
     {
@@ -583,7 +583,7 @@
     }
   ],
   "live_needs_radar": {
-    "analyzed_at": "2026-12-07T09:59:39.774621+09:00",
+    "analyzed_at": "2026-12-08T08:00:07.008820+09:00",
     "api_status": {
       "own_api": "live",
       "trend_api": "live"
@@ -607,11 +607,11 @@
         "title": "採用・人事の職務経歴書スクリーニング＆面接質問自動生成",
         "avg_hours_saved_monthly": 32,
         "hourly_wage": 3000,
-        "actual_likes": 15,
+        "actual_likes": 16,
         "matched_own_articles": 4,
-        "trend_matches": 0,
+        "trend_matches": 1,
         "affiliate_synergy": false,
-        "demand_score": 167.0,
+        "demand_score": 180.5,
         "status": "winner"
       },
       {
@@ -630,6 +630,20 @@
     "external_trends_top5": [
       {
         "query": "GAS 自動化",
+        "title": "コピペで動いた、で終わってない？ Gemini×GAS・HTMLで「長く使える仕組み」を作るコツ",
+        "likes": 0,
+        "price": 0,
+        "is_paid": false
+      },
+      {
+        "query": "GAS 自動化",
+        "title": "業務自動化ツールはどれを選ぶ？GAS・Zapier・Make・n8nを初心者向けに比較【詳細プロンプト付き】",
+        "likes": 0,
+        "price": 0,
+        "is_paid": false
+      },
+      {
+        "query": "GAS 自動化",
         "title": "GWS（Google Workspace）× GASだけで中小企業のDXは8割できる。室崎敬太が既存ツールの活用を勧める理由",
         "likes": 0,
         "price": 0,
@@ -644,21 +658,7 @@
       },
       {
         "query": "GAS 自動化",
-        "title": "業務自動化ツールはどれを選ぶ？GAS・Zapier・Make・n8nを初心者向けに比較【詳細プロンプト付き】",
-        "likes": 0,
-        "price": 0,
-        "is_paid": false
-      },
-      {
-        "query": "GAS 自動化",
         "title": "【3,000円から出せる】ココナラGAS自動化代行の全手順｜出品文ひな形つき",
-        "likes": 0,
-        "price": 298,
-        "is_paid": true
-      },
-      {
-        "query": "GAS 自動化",
-        "title": "『プログラミングができない…』でも月3万円稼ぐ｜フォーム自動化代行の全手順",
         "likes": 0,
         "price": 298,
         "is_paid": true
@@ -674,7 +674,7 @@
       {
         "key": "nacc2c55e681a",
         "title": "【無料コピペOK】個人事業主・副業の青色申告65万円控除＆経費レシート自動仕訳をAIとGASで自動化して月36時間浮かす実践レシピ",
-        "likes": 1,
+        "likes": 2,
         "price": 0
       },
       {

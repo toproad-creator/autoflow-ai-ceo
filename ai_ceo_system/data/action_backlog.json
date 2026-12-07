@@ -1,32 +1,32 @@
 {
-  "updated_at": "2026-12-07T10:05:38.727463+09:00",
-  "day": 34,
+  "updated_at": "2026-12-08T08:08:19.220785+09:00",
+  "day": 35,
   "previous_pending_count": 0,
   "today_total_actions": 4,
   "today_resolved_count": 4,
   "today_pending_count": 0,
   "items": [
     {
-      "id": "DAY34-ACT1",
-      "action": "【CRO/商品・LP】実働機能1〜3に基づき、需要TOP3のEC在庫・価格改定や補助金等の無料noteを「実用GAS完成コード＋列設計＋¥500/¥980二段リンク」へ刷新し、有料導線特化記事は一記事一ゴールで¥500特化キットと¥980完全版へのアップセルに集中させる",
+      "id": "DAY35-ACT1",
+      "action": "【CRO/商品・LP】実働機能1〜3に基づき、最上位反応『Amazon・楽天の競合商』記事および補助金・採用・EC記事を自動刷新し、アフィリ導線や限界開示を排除した上で「実用GASコード＋列設計＋¥500単品/¥980完全版決済」のみに一点集中させる",
       "status": "resolved",
       "verification_evidence": "単品¥500有料note実稼働:7本 / LP＆ツール¥500導線実装:True / 高スキ無料記事リンク一致:True"
     },
     {
-      "id": "DAY34-ACT2",
-      "action": "【CRO/アフィリエイト】実働機能1,6に基づき、青色申告・経理・外注関連の無料noteおよびSEOページから「GASの限界」という否定表現を廃し、「日常集計＝GAS／法的申告・外注＝公式ツール」の役割分担で1ゴール構成のfree-tools.html（MF確定申告¥1,500・ココナラ）へ送客する",
+      "id": "DAY35-ACT2",
+      "action": "【CRO/アフィリエイト】実働機能1,6に基づき、最新の青色申告65万円控除記事や経理・外注記事から有料GASリンクを全廃し、「銀行連携・e-Tax・専門制作は自作GAS不可」を明示してセール帯なしのfree-tools.html（マネフォ¥1,500・ココナラ）へ直結させる",
       "status": "resolved",
       "verification_evidence": "単品¥500有料note実稼働:7本 / LP＆ツール¥500導線実装:True / 高スキ無料記事リンク一致:True"
     },
     {
-      "id": "DAY34-ACT3",
-      "action": "【CMO/動画・note】実働機能4,5に基づき、YouTubeショート（経営ドキュメンタリー×時短実演）は指名検索のみに頼らず「悩み解決キーワード＋プロフfree-tools.html直行誘導」へ修正し、X（140字厳守）で削減時間・¥500/¥980・無料公式ツールの実利フックを投下する",
+      "id": "DAY35-ACT3",
+      "action": "【CMO/動画・note】実働機能4,5に基づき、YouTube『リアル経営ドキュメンタリー回』で時短実演＋Toproad/AutoFlow検索誘導を行いつつ、X投稿（140字厳守）は「¥0公式ツール訴求回」と「¥500/¥980有料GAS訴求回」を完全別投稿に分離して配信する",
       "status": "resolved",
       "verification_evidence": "単品¥500有料note実稼働:7本 / LP＆ツール¥500導線実装:True / 高スキ無料記事リンク一致:True"
     },
     {
-      "id": "DAY34-ACT4",
-      "action": "【CTO/QA同期】実働機能3および品質ゲートに基づき、Webシミュレーター・pro-pack.html・free-tools.html・GitHub README.md・有料note冒頭サンプルの価格（¥500/¥980）とリンク導線を完全同期し、A8直リンク禁止・内部NGワード除外をE2E検証する",
+      "id": "DAY35-ACT4",
+      "action": "【CTO/QA同期】実働機能3・品質ゲートに基づき、pro-pack.html・free-tools.html・GitHub README・有料note冒頭サンプルの価格（¥500/¥980）および導線分離仕様を同期し、A8直リンク禁止と内部ワード非露出のE2E検査を実行する",
       "status": "resolved",
       "verification_evidence": "README.md 最新セール価格(¥980)＆単品¥500キット掲載検証:True（公開単品数:7本）"
     }

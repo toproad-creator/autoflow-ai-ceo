@@ -1,5 +1,5 @@
 {
-  "inspected_at": "2026-12-07T08:01:21.218474+09:00",
+  "inspected_at": "2026-12-08T08:01:22.259162+09:00",
   "total_urls_checked": 47,
   "urls_ok_count": 47,
   "broken_urls": [],
@@ -13,6 +13,18 @@
       "likes": 7,
       "price": 980,
       "is_paid": true,
+      "is_thin_boilerplate": false,
+      "healthy": true
+    },
+    {
+      "key": "nacc2c55e681a",
+      "url": "https://note.com/toproad_1989/n/nacc2c55e681a",
+      "title": "【無料コピペOK】個人事業主・副業の青色申告65万円控除＆経費レシート",
+      "has_thumbnail": true,
+      "clickable_links_count": 7,
+      "likes": 2,
+      "price": 0,
+      "is_paid": false,
       "is_thin_boilerplate": false,
       "healthy": true
     },
@@ -105,7 +117,7 @@
       "url": "https://note.com/toproad_1989/n/n669e5961d89f",
       "title": "【無料コピペOK】補助金採択後の実績報告書＆証拠書類チェックリスト自動",
       "has_thumbnail": true,
-      "clickable_links_count": 6,
+      "clickable_links_count": 7,
       "likes": 0,
       "price": 0,
       "is_paid": false,
@@ -273,7 +285,7 @@
       "url": "https://note.com/toproad_1989/n/n7d25bf40f239",
       "title": "【無料コピペOK】ECショップの発送連絡・返品問い合わせAI自動一次返",
       "has_thumbnail": true,
-      "clickable_links_count": 6,
+      "clickable_links_count": 7,
       "likes": 1,
       "price": 0,
       "is_paid": false,
@@ -405,7 +417,7 @@
       "url": "https://note.com/toproad_1989/n/n49963f8d62b9",
       "title": "【無料コピペOK】請求書・領収書PDFのAI読取＆スプレッドシート記帳",
       "has_thumbnail": true,
-      "clickable_links_count": 6,
+      "clickable_links_count": 7,
       "likes": 2,
       "price": 0,
       "is_paid": false,
@@ -486,18 +498,18 @@
   },
   "windows_scheduler_check": {
     "registered": true,
-    "raw_summary": "\nフォルダー\\\nホスト名:                                       DESKTOP-T8LTA9P\nタスク名:                                       \\Antigravity_AI_CEO_Daily\n次回の実行時刻:                                 2026/12/08 8:00:00\n状態:                                           実行中\nログオン モード:                                対話型のみ\n前回の実行時刻:                                 2026/12/07 8:00:01\n前回の結果:                                     267009\n作成者:                                         DESKTOP-T8LTA9P\\山内　裕加里\n実行するタスク:                                 C:\\Users\\yukar\\AppData\\Local\\Programs\\Python\\Python314\\python.exe C:\\Users\\yukar\\Deskt"
+    "raw_summary": "\nフォルダー\\\nホスト名:                                       DESKTOP-T8LTA9P\nタスク名:                                       \\Antigravity_AI_CEO_Daily\n次回の実行時刻:                                 2026/12/09 8:00:00\n状態:                                           実行中\nログオン モード:                                対話型のみ\n前回の実行時刻:                                 2026/12/08 8:00:01\n前回の結果:                                     267009\n作成者:                                         DESKTOP-T8LTA9P\\山内　裕加里\n実行するタスク:                                 C:\\Users\\yukar\\AppData\\Local\\Programs\\Python\\Python314\\python.exe C:\\Users\\yukar\\Deskt"
   },
   "github_actions_check": {
     "status": "checked",
-    "run_id": 47624969835,
+    "run_id": 47745645881,
     "latest_conclusion": "success",
-    "updated_at": "2026-12-06T07:54:16Z",
-    "html_url": "https://github.com/toproad-creator/autoflow-ai-ceo/actions/runs/47624969835",
+    "updated_at": "2026-12-07T03:57:40Z",
+    "html_url": "https://github.com/toproad-creator/autoflow-ai-ceo/actions/runs/47745645881",
     "healthy": true
   },
   "detected_issues": [
-    "【最重要課題：未収益】実ユーザー反響は note 37本（累計スキ96件 / 有料8本・スキ8件）・GitHubページ訪問1名（自動clone除く）に対し売上¥0。最上位反応テーマ『【無料コピペOK】Amazon・楽天の競合商』からの¥500単品決済および¥980完全版への納得導線強化が必要です。"
+    "【最重要課題：未収益】実ユーザー反響は note 38本（累計スキ98件 / 有料8本・スキ8件）・GitHubページ訪問1名（自動clone除く）に対し売上¥0。最上位反応テーマ『【無料コピペOK】Amazon・楽天の競合商』からの¥500単品決済および¥980完全版への納得導線強化が必要です。"
   ],
   "overall_healthy": true
 }
