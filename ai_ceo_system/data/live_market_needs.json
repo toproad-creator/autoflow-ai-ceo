@@ -2,9 +2,9 @@
   "analyzed_at": "2026-12-08T08:00:07.008820+09:00",
   "api_status": {
     "own_api": "live",
-    "trend_api": "live"
+    "trend_api": "fallback"
   },
-  "market_summary": "実測スキ反響（38記事）と外部市場トレンド（15件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」「EC・物販の在庫管理＆価格改定自動化」。",
+  "market_summary": "実測スキ反響（38記事）と外部市場トレンド（3件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「EC・物販の在庫管理＆価格改定自動化」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」。",
   "top_winner_niches": [
     {
       "slug": "subsidy-business-plan",
@@ -37,9 +37,21 @@
       "hourly_wage": 2500,
       "actual_likes": 14,
       "matched_own_articles": 4,
+      "trend_matches": 1,
+      "affiliate_synergy": false,
+      "demand_score": 177.1,
+      "status": "winner"
+    },
+    {
+      "slug": "hr-resume-screening",
+      "title": "採用・人事の職務経歴書スクリーニング＆面接質問自動生成",
+      "avg_hours_saved_monthly": 32,
+      "hourly_wage": 3000,
+      "actual_likes": 16,
+      "matched_own_articles": 4,
       "trend_matches": 0,
       "affiliate_synergy": false,
-      "demand_score": 164.0,
+      "demand_score": 173.0,
       "status": "winner"
     }
   ],
