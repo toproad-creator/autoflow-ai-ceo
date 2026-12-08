@@ -1,32 +1,32 @@
 {
-  "updated_at": "2026-12-08T08:08:19.220785+09:00",
-  "day": 35,
+  "updated_at": "2026-12-09T08:17:06.909591+09:00",
+  "day": 36,
   "previous_pending_count": 0,
   "today_total_actions": 4,
   "today_resolved_count": 4,
   "today_pending_count": 0,
   "items": [
     {
-      "id": "DAY35-ACT1",
-      "action": "【CRO/商品・LP】実働機能1〜3に基づき、最上位反応『Amazon・楽天の競合商』記事および補助金・採用・EC記事を自動刷新し、アフィリ導線や限界開示を排除した上で「実用GASコード＋列設計＋¥500単品/¥980完全版決済」のみに一点集中させる",
+      "id": "DAY36-ACT1",
+      "action": "【CRO/商品・LP】機能1〜3を用い、最上位反応のAmazon・楽天競合記事と補助金・採用等TOP3無料記事へ『列設計＋手動・単発処理版GAS』を実装刷新し、自動定期実行・一括処理を備えた¥500単品キットおよびpro-pack.html(¥980完全版)との差分表で課金導線を構築する",
       "status": "resolved",
       "verification_evidence": "単品¥500有料note実稼働:7本 / LP＆ツール¥500導線実装:True / 高スキ無料記事リンク一致:True"
     },
     {
-      "id": "DAY35-ACT2",
-      "action": "【CRO/アフィリエイト】実働機能1,6に基づき、最新の青色申告65万円控除記事や経理・外注記事から有料GASリンクを全廃し、「銀行連携・e-Tax・専門制作は自作GAS不可」を明示してセール帯なしのfree-tools.html（マネフォ¥1,500・ココナラ）へ直結させる",
+      "id": "DAY36-ACT2",
+      "action": "【CRO/アフィリエイト】機能6に基づき、最新の確定申告20万円判定記事や青色申告・外注SEOページは無料コード実装を抑え、法改正・保守リスクを明示してセール帯なしのfree-tools.html(マネーフォワード¥1,500・ココナラ無料登録)へ直結させる",
       "status": "resolved",
       "verification_evidence": "単品¥500有料note実稼働:7本 / LP＆ツール¥500導線実装:True / 高スキ無料記事リンク一致:True"
     },
     {
-      "id": "DAY35-ACT3",
-      "action": "【CMO/動画・note】実働機能4,5に基づき、YouTube『リアル経営ドキュメンタリー回』で時短実演＋Toproad/AutoFlow検索誘導を行いつつ、X投稿（140字厳守）は「¥0公式ツール訴求回」と「¥500/¥980有料GAS訴求回」を完全別投稿に分離して配信する",
+      "id": "DAY36-ACT3",
+      "action": "【CMO/動画・note】機能1,4,5,6を活用し、YT『リアル経営ドキュメンタリー回』×時短実演台本でのToproad/AutoFlow検索誘導、X(140字)での機能差分＆削減時間訴求、既存無料noteの単一ゴール誘導刷新を実行する",
       "status": "resolved",
-      "verification_evidence": "単品¥500有料note実稼働:7本 / LP＆ツール¥500導線実装:True / 高スキ無料記事リンク一致:True"
+      "verification_evidence": "X 140字整形:True / ショート台本実物監査＆検索誘導:True"
     },
     {
-      "id": "DAY35-ACT4",
-      "action": "【CTO/QA同期】実働機能3・品質ゲートに基づき、pro-pack.html・free-tools.html・GitHub README・有料note冒頭サンプルの価格（¥500/¥980）および導線分離仕様を同期し、A8直リンク禁止と内部ワード非露出のE2E検査を実行する",
+      "id": "DAY36-ACT4",
+      "action": "【CTO/QA同期】機能3と品質ゲートにより、刷新記事の単発GAS動作・列設計および有料冒頭サンプルとpro-pack.html・free-tools.html・README.mdの価格・誘導先同期、禁止ワードとA8直リンク排除をE2E保証する",
       "status": "resolved",
       "verification_evidence": "README.md 最新セール価格(¥980)＆単品¥500キット掲載検証:True（公開単品数:7本）"
     }

@@ -1,17 +1,17 @@
 {
-  "synced_at": "2026-12-08T08:07:51.530189+09:00",
+  "synced_at": "2026-12-09T08:15:45.523816+09:00",
   "preview_schema_version": 4,
   "top3_slugs": [
-    "freelance-blue-tax-return",
+    "ec-inventory",
     "subsidy-business-plan",
     "hr-resume-screening"
   ],
   "top3_titles": [
-    "個人事業主・副業の青色申告65万円控除＆経費レシート自動仕訳",
+    "EC・物販の在庫管理＆価格改定自動化",
     "補助金申請・融資用の事業計画書ドラフト＆収支表自動作成",
     "採用・人事の職務経歴書スクリーニング＆面接質問自動生成"
   ],
-  "title_applied": "【Toproad公式・先着10部¥980】AutoFlow完全版｜個人事業主・補助金申請・採用をコピペ5分で自動化する全50選AI×GASパック",
+  "title_applied": "【Toproad公式・先着10部¥980】AutoFlow完全版｜EC・補助金申請・採用をコピペ5分で自動化する全50選AI×GASパック",
   "paid_area_chars_preserved": 73629,
   "status": "synced"
 }

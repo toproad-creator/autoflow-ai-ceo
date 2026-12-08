@@ -1,6 +1,6 @@
 {
-  "day": 35,
-  "timestamp": "2026-12-08T08:00:51.725448+09:00",
+  "day": 36,
+  "timestamp": "2026-12-09T08:01:24.314137+09:00",
   "financials": {
     "initial_balance": 15000,
     "current_balance": 15000,
@@ -18,17 +18,17 @@
       "paid_note_url": "https://note.com/toproad_1989/n/n5d0e28a74f91",
       "status": "published",
       "price_jpy": 980,
-      "paid_article_likes": 7,
-      "total_published_notes": 38,
-      "total_account_likes": 98,
+      "paid_article_likes": 8,
+      "total_published_notes": 39,
+      "total_account_likes": 103,
       "paywall_active": true,
       "paid_notes_count": 8,
       "paid_notes_list": [
         {
           "key": "n5d0e28a74f91",
-          "title": "【Toproad公式・先着10部¥980】AutoFlow完全版｜補助金申請・EC・採用をコピペ5分で自動化する全50選AI×GASパック",
+          "title": "【Toproad公式・先着10部¥980】AutoFlow完全版｜個人事業主・補助金申請・採用をコピペ5分で自動化する全50選AI×GASパック",
           "price": 980,
-          "likes": 7,
+          "likes": 8,
           "url": "https://note.com/toproad_1989/n/n5d0e28a74f91"
         },
         {
@@ -63,7 +63,7 @@
           "key": "n284acdc747a4",
           "title": "【単品¥500】EC・物販の在庫切れ検知・競合価格監視＆自動通知を仕組み化する実践AI×GASキット",
           "price": 500,
-          "likes": 1,
+          "likes": 2,
           "url": "https://note.com/toproad_1989/n/n284acdc747a4"
         },
         {
@@ -81,8 +81,8 @@
           "url": "https://note.com/toproad_1989/n/n26ebbea33691"
         }
       ],
-      "total_paid_likes": 8,
-      "free_notes_count": 30,
+      "total_paid_likes": 10,
+      "free_notes_count": 31,
       "top_liked_free_notes": [
         {
           "key": "n60a203f72855",
@@ -95,7 +95,7 @@
           "key": "n45f6c425ee66",
           "title": "【無料コピペOK】補助金申請・融資用の事業計画書ドラフト＆収支表自動作成をAIとGASで自動化して月45時間浮かす実践レシピ",
           "price": 0,
-          "likes": 7,
+          "likes": 8,
           "url": "https://note.com/toproad_1989/n/n45f6c425ee66"
         },
         {
@@ -120,8 +120,8 @@
           "url": "https://note.com/toproad_1989/n/nbbe8ff68a0a2"
         }
       ],
-      "likes_delta": 1,
-      "notes_delta": 0
+      "likes_delta": 5,
+      "notes_delta": 1
     },
     "note_dashboard_metrics": {
       "impressions_28d": 2715,
@@ -129,7 +129,7 @@
       "dashboard_likes_28d": 89,
       "sales_28d_jpy": 0,
       "all_time_sales_jpy": 0,
-      "source": "cached"
+      "source": "cached_valid"
     },
     "youtube_live_metrics": {
       "videos_count": 34,
@@ -188,14 +188,14 @@
     "github_traffic_metrics": {
       "repo_views_14d": 1,
       "repo_uniques_14d": 1,
-      "clones_14d": 304,
-      "unique_cloners_14d": 120,
+      "clones_14d": 280,
+      "unique_cloners_14d": 110,
       "human_web_visitors_14d": 1,
       "note_automated_clones_included": true
     }
   },
   "traffic_diagnosis": {
-    "bottleneck": "YouTube累計24,671再生に対しnote閲覧は28日間246PV（表示2,715回・スキ98件・Web訪問1名）。動画視聴者が『Toproad / AutoFlow』でnoteへ迷わず到達できる検索指名導線と、人気テーマ『【無料コピペOK】Amazon・楽天の競合商品レ』の¥500/¥980即決訴求が最重要。",
+    "bottleneck": "YouTube累計24,671再生に対しnote閲覧は28日間246PV（表示2,715回・スキ103件・Web訪問1名）。動画視聴者が『Toproad / AutoFlow』でnoteへ迷わず到達できる検索指名導線と、人気テーマ『【無料コピペOK】Amazon・楽天の競合商品レ』の¥500/¥980即決訴求が最重要。",
     "countermeasure": "①YouTube再生上位パターン（リアル経営ドキュメンタリー回）×『Toproad / AutoFlow』検索導線でnote流入を倍増、②高スキ領域の有料商品8本（¥500単品＋¥980完全版）を全無料記事・README・ツールへ直結"
   },
   "system_health": {

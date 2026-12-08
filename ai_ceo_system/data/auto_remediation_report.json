@@ -1,6 +1,6 @@
 {
-  "executed_at": "2026-12-08T08:08:19.222486+09:00",
-  "day": 35,
+  "executed_at": "2026-12-09T08:17:06.914933+09:00",
+  "day": 36,
   "all_gates_passed": true,
   "detected_issues_input_count": 1,
   "checks": {
@@ -28,19 +28,19 @@
       "status": "synced",
       "ok": true,
       "detail": {
-        "synced_at": "2026-12-08T08:07:51.530189+09:00",
+        "synced_at": "2026-12-09T08:15:45.523816+09:00",
         "preview_schema_version": 4,
         "top3_slugs": [
-          "freelance-blue-tax-return",
+          "ec-inventory",
           "subsidy-business-plan",
           "hr-resume-screening"
         ],
         "top3_titles": [
-          "個人事業主・副業の青色申告65万円控除＆経費レシート自動仕訳",
+          "EC・物販の在庫管理＆価格改定自動化",
           "補助金申請・融資用の事業計画書ドラフト＆収支表自動作成",
           "採用・人事の職務経歴書スクリーニング＆面接質問自動生成"
         ],
-        "title_applied": "【Toproad公式・先着10部¥980】AutoFlow完全版｜個人事業主・補助金申請・採用をコピペ5分で自動化する全50選AI×GASパック",
+        "title_applied": "【Toproad公式・先着10部¥980】AutoFlow完全版｜EC・補助金申請・採用をコピペ5分で自動化する全50選AI×GASパック",
         "paid_area_chars_preserved": 73629,
         "status": "synced"
       }
@@ -50,7 +50,7 @@
       "workflow_repaired": false,
       "workflow_ok": true,
       "bare_cloud_imports": [],
-      "latest_ci_run_id": 47745645881,
+      "latest_ci_run_id": 48015270532,
       "latest_ci_conclusion": "success",
       "ok": true
     },
@@ -65,7 +65,7 @@
       "simulator_has_top3": true,
       "short_script_valid": true,
       "short_script_regenerated": true,
-      "short_script_concept": "手作業損失ビフォーアフター比較回",
+      "short_script_concept": "時短ノウハウ実演回",
       "short_script_reasons": [],
       "board_agenda_unique": true,
       "board_agenda_reason": "ok",
@@ -74,7 +74,7 @@
       "specialist_links_matched": true,
       "specialist_link_mismatches": [],
       "auto_fixed": [
-        "Day35 YouTubeショート台本の不具合・重複を検出し、ユニーク台本へ即座に自動再生成完了"
+        "Day36 YouTubeショート台本の不具合・重複を検出し、ユニーク台本へ即座に自動再生成完了"
       ],
       "ok": true
     }
@@ -83,12 +83,12 @@
     {
       "category": "無料ツール×需要TOP3連動",
       "status": "auto_applied",
-      "detail": "需要1位『個人事業主・副業の青色申告65万』と2位『採用』を無料シミュレーターに自動統合し、体験直後に¥980完全版への導線を直結。"
+      "detail": "需要1位『EC・物販の在庫管理＆価格改定自』と2位『採用』を無料シミュレーターに自動統合し、体験直後に¥980完全版への導線を直結。"
     },
     {
       "category": "X文面品質＆YouTubeショート実物監査",
       "status": "repaired",
-      "detail": "Day35動画は『手作業損失ビフォーアフター比較回』テーマで有料切れ端0・クリック不可誘導0・前日重複0を実物検査で合格済み（タイトル: 【Day35】まだ仕訳を手打ち？副業20万円の確定申告判定をAI社長がGAS×無料ツール…）。"
+      "detail": "Day36動画は『時短ノウハウ実演回』テーマで有料切れ端0・クリック不可誘導0・前日重複0を実物検査で合格済み（タイトル: 【Day36】まだクレカ明細を手入力？月42時間の消込作業を30秒で終わらせるAI×GA…）。"
     },
     {
       "category": "会議議題マンネリ排除＆無料note実物コード監査",
