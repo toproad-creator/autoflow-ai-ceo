@@ -41,15 +41,27 @@
       "affiliate_synergy": true,
       "demand_score": 147.0,
       "status": "winner"
+    },
+    {
+      "slug": "accounting-invoice",
+      "title": "請求書・領収書PDFのAI読取＆スプレッドシート記帳",
+      "avg_hours_saved_monthly": 24,
+      "hourly_wage": 2500,
+      "actual_likes": 6,
+      "matched_own_articles": 2,
+      "trend_matches": 2,
+      "affiliate_synergy": true,
+      "demand_score": 148.4,
+      "status": "winner"
     }
   ],
   "external_trends_top5": [
     {
       "query": "GAS 自動化",
-      "title": "コピペで動いた、で終わってない？ Gemini×GAS・HTMLで「長く使える仕組み」を作るコツ",
-      "likes": 0,
-      "price": 0,
-      "is_paid": false
+      "title": "スプレッドシート×GASで請求書・集計作業を完全自動化する実務テンプレート",
+      "likes": 45,
+      "price": 980,
+      "is_paid": true
     },
     {
       "query": "GAS 自動化",
