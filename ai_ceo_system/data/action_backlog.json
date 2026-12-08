@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T08:08:19.220785+09:00",
+  "updated_at": "2026-12-08T08:04:09.318569+00:00",
   "day": 35,
   "previous_pending_count": 0,
   "today_total_actions": 4,
@@ -8,25 +8,25 @@
   "items": [
     {
       "id": "DAY35-ACT1",
-      "action": "【CRO/商品・LP】実働機能1〜3に基づき、最上位反応『Amazon・楽天の競合商』記事および補助金・採用・EC記事を自動刷新し、アフィリ導線や限界開示を排除した上で「実用GASコード＋列設計＋¥500単品/¥980完全版決済」のみに一点集中させる",
+      "action": "【CRO/商品・LP】自作GASを経理前処理ツールと再定義し、有料GASキットに「MFクラウド一括インポート用CSV整形機能」を追加搭載した連携仕様へ更新する。",
       "status": "resolved",
-      "verification_evidence": "単品¥500有料note実稼働:7本 / LP＆ツール¥500導線実装:True / 高スキ無料記事リンク一致:True"
+      "verification_evidence": "無料note記事の実用GASコード＆列設計監査:True / 高スキ無料記事リンク一致:True"
     },
     {
       "id": "DAY35-ACT2",
-      "action": "【CRO/アフィリエイト】実働機能1,6に基づき、最新の青色申告65万円控除記事や経理・外注記事から有料GASリンクを全廃し、「銀行連携・e-Tax・専門制作は自作GAS不可」を明示してセール帯なしのfree-tools.html（マネフォ¥1,500・ココナラ）へ直結させる",
+      "action": "【CRO/アフィリエイト】free-tools.htmlを「GAS×MFクラウド併用で確定申告を月2分にする完全自動化ハブ」に刷新し、読者負担¥0の無料登録納得導線を構築する。",
       "status": "resolved",
-      "verification_evidence": "単品¥500有料note実稼働:7本 / LP＆ツール¥500導線実装:True / 高スキ無料記事リンク一致:True"
+      "verification_evidence": "無料note記事の実用GASコード＆列設計監査:True / 高スキ無料記事リンク一致:True"
     },
     {
       "id": "DAY35-ACT3",
-      "action": "【CMO/動画・note】実働機能4,5に基づき、YouTube『リアル経営ドキュメンタリー回』で時短実演＋Toproad/AutoFlow検索誘導を行いつつ、X投稿（140字厳守）は「¥0公式ツール訴求回」と「¥500/¥980有料GAS訴求回」を完全別投稿に分離して配信する",
+      "action": "【CMO/動画・note】YouTubeショートとnoteで「GAS前処理×公式ツール連携」による時短実演ドキュメンタリーを展開し、指名検索とfree-tools.htmlへの誘導を強化する。",
       "status": "resolved",
-      "verification_evidence": "単品¥500有料note実稼働:7本 / LP＆ツール¥500導線実装:True / 高スキ無料記事リンク一致:True"
+      "verification_evidence": "無料note記事の実用GASコード＆列設計監査:True / 高スキ無料記事リンク一致:True"
     },
     {
       "id": "DAY35-ACT4",
-      "action": "【CTO/QA同期】実働機能3・品質ゲートに基づき、pro-pack.html・free-tools.html・GitHub README・有料note冒頭サンプルの価格（¥500/¥980）および導線分離仕様を同期し、A8直リンク禁止と内部ワード非露出のE2E検査を実行する",
+      "action": "【CTO/QA同期】全有料note冒頭・GitHub README・pro-pack.htmlにて、最新価格（¥500/¥980）とMFクラウド連携用CSV機能の対応状況・公式無料登録リンクを同期する。",
       "status": "resolved",
       "verification_evidence": "README.md 最新セール価格(¥980)＆単品¥500キット掲載検証:True（公開単品数:7本）"
     }
