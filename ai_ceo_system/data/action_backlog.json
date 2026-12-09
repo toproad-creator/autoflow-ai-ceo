@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T08:17:06.909591+09:00",
+  "updated_at": "2026-12-09T07:28:17.703924+00:00",
   "day": 36,
   "previous_pending_count": 0,
   "today_total_actions": 4,
@@ -8,25 +8,25 @@
   "items": [
     {
       "id": "DAY36-ACT1",
-      "action": "【CRO/商品・LP】機能1〜3を用い、最上位反応のAmazon・楽天競合記事と補助金・採用等TOP3無料記事へ『列設計＋手動・単発処理版GAS』を実装刷新し、自動定期実行・一括処理を備えた¥500単品キットおよびpro-pack.html(¥980完全版)との差分表で課金導線を構築する",
+      "action": "【CRO/商品・LP】市場需要TOP3および高反応テーマ（ec-inventory等）の無料noteを「完動GASコード＋スプレッドシート列設計」で刷新し、記事末の出口を¥500単品キットと¥980完全版の最大2枠へ絞り込む。",
       "status": "resolved",
-      "verification_evidence": "無料note記事の実用GASコード＆列設計監査:True / 高スキ無料記事リンク一致:True"
+      "verification_evidence": "単品¥500有料note実稼働:7本 / LP＆ツール¥500導線実装:True / 高スキ無料記事リンク一致:True"
     },
     {
       "id": "DAY36-ACT2",
-      "action": "【CRO/アフィリエイト】機能6に基づき、最新の確定申告20万円判定記事や青色申告・外注SEOページは無料コード実装を抑え、法改正・保守リスクを明示してセール帯なしのfree-tools.html(マネーフォワード¥1,500・ココナラ無料登録)へ直結させる",
+      "action": "【CRO/アフィリエイト】確定申告・銀行明細消込・外注テーマの比較特化記事にて「自作GASの保守・仕様変更リスク」を説き、A8直リンクを排してfree-tools.html（MFクラウド・ココナラ無料登録）へ誘導を一本化する。",
       "status": "resolved",
       "verification_evidence": "無料note記事の実用GASコード＆列設計監査:True / 高スキ無料記事リンク一致:True"
     },
     {
       "id": "DAY36-ACT3",
-      "action": "【CMO/動画・note】機能1,4,5,6を活用し、YT『リアル経営ドキュメンタリー回』×時短実演台本でのToproad/AutoFlow検索誘導、X(140字)での機能差分＆削減時間訴求、既存無料noteの単一ゴール誘導刷新を実行する",
+      "action": "【CMO/動画・note】YouTubeショートへドキュメンタリー×時短実演フックを適用しnoteでの『Toproad』『AutoFlow』指名検索を誘導するとともに、X（140字厳守）で有料キット実利投稿と無料ツール比較投稿を明確に分けて発信する。",
       "status": "resolved",
       "verification_evidence": "X 140字整形:True / ショート台本実物監査＆検索誘導:True"
     },
     {
       "id": "DAY36-ACT4",
-      "action": "【CTO/QA同期】機能3と品質ゲートにより、刷新記事の単発GAS動作・列設計および有料冒頭サンプルとpro-pack.html・free-tools.html・README.mdの価格・誘導先同期、禁止ワードとA8直リンク排除をE2E保証する",
+      "action": "【CTO/QA同期】pro-pack.html・free-tools.html（1ゴール構成）・GitHub README・有料note冒頭サンプルの価格および導線表記を同期し、自動実行ログのLink Repair警告（Locator.wait_foエラー）の原因箇所を修復する。",
       "status": "resolved",
       "verification_evidence": "README.md 最新セール価格(¥980)＆単品¥500キット掲載検証:True（公開単品数:7本）"
     }

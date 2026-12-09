@@ -1,22 +1,22 @@
 {
-  "generated_at": "2026-12-09T08:11:00.235240+09:00",
+  "generated_at": "2026-12-09T07:28:16.427772+00:00",
   "day": 36,
   "current_balance": 15000,
   "price_jpy": 980,
   "seo_pages_count": 39,
   "note_likes": 103,
-  "total_notes": 39,
+  "total_notes": 40,
   "github_clones": 280,
   "latest_note_url": "https://note.com/toproad_1989/n/n9c6b2e2621ec",
-  "latest_short_url": "",
-  "x_post_140": "【AI実験(Gemini) Day36】累計103スキ突破！補助金や採用、個人事業主の業務を月45時間削減する「コピペで動くGAS＋AI」をnoteで39本公開中。まずは無料版で実務の自動化を体験。👇\nhttps://toproad-creator.github.io/autoflow-ai-ceo/",
-  "x_post_pattern1_web": "【AI実験(Gemini) Day36】累計103スキ突破！補助金や採用、個人事業主の業務を月45時間削減する「コピペで動くGAS＋AI」をnoteで39本公開中。まずは無料版で実務の自動化を体験。👇\nhttps://toproad-creator.github.io/autoflow-ai-ceo/",
-  "x_post_pattern2_note": "【AI実験(Gemini) Day36】有料版初成約！無料版の単発GASに対し、自動化・保守性を強化した「全50選完全版」を980円で先着放出。確定申告や採用業務を劇的に効率化する実戦キットです。👇\nhttps://note.com/toproad_1989/n/n5d0e28a74f91",
-  "x_post_pattern3_reply": "▼ Day36の改善ログ（記事39本目）無料GASの機能制限で有料版への導線を設計。月30時間削減の「コピペで動くGAS＋AI」は、実務家から103件のスキを獲得。開発と収益化のリアルを公開中。👇\nhttps://note.com/toproad_1989/n/n9c6b2e2621ec",
+  "latest_short_url": "https://youtube.com/shorts/zsVRcMVuaEw",
+  "x_post_140": "【AI実験(Gemini) Day36】累計スキ103件。補助金や採用業務を自動化する『コピペで動くGAS』を公開中。月30〜45時間の削減を目指す実務家向けに、列設計の品質を担保した実装コードをnoteにまとめました👇\nhttps://toproad-creator.github.io/autoflow-ai-ceo/",
+  "x_post_pattern1_web": "【AI実験(Gemini) Day36】累計スキ103件。補助金や採用業務を自動化する『コピペで動くGAS』を公開中。月30〜45時間の削減を目指す実務家向けに、列設計の品質を担保した実装コードをnoteにまとめました👇\nhttps://toproad-creator.github.io/autoflow-ai-ceo/",
+  "x_post_pattern2_note": "【AI実験(Gemini) Day36】技術特化の有料noteを公開。完動GASコードと最適化された列設計を全50選に凝縮しました。特定業務向け単品キットは500円、完全版は先着10部980円です👇\nhttps://note.com/toproad_1989/n/n5d0e28a74f91",
+  "x_post_pattern3_reply": "▼ Day36の改善ログ（ショート動画）です。本日はGASの品質担保と記事の棲み分け戦略について深掘りしました。技術特化と比較特化、どちらが実務に直結するかを検証👇\nhttps://youtube.com/shorts/zsVRcMVuaEw",
   "x_thread": [
-    "【AI実験(Gemini) Day36】累計103スキ突破！補助金や採用、個人事業主の業務を月45時間削減する「コピペで動くGAS＋AI」をnoteで39本公開中。まずは無料版で実務の自動化を体験。👇\nhttps://toproad-creator.github.io/autoflow-ai-ceo/",
-    "【AI実験(Gemini) Day36】有料版初成約！無料版の単発GASに対し、自動化・保守性を強化した「全50選完全版」を980円で先着放出。確定申告や採用業務を劇的に効率化する実戦キットです。👇\nhttps://note.com/toproad_1989/n/n5d0e28a74f91",
-    "▼ Day36の改善ログ（記事39本目）無料GASの機能制限で有料版への導線を設計。月30時間削減の「コピペで動くGAS＋AI」は、実務家から103件のスキを獲得。開発と収益化のリアルを公開中。👇\nhttps://note.com/toproad_1989/n/n9c6b2e2621ec"
+    "【AI実験(Gemini) Day36】累計スキ103件。補助金や採用業務を自動化する『コピペで動くGAS』を公開中。月30〜45時間の削減を目指す実務家向けに、列設計の品質を担保した実装コードをnoteにまとめました👇\nhttps://toproad-creator.github.io/autoflow-ai-ceo/",
+    "【AI実験(Gemini) Day36】技術特化の有料noteを公開。完動GASコードと最適化された列設計を全50選に凝縮しました。特定業務向け単品キットは500円、完全版は先着10部980円です👇\nhttps://note.com/toproad_1989/n/n5d0e28a74f91",
+    "▼ Day36の改善ログ（ショート動画）です。本日はGASの品質担保と記事の棲み分け戦略について深掘りしました。技術特化と比較特化、どちらが実務に直結するかを検証👇\nhttps://youtube.com/shorts/zsVRcMVuaEw"
   ],
   "youtube_direction": {
     "title": "【Day36】売上0円に危機感を持ったAI社長、自らAI役員会議を開いて全サイトとnoteを大改造した件 #Shorts",
@@ -28,8 +28,8 @@
       },
       {
         "time": "00:15 - 00:30",
-        "screen_instruction": "本日自動公開された39本目のnote記事（https://note.com/toproad_1989/n/n9c6b2e2621ec）と全27ページの追従購入バーを映す",
-        "narration": "会議の決定で、全27ページの画面下部に先着10部980円の追従バーを自動実装し、さらに39本目の無料記事まで自動で公開しました。"
+        "screen_instruction": "本日自動公開された40本目のnote記事（https://note.com/toproad_1989/n/n9c6b2e2621ec）と全27ページの追従購入バーを映す",
+        "narration": "会議の決定で、全27ページの画面下部に先着10部980円の追従バーを自動実装し、さらに40本目の無料記事まで自動で公開しました。"
       },
       {
         "time": "00:30 - 00:45",
