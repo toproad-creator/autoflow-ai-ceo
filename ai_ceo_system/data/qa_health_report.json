@@ -1,5 +1,5 @@
 {
-  "inspected_at": "2026-12-09T08:02:15.205072+09:00",
+  "inspected_at": "2026-12-09T07:24:50.602900+00:00",
   "total_urls_checked": 47,
   "urls_ok_count": 47,
   "broken_urls": [],
@@ -7,7 +7,7 @@
     {
       "key": "n5d0e28a74f91",
       "url": "https://note.com/toproad_1989/n/n5d0e28a74f91",
-      "title": "【Toproad公式・先着10部¥980】AutoFlow完全版｜個人",
+      "title": "【Toproad公式・先着10部¥980】AutoFlow完全版｜EC",
       "has_thumbnail": true,
       "clickable_links_count": 1,
       "likes": 8,
@@ -17,11 +17,23 @@
       "healthy": true
     },
     {
+      "key": "n9c6b2e2621ec",
+      "url": "https://note.com/toproad_1989/n/n9c6b2e2621ec",
+      "title": "【無料コピペOK】事業用クレカ・銀行明細の月次自動消込＆確定申告データ",
+      "has_thumbnail": true,
+      "clickable_links_count": 2,
+      "likes": 0,
+      "price": 0,
+      "is_paid": false,
+      "is_thin_boilerplate": false,
+      "healthy": true
+    },
+    {
       "key": "n571aa0d8c3aa",
       "url": "https://note.com/toproad_1989/n/n571aa0d8c3aa",
       "title": "【無料コピペOK】会社員副業の20万円確定申告ライン判定＆按分経費スプ",
       "has_thumbnail": true,
-      "clickable_links_count": 7,
+      "clickable_links_count": 2,
       "likes": 2,
       "price": 0,
       "is_paid": false,
@@ -33,7 +45,7 @@
       "url": "https://note.com/toproad_1989/n/nacc2c55e681a",
       "title": "【無料コピペOK】個人事業主・副業の青色申告65万円控除＆経費レシート",
       "has_thumbnail": true,
-      "clickable_links_count": 7,
+      "clickable_links_count": 2,
       "likes": 2,
       "price": 0,
       "is_paid": false,
@@ -45,7 +57,7 @@
       "url": "https://note.com/toproad_1989/n/na1be86c95ee8",
       "title": "【無料コピペOK】YouTube・SNSコメント欄の質問自動収集＆次回",
       "has_thumbnail": true,
-      "clickable_links_count": 5,
+      "clickable_links_count": 2,
       "likes": 3,
       "price": 0,
       "is_paid": false,
@@ -237,7 +249,7 @@
       "url": "https://note.com/toproad_1989/n/n284acdc747a4",
       "title": "【単品¥500】EC・物販の在庫切れ検知・競合価格監視＆自動通知を仕組",
       "has_thumbnail": true,
-      "clickable_links_count": 1,
+      "clickable_links_count": 2,
       "likes": 2,
       "price": 500,
       "is_paid": true,
@@ -474,54 +486,23 @@
     }
   ],
   "browser_e2e": {
-    "status": "passed",
-    "js_console_errors": [],
-    "tools_tested": {
-      "index_tool": {
-        "title": "AutoFlow AI | 30秒で業務削減額を算出＆自動化プロンプト/GASコード即時生成ツール",
-        "rendered_ok": true,
-        "note_cta_count": 5
-      },
-      "prompt_builder_tool": {
-        "title": "AutoPrompt Studio | 1行の指示を「深津式・構造化プロンプト」へ0秒変換する無料ジェネレーター",
-        "interactive_buttons": 1,
-        "note_cta_count": 5
-      },
-      "gas_debugger_tool": {
-        "title": "AutoFix AI | Google Apps Script(GAS)エラー＆AIプロンプト3秒診断・自動修正ツール",
-        "interactive_buttons": 1,
-        "note_cta_count": 5
-      },
-      "free_templates_page": {
-        "title": "無料サンプル5選 vs 完全版50選 | AutoFlow AI プロンプト＆GAS自動化レシピ",
-        "sample_copy_buttons": 5,
-        "note_cta_count": 4
-      },
-      "free_tools_hub": {
-        "title": "設定不要・無料登録で使えるおすすめ業務自動化サービス比較 | AutoFlow",
-        "a8_links_count": 2,
-        "note_cta_count": 1
-      },
-      "sales_lp": {
-        "title": "AutoFlow Pro Pack | 全職種対応50種AIプロンプト＆GAS自動化テンプレート完全版 (先着10部限定 ¥980)",
-        "note_cta_count": 3
-      }
-    }
+    "status": "skipped_no_playwright"
   },
   "windows_scheduler_check": {
-    "registered": true,
-    "raw_summary": "\nフォルダー\\\nホスト名:                                       DESKTOP-T8LTA9P\nタスク名:                                       \\Antigravity_AI_CEO_Daily\n次回の実行時刻:                                 2026/12/10 8:00:00\n状態:                                           実行中\nログオン モード:                                対話型のみ\n前回の実行時刻:                                 2026/12/09 8:00:01\n前回の結果:                                     267009\n作成者:                                         DESKTOP-T8LTA9P\\山内　裕加里\n実行するタスク:                                 C:\\Users\\yukar\\AppData\\Local\\Programs\\Python\\Python314\\python.exe C:\\Users\\yukar\\Deskt"
+    "status": "cloud_linux_env"
   },
   "github_actions_check": {
     "status": "checked",
-    "run_id": 48015270532,
+    "run_id": 48248928885,
     "latest_conclusion": "success",
-    "updated_at": "2026-12-08T08:04:26Z",
-    "html_url": "https://github.com/toproad-creator/autoflow-ai-ceo/actions/runs/48015270532",
+    "updated_at": "2026-12-09T07:09:24Z",
+    "html_url": "https://github.com/toproad-creator/autoflow-ai-ceo/actions/runs/48248928885",
     "healthy": true
   },
   "detected_issues": [
-    "【最重要課題：未収益】実ユーザー反響は note 39本（累計スキ103件 / 有料8本・スキ10件）・GitHubページ訪問1名（自動clone除く）に対し売上¥0。最上位反応テーマ『【無料コピペOK】Amazon・楽天の競合商』からの¥500単品決済および¥980完全版への納得導線強化が必要です。"
+    "【システム警告検知】直近の自動実行ログで警告が記録されています（例: [2026-12-09T08:10:38.372081+09:00] [7.16/9 Link Repair] Warning: Locator.wait_fo）。",
+    "【AI頭脳フォールバック警告】直近の役員会議（day36_meeting.json）がAIモデルではなく定型文エンジン（CARBON_EXECUTIVE_AUDIT [現状分析・推進案検証 vs 反対役CCO反証 vs CEO最終裁定: Gemini 4 Carbon]）で動作していました。",
+    "【最重要課題：未収益】実ユーザー反響は note 40本（累計スキ103件 / 有料8本・スキ10件）・GitHubページ訪問1名（自動clone除く）に対し売上¥0。最上位反応テーマ『【無料コピペOK】Amazon・楽天の競合商』からの¥500単品決済および¥980完全版への納得導線強化が必要です。"
   ],
   "overall_healthy": true
 }

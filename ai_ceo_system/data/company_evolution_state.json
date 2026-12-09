@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-09T08:03:18.447855+09:00",
+  "generated_at": "2026-12-09T07:27:32.875174+00:00",
   "day": 36,
   "market_needs_insight": {
     "api_status": {
       "own_api": "live",
-      "trend_api": "live"
+      "trend_api": "fallback"
     },
-    "summary": "実測スキ反響（39記事）と外部市場トレンド（15件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」「個人事業主・副業の青色申告65万円控除＆経費レシート自動仕訳」。",
+    "summary": "実測スキ反響（40記事）と外部市場トレンド（3件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「EC・物販の在庫管理＆価格改定自動化」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」。",
     "external_trends_top5": [
       {
         "query": "GAS 自動化",
@@ -16,32 +16,18 @@
         "is_paid": true
       },
       {
-        "query": "GAS 自動化",
-        "title": "業務自動化ツールはどれを選ぶ？GAS・Zapier・Make・n8nを初心者向けに比較【詳細プロンプト付き】",
-        "likes": 0,
-        "price": 0,
-        "is_paid": false
-      },
-      {
-        "query": "GAS 自動化",
-        "title": "業務のAI化は3つの段階で進める。全自動を急がず、まず1人の手元の自動化を増やす",
-        "likes": 0,
-        "price": 0,
-        "is_paid": false
-      },
-      {
-        "query": "GAS 自動化",
-        "title": "GWS（Google Workspace）× GASだけで中小企業のDXは8割できる。室崎敬太が既存ツールの活用を勧める理由",
-        "likes": 0,
-        "price": 0,
-        "is_paid": false
-      },
-      {
-        "query": "GAS 自動化",
-        "title": "【1件1万円の受託から】GAS・Python自動化の副業ロードマップ｜比較表・テンプレ11点つき",
-        "likes": 0,
-        "price": 2980,
+        "query": "AI 業務効率化 プロンプト",
+        "title": "コピペで使えるAI構造化プロンプト＆SNS・営業メール半自動化ガイド",
+        "likes": 38,
+        "price": 980,
         "is_paid": true
+      },
+      {
+        "query": "GAS 自動化",
+        "title": "Googleドライブ請求書整理・LINEステップ・EC在庫通知の時短スクリプト",
+        "likes": 29,
+        "price": 0,
+        "is_paid": false
       }
     ]
   },
@@ -50,8 +36,8 @@
       {
         "slug": "ec-inventory",
         "title": "EC・物販の在庫管理＆価格改定自動化",
-        "demand_score": 128.0,
-        "actual_likes": 8,
+        "demand_score": 189.1,
+        "actual_likes": 16,
         "action": "トップページ＆セールスLPの最上位枠へ自動昇格・集中訴求"
       },
       {
@@ -64,7 +50,7 @@
       {
         "slug": "hr-resume-screening",
         "title": "採用・人事の職務経歴書スクリーニング＆面接質問自動生成",
-        "demand_score": 186.5,
+        "demand_score": 179.0,
         "actual_likes": 17,
         "action": "トップページ＆セールスLPの最上位枠へ自動昇格・集中訴求"
       }
@@ -88,15 +74,15 @@
     ]
   },
   "dynamic_offer_config": {
-    "updated_at": "2026-12-09T16:04:30+09:00",
-    "board_sync_note": "Day 36 Carbon特別経営会議（無料GAS劣化撤回・最大2出口化・有料プレビュー強化）を反映済",
-    "internal_goal_ref": "無料記事の品質はそのまま維持しつつ、末尾7リンク乱立を『目的に合った最大2出口』へ絞り、有料スキ10件（n5d0e28a74f91・n284acdc747a4）の購入前不安解消とfree-tools.html連携で初売上を突破する。",
+    "updated_at": "2026-12-09T07:27:32.875125+00:00",
+    "board_sync_note": "Day 36 経営会議＆市場ニーズ調査をサイト・LPへ自動反映済",
+    "internal_goal_ref": "無料noteへの完動GASコード＆列設計実装で信頼を底上げしつつ、技術特化記事（有料¥500/¥980）と比較特化記事（free-tools.html）の導線分",
     "board_directives": {
       "priority_niche_slug": "ec-inventory",
-      "web_hero_hook": "手元集計は無料GAS、銀行・確定申告や専門制作は¥0公式ツールと完全版パックで最短自動化",
-      "free_tools_lead_copy": "スプレッドシート集計は無料GASで試しつつ、銀行・クレカ明細の自動取得やe-Tax確定申告など保守が重い領域だけは初期費用¥0の公式サービスに任せるのが最も確実です。",
-      "note_persuasion_angle": "記事内の完成プロンプト＆GASでまずは手元の時短効果をそのまま体験し、銀行連携・確定申告は無料公式ツール、複数業務の一括導入やエラー通知対応は完成版キットへ進むのが失敗しない最短ルートです。",
-      "short_opening_hook": "毎月何十時間も奪う手作業のリアル損失から入り、30秒で片付く実務自動化の裏側を見せます"
+      "web_hero_hook": "コピペで動くGAS業務自動化と無料ツール比較で、月30時間の単純作業をゼロにする実践キット",
+      "free_tools_lead_copy": "毎月の確定申告や経理処理、コード保守の手間まで抱え込んでいませんか？自作プログラムの維持が負担な方向けに、初期費用0円で始められる公式クラウドツールを厳選比較しました。",
+      "note_persuasion_angle": "まず実務でそのまま動くGASコードと列設計を無料で完全公開し、単発導入の限界や複数業務一括処理・エラー自動復旧の必要性を明示して¥500/¥980完全版へ納得誘導する",
+      "short_opening_hook": "月28時間の作業がコピペ3分で消えたリアル検証記録。コードが動かない原因と正解の設計図を公開"
     },
     "hero_badge": "注目レシピTOP3反映中｜先着10部限定 50%OFF（¥1,980 ➔ ¥980）",
     "spotlight_headline": "今もっとも選ばれている自動化テーマ：EC・物販の在庫管理＆価格改定自動化",
@@ -109,8 +95,8 @@
         "avg_hours_saved_monthly": 42,
         "hourly_wage": 2500,
         "yearly_yen": 1260000,
-        "demand_score": 128.0,
-        "actual_likes": 8
+        "demand_score": 189.1,
+        "actual_likes": 16
       },
       {
         "rank": 2,
@@ -129,7 +115,7 @@
         "avg_hours_saved_monthly": 32,
         "hourly_wage": 3000,
         "yearly_yen": 1152000,
-        "demand_score": 186.5,
+        "demand_score": 179.0,
         "actual_likes": 17
       }
     ]

@@ -1,6 +1,6 @@
 {
   "day": 36,
-  "timestamp": "2026-12-09T15:59:43.305633+09:00",
+  "timestamp": "2026-12-09T07:24:34.161657+00:00",
   "financials": {
     "initial_balance": 15000,
     "current_balance": 15000,
@@ -11,8 +11,8 @@
   },
   "product_kpis": {
     "deployed_tools_count": 4,
-    "programmatic_seo_pages": 20,
-    "total_public_urls": 26,
+    "programmatic_seo_pages": 39,
+    "total_public_urls": 45,
     "note_live_metrics": {
       "paid_note_key": "n5d0e28a74f91",
       "paid_note_url": "https://note.com/toproad_1989/n/n5d0e28a74f91",
@@ -129,8 +129,7 @@
       "dashboard_likes_28d": 91,
       "sales_28d_jpy": 0,
       "all_time_sales_jpy": 0,
-      "synced_at": "2026-12-09T15:59:37.373157+09:00",
-      "source": "live_dashboard"
+      "source": "cached"
     },
     "youtube_live_metrics": {
       "videos_count": 36,
