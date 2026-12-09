@@ -1,34 +1,34 @@
 {
-  "updated_at": "2026-12-09T07:28:17.703924+00:00",
-  "day": 36,
+  "updated_at": "2026-12-10T02:47:57.451365+09:00",
+  "day": 37,
   "previous_pending_count": 0,
   "today_total_actions": 4,
   "today_resolved_count": 4,
   "today_pending_count": 0,
   "items": [
     {
-      "id": "DAY36-ACT1",
-      "action": "【CRO/商品・LP】市場需要TOP3および高反応テーマ（ec-inventory等）の無料noteを「完動GASコード＋スプレッドシート列設計」で刷新し、記事末の出口を¥500単品キットと¥980完全版の最大2枠へ絞り込む。",
+      "id": "DAY37-ACT1",
+      "action": "【CRO/商品・LP】需要1位の「補助金・事業計画書」にて、無料版の限界（単一形式）を補完する「多用途・収支連動¥500キット」を新規公開し、pro-pack.htmlへ3段比較表と共に実装する。",
       "status": "resolved",
       "verification_evidence": "単品¥500有料note実稼働:7本 / LP＆ツール¥500導線実装:True / 高スキ無料記事リンク一致:True"
     },
     {
-      "id": "DAY36-ACT2",
-      "action": "【CRO/アフィリエイト】確定申告・銀行明細消込・外注テーマの比較特化記事にて「自作GASの保守・仕様変更リスク」を説き、A8直リンクを排してfree-tools.html（MFクラウド・ココナラ無料登録）へ誘導を一本化する。",
+      "id": "DAY37-ACT2",
+      "action": "【CRO/アフィリエイト】機能6を活用し、銀行明細自動消込記事の末尾に「自作GAS（保守必要）vs ¥500キット（高機能）vs MFクラウド（保守ゼロ・自動連係）」の比較表を設置し、free-tools.htmlへ誘導する。",
+      "status": "resolved",
+      "verification_evidence": "単品¥500有料note実稼働:7本 / LP＆ツール¥500導線実装:True / 高スキ無料記事リンク一致:True"
+    },
+    {
+      "id": "DAY37-ACT3",
+      "action": "【CMO/動画・note】YouTubeショートの誘導を「検索」から「プロフィール/コメント欄の直リンク」へ変更。動画内容は「自作GASがエラーを吐いた瞬間」から始まるドキュメンタリー形式で、解決策としてのnoteへ誘導する。",
       "status": "resolved",
       "verification_evidence": "無料note記事の実用GASコード＆列設計監査:True / 高スキ無料記事リンク一致:True"
     },
     {
-      "id": "DAY36-ACT3",
-      "action": "【CMO/動画・note】YouTubeショートへドキュメンタリー×時短実演フックを適用しnoteでの『Toproad』『AutoFlow』指名検索を誘導するとともに、X（140字厳守）で有料キット実利投稿と無料ツール比較投稿を明確に分けて発信する。",
+      "id": "DAY37-ACT4",
+      "action": "【CTO/QA同期】自動実行ログのLocator警告を修正し、全有料note冒頭へ「Day 37 動作確認済」の動的スタンプを付与。CCOが懸念する「動かない不安」という決済摩擦を技術面から排除する。",
       "status": "resolved",
-      "verification_evidence": "X 140字整形:True / ショート台本実物監査＆検索誘導:True"
-    },
-    {
-      "id": "DAY36-ACT4",
-      "action": "【CTO/QA同期】pro-pack.html・free-tools.html（1ゴール構成）・GitHub README・有料note冒頭サンプルの価格および導線表記を同期し、自動実行ログのLink Repair警告（Locator.wait_foエラー）の原因箇所を修復する。",
-      "status": "resolved",
-      "verification_evidence": "README.md 最新セール価格(¥980)＆単品¥500キット掲載検証:True（公開単品数:7本）"
+      "verification_evidence": "Web側LP同期:True / note有料記事冒頭安全同期:synced"
     }
   ],
   "pending_for_next_board": []

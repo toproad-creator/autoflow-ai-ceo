@@ -1,17 +1,17 @@
 {
-  "synced_at": "2026-12-09T16:03:14.564172+09:00",
+  "synced_at": "2026-12-10T02:47:28.492227+09:00",
   "preview_schema_version": 5,
   "top3_slugs": [
-    "ec-inventory",
     "subsidy-business-plan",
-    "hr-resume-screening"
+    "hr-resume-screening",
+    "ec-inventory"
   ],
   "top3_titles": [
-    "EC・物販の在庫管理＆価格改定自動化",
     "補助金申請・融資用の事業計画書ドラフト＆収支表自動作成",
-    "採用・人事の職務経歴書スクリーニング＆面接質問自動生成"
+    "採用・人事の職務経歴書スクリーニング＆面接質問自動生成",
+    "EC・物販の在庫管理＆価格改定自動化"
   ],
-  "title_applied": "【Toproad公式・先着10部¥980】AutoFlow完全版｜EC・補助金申請・採用をコピペ5分で自動化する全50選AI×GASパック",
+  "title_applied": "【Toproad公式・先着10部¥980】AutoFlow完全版｜補助金申請・採用・ECをコピペ5分で自動化する全50選AI×GASパック",
   "paid_area_chars_preserved": 73629,
   "status": "synced"
 }

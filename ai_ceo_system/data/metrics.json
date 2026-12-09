@@ -1,6 +1,6 @@
 {
-  "day": 36,
-  "timestamp": "2026-12-09T18:58:21.231252+09:00",
+  "day": 37,
+  "timestamp": "2026-12-10T02:37:59.078697+09:00",
   "financials": {
     "initial_balance": 15000,
     "current_balance": 15000,
@@ -129,8 +129,8 @@
       "dashboard_likes_28d": 91,
       "sales_28d_jpy": 0,
       "all_time_sales_jpy": 0,
-      "synced_at": "2026-12-09T18:58:14.540903+09:00",
-      "source": "live_dashboard"
+      "source": "cached_valid",
+      "warning": "BrowserType.launch_persistent_context: Target page, context or browser has been closed\nBrowser logs:\n\n<launching> C:\\Pro"
     },
     "youtube_live_metrics": {
       "videos_count": 36,
@@ -189,8 +189,8 @@
     "github_traffic_metrics": {
       "repo_views_14d": 1,
       "repo_uniques_14d": 1,
-      "clones_14d": 280,
-      "unique_cloners_14d": 110,
+      "clones_14d": 258,
+      "unique_cloners_14d": 99,
       "human_web_visitors_14d": 1,
       "note_automated_clones_included": true
     }
