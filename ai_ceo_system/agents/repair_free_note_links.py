@@ -529,12 +529,25 @@ def apply_board_angle_to_note(note_key: str, angle_text: str = "") -> dict:
     }
 
 
-def _build_clean_two_exit_footer_html(mode: str, note_angle: str = "") -> str:
+def _build_clean_two_exit_footer_html(mode: str, note_angle: str = "", specialist_url: str = "", specialist_label: str = "") -> str:
     angle_block = (
         f"<p><strong>📌 導入判断のポイント：</strong>{html_lib.escape(note_angle)}</p><p><br></p>"
         if note_angle
         else ""
     )
+    if mode == "specialist" and specialist_url:
+        label = html_lib.escape(specialist_label or "この業務の単品特化AI×GASキット（¥500）")
+        return (
+            f"{angle_block}"
+            "<p>※定型作業の効率化は上のプロンプト＆GASコードで今日からそのまま自動化できます。</p>"
+            "<p><br></p>"
+            "<h2>■ 5. この業務を今日から完全自動化する2つの選択肢</h2>"
+            f"<p><strong>① {label}</strong>（専用プロンプト5本＋本番監視GAS3本を買い切りワンコイン ¥500 で即導入）👇<br>"
+            f'<a href="{specialist_url}" target="_blank" rel="noopener">{specialist_url}</a></p>'
+            "<p><br></p>"
+            "<p><strong>② 補助金・採用・EC・経理まで全10業種50選を1本あたり約19円でまとめて導入したい方</strong>（先着10部限定 ¥980・通常¥1,980）👇<br>"
+            f'<a href="{FLAGSHIP_50_URL}" target="_blank" rel="noopener">{FLAGSHIP_50_URL}</a></p>'
+        )
     if mode == "accounting":
         return (
             f"{angle_block}"
@@ -562,16 +575,16 @@ def _build_clean_two_exit_footer_html(mode: str, note_angle: str = "") -> str:
     )
 
 
-def simplify_recent_free_note_exits(targets: list[tuple[str, str]] | None = None) -> dict:
-    """直近の高注目無料note(price == 0)の末尾7リンク乱立を『読者目的に合わせた最大2出口』へ整理する。"""
+def simplify_recent_free_note_exits(targets: list[tuple] | None = None) -> dict:
+    """直近または人気の無料note(price == 0)の末尾リンク乱立を『読者目的に合わせた最大2出口』へ整理する。"""
     if os.getenv("GITHUB_ACTIONS", "").lower() == "true" or sync_playwright is None:
         return {"status": "skipped", "updated": []}
 
     note_targets = targets or [
-        ("n9c6b2e2621ec", "accounting"),
-        ("n571aa0d8c3aa", "accounting"),
-        ("nacc2c55e681a", "accounting"),
-        ("na1be86c95ee8", "ai_media"),
+        ("n9c6b2e2621ec", "accounting", "", ""),
+        ("n571aa0d8c3aa", "accounting", "", ""),
+        ("nacc2c55e681a", "accounting", "", ""),
+        ("na1be86c95ee8", "ai_media", "", ""),
     ]
     note_angle = _load_board_note_angle()
     email = os.getenv("NOTE_EMAIL", "").strip()
@@ -588,7 +601,11 @@ def simplify_recent_free_note_exits(targets: list[tuple[str, str]] | None = None
         )
         try:
             page = context.pages[0] if context.pages else context.new_page()
-            for key, mode in note_targets:
+            for item in note_targets:
+                key = item[0]
+                mode = item[1]
+                sp_url = item[2] if len(item) > 2 else ""
+                sp_label = item[3] if len(item) > 3 else ""
                 try:
                     req = urllib.request.Request(f"https://note.com/api/v3/notes/{key}", headers={"User-Agent": "Mozilla/5.0"})
                     ndata = json.loads(urllib.request.urlopen(req, timeout=8).read().decode("utf-8")).get("data", {})
@@ -640,7 +657,12 @@ def simplify_recent_free_note_exits(targets: list[tuple[str, str]] | None = None
                     r"\1ポイント",
                     prefix_html,
                 )
-                footer_html = _build_clean_two_exit_footer_html(mode=mode, note_angle=note_angle)
+                footer_html = _build_clean_two_exit_footer_html(
+                    mode=mode,
+                    note_angle=note_angle,
+                    specialist_url=sp_url,
+                    specialist_label=sp_label,
+                )
                 updated_html = prefix_html + footer_html
 
                 body_box.click()
@@ -688,7 +710,14 @@ if __name__ == "__main__":
             lim = int(a.split("=", 1)[1])
         elif a == "--apply-angle" and i < len(sys.argv) - 1:
             target_key = sys.argv[i + 1]
-    if "--simplify-exits" in sys.argv:
+    if "--simplify-top3" in sys.argv:
+        top3_targets = [
+            ("n60a203f72855", "specialist", "https://note.com/toproad_1989/n/nc879221c3023", "Amazon・楽天の競合レビュー感情分析＆商品改善タスク抽出キット（¥500）"),
+            ("n45f6c425ee66", "specialist", "https://note.com/toproad_1989/n/n26ebbea33691", "補助金申請・融資の事業計画書＆5カ年収支表自動作成キット（¥500）"),
+            ("n129393b66060", "specialist", "https://note.com/toproad_1989/n/nfc0f1324e42d", "採用の書類選考・候補者スコアリング＆面接質問自動化キット（¥500）"),
+        ]
+        res = simplify_recent_free_note_exits(targets=top3_targets)
+    elif "--simplify-exits" in sys.argv:
         res = simplify_recent_free_note_exits()
     elif target_key:
         res = apply_board_angle_to_note(target_key)
