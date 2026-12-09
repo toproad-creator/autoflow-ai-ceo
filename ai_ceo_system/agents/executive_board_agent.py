@@ -45,8 +45,8 @@ class ExecutiveBoardAgent:
     目的はただ一つ：「1円でも早く、1円でも多くの実売上・純利益を生み出すこと」。
     AI特有の「同調・予定調和（1つのAIが全員分のセリフを書いて全員賛成になる現象）」を防ぐため、
     異なるAIモデル・独立した3段階の推論プロセスで議論を戦わせる：
-      - 第1段階【推進派4役員】(Gemini 3 Flash): CFO・CRO・CMO・CTO が本日の攻めの改善案を提案
-      - 第2段階【反対役 CCO / Devil's Advocate】(Gemini 4 Hydrogen): 忖度・同調を一切禁じ、実測数値と過去実績の根拠に基づき推進案の盲点・失敗リスクを反証し対案を提示
+      - 第1段階【推進派4役員】(Gemini 3 Flash等): CFO・CRO・CMO・CTO が本日の攻めの改善案を提案
+      - 第2段階【反対役 CCO / Devil's Advocate】(Gemini 4 Hydrogen等・第1段階と別モデル強制): 忖度・同調を一切禁じ、実測数値と過去実績の根拠に基づき推進案の盲点・失敗リスクを反証し対案を提示
       - 第3段階【最終裁定 CEO】(Gemini 4 Hydrogen): 推進案と反対役の根拠を突き合わせ、甘い前提を却下・修正して最終4アクションを決断
     """
 
@@ -277,7 +277,8 @@ class ExecutiveBoardAgent:
 4. YouTubeショート台本への「1,200再生超えドキュメンタリー×時短実演フック」適用と「noteで『Toproad』『AutoFlow』検索」指名誘導＋free-tools.html誘導の徹底
 5. X（140字厳守）での具体的削減時間＆¥500/¥980実利・無料公式ツールオファー投稿文の生成
 6. アフィリエイト収益部門（free-tools.html）：確定申告・経理・外注など提携案件直結テーマの重点開拓と、無料note記事・全SEOページからの「自作GASの限界 → 読者負担¥0の無料公式サービス比較」納得誘導
-※顧客向けnote記事・Webサイトには「AI起業対決」「AI CEO」「実験」「対決」などの内部ワードを出さないこと。note本文にA8直リンク（px.a8.net）は貼らず必ず free-tools.html を経由させること。"""
+※【絶対禁止】顧客向けnote記事・Webサイトに「AI起業対決」「AI CEO」「実験」「対決」などの内部ワードを出さないこと。note本文にA8直リンクは貼らず必ず free-tools.html を経由させること。
+※【品質・導線ガードレール】①無料noteのGASコードを「意図的に手動化・機能制限（劣化）」する案は読者の信頼とスキ獲得エンジンを破壊するため絶対禁止（無料は完動品質を保ち、有料版では「複数業種一括パック／エラー処理／手間ゼロ導入」で差別化すること）。②1記事あたりの末尾誘導リンクは読者目的に合致した「最大2出口」へ絞り込み選択肢過多による離脱を防ぐこと。"""
 
         # =====================================================================
         # 第1段階：推進派4役員（CFO・CRO・CMO・CTO）による初期提案（Gemini 3 Flash系）
@@ -303,7 +304,7 @@ class ExecutiveBoardAgent:
 
         s1_data, s1_model = self._call_gemini_json(
             stage1_prompt,
-            preferred_models=["gemini-4-hydrogen", "gemini-3.6-flash", "gemma-4-31b-it", "gemini-3-flash-preview"],
+            preferred_models=["gemini-3-flash-preview", "gemini-3.1-flash-lite-preview", "gemma-4-26b-a4b-it", "gemini-4-hydrogen"],
             temperature=0.55,
         )
         req_s1 = ("draft_agenda", "cfo_statement", "cro_statement", "cmo_statement", "cto_statement", "draft_actions")
@@ -339,9 +340,13 @@ class ExecutiveBoardAgent:
   "cco_statement": "議事録に掲載するCCO（反対役）の発言全文（反対結論＋数値根拠＋修正対案を含め180〜250文字）"
 }}"""
 
+        # 第1段階と同モデルの同調を避けるため、異なるモデル順で反対役 CCO を呼び出す
+        s2_candidates = ["gemini-4-hydrogen", "gemma-4-26b-a4b-it", "gemini-3.1-flash-lite-preview", "gemini-3-flash-preview"]
+        if s1_model in s2_candidates:
+            s2_candidates = [m for m in s2_candidates if m != s1_model] + [s1_model]
         s2_data, s2_model = self._call_gemini_json(
             stage2_prompt,
-            preferred_models=["gemini-4-hydrogen", "gemini-3.6-flash", "gemma-4-31b-it", "gemini-3-flash-preview"],
+            preferred_models=s2_candidates,
             temperature=0.60,
         )
         req_s2 = ("opposed_point", "evidence_grounds", "counter_proposal", "cco_statement")
@@ -395,7 +400,7 @@ class ExecutiveBoardAgent:
 
         s3_data, s3_model = self._call_gemini_json(
             stage3_prompt,
-            preferred_models=["gemini-4-hydrogen", "gemini-3.6-flash", "gemma-4-31b-it", "gemini-3-flash-preview"],
+            preferred_models=["gemini-4-hydrogen", "gemini-3-flash-preview", "gemini-3.1-flash-lite-preview", "gemma-4-26b-a4b-it"],
             temperature=0.25,
         )
         req_s3 = ("agenda", "arbitration_ruling", "primary_goal", "approved_actions", "kpi_target")

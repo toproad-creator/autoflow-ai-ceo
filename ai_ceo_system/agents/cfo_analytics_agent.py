@@ -179,7 +179,7 @@ class CFOAnalyticsAgent:
         def _parse_cards(txt: str) -> dict | None:
             norm = re.sub(r"\s+", " ", txt)
             m = re.search(
-                r"インプレッション\s+([\d,]+)\s+ページビュー\s+([\d,]+)\s+スキ\s+([\d,]+)\s+コメント\s+(?:[\d,]+|-)\s+売上\s+([\d,]+)\s*円",
+                r"インプレッション\s+([\d,]+)\s+ページビュー\s+([\d,]+)\s+スキ\s+([\d,]+|-)\s+コメント\s+([\d,]+|-)\s+売上\s+([\d,]+|-)\s*円",
                 norm,
             )
             if not m:
@@ -191,43 +191,54 @@ class CFOAnalyticsAgent:
                 "impressions": _to_int(m.group(1)),
                 "pageviews": _to_int(m.group(2)),
                 "likes": _to_int(m.group(3)),
-                "sales_jpy": _to_int(m.group(4)),
+                "sales_jpy": _to_int(m.group(5)),
             }
 
-        try:
+        def _scrape_dashboard(use_headless: bool) -> tuple[dict | None, int]:
             with sync_playwright() as p:
+                args = ["--disable-blink-features=AutomationControlled"]
+                if not use_headless:
+                    args.append("--window-position=-2400,-2400")
                 ctx = p.chromium.launch_persistent_context(
                     user_data_dir=PROFILE_DIR,
                     channel="chrome",
-                    headless=True,
-                    args=["--disable-blink-features=AutomationControlled"],
+                    headless=use_headless,
+                    args=args,
                 )
-                page = ctx.pages[0] if ctx.pages else ctx.new_page()
-                page.goto("https://note.com/dashboard", wait_until="networkidle", timeout=25000)
                 try:
-                    page.wait_for_function(
-                        "() => /インプレッション\\s+[0-9,]+/.test(document.body.innerText)",
-                        timeout=8000,
-                    )
-                except Exception:
-                    time.sleep(2.5)
-                if "login" in page.url:
-                    ctx.close()
-                    return default_res
+                    page = ctx.pages[0] if ctx.pages else ctx.new_page()
+                    page.goto("https://note.com/dashboard", wait_until="domcontentloaded", timeout=25000)
+                    try:
+                        page.wait_for_function(
+                            "() => /インプレッション\\s+[0-9,]+\\s+ページビュー\\s+[0-9,]+/.test(document.body.innerText)",
+                            timeout=10000,
+                        )
+                    except Exception:
+                        time.sleep(3.5)
+                    if "login" in page.url:
+                        return None, 0
 
-                cards_28d = _parse_cards(page.inner_text("body"))
-                all_time_sales = cards_28d["sales_jpy"] if cards_28d else 0
-                try:
-                    all_btn = page.locator('button:has-text("全期間"), a:has-text("全期間")').first
-                    if all_btn.is_visible(timeout=2000):
-                        all_btn.click()
-                        time.sleep(2.0)
-                        cards_all = _parse_cards(page.inner_text("body"))
-                        if cards_all:
-                            all_time_sales = max(all_time_sales, cards_all["sales_jpy"])
-                except Exception:
-                    pass
-                ctx.close()
+                    cards = _parse_cards(page.inner_text("body"))
+                    all_sales = cards["sales_jpy"] if cards else 0
+                    if cards:
+                        try:
+                            all_btn = page.locator('button:has-text("全期間"), a:has-text("全期間")').first
+                            if all_btn.is_visible(timeout=2000):
+                                all_btn.click()
+                                time.sleep(2.5)
+                                cards_all = _parse_cards(page.inner_text("body"))
+                                if cards_all:
+                                    all_sales = max(all_sales, cards_all["sales_jpy"])
+                        except Exception:
+                            pass
+                    return cards, all_sales
+                finally:
+                    ctx.close()
+
+        try:
+            cards_28d, all_time_sales = _scrape_dashboard(use_headless=True)
+            if cards_28d is None:
+                cards_28d, all_time_sales = _scrape_dashboard(use_headless=False)
 
             if cards_28d and not (
                 cards_28d["impressions"] == 0

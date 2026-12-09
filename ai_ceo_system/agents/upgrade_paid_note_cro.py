@@ -182,13 +182,19 @@ def build_high_converting_free_preview_html(top_winners: list[dict] | None = Non
   }}
 }}</code></pre>
 
-<h2>■ 無料記事と「完全版パック（¥980）」の決定的な違い</h2>
-<p>・<b>無料記事（1本ずつ手動設定）：</b> 1テーマの基本コードのみ／エラー通知や複数シート連携は自分で調整。<br>・<b>AutoFlow Pro 完全版パック（限定 ¥980）：</b> ①補助金・採用・ECを含む<b>全10業種50レシピ</b>すべて収録（1本あたり<b>約19円</b>）、②最初から<b>try-catch エラー通知・自動タイムスタンプ更新・6分制限回避</b>を組込済、③スプレッドシート初心者でも迷わない<b>3分導入チェックリスト付</b>。</p>
+<h2>■ なぜ有料スキ8件・高評価をいただいているのか？無料記事との決定的な違い</h2>
+<p>「無料記事を1つずつ読むのと、この¥980完全版は何が違うの？」という疑問にお答えします。<br>
+・<b>無料記事（単品レシピ）：</b> 1テーマの基本コードのみ／エラー通知や他業務の連携は自分で探して調整。<br>
+・<b>AutoFlow Pro 完全版パック（先着限定 ¥980）：</b><br>
+　① <b>探す手間ゼロで全10業種50選が一式手に入る</b>（1業務あたり<b>約19円</b>・統一フォーマットで即コピペ可能）<br>
+　② 全GASに<b>「try-catch エラー通知」「6分実行制限の回避設計」「二重処理防止フラグ」</b>を最初から組込済<br>
+　③ <b>初心者専用・画像なし3分セットアップ手順書＋つまずき解消チェックリスト</b>を完全収録<br>
+　④ <b>買い切り・追加課金なし</b>（一度購入すれば今後の追加レシピや改訂版も追加料金¥0で永続閲覧可能）</p>
 
 <h2>■ 購入前のよくある質問（FAQ）</h2>
-<p><b>Q1. プログラミングの知識がまったくなくても使えますか？</b><br>はい。スプレッドシートの「拡張機能 ＞ Apps Script」を開き、コードをそのままコピー＆ペーストして保存ボタンを押すだけです（画像なしでも迷わない3ステップ手順を冒頭に明記しています）。</p>
+<p><b>Q1. プログラミングの知識がまったくなくても使えますか？</b><br>はい。スプレッドシートの「拡張機能 ＞ Apps Script」を開き、コードをそのままコピー＆ペーストして保存ボタンを押すだけです（各スクリプトに「どの列に何を入れるか」を明記した3ステップ手順を冒頭に掲載しています）。</p>
 <p><b>Q2. 無料版の ChatGPT や Gemini でも動きますか？</b><br>はい、本パックのプロンプトはすべて ChatGPT（無料版含む）・Gemini・Claude のどれでもそのまま動作する汎用構造化フォーマットで設計しています。</p>
-<p><b>Q3. 購入後の追加料金や月額課金はありますか？</b><br>一切ありません。<b>¥980の買い切り</b>で、全50本＋今後のアップデート記載分をすべて永続的にご覧いただけます。</p>
+<p><b>Q3. 特定テーマだけ¥500で買うのとどちらがお得ですか？</b><br>1テーマだけ今すぐ試したい場合は単品¥500版でも十分ですが、<b>2テーマ以上使いたい場合は50業務すべて入って先着¥980の本パック（1本あたり約19円）が圧倒的にお得</b>です。</p>
 
 <h2>■ 本パックに収録されている「全10業種・50種類」の完全一覧リスト</h2>
 <p>有料エリアには、上記の実物サンプルと同等・またはそれ以上の詳細仕様で<b>50業務分すべてのプロンプト＆GAS完成コード</b>をすべて掲載しています（合計64,000文字超）。</p>
@@ -393,7 +399,10 @@ def update_paid_note_and_price(top_winners: list[dict] | None = None) -> dict:
             paywall_step_btn.click()
             time.sleep(4)
 
-        page.screenshot(path=os.path.join(ROOT_DIR, "ai_ceo_system", "data", "paid_note_publish_modal.png"))
+        try:
+            page.screenshot(path=os.path.join(ROOT_DIR, "ai_ceo_system", "data", "paid_note_publish_modal.png"), timeout=5000)
+        except Exception as e:
+            print(f"[CRO Upgrade] Modal screenshot skipped: {e}")
 
         final_btn = page.locator('button:has-text("投稿する"), button:has-text("更新する"), button:has-text("公開")').last
         if final_btn.is_visible(timeout=5000):
@@ -406,7 +415,7 @@ def update_paid_note_and_price(top_winners: list[dict] | None = None) -> dict:
 
         sync_record = {
             "synced_at": datetime.now().astimezone().isoformat(),
-            "preview_schema_version": 4,
+            "preview_schema_version": 5,
             "top3_slugs": [w.get("slug", "") for w in winners[:3]],
             "top3_titles": [_sanitize_note_copy(w.get("title", "")) for w in winners[:3]],
             "title_applied": new_title,
@@ -430,7 +439,7 @@ def sync_paid_note_safely_if_needed(top_winners: list[dict] | None = None, force
         try:
             with open(PAID_NOTE_SYNC_STATE_PATH, "r", encoding="utf-8") as f:
                 prev = json.load(f)
-            if prev.get("status") == "synced" and prev.get("top3_slugs") == target_slugs and prev.get("preview_schema_version", 1) >= 4:
+            if prev.get("status") == "synced" and prev.get("top3_slugs") == target_slugs and prev.get("preview_schema_version", 1) >= 5:
                 return {
                     "status": "already_synced_with_current_top3",
                     "top3_slugs": target_slugs,

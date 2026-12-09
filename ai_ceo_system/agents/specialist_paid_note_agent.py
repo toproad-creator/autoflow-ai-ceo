@@ -762,6 +762,9 @@ class SpecialistPaidNoteAgent:
 
         outcomes_html = "".join(f"<li>{_sanitize_customer_text(item)}</li>" for item in kit["kit_outcomes"])
         sample_escaped = html_lib.escape(_sanitize_customer_text(kit["free_sample_prompt"]))
+        gas_preview_title, gas_preview_code = kit["paid_gas_scripts"][0]
+        gas_preview_title_escaped = html_lib.escape(_sanitize_customer_text(gas_preview_title))
+        gas_preview_code_escaped = html_lib.escape(gas_preview_code)
 
         free_html = f"""
 <p><b>【まず結論】「{kit['topic_tag']}」に毎月{kit['hours_saved']}時間以上奪われていませんか？</b></p>
@@ -770,14 +773,20 @@ class SpecialistPaidNoteAgent:
 <h2>■ この特化キット（¥{kit['price']}）で今日からできること</h2>
 <ul>{outcomes_html}</ul>
 <p>時給2,500円換算なら、たった<b>12分の作業時間短縮</b>で完全に元が取れます（※他業種まで全50本まとめて欲しい方は、<a href="{FLAGSHIP_PAID_URL}" target="_blank" rel="noopener">全10業種・50選完全版パック（先着¥980）</a>も公開中ですので用途に合わせてお選びください）。</p>
-<h2>■ 購入前のお試し！収録プロンプト実物サンプル1本を無料公開</h2>
-<p>「コピペでそのまま使えるクオリティか」をご確認いただくため、収録5本のプロンプトから基本となる1本を無料でそのまま公開します。</p>
+<h2>■ 購入前のお試し！収録プロンプト＆実働GASコード各1本を無料公開</h2>
+<p>「コピペでそのまま動き、自分の業務にすぐ使える品質か」をご購入前に確かめていただけるよう、収録プロンプト5本のうち基本1本＋スプレッドシート自動構築GAS 1本を無料エリアに公開します。</p>
+<p><b>【無料お試し①：専用プロンプト実物サンプル】</b></p>
 <pre><code>{sample_escaped}</code></pre>
+<p><b>【無料お試し②：{gas_preview_title_escaped}】</b></p>
+<pre><code>{gas_preview_code_escaped}</code></pre>
+<h2>■ 購入前のよくある質問（FAQ）</h2>
+<p><b>Q1. プログラミング初心者・関数が苦手でも使えますか？</b><br>はい。上の「GAS①」をスプレッドシートの「拡張機能 ＞ Apps Script」へ貼って実行するだけで管理用の見出し列まで自動で作られます。迷わない3分手順書も有料エリア冒頭に掲載しています。</p>
+<p><b>Q2. 全10業種50選パック（¥980）との違いは？</b><br>本キットは「{kit['topic_tag']}」だけを最安ワンコイン¥{kit['price']}で導入したい方向けの単品版です。経理・補助金・採用・営業など2テーマ以上を自動化したい場合は、50業務一式が入った<a href="{FLAGSHIP_PAID_URL}" target="_blank" rel="noopener">全50選完全版パック（先着¥980）</a>がお得です。</p>
 <h2>■ 有料エリアに収録されている全コンテンツ（追加費用なし・買い切り¥{kit['price']}）</h2>
-<p>・Googleスプレッドシート自動構築＆実行GAS完成コード <b>3本</b>（エラー時自動通知・タイムスタンプ記録付）<br>
-・現場の実務ケースを網羅した追加プロンプト <b>5本</b><br>
+<p>・実践アラート／自動通知／集計まで完結する <b>GAS完成コード 全3本</b>（上記構築コード＋本番通知・自動監視スクリプト2本）<br>
+・現場の実務ケースを網羅した <b>追加プロンプト 全5本</b><br>
 ・知識ゼロでも迷わない3分セットアップ＆トリガー自動化手順書</p>
-<p>▼ ここから先は有料エリア（専用プロンプト5本＋自動実行GAS完成コード3本＋3分導入手順書）です ▼</p>
+<p>▼ ここから先は有料エリア（専用プロンプト5本＋本番監視GAS完成コード一式＋3分導入手順書）です ▼</p>
 """.strip()
 
         prompts_html = ""
@@ -1118,11 +1127,207 @@ class SpecialistPaidNoteAgent:
             context.close()
         return {"status": "adjusted", "note_key": note_key}
 
+    def upgrade_free_preview_preserving_paywall(self, note_key: str, slug: str) -> dict:
+        """既存有料記事の <paywall-line> より後ろ（有料エリア）を100%無傷で保護したまま、無料プレビューだけを更新する。"""
+        if os.getenv("GITHUB_ACTIONS", "").lower() == "true" or sync_playwright is None:
+            return {"status": "skipped"}
+
+        kit = next((k for k in SPECIALIST_KITS if k.get("slug") == slug), None)
+        if not kit:
+            return {"status": "kit_not_found", "slug": slug}
+
+        manuscript = self.build_kit_manuscript(kit)
+        expected_price = int(kit.get("price", 500) or 500)
+        email = os.getenv("NOTE_EMAIL", "").strip()
+        password = os.getenv("NOTE_PASSWORD", "").strip()
+
+        with sync_playwright() as p:
+            context = p.chromium.launch_persistent_context(
+                user_data_dir=PROFILE_DIR,
+                channel="chrome",
+                headless=False,
+                args=["--disable-blink-features=AutomationControlled", "--start-maximized"],
+                no_viewport=True,
+            )
+            try:
+                page = context.pages[0] if context.pages else context.new_page()
+                edit_url = f"https://editor.note.com/notes/{note_key}/edit/"
+                page.goto(edit_url, wait_until="domcontentloaded", timeout=30000)
+                time.sleep(5)
+                if "login" in page.url and email and password:
+                    inputs = page.locator("input")
+                    if inputs.count() >= 2:
+                        inputs.nth(0).click()
+                        inputs.nth(0).press_sequentially(email, delay=40)
+                        time.sleep(0.5)
+                        inputs.nth(1).click()
+                        inputs.nth(1).press_sequentially(password, delay=40)
+                        time.sleep(1.0)
+                        page.locator('button:has-text("ログイン")').first.click()
+                        time.sleep(7)
+                        page.goto(edit_url, wait_until="domcontentloaded", timeout=30000)
+                        time.sleep(5)
+
+                if "login" in page.url:
+                    return {"status": "aborted_not_logged_in", "note_key": note_key}
+
+                safety_check = page.evaluate(
+                    """() => {
+                        const editor = document.querySelector('.ProseMirror');
+                        if (!editor) return { ok: false, reason: 'no_editor' };
+                        const paywall = editor.querySelector('paywall-line');
+                        if (!paywall) return { ok: false, reason: 'no_paywall_line' };
+                        let afterLen = 0;
+                        let cur = paywall.nextSibling;
+                        while (cur) {
+                            afterLen += (cur.textContent || '').trim().length;
+                            cur = cur.nextSibling;
+                        }
+                        return { ok: afterLen >= 500, afterLen };
+                    }"""
+                )
+                if not safety_check.get("ok"):
+                    return {"status": "aborted_safety_guard", "note_key": note_key, "detail": safety_check}
+
+                body_box = page.locator('.ProseMirror').first
+                body_box.click()
+                time.sleep(0.5)
+
+                prepared = page.evaluate(
+                    """() => {
+                        const editor = document.querySelector('.ProseMirror');
+                        if (!editor) return false;
+                        const paywall = editor.querySelector('paywall-line');
+                        if (!paywall) return false;
+                        editor.focus();
+                        const range = document.createRange();
+                        range.setStart(editor, 0);
+                        range.setEndBefore(paywall);
+                        const sel = window.getSelection();
+                        sel.removeAllRanges();
+                        sel.addRange(range);
+                        return true;
+                    }"""
+                )
+                if not prepared:
+                    return {"status": "aborted_selection_failed", "note_key": note_key}
+
+                time.sleep(0.3)
+                page.keyboard.press("Backspace")
+                time.sleep(1.0)
+
+                pasted_ok = page.evaluate(
+                    """(newFreeHtml) => {
+                        const editor = document.querySelector('.ProseMirror');
+                        if (!editor) return false;
+                        const paywall = editor.querySelector('paywall-line');
+                        if (!paywall) return false;
+                        editor.focus();
+                        const range = document.createRange();
+                        range.setStart(editor, 0);
+                        range.collapse(true);
+                        const sel = window.getSelection();
+                        sel.removeAllRanges();
+                        sel.addRange(range);
+                        const dt = new DataTransfer();
+                        dt.setData('text/html', newFreeHtml);
+                        dt.setData('text/plain', newFreeHtml.replace(/<[^>]+>/g, '\\n'));
+                        editor.dispatchEvent(new ClipboardEvent('paste', {
+                            bubbles: true,
+                            cancelable: true,
+                            clipboardData: dt
+                        }));
+                        return true;
+                    }""",
+                    manuscript["free_html"],
+                )
+                time.sleep(3.0)
+
+                post_check = page.evaluate(
+                    """() => {
+                        const editor = document.querySelector('.ProseMirror');
+                        if (!editor) return { ok: false, reason: 'no_editor_after' };
+                        const paywall = editor.querySelector('paywall-line');
+                        if (!paywall) return { ok: false, reason: 'paywall_missing_after' };
+                        let beforeText = '';
+                        let cur = editor.firstChild;
+                        while (cur && cur !== paywall) {
+                            beforeText += (cur.textContent || '');
+                            cur = cur.nextSibling;
+                        }
+                        let afterLen = 0;
+                        cur = paywall.nextSibling;
+                        while (cur) {
+                            afterLen += (cur.textContent || '').trim().length;
+                            cur = cur.nextSibling;
+                        }
+                        const hasGasPreview = beforeText.includes('無料お試し②') && beforeText.includes('よくある質問');
+                        return { ok: hasGasPreview && afterLen >= 500, hasGasPreview, beforeLen: beforeText.length, afterLen };
+                    }"""
+                )
+                if not pasted_ok or not post_check.get("ok"):
+                    return {"status": "aborted_post_verify", "note_key": note_key, "detail": post_check}
+
+                page.locator('button:has-text("公開に進む")').first.click()
+                time.sleep(4)
+
+                price_ok = False
+                inputs = page.locator('input[type="number"], input[type="tel"], input[type="text"]')
+                for idx in range(inputs.count()):
+                    inp = inputs.nth(idx)
+                    try:
+                        if not inp.is_visible(timeout=800):
+                            continue
+                        v = re.sub(r"\D", "", inp.input_value(timeout=800) or "")
+                        if v in (str(expected_price), "500", "980", "1980"):
+                            inp.click()
+                            inp.fill(str(expected_price))
+                            time.sleep(0.6)
+                            if re.sub(r"\D", "", inp.input_value(timeout=800) or "") == str(expected_price):
+                                price_ok = True
+                                break
+                    except Exception:
+                        continue
+
+                if not price_ok:
+                    return {"status": "aborted_price_not_confirmed", "note_key": note_key}
+
+                paywall_btn = page.locator('button:has-text("有料エリア設定")').first
+                if paywall_btn.is_visible(timeout=4000):
+                    paywall_btn.click()
+                    time.sleep(3.5)
+
+                final_btn = page.locator('button:has-text("更新する"), button:has-text("投稿する"), button:has-text("公開")').last
+                if not final_btn.is_visible(timeout=5000):
+                    return {"status": "aborted_final_btn_not_visible", "note_key": note_key}
+                final_btn.click()
+                time.sleep(7)
+                return {
+                    "status": "upgraded_free_preview",
+                    "note_key": note_key,
+                    "slug": slug,
+                    "price": expected_price,
+                    "before_len": post_check.get("beforeLen"),
+                    "paid_after_len": post_check.get("afterLen"),
+                    "url": f"https://note.com/toproad_1989/n/{note_key}",
+                }
+            finally:
+                try:
+                    context.close()
+                except Exception:
+                    pass
+
 
 if __name__ == "__main__":
     arg_slug = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("-") else None
     agent = SpecialistPaidNoteAgent()
-    if "--publish" in sys.argv:
+    if "--upgrade-preview" in sys.argv:
+        idx = sys.argv.index("--upgrade-preview")
+        nk = sys.argv[idx + 1] if len(sys.argv) > idx + 1 else "n284acdc747a4"
+        sl = sys.argv[idx + 2] if len(sys.argv) > idx + 2 else "ec-inventory"
+        res = agent.upgrade_free_preview_preserving_paywall(note_key=nk, slug=sl)
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+    elif "--publish" in sys.argv:
         res = agent.publish_one_specialist_note_safely(target_slug=arg_slug)
         print(json.dumps(res, ensure_ascii=False, indent=2))
     else:

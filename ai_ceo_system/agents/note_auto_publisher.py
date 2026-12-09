@@ -60,6 +60,14 @@ def _sanitize_customer_note(text: str) -> str:
     return cleaned.strip()
 
 
+def _safe_screenshot(page, path: str, timeout: int = 5000) -> None:
+    """診断用スクリーンショット撮影のタイムアウトで記事公開・更新処理を落とさない。"""
+    try:
+        page.screenshot(path=path, timeout=timeout)
+    except Exception as e:
+        print(f"[Note Auto-Publisher] Screenshot skipped ({timeout}ms limit): {e}")
+
+
 class NoteAutoPublisherAgent:
     """noteタイムライン集客用・本格実践レシピ記事＆1280x670サムネイル画像の自動生成・自動投稿・過去人気記事リノベーションエージェント"""
 
@@ -280,37 +288,49 @@ note読者が無料で読んで「ここまで具体的で即動くなら、有�
         gas_code = _sanitize_customer_note(parts["gas_code"].strip())
 
         specialist_note = self._load_specialist_match(niche.get("slug", ""))
-        specialist_cta = ""
-        if specialist_note and specialist_note.get("url"):
-            specialist_cta = (
-                f"\nまずは今回の領域だけを深く自動化したい方向けに、単品ワンコイン版（¥{int(specialist_note.get('price', 500)):,}）も公開しています👇\n"
-                f"{specialist_note['url']}\n"
-            )
-
-        related_links_md = (
-            "■ あわせて読まれている実践ガイド（すべて無料）\n"
-            "・採用・人事の職務経歴書スクリーニング自動化：https://note.com/toproad_1989/n/n129393b66060\n"
-            "・補助金申請・事業計画書＆収支表自動化：https://note.com/toproad_1989/n/n45f6c425ee66\n"
-        )
-
         haystack = f"{niche.get('slug', '')} {n_title}".lower()
         is_accounting = any(kw in haystack for kw in ACCOUNTING_KEYWORDS)
+        is_ai_media = any(kw in haystack for kw in ("youtube", "sns", "ショート", "動画", "note", "ブログ", "x投稿", "メディア", "コメント"))
         angle_prefix = f"📌 導入判断のポイント：{note_angle}\n\n" if note_angle else ""
+
+        # 無料記事の読者離脱（「7リンク選択肢過多による比較疲れ」）を防ぐため、出口は目的に合致した最大2つに絞る
         if is_accounting:
-            affiliate_bridge_md = (
+            bridge_section = (
                 f"{angle_prefix}"
                 "※正直にお伝えすると、上のGASは「手元シート内の集計やチェック」には非常に有効ですが、"
-                "銀行口座・クレジットカード明細の自動取り込み、電子帳簿保存法の要件対応、e-Tax向けの確定申告書作成までを個人コードで保守し続けるのは現実的ではありません。\n"
-                "外部連携や確定申告まで一気に丸投げしたい場合は、無料会員登録から試せる公式クラウド会計ツール（マネーフォワード クラウド確定申告など）と使い分けるのが一番失敗しません👇\n"
-                f"{FREE_TOOLS_HUB_URL}"
+                "銀行口座・クレジットカード明細の自動取り込み、電子帳簿保存法の要件対応、e-Tax向けの確定申告書作成までを個人コードで保守し続けるのは現実的ではありません。\n\n"
+                "■ 5. 次に取るべき2つの選択肢（無料公式連携 or 全50選パック）\n"
+                "① 外部口座連携・確定申告まで負担ゼロで完結させたい方（初期費用¥0の公式クラウド確定申告を比較）👇\n"
+                f"{FREE_TOOLS_HUB_URL}\n\n"
+                "② 経理だけでなく見積・請求・補助金・採用まで全10業種50業務をGASで一括自動化したい方（先着10部限定 ¥980・通常¥1,980）👇\n"
+                f"{PAID_NOTE_URL}\n"
+            )
+        elif is_ai_media:
+            bridge_section = (
+                f"{angle_prefix}"
+                "※定型データの収集・整理は上のプロンプト＆GASコードで即自動化できます。\n\n"
+                "■ 5. さらに記事執筆〜ショート動画公開まで自動化する2つの選択肢\n"
+                "① 毎朝8時に市場調査・note記事・VOICEVOXショート動画を固定費0円で自動生成・公開している実働設計図一式（¥980）👇\n"
+                f"{BLUEPRINT_NOTE_URL}\n\n"
+                "② YouTube/SNSだけでなく確定申告・EC・採用・営業まで全10業種50選をまとめて手に入れたい方（先着10部限定 ¥980）👇\n"
+                f"{PAID_NOTE_URL}\n"
+            )
+        elif specialist_note and specialist_note.get("url"):
+            bridge_section = (
+                f"{angle_prefix}"
+                "■ 5. この業務を今日から完全自動化する2つの選択肢\n"
+                f"① まずは今回の領域だけを専用プロンプト5本＋エラー通知付きGAS3本で即導入したい方（単品ワンコイン ¥{int(specialist_note.get('price', 500)):,}）👇\n"
+                f"{specialist_note['url']}\n\n"
+                "② 補助金・採用・EC・経理まで全10業種50選すべてを1本あたり約19円でまとめて手に入れたい方（先着10部限定 ¥980・通常¥1,980）👇\n"
+                f"{PAID_NOTE_URL}\n"
             )
         else:
-            affiliate_bridge_md = (
+            bridge_section = (
                 f"{angle_prefix}"
-                "※正直にお伝えすると、定型テキストやシート集計は上のコードで自動化できても、"
-                "「LPデザイン・バナー制作・動画編集・複雑な業務システム構築」までゼロから自作しようとすると何十時間も本業が止まってしまいます。\n"
-                "コード作成や制作作業そのものをプロにスポット依頼したい場合は、無料会員登録だけで相場比較できるスキル外注窓口も上手に使い分けるのが近道です👇\n"
-                f"{FREE_TOOLS_HUB_URL}"
+                "■ 5. 【先着10部限定 ¥980】エラー対策＆全10業種50選をまとめて現場導入したい方へ\n"
+                "「補助金計画・採用選考・EC在庫・請求書経理・営業返信」まで含め、最初からエラー通知・6分制限回避を組み込んだ50業務すべての完全版パッケージを公開しています。\n"
+                "通常価格 ¥1,980 のところ、先着10部限定で【半額 ¥980（1レシピあたり約19円）】です。無料エリアに実物コードもそのまま掲載しているので、品質を確かめたうえでぜひご活用ください👇\n"
+                f"{PAID_NOTE_URL}\n"
             )
 
         body = f"""「{n_title}」に毎月どれくらいの時間を使っていますか？
@@ -338,27 +358,10 @@ Googleスプレッドシートの1行目（A〜F列）に以下の見出しを�
 {gas_code}
 ```
 
-■ 4. 現場導入でつまずかない2つのポイント＆無料診断ツール
+■ 4. 現場導入でつまずかないポイント
 {pitfalls_md}
 
-「自分の職場だと年間いくら時間を削減できるか」の試算と追加コード生成は、登録不要の無料Webツールでも30秒で試せます👇
-{WEB_TOOL_URL}
-
-{affiliate_bridge_md}
-
-GASの貼り付けエラーを3秒で解決する無料デバッガーはこちら👇
-https://toproad-creator.github.io/autoflow-ai-ceo/gas-debugger.html
-
-{related_links_md}
-■ 5. 【先着10部限定 ¥980】エラー対策＆全10業種50選をまとめて現場導入したい方へ
-「補助金計画・採用選考・EC在庫・請求書経理・営業返信」まで含め、最初からエラー通知・6分制限回避を組み込んだ50業務すべての完全版パッケージを公開しています。
-通常価格 ¥1,980 のところ、先着10部限定で【半額 ¥980（1レシピあたり約19円）】です。無料エリアに「補助金・採用・EC」の実物コードもそのまま掲載しているので、品質を確かめたうえでぜひご活用ください👇
-{PAID_NOTE_URL}
-{specialist_cta}
-■ 6. 毎朝8時に記事＆ショート動画を全自動生成している『自律AIメディア構築キット（¥980）』はこちら
-サーバー代・API代0円で、市場調査・記事執筆・サムネ生成・VOICEVOX動画公開までを無人で回している実働コード一式も公開中です👇
-{BLUEPRINT_NOTE_URL}
-"""
+{bridge_section}"""
 
         raw_tags = parts.get("domain_hashtags") or ["AI活用", "業務効率化", "GAS", "スプレッドシート", "AutoFlow"]
         hashtags = [_sanitize_customer_note(str(h)).replace("#", "").strip() for h in raw_tags[:4] if str(h).strip()]
@@ -498,7 +501,7 @@ https://toproad-creator.github.io/autoflow-ai-ceo/gas-debugger.html
             if art.get("thumbnail_path"):
                 self._upload_eyecatch(page, art["thumbnail_path"])
             self._insert_rich_body(page, art["body"], replace_existing=True)
-            page.screenshot(path=SCREENSHOT_PATH)
+            _safe_screenshot(page, SCREENSHOT_PATH)
 
             pub_step = page.locator('button:has-text("公開に進む")').first
             if pub_step.is_visible():
@@ -508,7 +511,7 @@ https://toproad-creator.github.io/autoflow-ai-ceo/gas-debugger.html
                 if final_btn.is_visible():
                     final_btn.click()
                     time.sleep(6)
-            page.screenshot(path=SCREENSHOT_PATH)
+            _safe_screenshot(page, SCREENSHOT_PATH)
             context.close()
             return {"note_key": note_key, "url": f"https://note.com/toproad_1989/n/{note_key}"}
 
@@ -590,7 +593,7 @@ https://toproad-creator.github.io/autoflow-ai-ceo/gas-debugger.html
                 if ok_btn.is_visible(timeout=4000):
                     ok_btn.click()
                     time.sleep(4)
-                page.screenshot(path=os.path.join(ROOT_DIR, "ai_ceo_system", "data", "note_pin_result.png"))
+                _safe_screenshot(page, os.path.join(ROOT_DIR, "ai_ceo_system", "data", "note_pin_result.png"))
                 return {"status": "pinned_via_creator_page", "note_key": note_key}
             page.keyboard.press("Escape")
             time.sleep(1)
@@ -628,14 +631,14 @@ https://toproad-creator.github.io/autoflow-ai-ceo/gas-debugger.html
                     if ok_btn.is_visible(timeout=4000):
                         ok_btn.click()
                         time.sleep(4)
-                    page.screenshot(path=os.path.join(ROOT_DIR, "ai_ceo_system", "data", "note_pin_result.png"))
+                    _safe_screenshot(page, os.path.join(ROOT_DIR, "ai_ceo_system", "data", "note_pin_result.png"))
                     return {"status": "pinned_via_article_page", "note_key": note_key}
                 page.keyboard.press("Escape")
                 time.sleep(0.5)
             except Exception as e:
                 print(f"[Note Pin] Candidate {idx} warning: {e}")
 
-        page.screenshot(path=os.path.join(ROOT_DIR, "ai_ceo_system", "data", "note_pin_debug.png"))
+        _safe_screenshot(page, os.path.join(ROOT_DIR, "ai_ceo_system", "data", "note_pin_debug.png"))
         return {"status": "pin_menu_not_found", "note_key": note_key}
 
     def pin_paid_article(self, note_key: str = "n5d0e28a74f91") -> dict:
@@ -712,7 +715,7 @@ https://toproad-creator.github.io/autoflow-ai-ceo/gas-debugger.html
                 final_btn = page.locator('button:has-text("更新する"), button:has-text("投稿する")').first
                 final_btn.click()
                 time.sleep(5)
-                page.screenshot(path=SCREENSHOT_PATH)
+                _safe_screenshot(page, SCREENSHOT_PATH)
 
                 results.append({
                     "note_key": note_key,
@@ -754,68 +757,73 @@ https://toproad-creator.github.io/autoflow-ai-ceo/gas-debugger.html
                 args=["--disable-blink-features=AutomationControlled", "--start-maximized"],
                 no_viewport=True
             )
-            page = context.pages[0] if context.pages else context.new_page()
-
-            # 1. 直接新規記事エディタへ移動し、未ログインならログイン画面で認証する
-            page.goto("https://editor.note.com/new", wait_until="domcontentloaded", timeout=30000)
-            time.sleep(4)
-            if "login" in page.url:
-                inputs = page.locator("input")
-                if inputs.count() >= 2:
-                    inputs.nth(0).click()
-                    inputs.nth(0).press_sequentially(email, delay=40)
-                    time.sleep(0.5)
-                    inputs.nth(1).click()
-                    inputs.nth(1).press_sequentially(password, delay=40)
-                    time.sleep(1.0)
-                    btn = page.locator('button:has-text("ログイン")').first
-                    btn.click()
-                    time.sleep(7)
-                    page.goto("https://editor.note.com/new", wait_until="domcontentloaded", timeout=30000)
-                    time.sleep(5)
-
-            page.screenshot(path=SCREENSHOT_PATH)
-
-            # 2. アイキャッチ（サムネイル画像 1280x670px）を自動アップロード
-            if article.get("thumbnail_path"):
-                self._upload_eyecatch(page, article["thumbnail_path"])
-
-            # 3. タイトル入力
-            title_box = page.locator('textarea[placeholder*="タイトル"], [placeholder*="タイトル"], [data-placeholder*="タイトル"]').first
-            title_box.wait_for(state="visible", timeout=30000)
-            title_box.click()
-            title_box.fill(article["title"])
-            time.sleep(1)
-
-            # 4. 本文入力（クリック可能なHTMLリンク付きでペースト）
-            self._insert_rich_body(page, article["body"], replace_existing=False)
-
-            # 5. 公開に進む
-            page.locator('button:has-text("公開に進む")').first.click()
-            time.sleep(4)
-
-            # 6. ハッシュタグ入力
             try:
-                tag_input = page.locator('input[placeholder*="ハッシュタグ"], input[placeholder*="タグ"]').first
-                if tag_input.is_visible(timeout=5000):
-                    for tag in article["hashtags"]:
-                        tag_input.click()
-                        tag_input.fill(tag)
-                        page.keyboard.press("Enter")
+                page = context.pages[0] if context.pages else context.new_page()
+
+                # 1. 直接新規記事エディタへ移動し、未ログインならログイン画面で認証する
+                page.goto("https://editor.note.com/new", wait_until="domcontentloaded", timeout=30000)
+                time.sleep(4)
+                if "login" in page.url:
+                    inputs = page.locator("input")
+                    if inputs.count() >= 2:
+                        inputs.nth(0).click()
+                        inputs.nth(0).press_sequentially(email, delay=40)
                         time.sleep(0.5)
-            except Exception:
-                pass
+                        inputs.nth(1).click()
+                        inputs.nth(1).press_sequentially(password, delay=40)
+                        time.sleep(1.0)
+                        btn = page.locator('button:has-text("ログイン")').first
+                        btn.click()
+                        time.sleep(7)
+                        page.goto("https://editor.note.com/new", wait_until="domcontentloaded", timeout=30000)
+                        time.sleep(5)
 
-            time.sleep(1)
-            page.screenshot(path=SCREENSHOT_PATH)
+                _safe_screenshot(page, SCREENSHOT_PATH)
 
-            # 7. 投稿するボタンをクリック（タグ候補の「#公開」ではなく右上の「投稿する / 更新する」を指定）
-            final_btn = page.locator('button:has-text("投稿する"), button:has-text("更新する")').first
-            final_btn.click()
-            time.sleep(7)
-            page.screenshot(path=SCREENSHOT_PATH)
-            final_url = page.url
-            context.close()
+                # 2. アイキャッチ（サムネイル画像 1280x670px）を自動アップロード
+                if article.get("thumbnail_path"):
+                    self._upload_eyecatch(page, article["thumbnail_path"])
+
+                # 3. タイトル入力
+                title_box = page.locator('textarea[placeholder*="タイトル"], [placeholder*="タイトル"], [data-placeholder*="タイトル"]').first
+                title_box.wait_for(state="visible", timeout=30000)
+                title_box.click()
+                title_box.fill(article["title"])
+                time.sleep(1)
+
+                # 4. 本文入力（クリック可能なHTMLリンク付きでペースト）
+                self._insert_rich_body(page, article["body"], replace_existing=False)
+
+                # 5. 公開に進む
+                page.locator('button:has-text("公開に進む")').first.click()
+                time.sleep(4)
+
+                # 6. ハッシュタグ入力
+                try:
+                    tag_input = page.locator('input[placeholder*="ハッシュタグ"], input[placeholder*="タグ"]').first
+                    if tag_input.is_visible(timeout=5000):
+                        for tag in article["hashtags"]:
+                            tag_input.click()
+                            tag_input.fill(tag)
+                            page.keyboard.press("Enter")
+                            time.sleep(0.5)
+                except Exception:
+                    pass
+
+                time.sleep(1)
+                _safe_screenshot(page, SCREENSHOT_PATH)
+
+                # 7. 投稿するボタンをクリック（タグ候補の「#公開」ではなく右上の「投稿する / 更新する」を指定）
+                final_btn = page.locator('button:has-text("投稿する"), button:has-text("更新する")').first
+                final_btn.click()
+                time.sleep(7)
+                _safe_screenshot(page, SCREENSHOT_PATH)
+                final_url = page.url
+            finally:
+                try:
+                    context.close()
+                except Exception:
+                    pass
 
             m = re.search(r"/notes/(n[a-z0-9]+)", final_url)
             if m:

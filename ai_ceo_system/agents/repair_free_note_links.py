@@ -529,6 +529,157 @@ def apply_board_angle_to_note(note_key: str, angle_text: str = "") -> dict:
     }
 
 
+def _build_clean_two_exit_footer_html(mode: str, note_angle: str = "") -> str:
+    angle_block = (
+        f"<p><strong>📌 導入判断のポイント：</strong>{html_lib.escape(note_angle)}</p><p><br></p>"
+        if note_angle
+        else ""
+    )
+    if mode == "accounting":
+        return (
+            f"{angle_block}"
+            "<p>※正直にお伝えすると、上のGASは「手元シート内の集計やチェック」には非常に有効ですが、"
+            "銀行口座・クレジットカード明細の自動取り込み、電子帳簿保存法の要件対応、e-Tax向けの確定申告書作成までを個人コードで保守し続けるのは現実的ではありません。</p>"
+            "<p><br></p>"
+            "<h2>■ 5. 次に取るべき2つの選択肢（無料公式連携 or 全50選パック）</h2>"
+            "<p><strong>① 外部口座連携・確定申告まで負担ゼロで完結させたい方</strong>（初期費用¥0の公式クラウド確定申告を比較）👇<br>"
+            '<a href="https://toproad-creator.github.io/autoflow-ai-ceo/free-tools.html" target="_blank" rel="noopener">https://toproad-creator.github.io/autoflow-ai-ceo/free-tools.html</a></p>'
+            "<p><br></p>"
+            "<p><strong>② 経理だけでなく見積・請求・補助金・採用まで全10業種50業務をGASで一括自動化したい方</strong>（先着10部限定 ¥980・通常¥1,980）👇<br>"
+            f'<a href="{FLAGSHIP_50_URL}" target="_blank" rel="noopener">{FLAGSHIP_50_URL}</a></p>'
+        )
+    blueprint_url = get_autonomous_blueprint_url() or "https://note.com/toproad_1989/n/n4a80f91b6198"
+    return (
+        f"{angle_block}"
+        "<p>※定型データの収集・整理は上のプロンプト＆GASコードで今日からそのまま自動化できます。</p>"
+        "<p><br></p>"
+        "<h2>■ 5. さらに記事執筆〜ショート動画公開まで自動化する2つの選択肢</h2>"
+        "<p><strong>① 毎朝8時に市場調査・note記事・VOICEVOXショート動画を固定費0円で自動生成・公開している実働設計図一式（¥980）</strong>👇<br>"
+        f'<a href="{blueprint_url}" target="_blank" rel="noopener">{blueprint_url}</a></p>'
+        "<p><br></p>"
+        "<p><strong>② YouTube/SNSだけでなく確定申告・EC・採用・営業まで全10業種50選をまとめて手に入れたい方</strong>（先着10部限定 ¥980）👇<br>"
+        f'<a href="{FLAGSHIP_50_URL}" target="_blank" rel="noopener">{FLAGSHIP_50_URL}</a></p>'
+    )
+
+
+def simplify_recent_free_note_exits(targets: list[tuple[str, str]] | None = None) -> dict:
+    """直近の高注目無料note(price == 0)の末尾7リンク乱立を『読者目的に合わせた最大2出口』へ整理する。"""
+    if os.getenv("GITHUB_ACTIONS", "").lower() == "true" or sync_playwright is None:
+        return {"status": "skipped", "updated": []}
+
+    note_targets = targets or [
+        ("n9c6b2e2621ec", "accounting"),
+        ("n571aa0d8c3aa", "accounting"),
+        ("nacc2c55e681a", "accounting"),
+        ("na1be86c95ee8", "ai_media"),
+    ]
+    note_angle = _load_board_note_angle()
+    email = os.getenv("NOTE_EMAIL", "").strip()
+    password = os.getenv("NOTE_PASSWORD", "").strip()
+    updated = []
+
+    with sync_playwright() as p:
+        context = p.chromium.launch_persistent_context(
+            user_data_dir=PROFILE_DIR,
+            channel="chrome",
+            headless=False,
+            args=["--disable-blink-features=AutomationControlled", "--start-maximized"],
+            no_viewport=True,
+        )
+        try:
+            page = context.pages[0] if context.pages else context.new_page()
+            for key, mode in note_targets:
+                try:
+                    req = urllib.request.Request(f"https://note.com/api/v3/notes/{key}", headers={"User-Agent": "Mozilla/5.0"})
+                    ndata = json.loads(urllib.request.urlopen(req, timeout=8).read().decode("utf-8")).get("data", {})
+                    if (ndata.get("price") or 0) > 0:
+                        continue
+                except Exception:
+                    pass
+
+                edit_url = f"https://editor.note.com/notes/{key}/edit/"
+                print(f"[SimplifyExits] Updating {key} (mode={mode})...")
+                page.goto(edit_url, wait_until="domcontentloaded", timeout=30000)
+                time.sleep(4)
+                if "login" in page.url and email and password:
+                    inputs = page.locator("input")
+                    if inputs.count() >= 2:
+                        inputs.nth(0).click()
+                        inputs.nth(0).press_sequentially(email, delay=40)
+                        time.sleep(0.5)
+                        inputs.nth(1).click()
+                        inputs.nth(1).press_sequentially(password, delay=40)
+                        time.sleep(1.0)
+                        page.locator('button:has-text("ログイン")').first.click()
+                        time.sleep(7)
+                        page.goto(edit_url, wait_until="domcontentloaded", timeout=30000)
+                        time.sleep(4)
+                if "login" in page.url:
+                    break
+
+                body_box = page.locator('.ProseMirror, div[contenteditable="true"]').first
+                body_box.wait_for(state="visible", timeout=20000)
+                orig_html = page.evaluate(
+                    """() => {
+                        const ed = document.querySelector('.ProseMirror') || document.querySelector('div[contenteditable="true"]');
+                        return ed ? ed.innerHTML : '';
+                    }"""
+                )
+                cut_match = (
+                    re.search(r"<p[^>]*>[^<]*自分の職場だと年間いくら", orig_html)
+                    or re.search(r"<h2[^>]*>■\s*あわせて読まれている", orig_html)
+                    or re.search(r"<h2[^>]*>■\s*5\.", orig_html)
+                )
+                if not cut_match or len(orig_html) < 2000:
+                    print(f"[SimplifyExits] Skipped {key}: boundary not found or too short ({len(orig_html)})")
+                    continue
+
+                prefix_html = orig_html[:cut_match.start()]
+                prefix_html = re.sub(
+                    r"(■\s*4\.\s*現場導入でつまずかない)2つのポイント＆無料診断ツール",
+                    r"\1ポイント",
+                    prefix_html,
+                )
+                footer_html = _build_clean_two_exit_footer_html(mode=mode, note_angle=note_angle)
+                updated_html = prefix_html + footer_html
+
+                body_box.click()
+                time.sleep(0.4)
+                page.keyboard.press("Control+A")
+                time.sleep(0.3)
+                page.keyboard.press("Backspace")
+                time.sleep(0.5)
+                page.evaluate(
+                    """(htmlStr) => {
+                        const editor = document.querySelector('.ProseMirror') || document.querySelector('div[contenteditable="true"]');
+                        editor.focus();
+                        const dt = new DataTransfer();
+                        dt.setData('text/html', htmlStr);
+                        dt.setData('text/plain', htmlStr.replace(/<[^>]+>/g, '\\n'));
+                        editor.dispatchEvent(new ClipboardEvent('paste', {
+                            bubbles: true,
+                            cancelable: true,
+                            clipboardData: dt
+                        }));
+                    }""",
+                    updated_html,
+                )
+                time.sleep(2.5)
+                page.locator('button:has-text("公開に進む")').first.click()
+                time.sleep(3.5)
+                final_btn = page.locator('button:has-text("更新する"), button:has-text("投稿する")').first
+                if final_btn.is_visible(timeout=5000):
+                    final_btn.click()
+                    time.sleep(5)
+                updated.append({"key": key, "mode": mode, "url": f"https://note.com/toproad_1989/n/{key}"})
+        finally:
+            try:
+                context.close()
+            except Exception:
+                pass
+    return {"status": "simplified" if updated else "no_updates", "count": len(updated), "updated": updated}
+
+
 if __name__ == "__main__":
     lim = 8
     target_key = ""
@@ -537,7 +688,9 @@ if __name__ == "__main__":
             lim = int(a.split("=", 1)[1])
         elif a == "--apply-angle" and i < len(sys.argv) - 1:
             target_key = sys.argv[i + 1]
-    if target_key:
+    if "--simplify-exits" in sys.argv:
+        res = simplify_recent_free_note_exits()
+    elif target_key:
         res = apply_board_angle_to_note(target_key)
     elif "--inject-hub" in sys.argv:
         res = inject_free_tools_hub_into_existing_notes(limit=lim if lim != 8 else 5)

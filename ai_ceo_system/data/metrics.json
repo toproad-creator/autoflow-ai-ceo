@@ -1,6 +1,6 @@
 {
   "day": 36,
-  "timestamp": "2026-12-09T08:01:24.314137+09:00",
+  "timestamp": "2026-12-09T15:59:43.305633+09:00",
   "financials": {
     "initial_balance": 15000,
     "current_balance": 15000,
@@ -11,22 +11,22 @@
   },
   "product_kpis": {
     "deployed_tools_count": 4,
-    "programmatic_seo_pages": 39,
-    "total_public_urls": 45,
+    "programmatic_seo_pages": 20,
+    "total_public_urls": 26,
     "note_live_metrics": {
       "paid_note_key": "n5d0e28a74f91",
       "paid_note_url": "https://note.com/toproad_1989/n/n5d0e28a74f91",
       "status": "published",
       "price_jpy": 980,
       "paid_article_likes": 8,
-      "total_published_notes": 39,
+      "total_published_notes": 40,
       "total_account_likes": 103,
       "paywall_active": true,
       "paid_notes_count": 8,
       "paid_notes_list": [
         {
           "key": "n5d0e28a74f91",
-          "title": "【Toproad公式・先着10部¥980】AutoFlow完全版｜個人事業主・補助金申請・採用をコピペ5分で自動化する全50選AI×GASパック",
+          "title": "【Toproad公式・先着10部¥980】AutoFlow完全版｜EC・補助金申請・採用をコピペ5分で自動化する全50選AI×GASパック",
           "price": 980,
           "likes": 8,
           "url": "https://note.com/toproad_1989/n/n5d0e28a74f91"
@@ -82,7 +82,7 @@
         }
       ],
       "total_paid_likes": 10,
-      "free_notes_count": 31,
+      "free_notes_count": 32,
       "top_liked_free_notes": [
         {
           "key": "n60a203f72855",
@@ -120,22 +120,23 @@
           "url": "https://note.com/toproad_1989/n/nbbe8ff68a0a2"
         }
       ],
-      "likes_delta": 5,
-      "notes_delta": 1
+      "likes_delta": 0,
+      "notes_delta": 0
     },
     "note_dashboard_metrics": {
-      "impressions_28d": 2715,
-      "pageviews_28d": 246,
-      "dashboard_likes_28d": 89,
+      "impressions_28d": 2897,
+      "pageviews_28d": 152,
+      "dashboard_likes_28d": 91,
       "sales_28d_jpy": 0,
       "all_time_sales_jpy": 0,
-      "source": "cached_valid"
+      "synced_at": "2026-12-09T15:59:37.373157+09:00",
+      "source": "live_dashboard"
     },
     "youtube_live_metrics": {
-      "videos_count": 34,
-      "total_views": 24671,
+      "videos_count": 36,
+      "total_views": 24973,
       "total_likes": 74,
-      "avg_views_per_video": 726,
+      "avg_views_per_video": 694,
       "winning_concept": "リアル経営ドキュメンタリー回",
       "top_videos": [
         {
@@ -195,7 +196,7 @@
     }
   },
   "traffic_diagnosis": {
-    "bottleneck": "YouTube累計24,671再生に対しnote閲覧は28日間246PV（表示2,715回・スキ103件・Web訪問1名）。動画視聴者が『Toproad / AutoFlow』でnoteへ迷わず到達できる検索指名導線と、人気テーマ『【無料コピペOK】Amazon・楽天の競合商品レ』の¥500/¥980即決訴求が最重要。",
+    "bottleneck": "YouTube累計24,973再生に対しnote閲覧は28日間152PV（表示2,897回・スキ103件・Web訪問1名）。動画視聴者が『Toproad / AutoFlow』でnoteへ迷わず到達できる検索指名導線と、人気テーマ『【無料コピペOK】Amazon・楽天の競合商品レ』の¥500/¥980即決訴求が最重要。",
     "countermeasure": "①YouTube再生上位パターン（リアル経営ドキュメンタリー回）×『Toproad / AutoFlow』検索導線でnote流入を倍増、②高スキ領域の有料商品8本（¥500単品＋¥980完全版）を全無料記事・README・ツールへ直結"
   },
   "system_health": {
