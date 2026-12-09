@@ -263,7 +263,7 @@ class ExecutiveBoardAgent:
 【本日の正確な実測データ】
 - 軍資金残高: ¥{balance:,}（累計実売上: ¥{total_revenue:,} ※noteダッシュボード実売上と同期済）
 - 有料商品構成: 計 {paid_notes_count} 本公開中（主力50選パック 先着10部 ¥{price_jpy:,} ＋ テーマ特化¥500単品キット）
-- アフィリエイト収益部門（A8.net稼働中）: 有効 {len(active_offers)} 案件（{offer_names_str}：マネーフォワード確定申告［新規無料登録¥1,500］・ココナラ［無料会員登録¥100／初購入¥2,500］を専用比較ハブ free-tools.html にて展開中、さらに DMM生成AI CAMP［¥2,257］・freee予約［¥3,000］が審査待ち）
+- アフィリエイト収益部門（A8.net稼働中）: 有効 {len(active_offers)} 案件（{offer_names_str}：マネーフォワード確定申告［新規無料登録¥1,500］・ココナラ［無料会員登録¥100／初購入¥2,500］・DMM生成AI CAMP［無料セミナー予約¥2,257］・freee予約［無料会員登録¥3,000］を専用比較ハブ free-tools.html にて展開中）
 - note実測(28日): 表示 {note_impressions_28d:,}回 / 記事閲覧 {note_pv_28d:,}PV / 公開記事 {total_notes}本 / 累計スキ {total_likes}件（前回比 {likes_delta:+d}件・有料記事スキ計 {paid_likes}件）
 - YouTubeショート実測: 累計 {yt_total_views:,}再生（1本平均 {yt_avg_views:,}再生 / 最高再生勝ちパターン: 『{yt_winning_concept}』）
 - GitHub Webページ実訪問ユニーク人数(14日): {human_uniques}名（自動処理含むclone計 {gh_clones}回）

@@ -47,7 +47,7 @@ class AutoRemediationAgent:
         """① Webツール・LPへのTOP3・利用後レコメンド・3段階商品階段の実装確認と自己修復"""
         required_checks = {
             "index.html": ["afterActionRecommend", "人気自動化レシピ TOP3", PAID_NOTE_KEY, "px.a8.net", "boardLiveDirective"],
-            "free-tools.html": ["4BIINW+52S49M+4JGQ+BX3J6", "4BIINW+5B46QI+2PEO+1HL85U", "PR", PAID_NOTE_KEY, "boardFreeToolsLead"],
+            "free-tools.html": ["4BIINW+52S49M+4JGQ+BX3J6", "4BIINW+5B46QI+2PEO+1HL85U", "4BIINW+4Y0NFE+5VEK+5ZMCI", "4BIINW+4ZSY8Q+5UY6+5YJRM", "PR", PAID_NOTE_KEY, "boardFreeToolsLead"],
             "prompt-builder.html": ["afterActionRecommend", PAID_NOTE_KEY],
             "gas-debugger.html": ["afterActionRecommend", PAID_NOTE_KEY],
             "pro-pack.html": ["注目レシピ TOP3", "3つの導入ステップ", PAID_NOTE_KEY],

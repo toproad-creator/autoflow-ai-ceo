@@ -1,5 +1,5 @@
 {
-  "inspected_at": "2026-12-10T02:38:36.872295+09:00",
+  "inspected_at": "2026-12-10T08:02:00.313266+09:00",
   "total_urls_checked": 47,
   "urls_ok_count": 47,
   "broken_urls": [],
@@ -7,12 +7,24 @@
     {
       "key": "n5d0e28a74f91",
       "url": "https://note.com/toproad_1989/n/n5d0e28a74f91",
-      "title": "【Toproad公式・先着10部¥980】AutoFlow完全版｜EC",
+      "title": "【Toproad公式・先着10部¥980】AutoFlow完全版｜補助",
       "has_thumbnail": true,
       "clickable_links_count": 1,
       "likes": 8,
       "price": 980,
       "is_paid": true,
+      "is_thin_boilerplate": false,
+      "healthy": true
+    },
+    {
+      "key": "n83246a4e932d",
+      "url": "https://note.com/toproad_1989/n/n83246a4e932d",
+      "title": "【無料コピペOK】LPデザイン・動画編集の外注依頼シート自動作成＆プロ",
+      "has_thumbnail": true,
+      "clickable_links_count": 2,
+      "likes": 3,
+      "price": 0,
+      "is_paid": false,
       "is_thin_boilerplate": false,
       "healthy": true
     },
@@ -57,7 +69,7 @@
       "url": "https://note.com/toproad_1989/n/na1be86c95ee8",
       "title": "【無料コピペOK】YouTube・SNSコメント欄の質問自動収集＆次回",
       "has_thumbnail": true,
-      "clickable_links_count": 2,
+      "clickable_links_count": 3,
       "likes": 3,
       "price": 0,
       "is_paid": false,
@@ -225,7 +237,7 @@
       "url": "https://note.com/toproad_1989/n/nbbe8ff68a0a2",
       "title": "【無料コピペOK】アルバイト・スタッフの希望シフト回収＆スプレッドシー",
       "has_thumbnail": true,
-      "clickable_links_count": 7,
+      "clickable_links_count": 8,
       "likes": 5,
       "price": 0,
       "is_paid": false,
@@ -237,7 +249,7 @@
       "url": "https://note.com/toproad_1989/n/n60a203f72855",
       "title": "【無料コピペOK】Amazon・楽天の競合商品レビュー分析＆改善アイデ",
       "has_thumbnail": true,
-      "clickable_links_count": 8,
+      "clickable_links_count": 2,
       "likes": 8,
       "price": 0,
       "is_paid": false,
@@ -345,7 +357,7 @@
       "url": "https://note.com/toproad_1989/n/n2bbc94ec8da3",
       "title": "【無料コピペOK】Instagramリール・TikTok縦型ショート動",
       "has_thumbnail": true,
-      "clickable_links_count": 6,
+      "clickable_links_count": 7,
       "likes": 4,
       "price": 0,
       "is_paid": false,
@@ -393,7 +405,7 @@
       "url": "https://note.com/toproad_1989/n/n45f6c425ee66",
       "title": "【無料コピペOK】補助金申請・融資用の事業計画書ドラフト＆収支表自動作",
       "has_thumbnail": true,
-      "clickable_links_count": 7,
+      "clickable_links_count": 2,
       "likes": 8,
       "price": 0,
       "is_paid": false,
@@ -405,7 +417,7 @@
       "url": "https://note.com/toproad_1989/n/n129393b66060",
       "title": "【無料コピペOK】採用・人事の職務経歴書スクリーニング＆面接質問自動生",
       "has_thumbnail": true,
-      "clickable_links_count": 8,
+      "clickable_links_count": 2,
       "likes": 7,
       "price": 0,
       "is_paid": false,
@@ -522,19 +534,18 @@
   },
   "windows_scheduler_check": {
     "registered": true,
-    "raw_summary": "\nフォルダー\\\nホスト名:                                       DESKTOP-T8LTA9P\nタスク名:                                       \\Antigravity_AI_CEO_Daily\n次回の実行時刻:                                 2026/12/10 8:00:00\n状態:                                           実行中\nログオン モード:                                対話型のみ\n前回の実行時刻:                                 2026/12/10 2:36:31\n前回の結果:                                     267009\n作成者:                                         DESKTOP-T8LTA9P\\山内　裕加里\n実行するタスク:                                 C:\\Users\\yukar\\AppData\\Local\\Programs\\Python\\Python314\\python.exe C:\\Users\\yukar\\Deskt"
+    "raw_summary": "\nフォルダー\\\nホスト名:                                       DESKTOP-T8LTA9P\nタスク名:                                       \\Antigravity_AI_CEO_Daily\n次回の実行時刻:                                 2026/12/11 8:00:00\n状態:                                           実行中\nログオン モード:                                対話型のみ\n前回の実行時刻:                                 2026/12/10 8:00:01\n前回の結果:                                     267009\n作成者:                                         DESKTOP-T8LTA9P\\山内　裕加里\n実行するタスク:                                 C:\\Users\\yukar\\AppData\\Local\\Programs\\Python\\Python314\\python.exe C:\\Users\\yukar\\Deskt"
   },
   "github_actions_check": {
     "status": "checked",
-    "run_id": 48297445337,
+    "run_id": 48424114048,
     "latest_conclusion": "success",
-    "updated_at": "2026-12-09T12:03:45Z",
-    "html_url": "https://github.com/toproad-creator/autoflow-ai-ceo/actions/runs/48297445337",
+    "updated_at": "2026-12-09T22:52:48Z",
+    "html_url": "https://github.com/toproad-creator/autoflow-ai-ceo/actions/runs/48424114048",
     "healthy": true
   },
   "detected_issues": [
-    "【システム警告検知】直近の自動実行ログで警告が記録されています（例: [2026-12-09T08:10:38.372081+09:00] [7.16/9 Link Repair] Warning: Locator.wait_fo）。",
-    "【最重要課題：未収益】実ユーザー反響は note 40本（累計スキ103件 / 有料8本・スキ10件）・GitHubページ訪問1名（自動clone除く）に対し売上¥0。最上位反応テーマ『【無料コピペOK】Amazon・楽天の競合商』からの¥500単品決済および¥980完全版への納得導線強化が必要です。"
+    "【最重要課題：未収益】実ユーザー反響は note 41本（累計スキ106件 / 有料8本・スキ10件）・GitHubページ訪問1名（自動clone除く）に対し売上¥0。最上位反応テーマ『【無料コピペOK】Amazon・楽天の競合商』からの¥500単品決済および¥980完全版への納得導線強化が必要です。"
   ],
   "overall_healthy": true
 }

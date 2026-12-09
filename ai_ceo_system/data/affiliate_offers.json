@@ -49,7 +49,7 @@
     },
     {
       "id": "dmm_ai_camp",
-      "status": "pending_approval",
+      "status": "active",
       "program_id": "s00000027398001",
       "name": "DMM 生成AI CAMP",
       "category": "ai_learning",
@@ -57,17 +57,21 @@
         "ai",
         "prompt",
         "learning",
-        "career"
+        "career",
+        "youtube",
+        "seo",
+        "sns"
       ],
-      "badge": "審査待ち｜無料セミナー参加でAI活用を習得",
-      "target_persona": "生成AIを実務やキャリアに活かしたいビジネスパーソン",
-      "summary": "審査承認後に自動有効化される待機枠です。",
-      "button_caption": "▼ 無料セミナーを予約する",
-      "raw_a8_html": ""
+      "badge": "無料セミナー予約OK｜生成AIを仕事で使いこなす",
+      "target_persona": "ChatGPTや生成AIを我流ではなく体系的に学び、業務効率化や副業・キャリアに活かしたい方",
+      "summary": "生成AIの活用スキルを基礎から実務レベルまで学べる実践型プログラム。まずは無料のオンラインセミナーでカリキュラムや活用事例を確認できます。",
+      "diy_limit_reason": "無料プロンプトをコピペするだけでは応用が効かず、AIの進化に合わせて挫折しがちです。まずは無料セミナーでプロの実務活用法と学習ロードマップを掴むのが最短です。",
+      "button_caption": "▼ 無料セミナー・詳細を確認する",
+      "raw_a8_html": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIINW+4Y0NFE+5VEK+5ZMCI\" rel=\"nofollow\">DMM 生成AI CAMP 学び放題</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www15.a8.net/0.gif?a8mat=4BIINW+4Y0NFE+5VEK+5ZMCI\" alt=\"\">"
     },
     {
       "id": "freee_yoyaku",
-      "status": "pending_approval",
+      "status": "active",
       "program_id": "s00000027339001",
       "name": "freee予約",
       "category": "booking",
@@ -75,13 +79,15 @@
         "booking",
         "store",
         "salon",
-        "reservation"
+        "reservation",
+        "clinic"
       ],
-      "badge": "審査待ち｜最短3分で無料予約ページ作成",
-      "target_persona": "店舗・サロン・教室の予約受付を自動化したい事業者",
-      "summary": "審査承認後に自動有効化される待機枠です。",
-      "button_caption": "▼ 無料で予約ページを作成する",
-      "raw_a8_html": ""
+      "badge": "無料プランあり｜最短3分で予約ページ完成",
+      "target_persona": "店舗・サロン・整体院・教室などの予約受付・リマインド・顧客台帳管理を自動化したい法人・個人事業主",
+      "summary": "難しい設定やコード作成なしで、最短3分でネット予約受付ページと予約管理システムを構築可能。まずは無料プランの会員登録（アプリ導入）から使い始められます。",
+      "diy_limit_reason": "GoogleフォームとGASで予約システムを自作すると、二重予約防止・キャンセル変更・時間枠管理の保守が大変です。最初から無料の公式予約システムを使う方がトラブルゼロで安全です。",
+      "button_caption": "▼ 無料から使える公式ページを見る",
+      "raw_a8_html": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BIINW+4ZSY8Q+5UY6+5YJRM\" rel=\"nofollow\">無料から使える予約システム【freee予約】</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www18.a8.net/0.gif?a8mat=4BIINW+4ZSY8Q+5UY6+5YJRM\" alt=\"\">"
     }
   ]
 }

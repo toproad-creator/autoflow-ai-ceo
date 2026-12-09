@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-10T02:41:30.873156+09:00",
+  "generated_at": "2026-12-10T08:02:00.375045+09:00",
   "day": 37,
   "market_needs_insight": {
     "api_status": {
       "own_api": "live",
       "trend_api": "live"
     },
-    "summary": "実測スキ反響（40記事）と外部市場トレンド（15件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」「EC・物販の在庫管理＆価格改定自動化」。",
+    "summary": "実測スキ反響（41記事）と外部市場トレンド（15件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」「EC・物販の在庫管理＆価格改定自動化」。",
     "external_trends_top5": [
       {
         "query": "GAS 自動化",
@@ -17,14 +17,14 @@
       },
       {
         "query": "GAS 自動化",
-        "title": "業務自動化ツールはどれを選ぶ？GAS・Zapier・Make・n8nを初心者向けに比較【詳細プロンプト付き】",
+        "title": "業務のAI化は3つの段階で進める。全自動を急がず、まず1人の手元の自動化を増やす",
         "likes": 0,
         "price": 0,
         "is_paid": false
       },
       {
         "query": "GAS 自動化",
-        "title": "業務のAI化は3つの段階で進める。全自動を急がず、まず1人の手元の自動化を増やす",
+        "title": "業務自動化ツールはどれを選ぶ？GAS・Zapier・Make・n8nを初心者向けに比較【詳細プロンプト付き】",
         "likes": 0,
         "price": 0,
         "is_paid": false
@@ -48,6 +48,13 @@
   "selection_and_focus": {
     "winners_top3": [
       {
+        "slug": "accounts-receivable-chase",
+        "title": "売掛金の入金消込チェック＆角が立たない入金確認リマインドメール自動作成",
+        "demand_score": 79.8,
+        "actual_likes": 0,
+        "action": "トップページ＆セールスLPの最上位枠へ自動昇格・集中訴求"
+      },
+      {
         "slug": "subsidy-business-plan",
         "title": "補助金申請・融資用の事業計画書ドラフト＆収支表自動作成",
         "demand_score": 193.5,
@@ -59,13 +66,6 @@
         "title": "採用・人事の職務経歴書スクリーニング＆面接質問自動生成",
         "demand_score": 186.5,
         "actual_likes": 17,
-        "action": "トップページ＆セールスLPの最上位枠へ自動昇格・集中訴求"
-      },
-      {
-        "slug": "ec-inventory",
-        "title": "EC・物販の在庫管理＆価格改定自動化",
-        "demand_score": 176.0,
-        "actual_likes": 16,
         "action": "トップページ＆セールスLPの最上位枠へ自動昇格・集中訴求"
       }
     ],
@@ -88,9 +88,9 @@
     ]
   },
   "dynamic_offer_config": {
-    "updated_at": "2026-12-10T07:48:00+09:00",
-    "board_sync_note": "Day 37 朝7:45定例役員会議（TOP3無料記事2出口整理＋売掛金消込優先設定）を反映済",
-    "internal_goal_ref": "殿堂入りTOP3無料記事の8リンク乱立を『単品¥500＋¥980』の2出口へ絞り、8:00新規投稿(accounts-receivable-chase)と合わせて初売上を突破する。",
+    "updated_at": "2026-12-10T08:02:00.372106+09:00",
+    "board_sync_note": "Day 37 経営会議＆市場ニーズ調査をサイト・LPへ自動反映済",
+    "internal_goal_ref": "殿堂入りTOP3無料記事のリンク乱立を2出口に絞って単品¥500・¥980への誘導損失を止め、売掛金消込の新規記事と合わせて初売上を突破する。",
     "board_directives": {
       "priority_niche_slug": "accounts-receivable-chase",
       "web_hero_hook": "売掛金消込・補助金・ECまで、無料GASと¥0公式クラウド連携で月20時間以上を自動削減",
@@ -99,11 +99,21 @@
       "short_opening_hook": "月末の入金消込と請求リマインドを手作業でやってるなら即停止。30秒で自動化する裏側を公開します"
     },
     "hero_badge": "注目レシピTOP3反映中｜先着10部限定 50%OFF（¥1,980 ➔ ¥980）",
-    "spotlight_headline": "今もっとも選ばれている自動化テーマ：補助金申請・融資用の事業計画書ドラフト＆収支表自動作成",
-    "spotlight_subcopy": "実務ユーザーの要望が多い「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」「EC・物販の在庫管理＆価格改定自動化」をはじめ、全10業種・50種類のコピペ完結テンプレートを収録。無料エリアで実物完成コード2本をそのままお試しいただけます。",
+    "spotlight_headline": "今もっとも選ばれている自動化テーマ：売掛金の入金消込チェック＆角が立たない入金確認リマインドメール自動作成",
+    "spotlight_subcopy": "実務ユーザーの要望が多い「売掛金の入金消込チェック＆角が立たない入金確認リマインドメール自動作成」「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」をはじめ、全10業種・50種類のコピペ完結テンプレートを収録。無料エリアで実物完成コード2本をそのままお試しいただけます。",
     "winner_highlights": [
       {
         "rank": 1,
+        "slug": "accounts-receivable-chase",
+        "title": "売掛金の入金消込チェック＆角が立たない入金確認リマインドメール自動作成",
+        "avg_hours_saved_monthly": 18,
+        "hourly_wage": 2800,
+        "yearly_yen": 604800,
+        "demand_score": 79.8,
+        "actual_likes": 0
+      },
+      {
+        "rank": 2,
         "slug": "subsidy-business-plan",
         "title": "補助金申請・融資用の事業計画書ドラフト＆収支表自動作成",
         "avg_hours_saved_monthly": 45,
@@ -113,7 +123,7 @@
         "actual_likes": 16
       },
       {
-        "rank": 2,
+        "rank": 3,
         "slug": "hr-resume-screening",
         "title": "採用・人事の職務経歴書スクリーニング＆面接質問自動生成",
         "avg_hours_saved_monthly": 32,
@@ -121,16 +131,6 @@
         "yearly_yen": 1152000,
         "demand_score": 186.5,
         "actual_likes": 17
-      },
-      {
-        "rank": 3,
-        "slug": "ec-inventory",
-        "title": "EC・物販の在庫管理＆価格改定自動化",
-        "avg_hours_saved_monthly": 42,
-        "hourly_wage": 2500,
-        "yearly_yen": 1260000,
-        "demand_score": 176.0,
-        "actual_likes": 16
       }
     ]
   },
@@ -155,7 +155,7 @@
       "price_label": "限定 ¥980（定価 ¥1,980 / 先着10部）",
       "target": "エラー対策済みの実用コード50本を今すぐ現場導入したい方",
       "features": [
-        "需要TOP3（補助金申請・融資用の事業計画等）含む全50本収録",
+        "需要TOP3（売掛金の入金消込チェック＆角等）含む全50本収録",
         "エラーリトライ・通知連携付きの完成GASコード",
         "購入前に無料部分で実物2本＆全50一覧を確認可能"
       ],
@@ -220,7 +220,7 @@
         "role": "市場ニーズ調査AI",
         "hired_reason": "「何が求められているか」を外の市場データから毎日特定し、企画の空回りを防ぐため",
         "status": "active",
-        "today_task": "noteトレンドと実測スキを分析し「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」など上位3需要を特定"
+        "today_task": "noteトレンドと実測スキを分析し「売掛金の入金消込チェック＆角が立たない入金確認リマインドメール自動作成」など上位3需要を特定"
       },
       {
         "id": "copy_optimizer_ai",
@@ -263,7 +263,7 @@
       "name": "AutoFlow Suite（GAS×AI 業務自動化ツール＆50選テンプレート販売）",
       "stage": "初期収益化（0→1突破最優先）",
       "allocation_pct": 65,
-      "kpis": "累計売上 ¥0 / ツール利用 258回 / noteスキ 103件",
+      "kpis": "累計売上 ¥0 / ツール利用 258回 / noteスキ 106件",
       "next_milestone": "先着10部 ¥980 パック・単品¥500初成約と導線確立"
     },
     {

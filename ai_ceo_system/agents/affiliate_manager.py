@@ -40,7 +40,71 @@ FALLBACK_OFFERS = [
             '<img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BIINW+5B46QI+2PEO+1HL85U" alt="">'
         ),
     },
+    {
+        "id": "dmm_ai_camp",
+        "status": "active",
+        "program_id": "s00000027398001",
+        "name": "DMM 生成AI CAMP",
+        "category": "ai_learning",
+        "category_tags": ["ai", "prompt", "learning", "career", "youtube", "seo", "sns"],
+        "badge": "無料セミナー予約OK｜生成AIを仕事で使いこなす",
+        "target_persona": "ChatGPTや生成AIを我流ではなく体系的に学び、業務効率化や副業・キャリアに活かしたい方",
+        "summary": "生成AIの活用スキルを基礎から実務レベルまで学べる実践型プログラム。まずは無料のオンラインセミナーでカリキュラムや活用事例を確認できます。",
+        "diy_limit_reason": "無料プロンプトをコピペするだけでは応用が効かず、AIの進化に合わせて挫折しがちです。まずは無料セミナーでプロの実務活用法と学習ロードマップを掴むのが最短です。",
+        "button_caption": "▼ 無料セミナー・詳細を確認する",
+        "raw_a8_html": (
+            '<a href="https://px.a8.net/svt/ejp?a8mat=4BIINW+4Y0NFE+5VEK+5ZMCI" rel="nofollow">DMM 生成AI CAMP 学び放題</a>\n'
+            '<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4BIINW+4Y0NFE+5VEK+5ZMCI" alt="">'
+        ),
+    },
+    {
+        "id": "freee_yoyaku",
+        "status": "active",
+        "program_id": "s00000027339001",
+        "name": "freee予約",
+        "category": "booking",
+        "category_tags": ["booking", "store", "salon", "reservation", "clinic"],
+        "badge": "無料プランあり｜最短3分で予約ページ完成",
+        "target_persona": "店舗・サロン・整体院・教室などの予約受付・リマインド・顧客台帳管理を自動化したい法人・個人事業主",
+        "summary": "難しい設定やコード作成なしで、最短3分でネット予約受付ページと予約管理システムを構築可能。まずは無料プランの会員登録（アプリ導入）から使い始められます。",
+        "diy_limit_reason": "GoogleフォームとGASで予約システムを自作すると、二重予約防止・キャンセル変更・時間枠管理の保守が大変です。最初から無料の公式予約システムを使う方がトラブルゼロで安全です。",
+        "button_caption": "▼ 無料から使える公式ページを見る",
+        "raw_a8_html": (
+            '<a href="https://px.a8.net/svt/ejp?a8mat=4BIINW+4ZSY8Q+5UY6+5YJRM" rel="nofollow">無料から使える予約システム【freee予約】</a>\n'
+            '<img border="0" width="1" height="1" src="https://www18.a8.net/0.gif?a8mat=4BIINW+4ZSY8Q+5UY6+5YJRM" alt="">'
+        ),
+    },
 ]
+
+BOOKING_KEYWORDS = (
+    "予約",
+    "サロン",
+    "医院",
+    "クリニック",
+    "教室",
+    "店舗",
+    "ウェビナー",
+    "セミナー",
+    "booking",
+    "salon",
+    "clinic",
+    "seminar",
+)
+
+AI_LEARNING_KEYWORDS = (
+    "ai",
+    "chatgpt",
+    "プロンプト",
+    "youtube",
+    "動画",
+    "リール",
+    "sns",
+    "threads",
+    "seo",
+    "記事",
+    "prompt",
+    "script",
+)
 
 ACCOUNTING_KEYWORDS = (
     "経理",
@@ -125,8 +189,14 @@ def pick_offers_for_topic(slug: str = "", title: str = "") -> list[dict]:
         return offers
 
     haystack = f"{slug} {title}".lower()
-    is_accounting = any(kw in haystack for kw in ACCOUNTING_KEYWORDS)
-    preferred_id = "mf_tax" if is_accounting else "coconala_order"
+    if any(kw in haystack for kw in BOOKING_KEYWORDS):
+        preferred_id = "freee_yoyaku"
+    elif any(kw in haystack for kw in ACCOUNTING_KEYWORDS):
+        preferred_id = "mf_tax"
+    elif any(kw in haystack for kw in AI_LEARNING_KEYWORDS):
+        preferred_id = "dmm_ai_camp"
+    else:
+        preferred_id = "coconala_order"
 
     ordered = sorted(offers, key=lambda o: 0 if o.get("id") == preferred_id else 1)
     return ordered
@@ -139,7 +209,7 @@ def render_dual_affiliate_section_html(free_tools_href: str = "free-tools.html")
         return ""
 
     cards_html = ""
-    for offer in offers[:2]:
+    for offer in offers[:4]:
         diy_reason = offer.get("diy_limit_reason", "")
         diy_box = (
             f'<div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 mb-4">'
