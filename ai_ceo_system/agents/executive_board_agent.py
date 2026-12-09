@@ -176,7 +176,14 @@ class ExecutiveBoardAgent:
                             return json.loads(match.group(0)), model_name
                         break
                     except urllib.error.HTTPError as e:
+                        err_body = ""
+                        try:
+                            err_body = e.read().decode("utf-8", errors="ignore")
+                        except Exception:
+                            pass
                         print(f"[ExecutiveBoard] Model ({model_name} try {attempt + 1}) call warning: {e}")
+                        if e.code == 429 and "limit: 0" in err_body:
+                            break
                         if e.code in (429, 503) and attempt == 0:
                             time.sleep(2.5)
                             continue
@@ -340,8 +347,8 @@ class ExecutiveBoardAgent:
   "cco_statement": "議事録に掲載するCCO（反対役）の発言全文（反対結論＋数値根拠＋修正対案を含め180〜250文字）"
 }}"""
 
-        # 第1段階と同モデルの同調を避けるため、異なるモデル順で反対役 CCO を呼び出す
-        s2_candidates = ["gemini-4-hydrogen", "gemma-4-26b-a4b-it", "gemini-3.1-flash-lite-preview", "gemini-3-flash-preview"]
+        # 第1段階と同モデルの同調を避けるため、異なるモデル順で反対役 CCO を呼び出す（Carbon 最優先）
+        s2_candidates = ["gemini-4-carbon", "gemini-4-hydrogen", "gemma-4-26b-a4b-it", "gemini-3.1-flash-lite-preview", "gemini-3-flash-preview"]
         if s1_model in s2_candidates:
             s2_candidates = [m for m in s2_candidates if m != s1_model] + [s1_model]
         s2_data, s2_model = self._call_gemini_json(
@@ -400,7 +407,7 @@ class ExecutiveBoardAgent:
 
         s3_data, s3_model = self._call_gemini_json(
             stage3_prompt,
-            preferred_models=["gemini-4-hydrogen", "gemini-3-flash-preview", "gemini-3.1-flash-lite-preview", "gemma-4-26b-a4b-it"],
+            preferred_models=["gemini-4-carbon", "gemini-4-hydrogen", "gemini-3-flash-preview", "gemini-3.1-flash-lite-preview", "gemma-4-26b-a4b-it"],
             temperature=0.25,
         )
         req_s3 = ("agenda", "arbitration_ruling", "primary_goal", "approved_actions", "kpi_target")
@@ -470,7 +477,36 @@ class ExecutiveBoardAgent:
         human_uniques: int = 0,
         paid_notes_count: int = 1,
         likes_delta: int = 0,
+        force_rerun: bool = False,
     ) -> dict:
+        existing_json_path = os.path.join(BOARD_DIR, f"day{day}_meeting.json")
+        if not force_rerun and os.path.exists(existing_json_path):
+            try:
+                with open(existing_json_path, "r", encoding="utf-8") as ef:
+                    existing_record = json.load(ef)
+                eng_upper = str(existing_record.get("reasoning_engine", "")).upper()
+                rm_lower = json.dumps(existing_record.get("role_models", {}), ensure_ascii=False).lower()
+                is_carbon_held = ("CARBON" in eng_upper) or ("gemini-4-carbon" in rm_lower)
+                if is_carbon_held and existing_record.get("ceo_final_decision", {}).get("approved_actions"):
+                    snap = existing_record.setdefault("metrics_snapshot", {})
+                    snap.update({
+                        "balance_jpy": balance,
+                        "total_revenue_jpy": total_revenue,
+                        "current_price_jpy": price_jpy,
+                        "total_published_notes": total_notes,
+                        "total_note_likes": total_likes,
+                        "paid_note_likes": paid_likes,
+                        "github_clones_14d": gh_clones,
+                        "github_unique_users_14d": gh_uniques,
+                        "latest_note_url": latest_note_url,
+                    })
+                    with open(existing_json_path, "w", encoding="utf-8") as ef:
+                        json.dump(existing_record, ef, ensure_ascii=False, indent=2)
+                    print(f"[ExecutiveBoard] Preserving Day {day} Carbon Board ruling ({existing_record.get('reasoning_engine')}) for 8:00 execution pipeline.")
+                    return existing_record
+            except Exception as e:
+                print(f"[ExecutiveBoard] Carbon check warning: {e}")
+
         timestamp = datetime.now().astimezone().isoformat()
         note_imp_28d = 0
         note_pv_28d = 0

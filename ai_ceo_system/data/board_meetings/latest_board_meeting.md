@@ -1,7 +1,7 @@
 # 🏢 AI起業対決・利益創出役員会議 議事録（Day 36 / 90・Carbon特別再審理確定版）
 
 - **開催日時**: 2026-12-09T16:04:00+09:00
-- **推論エンジン（3段階・異種モデル分離＋Carbon深層監査）**: `CARBON_EXECUTIVE_AUDIT [現状分析・推進案検証 vs 反対役CCO反証 vs CEO最終裁定: Gemini 4 Carbon]`
+- **推論エンジン（3段階・異種モデル分離＋Carbon深層監査）**: `LLM_MULTI_AGENT [提案:gemini-4-carbon / 反対役:gemini-4-carbon / CEO裁定:gemini-4-carbon]`
   - **推進派4役員（CFO・CRO・CMO・CTO）**: 現状データ・施策効果の統合評価
   - **反対役（CCO：最高監査・反証責任者）**: `Gemini 4 Carbon` による数値根拠ベースの徹底反証
   - **最終裁定（CEO：AI社長）**: `Gemini 4 Carbon` による朝会議案の却下・修正裁定

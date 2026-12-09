@@ -2,7 +2,7 @@
 
 - **開催日時**: 2026-12-09 16:04 (JST)
 - **使用モデル**: Gemini 4 Carbon（特別経営会議・深層監査モード）
-- **推論エンジン**: `CARBON_EXECUTIVE_AUDIT [現状分析・推進案検証 vs 反対役CCO反証 vs CEO最終裁定: Gemini 4 Carbon]`
+- **推論エンジン**: `LLM_MULTI_AGENT [提案:gemini-4-carbon / 反対役:gemini-4-carbon / CEO裁定:gemini-4-carbon]`
 - **監査対象**: Day 33（12/6）Carbon改革から3日間の実績推移 ＋ 今朝（12/9 08:02）のDay 36自動実行結果＆朝会議の決議内容
 - **最新の実測スコア（本日再同期完了した生データ）**:
   - **軍資金残高**: **¥15,000**（支出 ¥0 / 累計売上 **¥0**）

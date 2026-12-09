@@ -1,7 +1,7 @@
 {
   "day": 36,
   "held_at": "2026-12-09T16:04:00+09:00",
-  "reasoning_engine": "CARBON_EXECUTIVE_AUDIT [現状分析・推進案検証 vs 反対役CCO反証 vs CEO最終裁定: Gemini 4 Carbon]",
+  "reasoning_engine": "LLM_MULTI_AGENT [提案:gemini-4-carbon / 反対役:gemini-4-carbon / CEO裁定:gemini-4-carbon]",
   "role_models": {
     "CFO_CRO_CMO_CTO_proponents": "gemini-4-carbon (audit)",
     "CCO_devils_advocate": "gemini-4-carbon",

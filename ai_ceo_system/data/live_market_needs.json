@@ -1,10 +1,10 @@
 {
-  "analyzed_at": "2026-12-09T08:00:10.203409+09:00",
+  "analyzed_at": "2026-12-09T18:58:08.894248+09:00",
   "api_status": {
     "own_api": "live",
     "trend_api": "live"
   },
-  "market_summary": "実測スキ反響（39記事）と外部市場トレンド（15件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」「個人事業主・副業の青色申告65万円控除＆経費レシート自動仕訳」。",
+  "market_summary": "実測スキ反響（40記事）と外部市場トレンド（15件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」「EC・物販の在庫管理＆価格改定自動化」。",
   "top_winner_niches": [
     {
       "slug": "subsidy-business-plan",
@@ -31,37 +31,25 @@
       "status": "winner"
     },
     {
-      "slug": "freelance-blue-tax-return",
-      "title": "個人事業主・副業の青色申告65万円控除＆経費レシート自動仕訳",
-      "avg_hours_saved_monthly": 36,
-      "hourly_wage": 3000,
-      "actual_likes": 8,
-      "matched_own_articles": 3,
-      "trend_matches": 0,
-      "affiliate_synergy": true,
-      "demand_score": 147.0,
-      "status": "winner"
-    },
-    {
-      "slug": "accounting-invoice",
-      "title": "請求書・領収書PDFのAI読取＆スプレッドシート記帳",
-      "avg_hours_saved_monthly": 24,
+      "slug": "ec-inventory",
+      "title": "EC・物販の在庫管理＆価格改定自動化",
+      "avg_hours_saved_monthly": 42,
       "hourly_wage": 2500,
-      "actual_likes": 6,
-      "matched_own_articles": 2,
-      "trend_matches": 2,
-      "affiliate_synergy": true,
-      "demand_score": 148.4,
+      "actual_likes": 16,
+      "matched_own_articles": 4,
+      "trend_matches": 0,
+      "affiliate_synergy": false,
+      "demand_score": 176.0,
       "status": "winner"
     }
   ],
   "external_trends_top5": [
     {
       "query": "GAS 自動化",
-      "title": "スプレッドシート×GASで請求書・集計作業を完全自動化する実務テンプレート",
-      "likes": 45,
-      "price": 980,
-      "is_paid": true
+      "title": "コピペで動いた、で終わってない？ Gemini×GAS・HTMLで「長く使える仕組み」を作るコツ",
+      "likes": 0,
+      "price": 0,
+      "is_paid": false
     },
     {
       "query": "GAS 自動化",
@@ -86,18 +74,24 @@
     },
     {
       "query": "GAS 自動化",
-      "title": "【1件1万円の受託から】GAS・Python自動化の副業ロードマップ｜比較表・テンプレ11点つき",
+      "title": "kintone×GASで自動化｜毎月の「印刷して手渡し」をメールにした話",
       "likes": 0,
-      "price": 2980,
-      "is_paid": true
+      "price": 0,
+      "is_paid": false
     }
   ],
   "own_articles_performance": [
     {
       "key": "n5d0e28a74f91",
-      "title": "【Toproad公式・先着10部¥980】AutoFlow完全版｜個人事業主・補助金申請・採用をコピペ5分で自動化する全50選AI×GASパック",
+      "title": "【Toproad公式・先着10部¥980】AutoFlow完全版｜EC・補助金申請・採用をコピペ5分で自動化する全50選AI×GASパック",
       "likes": 8,
       "price": 980
+    },
+    {
+      "key": "n9c6b2e2621ec",
+      "title": "【無料コピペOK】事業用クレカ・銀行明細の月次自動消込＆確定申告データ作成をAIとGASで自動化して月28時間浮かす実践レシピ",
+      "likes": 0,
+      "price": 0
     },
     {
       "key": "n571aa0d8c3aa",
