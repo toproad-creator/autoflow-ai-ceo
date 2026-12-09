@@ -1321,7 +1321,15 @@ class SpecialistPaidNoteAgent:
 if __name__ == "__main__":
     arg_slug = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("-") else None
     agent = SpecialistPaidNoteAgent()
-    if "--upgrade-preview" in sys.argv:
+    if "--upgrade-top3-previews" in sys.argv:
+        batch = [
+            ("nc879221c3023", "amazon-rakuten-review"),
+            ("n26ebbea33691", "subsidy-business-plan"),
+            ("nfc0f1324e42d", "hr-resume-screening"),
+        ]
+        results = [agent.upgrade_free_preview_preserving_paywall(note_key=nk, slug=sl) for nk, sl in batch]
+        print(json.dumps(results, ensure_ascii=False, indent=2))
+    elif "--upgrade-preview" in sys.argv:
         idx = sys.argv.index("--upgrade-preview")
         nk = sys.argv[idx + 1] if len(sys.argv) > idx + 1 else "n284acdc747a4"
         sl = sys.argv[idx + 2] if len(sys.argv) > idx + 2 else "ec-inventory"

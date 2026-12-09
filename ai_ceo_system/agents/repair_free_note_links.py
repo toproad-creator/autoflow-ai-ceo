@@ -227,11 +227,12 @@ def repair_mismatched_links(limit: int = 8) -> dict:
 
 
 FREE_TOOLS_HUB_URL = "https://toproad-creator.github.io/autoflow-ai-ceo/free-tools.html"
-AFFILIATE_PRIORITY_KEYWORDS = ("確定申告", "青色申告", "領収書", "請求書", "電子帳簿", "補助金", "経費", "EC", "外注", "クレカ", "会計")
+AFFILIATE_PRIORITY_KEYWORDS = ("確定申告", "青色申告", "領収書", "請求書", "電子帳簿", "経費", "外注", "クレカ", "会計", "売掛金")
+NON_AFFILIATE_PROTECTED_KEYS = {"n60a203f72855", "n45f6c425ee66", "n129393b66060", "ncafc405d047e", "nbbe8ff68a0a2", "n70171b631e61", "na1be86c95ee8"}
 
 
 def find_notes_missing_free_tools_hub(limit: int = 5) -> list[dict]:
-    """公開済みの無料note(price == 0)から、まだ free-tools.html 誘導が入っていない記事を高親和性＆スキ数順で返す。"""
+    """公開済みの無料note(price == 0)のうち、経理・確定申告・外注などアフィリエイト直結テーマかつ未注入の記事だけを返す（単品¥500/AIメディア直結の2出口記事は保護）。"""
     notes = []
     for p in range(1, 30):
         req = urllib.request.Request(
@@ -249,24 +250,26 @@ def find_notes_missing_free_tools_hub(limit: int = 5) -> list[dict]:
         if (c.get("price") or 0) > 0:
             continue
         k = c.get("key")
-        if not k or k == "n5d0e28a74f91":
+        if not k or k == "n5d0e28a74f91" or k in NON_AFFILIATE_PROTECTED_KEYS:
             continue
         name = c.get("name") or ""
+        is_acct = any(kw in name for kw in AFFILIATE_PRIORITY_KEYWORDS)
+        if not is_acct:
+            continue
         try:
             req = urllib.request.Request(f"https://note.com/api/v3/notes/{k}", headers={"User-Agent": "Mozilla/5.0"})
             body = json.loads(urllib.request.urlopen(req, timeout=8).read().decode("utf-8")).get("data", {}).get("body", "") or ""
         except Exception:
             continue
         if "free-tools.html" not in body and len(body) > 400:
-            is_acct = any(kw in name for kw in AFFILIATE_PRIORITY_KEYWORDS)
             targets.append({
                 "key": k,
                 "title": name,
                 "likes": c.get("likeCount", 0) or 0,
-                "is_accounting_affinity": is_acct,
+                "is_accounting_affinity": True,
             })
 
-    targets.sort(key=lambda x: (1 if x["is_accounting_affinity"] else 0, x["likes"]), reverse=True)
+    targets.sort(key=lambda x: x["likes"], reverse=True)
     return targets[:limit]
 
 
@@ -643,7 +646,11 @@ def simplify_recent_free_note_exits(targets: list[tuple] | None = None) -> dict:
                     }"""
                 )
                 cut_match = (
-                    re.search(r"<p[^>]*>[^<]*自分の職場だと年間いくら", orig_html)
+                    re.search(r"<p[^>]*>[^<]*※正直にお伝えすると", orig_html)
+                    or re.search(r"<p[^>]*>[^<]*※定型データの収集", orig_html)
+                    or re.search(r"<p[^>]*>[^<]*※定型作業の効率化", orig_html)
+                    or re.search(r"<p[^>]*>[^<]*📌 導入判断のポイント", orig_html)
+                    or re.search(r"<p[^>]*>[^<]*自分の職場だと年間いくら", orig_html)
                     or re.search(r"<h2[^>]*>■\s*あわせて読まれている", orig_html)
                     or re.search(r"<h2[^>]*>■\s*5\.", orig_html)
                 )
@@ -710,7 +717,14 @@ if __name__ == "__main__":
             lim = int(a.split("=", 1)[1])
         elif a == "--apply-angle" and i < len(sys.argv) - 1:
             target_key = sys.argv[i + 1]
-    if "--simplify-top3" in sys.argv:
+    if "--fix-recontaminated" in sys.argv:
+        recontam_targets = [
+            ("n60a203f72855", "specialist", "https://note.com/toproad_1989/n/nc879221c3023", "Amazon・楽天の競合レビュー感情分析＆商品改善タスク抽出キット（¥500）"),
+            ("n45f6c425ee66", "specialist", "https://note.com/toproad_1989/n/n26ebbea33691", "補助金申請・融資の事業計画書＆5カ年収支表自動作成キット（¥500）"),
+            ("na1be86c95ee8", "ai_media", "", ""),
+        ]
+        res = simplify_recent_free_note_exits(targets=recontam_targets)
+    elif "--simplify-top3" in sys.argv:
         top3_targets = [
             ("n60a203f72855", "specialist", "https://note.com/toproad_1989/n/nc879221c3023", "Amazon・楽天の競合レビュー感情分析＆商品改善タスク抽出キット（¥500）"),
             ("n45f6c425ee66", "specialist", "https://note.com/toproad_1989/n/n26ebbea33691", "補助金申請・融資の事業計画書＆5カ年収支表自動作成キット（¥500）"),

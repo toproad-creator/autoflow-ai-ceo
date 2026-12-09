@@ -1,26 +1,27 @@
 {
   "day": 37,
-  "held_at": "2026-12-10T07:47:00+09:00",
-  "reasoning_engine": "LLM_MULTI_AGENT [提案:gemini-4-hydrogen / 反対役:gemini-4-hydrogen / CEO裁定:gemini-4-hydrogen / 8時保護:NEON_CARBON_OVERRIDE]",
+  "held_at": "2026-12-10T08:27:00+09:00",
+  "reasoning_engine": "LLM_MULTI_AGENT [提案:gemini-4-neon / 反対役:gemini-4-neon / CEO裁定:gemini-4-neon]",
   "role_models": {
-    "CFO_CRO_CMO_CTO_proponents": "gemini-4-hydrogen",
-    "CCO_devils_advocate": "gemini-4-hydrogen",
-    "CEO_final_arbiter": "gemini-4-hydrogen"
+    "CFO_CRO_CMO_CTO_proponents": "gemini-4-neon",
+    "CCO_devils_advocate": "gemini-4-neon",
+    "CEO_final_arbiter": "gemini-4-neon"
   },
   "Single_Objective": "MAXIMIZE_NET_PROFIT",
   "detected_issues": [
-    "【重要課題：未収益】公開note 41本（累計スキ106件 / 28日148PV・93スキ・PVスキ率62.8%）・YouTube累計25,644再生に対し売上¥0。殿堂入りTOP3無料記事（23スキ）が7〜8リンク乱立のまま残っていたため緊急2出口化が必要。"
+    "【最重要課題：未収益】note 41本・累計スキ106件+・PVスキ率62.8%・YT 25,644再生に対し売上¥0。08:03のfree-tools誤注入によるTOP3再汚染・主力¥980タイトル途切れ・単品¥500×3本のGAS見本欠如の3点をNeon監査で特定し即時解消。"
   ],
-  "market_needs_summary": "Day 37時点でnoteスキ+3件(106件)、YouTube+656再生(25,644再生)。02:43公開の41本目n83246a4e932dが即3スキ獲得。",
+  "market_needs_summary": "新着無料記事n83246a4e932dが公開5.5hで4スキ、Day 36動画534再生・Day 37動画316再生(5h)と初動は好調。",
   "top_need_titles": [
+    "売掛金の入金消込チェック＆角が立たない入金確認リマインドメール自動作成",
     "補助金申請・融資用の事業計画書ドラフト＆収支表自動作成",
-    "採用・人事の職務経歴書スクリーニング＆面接質問自動生成",
-    "EC・物販の在庫管理＆価格改定自動化"
+    "採用・人事の職務経歴書スクリーニング＆面接質問自動生成"
   ],
   "specialist_reports": [
-    "🔍 市場ニーズ調査AI: note 41本・スキ106件(+3)・YouTube 25,644再生(+656)。PVスキ率は62.8%と高水準。",
-    "🎯 セールスコピー改善AI: 殿堂入りTOP3無料記事(n60a203f72855/n45f6c425ee66/n129393b66060)の7〜8リンク乱立を発見し2出口へ整理。",
-    "🤝 アフィリエイト収益最適化AI: 本日8:00の新規投稿は経理・請求領域のaccounts-receivable-chaseに指定しfree-tools.htmlへ送客。"
+    "🔍 市場ニーズ調査AI: note 41本・総スキ106+・PVスキ率62.8%。新着n83246a4e932dが5.5hで4スキ。",
+    "🎯 セールスコピー改善AI: n5d0e28a74f91タイトル切れを『請求・入金管理・補助金申請・採用選考』へ修正完了。",
+    "💎 LTV・商品階段設計AI: TOP3連動の単品¥500×3本（nc879221c3023・n26ebbea33691・nfc0f1324e42d）へGASコード見本＋FAQを追加完了。",
+    "🛠️ CTO/QA同期AI: repair_free_note_links.pyで単品/AIメディア系へのfree-tools.html誤注入を完全防止。"
   ],
   "metrics_snapshot": {
     "balance_jpy": 15000,
@@ -29,37 +30,40 @@
     "total_published_notes": 41,
     "total_note_likes": 106,
     "paid_note_likes": 10,
+    "note_impressions_28d": 2887,
+    "note_pageviews_28d": 148,
+    "youtube_total_views": 25644,
     "github_clones_14d": 258,
     "github_unique_users_14d": 99,
     "latest_note_url": "https://note.com/toproad_1989/n/n83246a4e932d"
   },
-  "agenda": "殿堂入りTOP3無料記事の8リンク乱立解消 × 本日『売掛金消込』新規記事の2出口集中",
+  "agenda": "08:03無料2出口再汚染の根治 × 主力¥980タイトル修復 × 単品¥500×3本のGAS見本完備",
   "statements": {
-    "CFO (最高財務・分析責任者)": "一晩でスキ+3(106件)、YouTube+656(25,644再生)と集客は順調ですが、売上¥0・GitHub実訪問1名のままです。本日は経理・請求直結の売掛金消込テーマを投入します。",
-    "CRO (最高収益・成約率責任者)": "有料スキ10件に続き、単品¥500キット（レビュー・補助金・採用）が0スキに留まっている理由を潰し、対応する人気無料記事からの直通2出口化を進めます。",
-    "CMO (最高集客・SNS・動画責任者)": "昨日から導入した1記事2出口ルールにより新着記事n83246a4e932dが即3スキを獲得しました。過去の人気記事も同水準へ揃えます。",
-    "CTO/QA (最高技術・品質保証責任者)": "無料GAS品質を維持したまま、TOP3人気記事のHTML境界を安全保護しつつ2出口フッターへ書き換え、APIでリンク数2件を検証します。",
-    "CCO (最高監査・反対意見責任者 / Devil's Advocate)": "新規記事1本増やすだけでは初売上は出ない。今朝APIで確認したところ、最も読まれているTOP3無料記事(n60a203f72855[8スキ]/n45f6c425ee66[8スキ]/n129393b66060[7スキ])がまだ7〜8リンク乱立のまま放置され、各単品¥500キットのスキが0件になっている。今すぐTOP3記事を各単品¥500＋¥980の2出口のみへ整理せよ。"
+    "CFO (最高財務・分析責任者)": "残高¥15,000・売上¥0。2出口構成の新着n83246a4e932dが5.5時間で4スキ、PVスキ率62.8%と反応率は過去最高水準です。あとは有料決済への障害を取り除くのみです。",
+    "CRO (最高収益・成約率責任者)": "TOP3無料記事と繋がる単品¥500×3本（レビュー・補助金・採用）すべてに実働GAS見本とFAQを実装し、主力¥980の見切れたタイトルを正常化します。",
+    "CMO (最高集客・SNS・動画責任者)": "ショート動画もDay 36が534再生、Day 37が5時間で316再生と安定しています。無料TOP3記事からの送客先に違和感を与えない導線統一を徹底します。",
+    "CTO/QA (最高技術・品質保証責任者)": "08:03に動いたFreeHubInjectedによる3リンク再汚染バグと、upgrade_paid_note_cro.pyの文字数切り詰めバグをコードレベルで根治しました。",
+    "CCO (最高監査・反対意見責任者 / Devil's Advocate)": "朝7:48に2出口化した記事が15分後の08:03に自分で3リンクへ汚され、主力¥980は『売掛金の入金・補助』と途切れ、誘導先の単品¥500×3本にはGAS見本がゼロという自己矛盾を放置しては絶対に売れない。今すぐコードで再汚染を塞ぎ、全7記事を修正・API検証完了せよ。"
   },
   "dissent_audit": {
-    "model": "gemini-4-hydrogen",
-    "opposed_point": "新規記事の追加だけで収益化できるという前提に反対し、TOP3人気無料記事の8リンク乱立放置を指摘。",
-    "evidence_grounds": "TOP3無料記事が計23スキを集めているのに、紐づく単品¥500キット3本(nc879221c3023/n26ebbea33691/nfc0f1324e42d)はすべて0スキであり、TOP3記事内のリンクが7〜8本に割れていた。",
-    "counter_proposal": "8:00前にTOP3無料記事3本を『該当¥500単品＋¥980完全版』の2出口のみへ強制整理し、8:00新規投稿はaccounts-receivable-chaseを実行せよ。"
+    "model": "gemini-4-neon",
+    "opposed_point": "08:03の自動注入バグによる3リンク再汚染、主力¥980タイトル途切れ、単品¥500×3本の試食不足を放置したまま待つことに反対。",
+    "evidence_grounds": "08:03のログでFreeHubInjected: 3が発生しn60a203f72855/n45f6c425ee66/na1be86c95ee8が3リンク化。API確認でも主力タイトル途切れと単品3本のhas_gas_preview=Falseを確認。",
+    "counter_proposal": "①repair_free_note_links.py保護＆3本復元、②upgrade_paid_note_cro.pyラベル修正＆n5d0e28a74f91更新、③specialist_paid_note_agent.pyで単品¥500×3本へGAS見本＆FAQ追加を即時実行すること。"
   },
   "ceo_final_decision": {
-    "arbitration_ruling": "反対役CCOの指摘を全面採択。8:00の新規投稿(accounts-receivable-chase)と並行して、今この場で殿堂入りTOP3無料記事の2出口整理を即時完了させる。",
-    "primary_goal": "殿堂入りTOP3無料記事のリンク乱立を2出口に絞って単品¥500・¥980への誘導損失を止め、売掛金消込の新規記事と合わせて初売上を突破する。",
+    "arbitration_ruling": "Gemini 4 Neon CCOの3大バグ指摘を全面採択し、再発防止コード修正と全7記事（無料3本＋主力¥980＋単品¥500×3本）の本番更新を即時完了させた。",
+    "primary_goal": "自己妨害していた3つの導線バグを完全排除し、高反応記事から完璧な2出口＋納得GAS見本付き有料記事への導線で初売上を獲得する。",
     "approved_actions": [
-      "【CMO/8時前実行】殿堂入りTOP3無料記事(n60a203f72855/n45f6c425ee66/n129393b66060)の7〜8リンク乱立を『単品¥500＋全50選¥980』の2出口へ即時整理",
-      "【CRO/8時連携】本日8:00の新規無料記事テーマを『accounts-receivable-chase』へ設定し、free-tools.htmlと¥980パックへ誘導",
-      "【CTO/品質維持】無料記事の完動GAS品質と最大2出口ルールを継続し、PVスキ率62.8%の信頼基盤を維持",
-      "【CTO/API検証】TOP3無料記事更新後のprice=0・links_cnt=2をライブAPIで検証しGitHubへ反映"
+      "【CTO/再汚染防止・完了】repair_free_note_links.pyの自動注入対象を厳格化し、再汚染されたn60a203f72855・n45f6c425ee66・na1be86c95ee8を2出口へ復元完了",
+      "【CRO/主力¥980修正・完了】upgrade_paid_note_cro.pyの文字途切れバグを直し、n5d0e28a74f91タイトルを『請求・入金管理・補助金申請・採用選考』へ更新完了",
+      "【CRO/単品¥500×3強化・完了】nc879221c3023・n26ebbea33691・nfc0f1324e42dの無料エリアへ実働GAS見本1本＋FAQを追加完了（有料部分・価格¥500保護）",
+      "【CTO/検証同期・完了】py_compile・CI互換ゲート・note API実物確認・GitHub反映を完了"
     ],
-    "kpi_target": "単品¥500キット（レビュー/補助金/採用）の初スキ・初決済1件以上、またはアフィリエイト初発生1件以上、GitHub実訪問5名以上",
+    "kpi_target": "単品¥500キットまたは主力¥980での初決済1件以上、アフィリエイト初成約1件以上、GitHub実訪問5名以上",
     "execution_directives": {
       "priority_niche_slug": "accounts-receivable-chase",
-      "web_hero_hook": "売掛金消込・補助金・ECまで、無料GASと¥0公式クラウド連携で月20時間以上を自動削減",
+      "web_hero_hook": "請求・入金消込から補助金・採用・ECまで、無料GASと¥0公式クラウド連携で月20時間以上を自動削減",
       "free_tools_lead_copy": "スプレッドシート集計は無料GASで自動化し、銀行明細・請求・確定申告など外部連携が重い作業だけ初期費用¥0の公式サービスを使うのが最も確実です。",
       "note_persuasion_angle": "記事のGASでまずは手元の集計・確認ミスを即ゼロにし、入金・確定申告など口座連携が必要な領域は無料公式ツール、全業務一括導入は完成版キットへ進むと失敗しません。",
       "short_opening_hook": "月末の入金消込と請求リマインドを手作業でやってるなら即停止。30秒で自動化する裏側を公開します"
