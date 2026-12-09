@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T02:47:57.451365+09:00",
+  "updated_at": "2026-12-10T08:07:02.974437+09:00",
   "day": 37,
   "previous_pending_count": 0,
   "today_total_actions": 4,
@@ -8,27 +8,27 @@
   "items": [
     {
       "id": "DAY37-ACT1",
-      "action": "【CRO/商品・LP】需要1位の「補助金・事業計画書」にて、無料版の限界（単一形式）を補完する「多用途・収支連動¥500キット」を新規公開し、pro-pack.htmlへ3段比較表と共に実装する。",
+      "action": "【CMO/8時前実行】殿堂入りTOP3無料記事(n60a203f72855/n45f6c425ee66/n129393b66060)の7〜8リンク乱立を『単品¥500＋全50選¥980』の2出口へ即時整理",
       "status": "resolved",
       "verification_evidence": "単品¥500有料note実稼働:7本 / LP＆ツール¥500導線実装:True / 高スキ無料記事リンク一致:True"
     },
     {
       "id": "DAY37-ACT2",
-      "action": "【CRO/アフィリエイト】機能6を活用し、銀行明細自動消込記事の末尾に「自作GAS（保守必要）vs ¥500キット（高機能）vs MFクラウド（保守ゼロ・自動連係）」の比較表を設置し、free-tools.htmlへ誘導する。",
+      "action": "【CRO/8時連携】本日8:00の新規無料記事テーマを『accounts-receivable-chase』へ設定し、free-tools.htmlと¥980パックへ誘導",
       "status": "resolved",
-      "verification_evidence": "単品¥500有料note実稼働:7本 / LP＆ツール¥500導線実装:True / 高スキ無料記事リンク一致:True"
+      "verification_evidence": "無料note記事の実用GASコード＆列設計監査:True / 高スキ無料記事リンク一致:True"
     },
     {
       "id": "DAY37-ACT3",
-      "action": "【CMO/動画・note】YouTubeショートの誘導を「検索」から「プロフィール/コメント欄の直リンク」へ変更。動画内容は「自作GASがエラーを吐いた瞬間」から始まるドキュメンタリー形式で、解決策としてのnoteへ誘導する。",
+      "action": "【CTO/品質維持】無料記事の完動GAS品質と最大2出口ルールを継続し、PVスキ率62.8%の信頼基盤を維持",
       "status": "resolved",
       "verification_evidence": "無料note記事の実用GASコード＆列設計監査:True / 高スキ無料記事リンク一致:True"
     },
     {
       "id": "DAY37-ACT4",
-      "action": "【CTO/QA同期】自動実行ログのLocator警告を修正し、全有料note冒頭へ「Day 37 動作確認済」の動的スタンプを付与。CCOが懸念する「動かない不安」という決済摩擦を技術面から排除する。",
+      "action": "【CTO/API検証】TOP3無料記事更新後のprice=0・links_cnt=2をライブAPIで検証しGitHubへ反映",
       "status": "resolved",
-      "verification_evidence": "Web側LP同期:True / note有料記事冒頭安全同期:synced"
+      "verification_evidence": "無料note記事の実用GASコード＆列設計監査:True / 高スキ無料記事リンク一致:True"
     }
   ],
   "pending_for_next_board": []

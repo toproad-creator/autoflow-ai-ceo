@@ -1,5 +1,5 @@
 {
-  "inspected_at": "2026-12-10T08:02:00.313266+09:00",
+  "inspected_at": "2026-12-10T08:05:53.030504+09:00",
   "total_urls_checked": 47,
   "urls_ok_count": 47,
   "broken_urls": [],
@@ -7,7 +7,7 @@
     {
       "key": "n5d0e28a74f91",
       "url": "https://note.com/toproad_1989/n/n5d0e28a74f91",
-      "title": "【Toproad公式・先着10部¥980】AutoFlow完全版｜補助",
+      "title": "【Toproad公式・先着10部¥980】AutoFlow完全版｜売掛",
       "has_thumbnail": true,
       "clickable_links_count": 1,
       "likes": 8,
@@ -249,7 +249,7 @@
       "url": "https://note.com/toproad_1989/n/n60a203f72855",
       "title": "【無料コピペOK】Amazon・楽天の競合商品レビュー分析＆改善アイデ",
       "has_thumbnail": true,
-      "clickable_links_count": 2,
+      "clickable_links_count": 3,
       "likes": 8,
       "price": 0,
       "is_paid": false,
@@ -405,7 +405,7 @@
       "url": "https://note.com/toproad_1989/n/n45f6c425ee66",
       "title": "【無料コピペOK】補助金申請・融資用の事業計画書ドラフト＆収支表自動作",
       "has_thumbnail": true,
-      "clickable_links_count": 2,
+      "clickable_links_count": 3,
       "likes": 8,
       "price": 0,
       "is_paid": false,
@@ -523,7 +523,7 @@
       },
       "free_tools_hub": {
         "title": "設定不要・無料登録で使えるおすすめ業務自動化サービス比較 | AutoFlow",
-        "a8_links_count": 2,
+        "a8_links_count": 4,
         "note_cta_count": 1
       },
       "sales_lp": {
@@ -534,14 +534,14 @@
   },
   "windows_scheduler_check": {
     "registered": true,
-    "raw_summary": "\nフォルダー\\\nホスト名:                                       DESKTOP-T8LTA9P\nタスク名:                                       \\Antigravity_AI_CEO_Daily\n次回の実行時刻:                                 2026/12/11 8:00:00\n状態:                                           実行中\nログオン モード:                                対話型のみ\n前回の実行時刻:                                 2026/12/10 8:00:01\n前回の結果:                                     267009\n作成者:                                         DESKTOP-T8LTA9P\\山内　裕加里\n実行するタスク:                                 C:\\Users\\yukar\\AppData\\Local\\Programs\\Python\\Python314\\python.exe C:\\Users\\yukar\\Deskt"
+    "raw_summary": "\nFolder: \\\nHostName:                             DESKTOP-T8LTA9P\nTaskName:                             \\Antigravity_AI_CEO_Daily\nNext Run Time:                        2026/12/11 8:00:00\nStatus:                               Running\nLogon Mode:                           Interactive only\nLast Run Time:                        2026/12/10 8:00:01\nLast Result:                          267009\nAuthor:                               DESKTOP-T8LTA9P\\山内　裕加里\nTask To Run:                          C:\\Users\\yukar\\AppData\\Local\\Programs\\Python\\Python314\\python.exe C:\\Users\\yukar\\Desktop\\Frontier_clone\\ai_ceo_s"
   },
   "github_actions_check": {
     "status": "checked",
-    "run_id": 48424114048,
+    "run_id": 48426435778,
     "latest_conclusion": "success",
-    "updated_at": "2026-12-09T22:52:48Z",
-    "html_url": "https://github.com/toproad-creator/autoflow-ai-ceo/actions/runs/48424114048",
+    "updated_at": "2026-12-09T23:05:12Z",
+    "html_url": "https://github.com/toproad-creator/autoflow-ai-ceo/actions/runs/48426435778",
     "healthy": true
   },
   "detected_issues": [
