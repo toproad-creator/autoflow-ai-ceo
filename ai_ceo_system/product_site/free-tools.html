@@ -87,14 +87,26 @@
             <td class="py-2.5 px-3 text-slate-300">定型メール・文章下書きの作成</td>
             <td class="py-2.5 px-3 text-emerald-300 font-bold">LP・画像デザイン・動画編集・複雑なシステム構築のスポット外注（ココナラ等）</td>
           </tr>
+          <tr>
+            <td class="py-2.5 px-3 font-bold text-slate-100">生成AIの仕事活用・スキル習得</td>
+            <td class="py-2.5 px-3 text-slate-300">単発プロンプトのコピペ利用</td>
+            <td class="py-2.5 px-3 text-emerald-300 font-bold">最新AI活用の体系的習得・業務導入事例の確認（DMM 生成AI CAMP 無料セミナー等）</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 px-3 font-bold text-slate-100">店舗・サロン・教室の予約受付</td>
+            <td class="py-2.5 px-3 text-slate-300">簡易アンケートフォームの集計</td>
+            <td class="py-2.5 px-3 text-emerald-300 font-bold">二重予約防止・時間枠管理・自動リマインド付きの公式予約システム（freee予約等）</td>
+          </tr>
         </tbody>
       </table>
     </div>
 
     <div class="flex flex-wrap justify-center gap-2 mb-8">
       <button type="button" onclick="filterOffers('all')" id="btn-all" class="filter-btn bg-emerald-400 text-slate-950 font-black text-xs px-4 py-2.5 rounded-xl transition">✨ すべて表示</button>
-      <button type="button" onclick="filterOffers('accounting')" id="btn-accounting" class="filter-btn bg-slate-800 text-slate-200 hover:bg-slate-700 font-bold text-xs px-4 py-2.5 rounded-xl border border-slate-700 transition">🧾 経理・確定申告・請求書を自動化したい</button>
-      <button type="button" onclick="filterOffers('outsourcing')" id="btn-outsourcing" class="filter-btn bg-slate-800 text-slate-200 hover:bg-slate-700 font-bold text-xs px-4 py-2.5 rounded-xl border border-slate-700 transition">🤝 作業・制作・開発をプロに任せたい</button>
+      <button type="button" onclick="filterOffers('ai_learning')" id="btn-ai_learning" class="filter-btn bg-slate-800 text-slate-200 hover:bg-slate-700 font-bold text-xs px-4 py-2.5 rounded-xl border border-slate-700 transition">🤖 生成AIを仕事に活かしたい</button>
+      <button type="button" onclick="filterOffers('accounting')" id="btn-accounting" class="filter-btn bg-slate-800 text-slate-200 hover:bg-slate-700 font-bold text-xs px-4 py-2.5 rounded-xl border border-slate-700 transition">🧾 経理・確定申告を自動化したい</button>
+      <button type="button" onclick="filterOffers('booking')" id="btn-booking" class="filter-btn bg-slate-800 text-slate-200 hover:bg-slate-700 font-bold text-xs px-4 py-2.5 rounded-xl border border-slate-700 transition">📅 予約受付を自動化したい</button>
+      <button type="button" onclick="filterOffers('outsourcing')" id="btn-outsourcing" class="filter-btn bg-slate-800 text-slate-200 hover:bg-slate-700 font-bold text-xs px-4 py-2.5 rounded-xl border border-slate-700 transition">🤝 制作・開発をプロに任せたい</button>
     </div>
 
     <div class="grid md:grid-cols-2 gap-6 mb-12">
@@ -208,7 +220,7 @@
         const cCat = c.getAttribute('data-cat');
         c.style.display = (cat === 'all' || cCat === cat) ? 'flex' : 'none';
       });
-      ['all', 'accounting', 'outsourcing'].forEach(id => {
+      ['all', 'ai_learning', 'accounting', 'booking', 'outsourcing'].forEach(id => {
         const btn = document.getElementById('btn-' + id);
         if (!btn) return;
         btn.className = (id === cat)

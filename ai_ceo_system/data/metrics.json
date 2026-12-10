@@ -1,6 +1,6 @@
 {
   "day": 37,
-  "timestamp": "2026-12-10T08:00:57.220936+09:00",
+  "timestamp": "2026-12-10T10:59:17.740816+00:00",
   "financials": {
     "initial_balance": 15000,
     "current_balance": 15000,
@@ -20,13 +20,13 @@
       "price_jpy": 980,
       "paid_article_likes": 8,
       "total_published_notes": 41,
-      "total_account_likes": 106,
+      "total_account_likes": 108,
       "paywall_active": true,
       "paid_notes_count": 8,
       "paid_notes_list": [
         {
           "key": "n5d0e28a74f91",
-          "title": "【Toproad公式・先着10部¥980】AutoFlow完全版｜補助金申請・採用・ECをコピペ5分で自動化する全50選AI×GASパック",
+          "title": "【Toproad公式・先着10部¥980】AutoFlow完全版｜請求・入金管理・補助金申請・採用選考をコピペ5分で自動化する全50選AI×GASパック",
           "price": 980,
           "likes": 8,
           "url": "https://note.com/toproad_1989/n/n5d0e28a74f91"
@@ -113,14 +113,14 @@
           "url": "https://note.com/toproad_1989/n/ncafc405d047e"
         },
         {
-          "key": "nbbe8ff68a0a2",
-          "title": "【無料コピペOK】アルバイト・スタッフの希望シフト回収＆スプレッドシート自動編成をAIとGASで自動化して月20時間浮かす実践レシピ",
+          "key": "n83246a4e932d",
+          "title": "【無料コピペOK】LPデザイン・動画編集の外注依頼シート自動作成＆プロ発注コスト比較をAIとGASで自動化して月30時間浮かす実践レシピ",
           "price": 0,
           "likes": 5,
-          "url": "https://note.com/toproad_1989/n/nbbe8ff68a0a2"
+          "url": "https://note.com/toproad_1989/n/n83246a4e932d"
         }
       ],
-      "likes_delta": 0,
+      "likes_delta": 2,
       "notes_delta": 0
     },
     "note_dashboard_metrics": {
@@ -129,8 +129,7 @@
       "dashboard_likes_28d": 93,
       "sales_28d_jpy": 0,
       "all_time_sales_jpy": 0,
-      "synced_at": "2026-12-10T08:00:36.708852+09:00",
-      "source": "live_dashboard"
+      "source": "cached"
     },
     "youtube_live_metrics": {
       "videos_count": 37,
@@ -196,7 +195,7 @@
     }
   },
   "traffic_diagnosis": {
-    "bottleneck": "YouTube累計25,516再生に対しnote閲覧は28日間148PV（表示2,887回・スキ106件・Web訪問1名）。動画視聴者が『Toproad / AutoFlow』でnoteへ迷わず到達できる検索指名導線と、人気テーマ『【無料コピペOK】Amazon・楽天の競合商品レ』の¥500/¥980即決訴求が最重要。",
+    "bottleneck": "YouTube累計25,516再生に対しnote閲覧は28日間148PV（表示2,887回・スキ108件・Web訪問1名）。動画視聴者が『Toproad / AutoFlow』でnoteへ迷わず到達できる検索指名導線と、人気テーマ『【無料コピペOK】Amazon・楽天の競合商品レ』の¥500/¥980即決訴求が最重要。",
     "countermeasure": "①YouTube再生上位パターン（リアル経営ドキュメンタリー回）×『Toproad / AutoFlow』検索導線でnote流入を倍増、②高スキ領域の有料商品8本（¥500単品＋¥980完全版）を全無料記事・README・ツールへ直結"
   },
   "system_health": {

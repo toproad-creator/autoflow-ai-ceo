@@ -1,5 +1,5 @@
 {
-  "executed_at": "2026-12-10T08:07:02.979444+09:00",
+  "executed_at": "2026-12-10T11:00:20.736062+00:00",
   "day": 37,
   "all_gates_passed": true,
   "detected_issues_input_count": 1,
@@ -25,32 +25,15 @@
     },
     "paid_note_sync": {
       "task": "有料note（¥980）タイトル・無料冒頭の需要TOP3安全同期（有料エリア保護付）",
-      "status": "synced",
-      "ok": true,
-      "detail": {
-        "synced_at": "2026-12-10T08:06:59.867490+09:00",
-        "preview_schema_version": 5,
-        "top3_slugs": [
-          "accounts-receivable-chase",
-          "subsidy-business-plan",
-          "hr-resume-screening"
-        ],
-        "top3_titles": [
-          "売掛金の入金消込チェック＆角が立たない入金確認リマインドメール自動作成",
-          "補助金申請・融資用の事業計画書ドラフト＆収支表自動作成",
-          "採用・人事の職務経歴書スクリーニング＆面接質問自動生成"
-        ],
-        "title_applied": "【Toproad公式・先着10部¥980】AutoFlow完全版｜売掛金の入金・補助金申請・採用をコピペ5分で自動化する全50選AI×GASパック",
-        "paid_area_chars_preserved": 73629,
-        "status": "synced"
-      }
+      "status": "skipped_github_actions",
+      "ok": true
     },
     "cloud_ci_gate": {
       "task": "クラウド（GitHub Actions）互換コード・YAML設定・直近稼働検証ゲート",
       "workflow_repaired": false,
       "workflow_ok": true,
       "bare_cloud_imports": [],
-      "latest_ci_run_id": 48426435778,
+      "latest_ci_run_id": 48430640178,
       "latest_ci_conclusion": "success",
       "ok": true
     },
