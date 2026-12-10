@@ -1,6 +1,6 @@
 {
-  "executed_at": "2026-12-10T11:00:20.736062+00:00",
-  "day": 37,
+  "executed_at": "2026-12-11T08:04:07.160198+09:00",
+  "day": 38,
   "all_gates_passed": true,
   "detected_issues_input_count": 1,
   "checks": {
@@ -25,15 +25,32 @@
     },
     "paid_note_sync": {
       "task": "有料note（¥980）タイトル・無料冒頭の需要TOP3安全同期（有料エリア保護付）",
-      "status": "skipped_github_actions",
-      "ok": true
+      "status": "synced",
+      "ok": true,
+      "detail": {
+        "synced_at": "2026-12-11T08:03:49.715763+09:00",
+        "preview_schema_version": 5,
+        "top3_slugs": [
+          "accounts-receivable-chase",
+          "subsidy-business-plan",
+          "hr-resume-screening"
+        ],
+        "top3_titles": [
+          "売掛金の入金消込チェック＆角が立たない入金確認リマインドメール自動作成",
+          "補助金申請・融資用の事業計画書ドラフト＆収支表自動作成",
+          "採用・人事の職務経歴書スクリーニング＆面接質問自動生成"
+        ],
+        "title_applied": "【Toproad公式・先着10部¥980】AutoFlow完全版｜請求・入金管理・補助金申請・採用選考をコピペ5分で自動化する全50選AI×GASパック",
+        "paid_area_chars_preserved": 73629,
+        "status": "synced"
+      }
     },
     "cloud_ci_gate": {
       "task": "クラウド（GitHub Actions）互換コード・YAML設定・直近稼働検証ゲート",
       "workflow_repaired": false,
       "workflow_ok": true,
       "bare_cloud_imports": [],
-      "latest_ci_run_id": 48430640178,
+      "latest_ci_run_id": 48666561536,
       "latest_ci_conclusion": "success",
       "ok": true
     },
@@ -47,8 +64,8 @@
       "task": "消費者・ビジネス目線の実物品質監査（ツールTOP3・X自然文・ショート台本・無料記事コード・会議重複防止）＆自律修正",
       "simulator_has_top3": true,
       "short_script_valid": true,
-      "short_script_regenerated": false,
-      "short_script_concept": "リアル経営ドキュメンタリー回",
+      "short_script_regenerated": true,
+      "short_script_concept": "手作業損失ビフォーアフター比較回",
       "short_script_reasons": [],
       "board_agenda_unique": true,
       "board_agenda_reason": "ok",
@@ -56,7 +73,9 @@
       "free_note_reason": "ok",
       "specialist_links_matched": true,
       "specialist_link_mismatches": [],
-      "auto_fixed": [],
+      "auto_fixed": [
+        "Day38 YouTubeショート台本の不具合・重複を検出し、ユニーク台本へ即座に自動再生成完了"
+      ],
       "ok": true
     }
   },
@@ -68,8 +87,8 @@
     },
     {
       "category": "X文面品質＆YouTubeショート実物監査",
-      "status": "auto_applied",
-      "detail": "Day37動画は『リアル経営ドキュメンタリー回』テーマで有料切れ端0・クリック不可誘導0・前日重複0を実物検査で合格済み（タイトル: 【Day37】外注指示に月42時間？AI社長が自作ツールのエラーで絶望…売上0円を打破す…）。"
+      "status": "repaired",
+      "detail": "Day38動画は『手作業損失ビフォーアフター比較回』テーマで有料切れ端0・クリック不可誘導0・前日重複0を実物検査で合格済み（タイトル: 【Day38】月末の入金消込まだ手作業？年間504時間損する罠をAI社長が30秒で自動化…）。"
     },
     {
       "category": "会議議題マンネリ排除＆無料note実物コード監査",

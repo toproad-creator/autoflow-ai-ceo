@@ -1,5 +1,5 @@
 {
-  "inspected_at": "2026-12-10T10:59:37.173073+00:00",
+  "inspected_at": "2026-12-11T08:00:44.455224+09:00",
   "total_urls_checked": 47,
   "urls_ok_count": 47,
   "broken_urls": [],
@@ -130,7 +130,7 @@
       "title": "【無料コピペOK】確定申告・決算前の経費科目AI自動仕分け＆税理士提出",
       "has_thumbnail": true,
       "clickable_links_count": 7,
-      "likes": 4,
+      "likes": 5,
       "price": 0,
       "is_paid": false,
       "is_thin_boilerplate": false,
@@ -165,7 +165,7 @@
       "url": "https://note.com/toproad_1989/n/n84d9d82de3ce",
       "title": "【単品¥500】スタッフ希望シフト回収＆スプレッドシート自動編成を完結",
       "has_thumbnail": true,
-      "clickable_links_count": 1,
+      "clickable_links_count": 2,
       "likes": 0,
       "price": 500,
       "is_paid": true,
@@ -189,7 +189,7 @@
       "url": "https://note.com/toproad_1989/n/n48455e1040ef",
       "title": "【単品¥500】SEO記事の構成案・見出し設計＆FAQ構造化データを量",
       "has_thumbnail": true,
-      "clickable_links_count": 1,
+      "clickable_links_count": 2,
       "likes": 0,
       "price": 500,
       "is_paid": true,
@@ -237,7 +237,7 @@
       "url": "https://note.com/toproad_1989/n/nbbe8ff68a0a2",
       "title": "【無料コピペOK】アルバイト・スタッフの希望シフト回収＆スプレッドシー",
       "has_thumbnail": true,
-      "clickable_links_count": 8,
+      "clickable_links_count": 2,
       "likes": 5,
       "price": 0,
       "is_paid": false,
@@ -393,7 +393,7 @@
       "url": "https://note.com/toproad_1989/n/ncafc405d047e",
       "title": "【無料コピペOK】オウンドメディアSEO記事の構成案・FAQ構造化デー",
       "has_thumbnail": true,
-      "clickable_links_count": 8,
+      "clickable_links_count": 2,
       "likes": 6,
       "price": 0,
       "is_paid": false,
@@ -489,7 +489,7 @@
       "url": "https://note.com/toproad_1989/n/n70171b631e61",
       "title": "【無料コピペOK】EC・物販の在庫管理＆価格改定自動化をAIとGASで",
       "has_thumbnail": true,
-      "clickable_links_count": 8,
+      "clickable_links_count": 2,
       "likes": 5,
       "price": 0,
       "is_paid": false,
@@ -498,21 +498,54 @@
     }
   ],
   "browser_e2e": {
-    "status": "skipped_no_playwright"
+    "status": "passed",
+    "js_console_errors": [],
+    "tools_tested": {
+      "index_tool": {
+        "title": "AutoFlow AI | 30秒で業務削減額を算出＆自動化プロンプト/GASコード即時生成ツール",
+        "rendered_ok": true,
+        "note_cta_count": 5
+      },
+      "prompt_builder_tool": {
+        "title": "AutoPrompt Studio | 1行の指示を「深津式・構造化プロンプト」へ0秒変換する無料ジェネレーター",
+        "interactive_buttons": 1,
+        "note_cta_count": 5
+      },
+      "gas_debugger_tool": {
+        "title": "AutoFix AI | Google Apps Script(GAS)エラー＆AIプロンプト3秒診断・自動修正ツール",
+        "interactive_buttons": 1,
+        "note_cta_count": 5
+      },
+      "free_templates_page": {
+        "title": "無料サンプル5選 vs 完全版50選 | AutoFlow AI プロンプト＆GAS自動化レシピ",
+        "sample_copy_buttons": 5,
+        "note_cta_count": 4
+      },
+      "free_tools_hub": {
+        "title": "設定不要・無料登録で使えるおすすめ業務自動化サービス比較 | AutoFlow",
+        "a8_links_count": 4,
+        "note_cta_count": 1
+      },
+      "sales_lp": {
+        "title": "AutoFlow Pro Pack | 全職種対応50種AIプロンプト＆GAS自動化テンプレート完全版 (先着10部限定 ¥980)",
+        "note_cta_count": 3
+      }
+    }
   },
   "windows_scheduler_check": {
-    "status": "cloud_linux_env"
+    "registered": true,
+    "raw_summary": "\nフォルダー\\\nホスト名:                                       DESKTOP-T8LTA9P\nタスク名:                                       \\Antigravity_AI_CEO_Daily\n次回の実行時刻:                                 2026/12/12 8:00:00\n状態:                                           実行中\nログオン モード:                                対話型のみ\n前回の実行時刻:                                 2026/12/11 8:00:01\n前回の結果:                                     267009\n作成者:                                         DESKTOP-T8LTA9P\\山内　裕加里\n実行するタスク:                                 C:\\Users\\yukar\\AppData\\Local\\Programs\\Python\\Python314\\python.exe C:\\Users\\yukar\\Deskt"
   },
   "github_actions_check": {
     "status": "checked",
-    "run_id": 48430640178,
+    "run_id": 48666561536,
     "latest_conclusion": "success",
-    "updated_at": "2026-12-09T23:30:58Z",
-    "html_url": "https://github.com/toproad-creator/autoflow-ai-ceo/actions/runs/48430640178",
+    "updated_at": "2026-12-10T22:53:11Z",
+    "html_url": "https://github.com/toproad-creator/autoflow-ai-ceo/actions/runs/48666561536",
     "healthy": true
   },
   "detected_issues": [
-    "【最重要課題：未収益】実ユーザー反響は note 41本（累計スキ108件 / 有料8本・スキ10件）・GitHubページ訪問1名（自動clone除く）に対し売上¥0。最上位反応テーマ『【無料コピペOK】Amazon・楽天の競合商』からの¥500単品決済および¥980完全版への納得導線強化が必要です。"
+    "【最重要課題：未収益】実ユーザー反響は note 41本（累計スキ109件 / 有料8本・スキ10件）・GitHubページ訪問1名（自動clone除く）に対し売上¥0。最上位反応テーマ『【無料コピペOK】Amazon・楽天の競合商』からの¥500単品決済および¥980完全版への納得導線強化が必要です。"
   ],
   "overall_healthy": true
 }
