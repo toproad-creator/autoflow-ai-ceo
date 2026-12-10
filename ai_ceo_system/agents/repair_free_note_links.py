@@ -645,20 +645,22 @@ def simplify_recent_free_note_exits(targets: list[tuple] | None = None) -> dict:
                         return ed ? ed.innerHTML : '';
                     }"""
                 )
-                cut_match = (
-                    re.search(r"<p[^>]*>[^<]*※正直にお伝えすると", orig_html)
-                    or re.search(r"<p[^>]*>[^<]*※定型データの収集", orig_html)
-                    or re.search(r"<p[^>]*>[^<]*※定型作業の効率化", orig_html)
-                    or re.search(r"<p[^>]*>[^<]*📌 導入判断のポイント", orig_html)
-                    or re.search(r"<p[^>]*>[^<]*自分の職場だと年間いくら", orig_html)
-                    or re.search(r"<h2[^>]*>■\s*あわせて読まれている", orig_html)
-                    or re.search(r"<h2[^>]*>■\s*5\.", orig_html)
+                cut_patterns = (
+                    r"<p[^>]*>[^<]*自分の職場だと年間いくら",
+                    r"<h2[^>]*>■\s*あわせて読まれている",
+                    r"<p[^>]*>[^<]*※正直にお伝えすると",
+                    r"<p[^>]*>[^<]*※定型データの収集",
+                    r"<p[^>]*>[^<]*※定型作業の効率化",
+                    r"<p[^>]*>[^<]*📌 導入判断のポイント",
+                    r"<h2[^>]*>■\s*5\.",
                 )
-                if not cut_match or len(orig_html) < 2000:
+                cut_candidates = [m.start() for pat in cut_patterns for m in [re.search(pat, orig_html)] if m]
+                cut_pos = min(cut_candidates) if cut_candidates else -1
+                if cut_pos < 0 or len(orig_html) < 2000:
                     print(f"[SimplifyExits] Skipped {key}: boundary not found or too short ({len(orig_html)})")
                     continue
 
-                prefix_html = orig_html[:cut_match.start()]
+                prefix_html = orig_html[:cut_pos]
                 prefix_html = re.sub(
                     r"(■\s*4\.\s*現場導入でつまずかない)2つのポイント＆無料診断ツール",
                     r"\1ポイント",
@@ -717,7 +719,14 @@ if __name__ == "__main__":
             lim = int(a.split("=", 1)[1])
         elif a == "--apply-angle" and i < len(sys.argv) - 1:
             target_key = sys.argv[i + 1]
-    if "--fix-recontaminated" in sys.argv:
+    if "--simplify-next3" in sys.argv:
+        next3_targets = [
+            ("ncafc405d047e", "specialist", "https://note.com/toproad_1989/n/n48455e1040ef", "SEO記事の構成案・見出し設計＆FAQ構造化データ量産キット（¥500）"),
+            ("nbbe8ff68a0a2", "specialist", "https://note.com/toproad_1989/n/n84d9d82de3ce", "スタッフ希望シフト回収＆スプレッドシート自動編成キット（¥500）"),
+            ("n70171b631e61", "specialist", "https://note.com/toproad_1989/n/n284acdc747a4", "EC・物販の在庫切れ検知・競合価格監視＆自動通知キット（¥500）"),
+        ]
+        res = simplify_recent_free_note_exits(targets=next3_targets)
+    elif "--fix-recontaminated" in sys.argv:
         recontam_targets = [
             ("n60a203f72855", "specialist", "https://note.com/toproad_1989/n/nc879221c3023", "Amazon・楽天の競合レビュー感情分析＆商品改善タスク抽出キット（¥500）"),
             ("n45f6c425ee66", "specialist", "https://note.com/toproad_1989/n/n26ebbea33691", "補助金申請・融資の事業計画書＆5カ年収支表自動作成キット（¥500）"),

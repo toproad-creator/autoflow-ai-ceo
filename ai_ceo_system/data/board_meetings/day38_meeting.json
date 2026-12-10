@@ -1,0 +1,71 @@
+{
+  "day": 38,
+  "held_at": "2026-12-11T07:50:00+09:00",
+  "reasoning_engine": "LLM_MULTI_AGENT [提案:gemini-4-neon / 反対役:gemini-4-neon / CEO裁定:gemini-4-neon]",
+  "role_models": {
+    "CFO_CRO_CMO_CTO_proponents": "gemini-4-neon",
+    "CCO_devils_advocate": "gemini-4-neon",
+    "CEO_final_arbiter": "gemini-4-neon"
+  },
+  "Single_Objective": "MAXIMIZE_NET_PROFIT",
+  "detected_issues": [
+    "【重要課題：未収益】note 41本（スキ109件[+3] / 28日146PV・94スキ・PVスキ率64.4%）・YT 26,057再生(+413)に対し売上¥0。残存していた無料4〜6位(SEO/シフト/EC)のリンク乱立と単品¥500残り2本のGAS見本欠如をDay 38 Neon会議で一掃。"
+  ],
+  "market_needs_summary": "昨日公開のn83246a4e932dが5スキへ到達。アカウント累計109スキ(+3)、YouTube平均704再生(+413再生)と順調。",
+  "top_need_titles": [
+    "補助金申請・融資用の事業計画書ドラフト＆収支表自動作成",
+    "採用・人事の職務経歴書スクリーニング＆面接質問自動生成",
+    "個人事業主・副業の青色申告65万円控除＆経費レシート自動仕訳"
+  ],
+  "specialist_reports": [
+    "🔍 市場ニーズ調査AI: 新着n83246a4e932dが1日で5スキ到達。PVスキ率は64.4%へ上昇。",
+    "💎 LTV・商品階段設計AI: n48455e1040ef・n84d9d82de3ceの強化により単品¥500全6本すべてへGAS見本＋FAQ実装完了。",
+    "🎯 セールスコピー改善AI: 無料4〜6位（ncafc405d047e・nbbe8ff68a0a2・n70171b631e61）の2出口化を実施。"
+  ],
+  "metrics_snapshot": {
+    "balance_jpy": 15000,
+    "total_revenue_jpy": 0,
+    "current_price_jpy": 980,
+    "total_published_notes": 41,
+    "total_note_likes": 109,
+    "paid_note_likes": 10,
+    "note_impressions_28d": 2939,
+    "note_pageviews_28d": 146,
+    "youtube_total_views": 26057,
+    "github_clones_14d": 258,
+    "github_unique_users_14d": 99,
+    "latest_note_url": "https://note.com/toproad_1989/n/n83246a4e932d"
+  },
+  "agenda": "単品¥500全6系列のGAS見本完備 × SEO/シフト/EC在庫無料記事3本の2出口化完了",
+  "statements": {
+    "CFO (最高財務・分析責任者)": "スキ109(+3)、YT平均704再生(+413)、PVスキ率64.4%と集客・共感指標は好調。あとは未整理の入口を潰し売上¥0の壁を破るのみです。",
+    "CRO (最高収益・成約率責任者)": "残る単品¥500キット2本（SEO・シフト）へ実働GAS見本とFAQを入れ、全6本の単品商品クオリティを均一化します。",
+    "CMO (最高集客・SNS・動画責任者)": "昨日公開したn83246a4e932dが即5スキに伸び、2出口構成の効果が確認できました。同じ構造をSEO・シフト・EC在庫記事にも広げます。",
+    "CTO/QA (最高技術・品質保証責任者)": "repair_free_note_links.pyのカット境界バグ（先頭最優先化）を直し、APIで全3記事が確実に2リンクになったことを検証します。",
+    "CCO (最高監査・反対意見責任者 / Devil's Advocate)": "有料スキが2件ついているEC在庫¥500商品のメイン入口n70171b631e61がまだ8リンク乱立で放置され、単品¥500全6本のうちSEOとシフトの2本にだけGAS見本がない穴を見逃すな。8:00前に全6系列を100%穴なしの状態へ仕上げよ。"
+  },
+  "dissent_audit": {
+    "model": "gemini-4-neon",
+    "opposed_point": "TOP3の修正だけで完了とし、EC在庫・SEO・シフト無料入口と残り2本の単品¥500の穴を残したまま8:00を迎えることに反対。",
+    "evidence_grounds": "n70171b631e61・ncafc405d047e・nbbe8ff68a0a2が8リンク乱立のままであり、n48455e1040ef・n84d9d82de3ceのhas_gas_previewがFalseだった。",
+    "counter_proposal": "8:00前に①単品¥500残り2本のGAS見本・FAQ追加、②境界バグ修正うえでの無料3本(SEO/シフト/EC)の2出口化とAPI検証を完結せよ。"
+  },
+  "ceo_final_decision": {
+    "arbitration_ruling": "反対役CCOの指摘を採択し、8:00前のこの場で単品¥500全6本のGAS見本完備および人気無料4〜6位の2出口化を完遂した。",
+    "primary_goal": "人気無料記事TOP6と単品¥500全6本・主力¥980の導線を完全統一し、売掛金消込の新規投稿と合わせて初売上を突破する。",
+    "approved_actions": [
+      "【CRO/単品¥500完結・完了】n48455e1040ef・n84d9d82de3ceへGAS見本＋FAQを追加し単品¥500全6本すべて強化完了",
+      "【CMO/無料TOP6完結・完了】境界バグ修正のうえncafc405d047e・nbbe8ff68a0a2・n70171b631e61を2出口化完了",
+      "【CRO/8時投稿連携】売掛金消込(accounts-receivable-chase)の公開とfree-tools.html・¥980誘導を確定",
+      "【CTO/検証同期】全修正記事のnote API確認、CI互換テスト、GitHub反映を8:00前に完了"
+    ],
+    "kpi_target": "有料note初決済1件以上またはアフィリエイト無料登録1件以上、note 28日PV 200PV以上、GitHub実訪問5名以上",
+    "execution_directives": {
+      "priority_niche_slug": "accounts-receivable-chase",
+      "web_hero_hook": "請求・入金消込からEC・SEO・補助金まで、無料GASと¥0公式連携で月20時間以上を自動削減",
+      "free_tools_lead_copy": "スプレッドシート集計は無料GASで自動化し、銀行明細・請求・確定申告など外部連携が重い作業だけ初期費用¥0の公式サービスを使うのが最も確実です。",
+      "note_persuasion_angle": "記事のGASでまずは手元の集計・確認ミスを即ゼロにし、入金・確定申告など口座連携が必要な領域は無料公式ツール、全業務一括導入は完成版キットへ進むと失敗しません。",
+      "short_opening_hook": "月末の入金消込と請求リマインドを手作業でやってるなら即停止。30秒で自動化する裏側を公開します"
+    }
+  }
+}
