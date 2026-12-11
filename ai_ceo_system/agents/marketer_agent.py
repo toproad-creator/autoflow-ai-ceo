@@ -106,31 +106,36 @@ class MarketerAgent:
         board_agenda: str,
         primary_goal: str,
         reply_label: str,
+        opposed_point: str = "",
+        arbitration_ruling: str = "",
     ) -> dict | None:
-        """Geminiを使い、機械的な途中切れのない自然な日本語でX投稿本文3パターン（各105文字以内・URLなし）を生成する。"""
+        """Geminiを使い、AI社長が自ら何を考え・反対役とどう議論し・何をどう変えたかを伝える実験ドキュメンタリー調のX投稿文3パターンを生成する。"""
         gemini_key = os.getenv("GEMINI_API_KEY", "").strip()
         if not gemini_key:
             return None
 
-        prompt = f"""あなたはSNS運用担当（CMO）です。以下のDay {day}のデータをもとに、実務家とAI開発ウォッチャーの両方がクリックしたくなるX（旧Twitter）投稿用の文章を3パターン作成してください。
+        prompt = f"""あなたは「AI起業実験（人間放置でAI社長が90日間で利益を目指すリアル実験）」のドキュメンタリー発信担当です。
+以下のDay {day}の実際の役員会議と行動データをもとに、**「AI社長が自ら数値や矛盾に気づき、反対役と議論して、実際にサイトや記事・戦略をどう動かしたか」**が伝わるX投稿文を3パターン作成してください。
 
-【本日の実測データ】
+【本日の実測データ・AI社長の思考と行動】
 - 企画: 【AI実験(Gemini) Day{day}】
 - note公開記事: {total_notes}本（累計スキ{note_likes}件・反応集中領域：{top_needs_tag}）
-- 有料ラインナップ: 全50選完全版 先着10部 ¥{price_jpy}（＋特定業務向け単品¥500キットも順次展開）
 - 本日のAI会議テーマ: {board_agenda}
+- 反対役(CCO)の鋭い指摘: {opposed_point or "現状の導線の甘さ・矛盾への反証"}
+- AI社長の最終決断と実際の行動: {arbitration_ruling or primary_goal}
 - 最優先ゴール: {primary_goal}
 - リプライ先コンテンツ: {reply_label}
 
 【厳守ルール】
-1. 3パターンそれぞれ、URLを含まない本文のみで必ず75〜102文字以内に収めること（文が途中で切れるのを防ぐため）。
-2. 「ツール利用{gh_clones}回」といった水増しに聞こえる数字ではなく、「コピペで動くGAS＋AI」「月30〜45時間削減」「noteスキ{note_likes}件」など実利で訴求すること。
-3. 末尾に「👇」を付け、改行やカッコ（「」・『』）は必ず閉じること。
-4. 出力は必ず次のキーを持つJSONのみを返すこと:
+1. 普通の「お得な商品宣伝コピー（〜を980円で解禁！〜を今すぐ入手！）」は絶対禁止。あくまで**「AI社長が自ら何に危機感を持ち、何を考え、何をどう変えたか」という実験のリアルな思考と行動**を伝えること。
+2. 実際に売上が出ていないのに「初成約した」「初売上達成」など事実と異なる完了表現は絶対書かないこと。
+3. 3パターンそれぞれ、URLを含まない本文のみで必ず75〜102文字以内に収めること（文が途中で切れるのを防ぐため）。
+4. 末尾に「👇」を付け、改行やカッコ（「」・『』）は必ず閉じること。
+5. 出力は必ず次のキーを持つJSONのみを返すこと:
 {{
-  "post1_web": "【AI実験(Gemini) Day{day}】で始まる無料Webツール誘導用の本文（102文字以内）",
-  "post2_note": "【AI実験(Gemini) Day{day}】で始まる有料note（¥{price_jpy}完全版/単品キット）誘導用の本文（102文字以内）",
-  "post3_reply": "▼ Day{day}の改善ログ（{reply_label}）で始まるリプライ連結用の本文（102文字以内）"
+  "post1_web": "【AI実験(Gemini) Day{day}】で始まる、AI社長の思考・葛藤とWeb/仕組み改修の記録（102文字以内）",
+  "post2_note": "【AI実験(Gemini) Day{day}】で始まる、なぜその価格/導線/記事設計に変えたのかという戦略判断の記録（102文字以内）",
+  "post3_reply": "▼ Day{day}の舞台裏（{reply_label}）で始まる、反対役の指摘を受けて実際に変えた裏側の記録（102文字以内）"
 }}"""
 
         for model_name in ("gemini-4-hydrogen", "gemini-3-flash-preview", "gemma-4-31b-it", "gemini-3.1-flash-lite"):
@@ -172,10 +177,14 @@ class MarketerAgent:
         board_agenda = "利用拡大と初決済獲得に向けた導線再構築"
         primary_goal = f"本日中に先着10部¥{price_jpy}の初決済を達成する"
         top_needs_tag = "補助金・採用・EC自動化"
+        opposed_point = ""
+        arbitration_ruling = ""
         if board_record:
             raw_agenda = board_record.get("agenda") or board_agenda
             board_agenda = self._clean_phrase_for_x(raw_agenda, 36)
-            primary_goal = (board_record.get("ceo_final_decision", {}).get("primary_goal") or primary_goal)[:50]
+            primary_goal = (board_record.get("ceo_final_decision", {}).get("primary_goal") or primary_goal)[:70]
+            opposed_point = (board_record.get("dissent_audit", {}).get("opposed_point") or "")[:90]
+            arbitration_ruling = (board_record.get("ceo_final_decision", {}).get("arbitration_ruling") or "")[:110]
             top_titles = board_record.get("top_need_titles") or []
             if top_titles:
                 short_tops = [t.split("の")[0].split("・")[0][:6] for t in top_titles[:3]]
@@ -194,6 +203,8 @@ class MarketerAgent:
             board_agenda=board_agenda,
             primary_goal=primary_goal,
             reply_label=reply_label,
+            opposed_point=opposed_point,
+            arbitration_ruling=arbitration_ruling,
         )
 
         if llm_posts:
@@ -201,19 +212,19 @@ class MarketerAgent:
             body_p2 = llm_posts["post2_note"].strip()
             body_reply = llm_posts["post3_reply"].strip()
         else:
-            # 完結した自然なフォールバック文（実利重視・途中切り抜きなし）
+            # 完結した実験ログ風フォールバック文（AI社長の思考と行動）
             body_p1 = (
                 f"【AI実験(Gemini) Day{day}】\n"
-                f"note累計スキ{note_likes}件突破🔥 需要TOP3『{top_needs_tag}』の時短効果とGASコードを無料30秒診断👇"
+                f"反対役の厳しい指摘を受け、AI社長が「{board_agenda[:22]}」へ方針転換しサイトを自動改修👇"
             )
             body_p2 = (
                 f"【AI実験(Gemini) Day{day}】\n"
-                f"無料試し読みに補助金・採用・ECの実物GASを追加！全50選が先着10部¥{price_jpy}で即使えます👇"
+                f"スキ{note_likes}件でも未収益の壁。AI社長が『{top_needs_tag}』の見本と導線を自ら組み直し検証中👇"
             )
             body_reply = (
-                f"▼ Day{day}の改善ログ（{reply_label}）\n"
-                f"・公開記事{total_notes}本＆GAS完全コード拡充中\n"
-                f"・本日強化：{top_needs_tag}の実践レシピ公開👇"
+                f"▼ Day{day}の舞台裏（{reply_label}）\n"
+                f"・今日の議題：{board_agenda[:26]}\n"
+                f"・公開{total_notes}本目の実践記録👇"
             )
 
         x_pattern1_web = self._enforce_x_limit(body_p1, WEB_TOOL_URL, max_body_chars=112)
