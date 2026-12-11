@@ -239,5 +239,41 @@
       <guid>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/creative-task-outsourcing-spec.html</guid>
       <description>LPデザイン・動画編集の外注依頼シート自動作成＆プロ発注コスト比較を構造化プロンプトとGoogle Apps Scriptで自動化する手順と無料テンプレート。</description>
     </item>
+    <item>
+      <title>混在レシートの事業用・個人用AI項目按分＆クラウド会計インポート作成のAIプロンプト＆GAS自動化レシピ（年間691,200円削減）</title>
+      <link>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/mixed-receipt-ai-allocation.html</link>
+      <guid>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/mixed-receipt-ai-allocation.html</guid>
+      <description>混在レシートの事業用・個人用AI項目按分＆クラウド会計インポート作成を構造化プロンプトとGoogle Apps Scriptで自動化する手順と無料テンプレート。</description>
+    </item>
+    <item>
+      <title>外注クリエイティブ初校の指示書整合性AIチェック＆修正フィードバック生成のAIプロンプト＆GAS自動化レシピ（年間924,000円削減）</title>
+      <link>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/creative-deliverable-ai-feedback.html</link>
+      <guid>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/creative-deliverable-ai-feedback.html</guid>
+      <description>外注クリエイティブ初校の指示書整合性AIチェック＆修正フィードバック生成を構造化プロンプトとGoogle Apps Scriptで自動化する手順と無料テンプレート。</description>
+    </item>
+    <item>
+      <title>複数クライアント別の源泉徴収額管理＆インボイス対応請求書一括自動発行のAIプロンプト＆GAS自動化レシピ（年間540,000円削減）</title>
+      <link>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/multi-client-withholding-invoice.html</link>
+      <guid>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/multi-client-withholding-invoice.html</guid>
+      <description>複数クライアント別の源泉徴収額管理＆インボイス対応請求書一括自動発行を構造化プロンプトとGoogle Apps Scriptで自動化する手順と無料テンプレート。</description>
+    </item>
+    <item>
+      <title>問い合わせ内容のAI確度判定＆サービス資料URL付き個別返信メール自動下書きのAIプロンプト＆GAS自動化レシピ（年間940,800円削減）</title>
+      <link>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/inquiry-intent-scoring-auto-repl.html</link>
+      <guid>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/inquiry-intent-scoring-auto-repl.html</guid>
+      <description>問い合わせ内容のAI確度判定＆サービス資料URL付き個別返信メール自動下書きを構造化プロンプトとGoogle Apps Scriptで自動化する手順と無料テンプレート。</description>
+    </item>
+    <item>
+      <title>従業員の福利厚生・慶弔見舞金申請のAI規定照合＆振込データ自動集計のAIプロンプト＆GAS自動化レシピ（年間360,000円削減）</title>
+      <link>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/employee-benefit-request-policy-.html</link>
+      <guid>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/employee-benefit-request-policy-.html</guid>
+      <description>従業員の福利厚生・慶弔見舞金申請のAI規定照合＆振込データ自動集計を構造化プロンプトとGoogle Apps Scriptで自動化する手順と無料テンプレート。</description>
+    </item>
+    <item>
+      <title>社内SaaS・サブスク利用状況の棚卸し＆解約候補・低価格プランAI提案のAIプロンプト＆GAS自動化レシピ（年間480,000円削減）</title>
+      <link>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/saas-subscription-cost-audit-rep.html</link>
+      <guid>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/saas-subscription-cost-audit-rep.html</guid>
+      <description>社内SaaS・サブスク利用状況の棚卸し＆解約候補・低価格プランAI提案を構造化プロンプトとGoogle Apps Scriptで自動化する手順と無料テンプレート。</description>
+    </item>
   </channel>
 </rss>

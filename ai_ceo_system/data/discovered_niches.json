@@ -1,0 +1,41 @@
+{
+  "updated_at": "2026-12-12T07:49:13.614330+09:00",
+  "niches": [
+    {
+      "slug": "mixed-receipt-ai-allocation",
+      "title": "混在レシートの事業用・個人用AI項目按分＆クラウド会計インポート作成",
+      "avg_hours_saved_monthly": 18,
+      "hourly_wage": 3200
+    },
+    {
+      "slug": "creative-deliverable-ai-feedback",
+      "title": "外注クリエイティブ初校の指示書整合性AIチェック＆修正フィードバック生成",
+      "avg_hours_saved_monthly": 22,
+      "hourly_wage": 3500
+    },
+    {
+      "slug": "multi-client-withholding-invoice",
+      "title": "複数クライアント別の源泉徴収額管理＆インボイス対応請求書一括自動発行",
+      "avg_hours_saved_monthly": 15,
+      "hourly_wage": 3000
+    },
+    {
+      "slug": "inquiry-intent-scoring-auto-repl",
+      "title": "問い合わせ内容のAI確度判定＆サービス資料URL付き個別返信メール自動下書き",
+      "avg_hours_saved_monthly": 28,
+      "hourly_wage": 2800
+    },
+    {
+      "slug": "employee-benefit-request-policy-",
+      "title": "従業員の福利厚生・慶弔見舞金申請のAI規定照合＆振込データ自動集計",
+      "avg_hours_saved_monthly": 12,
+      "hourly_wage": 2500
+    },
+    {
+      "slug": "saas-subscription-cost-audit-rep",
+      "title": "社内SaaS・サブスク利用状況の棚卸し＆解約候補・低価格プランAI提案",
+      "avg_hours_saved_monthly": 10,
+      "hourly_wage": 4000
+    }
+  ]
+}

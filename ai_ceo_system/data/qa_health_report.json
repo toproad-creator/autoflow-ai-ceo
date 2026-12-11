@@ -1,18 +1,67 @@
 {
-  "inspected_at": "2026-12-12T03:03:18.321375+09:00",
-  "total_urls_checked": 47,
+  "inspected_at": "2026-12-12T08:01:07.674540+09:00",
+  "total_urls_checked": 53,
   "urls_ok_count": 47,
-  "broken_urls": [],
+  "broken_urls": [
+    {
+      "url": "https://toproad-creator.github.io/autoflow-ai-ceo/usecases/mixed-receipt-ai-allocation.html",
+      "status": 0,
+      "ok": false,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "url": "https://toproad-creator.github.io/autoflow-ai-ceo/usecases/creative-deliverable-ai-feedback.html",
+      "status": 0,
+      "ok": false,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "url": "https://toproad-creator.github.io/autoflow-ai-ceo/usecases/multi-client-withholding-invoice.html",
+      "status": 0,
+      "ok": false,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "url": "https://toproad-creator.github.io/autoflow-ai-ceo/usecases/inquiry-intent-scoring-auto-repl.html",
+      "status": 0,
+      "ok": false,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "url": "https://toproad-creator.github.io/autoflow-ai-ceo/usecases/employee-benefit-request-policy-.html",
+      "status": 0,
+      "ok": false,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "url": "https://toproad-creator.github.io/autoflow-ai-ceo/usecases/saas-subscription-cost-audit-rep.html",
+      "status": 0,
+      "ok": false,
+      "error": "HTTP Error 404: Not Found"
+    }
+  ],
   "live_note_articles_check": [
     {
       "key": "n5d0e28a74f91",
       "url": "https://note.com/toproad_1989/n/n5d0e28a74f91",
-      "title": "【Toproad公式・先着10部¥980】AutoFlow完全版｜請求",
+      "title": "【Toproad公式・先着10部¥980】AutoFlow完全版｜補助",
       "has_thumbnail": true,
       "clickable_links_count": 1,
       "likes": 8,
       "price": 980,
       "is_paid": true,
+      "is_thin_boilerplate": false,
+      "healthy": true
+    },
+    {
+      "key": "n2e8b27128d04",
+      "url": "https://note.com/toproad_1989/n/n2e8b27128d04",
+      "title": "【無料コピペOK】相見積もり・外注提案書の条件比較表作成＆価格交渉メー",
+      "has_thumbnail": true,
+      "clickable_links_count": 2,
+      "likes": 1,
+      "price": 0,
+      "is_paid": false,
       "is_thin_boilerplate": false,
       "healthy": true
     },
@@ -510,22 +559,55 @@
     }
   ],
   "browser_e2e": {
-    "status": "skipped_no_playwright"
+    "status": "passed",
+    "js_console_errors": [],
+    "tools_tested": {
+      "index_tool": {
+        "title": "AutoFlow AI | 30秒で業務削減額を算出＆自動化プロンプト/GASコード即時生成ツール",
+        "rendered_ok": true,
+        "note_cta_count": 5
+      },
+      "prompt_builder_tool": {
+        "title": "AutoPrompt Studio | 1行の指示を「深津式・構造化プロンプト」へ0秒変換する無料ジェネレーター",
+        "interactive_buttons": 1,
+        "note_cta_count": 5
+      },
+      "gas_debugger_tool": {
+        "title": "AutoFix AI | Google Apps Script(GAS)エラー＆AIプロンプト3秒診断・自動修正ツール",
+        "interactive_buttons": 1,
+        "note_cta_count": 5
+      },
+      "free_templates_page": {
+        "title": "無料サンプル5選 vs 完全版50選 | AutoFlow AI プロンプト＆GAS自動化レシピ",
+        "sample_copy_buttons": 5,
+        "note_cta_count": 4
+      },
+      "free_tools_hub": {
+        "title": "設定不要・無料登録で使えるおすすめ業務自動化サービス比較 | AutoFlow",
+        "a8_links_count": 4,
+        "note_cta_count": 1
+      },
+      "sales_lp": {
+        "title": "AutoFlow Pro Pack | 全職種対応50種AIプロンプト＆GAS自動化テンプレート完全版 (先着10部限定 ¥980)",
+        "note_cta_count": 3
+      }
+    }
   },
   "windows_scheduler_check": {
     "registered": true,
-    "raw_summary": "\nフォルダー\\\nホスト名:                                       DESKTOP-T8LTA9P\nタスク名:                                       \\Antigravity_AI_CEO_Daily\n次回の実行時刻:                                 2026/12/12 8:00:00\n状態:                                           実行中\nログオン モード:                                対話型のみ\n前回の実行時刻:                                 2026/12/12 3:00:39\n前回の結果:                                     267009\n作成者:                                         DESKTOP-T8LTA9P\\山内　裕加里\n実行するタスク:                                 C:\\Users\\yukar\\AppData\\Local\\Programs\\Python\\Python314\\python.exe C:\\Users\\yukar\\Deskt"
+    "raw_summary": "\nフォルダー\\\nホスト名:                                       DESKTOP-T8LTA9P\nタスク名:                                       \\Antigravity_AI_CEO_Daily\n次回の実行時刻:                                 2026/12/13 8:00:00\n状態:                                           実行中\nログオン モード:                                対話型のみ\n前回の実行時刻:                                 2026/12/12 8:00:01\n前回の結果:                                     267009\n作成者:                                         DESKTOP-T8LTA9P\\山内　裕加里\n実行するタスク:                                 C:\\Users\\yukar\\AppData\\Local\\Programs\\Python\\Python314\\python.exe C:\\Users\\yukar\\Deskt"
   },
   "github_actions_check": {
     "status": "checked",
-    "run_id": 48777125212,
+    "run_id": 48892765775,
     "latest_conclusion": "success",
-    "updated_at": "2026-12-11T11:53:54Z",
-    "html_url": "https://github.com/toproad-creator/autoflow-ai-ceo/actions/runs/48777125212",
+    "updated_at": "2026-12-11T22:56:52Z",
+    "html_url": "https://github.com/toproad-creator/autoflow-ai-ceo/actions/runs/48892765775",
     "healthy": true
   },
   "detected_issues": [
-    "【最重要課題：未収益】実ユーザー反響は note 42本（累計スキ111件 / 有料8本・スキ10件）・GitHubページ訪問1名（自動clone除く）に対し売上¥0。最上位反応テーマ『【無料コピペOK】Amazon・楽天の競合商』からの¥500単品決済および¥980完全版への納得導線強化が必要です。"
+    "【Web障害】公開URLのうち 6 件でアクセス異常が発生しています。",
+    "【最重要課題：未収益】実ユーザー反響は note 43本（累計スキ112件 / 有料8本・スキ10件）・GitHubページ訪問1名（自動clone除く）に対し売上¥0。最上位反応テーマ『【無料コピペOK】Amazon・楽天の競合商』からの¥500単品決済および¥980完全版への納得導線強化が必要です。"
   ],
-  "overall_healthy": true
+  "overall_healthy": false
 }

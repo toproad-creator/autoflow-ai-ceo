@@ -426,7 +426,7 @@
     "url": "https://youtube.com/shorts/zsVRcMVuaEw",
     "status": "uploaded_public",
     "uploadedAt": "2026-12-08T23:35:25.143Z",
-    "views": 733,
+    "views": 747,
     "likes": 0,
     "comments": 0,
     "concept": "時短ノウハウ実演回"
@@ -438,7 +438,7 @@
     "url": "https://youtube.com/shorts/ICCXiDjH-Ag",
     "status": "uploaded_public",
     "uploadedAt": "2026-12-09T17:57:47.588Z",
-    "views": 669,
+    "views": 722,
     "likes": 1,
     "comments": 0,
     "concept": "リアル経営ドキュメンタリー回"
@@ -449,7 +449,11 @@
     "videoId": "aJigWiMDqt4",
     "url": "https://youtube.com/shorts/aJigWiMDqt4",
     "status": "uploaded_public",
-    "uploadedAt": "2026-12-10T23:12:24.985Z"
+    "uploadedAt": "2026-12-10T23:12:24.985Z",
+    "views": 107,
+    "likes": 0,
+    "comments": 0,
+    "concept": "手作業損失ビフォーアフター比較回"
   },
   {
     "day": 39,
@@ -457,6 +461,10 @@
     "videoId": "vu2zMHjodaA",
     "url": "https://youtube.com/shorts/vu2zMHjodaA",
     "status": "uploaded_public",
-    "uploadedAt": "2026-12-11T18:21:56.721Z"
+    "uploadedAt": "2026-12-11T18:21:56.721Z",
+    "views": 352,
+    "likes": 0,
+    "comments": 0,
+    "concept": "時短ノウハウ実演回"
   }
 ]
