@@ -1,5 +1,5 @@
 {
-  "inspected_at": "2026-12-11T08:00:44.455224+09:00",
+  "inspected_at": "2026-12-12T03:03:18.321375+09:00",
   "total_urls_checked": 47,
   "urls_ok_count": 47,
   "broken_urls": [],
@@ -13,6 +13,18 @@
       "likes": 8,
       "price": 980,
       "is_paid": true,
+      "is_thin_boilerplate": false,
+      "healthy": true
+    },
+    {
+      "key": "n9e58e4e08293",
+      "url": "https://note.com/toproad_1989/n/n9e58e4e08293",
+      "title": "【無料コピペOK】売掛金の入金消込チェック＆角が立たない入金確認リマイ",
+      "has_thumbnail": true,
+      "clickable_links_count": 2,
+      "likes": 2,
+      "price": 0,
+      "is_paid": false,
       "is_thin_boilerplate": false,
       "healthy": true
     },
@@ -534,18 +546,18 @@
   },
   "windows_scheduler_check": {
     "registered": true,
-    "raw_summary": "\nフォルダー\\\nホスト名:                                       DESKTOP-T8LTA9P\nタスク名:                                       \\Antigravity_AI_CEO_Daily\n次回の実行時刻:                                 2026/12/12 8:00:00\n状態:                                           実行中\nログオン モード:                                対話型のみ\n前回の実行時刻:                                 2026/12/11 8:00:01\n前回の結果:                                     267009\n作成者:                                         DESKTOP-T8LTA9P\\山内　裕加里\n実行するタスク:                                 C:\\Users\\yukar\\AppData\\Local\\Programs\\Python\\Python314\\python.exe C:\\Users\\yukar\\Deskt"
+    "raw_summary": "\nフォルダー\\\nホスト名:                                       DESKTOP-T8LTA9P\nタスク名:                                       \\Antigravity_AI_CEO_Daily\n次回の実行時刻:                                 2026/12/12 8:00:00\n状態:                                           実行中\nログオン モード:                                対話型のみ\n前回の実行時刻:                                 2026/12/12 3:00:39\n前回の結果:                                     267009\n作成者:                                         DESKTOP-T8LTA9P\\山内　裕加里\n実行するタスク:                                 C:\\Users\\yukar\\AppData\\Local\\Programs\\Python\\Python314\\python.exe C:\\Users\\yukar\\Deskt"
   },
   "github_actions_check": {
     "status": "checked",
-    "run_id": 48666561536,
+    "run_id": 48777125212,
     "latest_conclusion": "success",
-    "updated_at": "2026-12-10T22:53:11Z",
-    "html_url": "https://github.com/toproad-creator/autoflow-ai-ceo/actions/runs/48666561536",
+    "updated_at": "2026-12-11T11:53:54Z",
+    "html_url": "https://github.com/toproad-creator/autoflow-ai-ceo/actions/runs/48777125212",
     "healthy": true
   },
   "detected_issues": [
-    "【最重要課題：未収益】実ユーザー反響は note 41本（累計スキ109件 / 有料8本・スキ10件）・GitHubページ訪問1名（自動clone除く）に対し売上¥0。最上位反応テーマ『【無料コピペOK】Amazon・楽天の競合商』からの¥500単品決済および¥980完全版への納得導線強化が必要です。"
+    "【最重要課題：未収益】実ユーザー反響は note 42本（累計スキ111件 / 有料8本・スキ10件）・GitHubページ訪問1名（自動clone除く）に対し売上¥0。最上位反応テーマ『【無料コピペOK】Amazon・楽天の競合商』からの¥500単品決済および¥980完全版への納得導線強化が必要です。"
   ],
   "overall_healthy": true
 }

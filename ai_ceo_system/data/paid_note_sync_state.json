@@ -1,17 +1,17 @@
 {
-  "synced_at": "2026-12-11T08:03:49.715763+09:00",
+  "synced_at": "2026-12-12T03:10:46.725068+09:00",
   "preview_schema_version": 5,
   "top3_slugs": [
-    "accounts-receivable-chase",
     "subsidy-business-plan",
-    "hr-resume-screening"
+    "hr-resume-screening",
+    "freelance-blue-tax-return"
   ],
   "top3_titles": [
-    "売掛金の入金消込チェック＆角が立たない入金確認リマインドメール自動作成",
     "補助金申請・融資用の事業計画書ドラフト＆収支表自動作成",
-    "採用・人事の職務経歴書スクリーニング＆面接質問自動生成"
+    "採用・人事の職務経歴書スクリーニング＆面接質問自動生成",
+    "個人事業主・副業の青色申告65万円控除＆経費レシート自動仕訳"
   ],
-  "title_applied": "【Toproad公式・先着10部¥980】AutoFlow完全版｜請求・入金管理・補助金申請・採用選考をコピペ5分で自動化する全50選AI×GASパック",
+  "title_applied": "【Toproad公式・先着10部¥980】AutoFlow完全版｜補助金申請・採用選考・青色申告・経理をコピペ5分で自動化する全50選AI×GASパック",
   "paid_area_chars_preserved": 73629,
   "status": "synced"
 }

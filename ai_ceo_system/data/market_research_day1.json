@@ -1,5 +1,5 @@
 {
-  "analyzed_at": "2026-12-11T08:00:05.230736+09:00",
+  "analyzed_at": "2026-12-12T03:01:02.398751+09:00",
   "winner_model": {
     "id": "BM-01",
     "name": "AI業務自動化ROIシミュレーター＆職種別プロンプト・GAS自動生成Webスイート（Programmatic SEO型ツール＋テンプレート販売）",
@@ -404,11 +404,11 @@
       "title": "売掛金の入金消込チェック＆角が立たない入金確認リマインドメール自動作成",
       "avg_hours_saved_monthly": 18,
       "hourly_wage": 2800,
-      "actual_likes": 0,
-      "matched_own_articles": 0,
+      "actual_likes": 2,
+      "matched_own_articles": 1,
       "trend_matches": 0,
       "affiliate_synergy": true,
-      "demand_score": 79.8,
+      "demand_score": 91.8,
       "status": "growing"
     },
     {
@@ -512,11 +512,11 @@
       "title": "事業用クレカ・銀行明細の月次自動消込＆確定申告データ作成",
       "avg_hours_saved_monthly": 28,
       "hourly_wage": 2900,
-      "actual_likes": 7,
-      "matched_own_articles": 3,
+      "actual_likes": 9,
+      "matched_own_articles": 4,
       "trend_matches": 0,
       "affiliate_synergy": true,
-      "demand_score": 132.1,
+      "demand_score": 144.1,
       "status": "growing"
     },
     {
@@ -583,12 +583,12 @@
     }
   ],
   "live_needs_radar": {
-    "analyzed_at": "2026-12-11T08:00:05.227216+09:00",
+    "analyzed_at": "2026-12-12T03:01:02.396252+09:00",
     "api_status": {
       "own_api": "live",
       "trend_api": "live"
     },
-    "market_summary": "実測スキ反響（41記事）と外部市場トレンド（15件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」「個人事業主・副業の青色申告65万円控除＆経費レシート自動仕訳」。",
+    "market_summary": "実測スキ反響（42記事）と外部市場トレンド（15件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」「個人事業主・副業の青色申告65万円控除＆経費レシート自動仕訳」。",
     "top_winner_niches": [
       {
         "slug": "subsidy-business-plan",
@@ -637,6 +637,13 @@
       },
       {
         "query": "GAS 自動化",
+        "title": "kintone×GASで自動化｜毎月の「印刷して手渡し」をメールにした話",
+        "likes": 0,
+        "price": 0,
+        "is_paid": false
+      },
+      {
+        "query": "GAS 自動化",
         "title": "業務のAI化は3つの段階で進める。全自動を急がず、まず1人の手元の自動化を増やす",
         "likes": 0,
         "price": 0,
@@ -651,17 +658,10 @@
       },
       {
         "query": "GAS 自動化",
-        "title": "kintone×GASで自動化｜毎月の「印刷して手渡し」をメールにした話",
+        "title": "【1件1万円の受託から】GAS・Python自動化の副業ロードマップ｜比較表・テンプレ11点つき",
         "likes": 0,
-        "price": 0,
-        "is_paid": false
-      },
-      {
-        "query": "GAS 自動化",
-        "title": "GASを書いたことがない人が、Claudeでスプレッドシートを自動化するまで｜最初の1本を動かす手順【非エンジニア向け】",
-        "likes": 0,
-        "price": 0,
-        "is_paid": false
+        "price": 2980,
+        "is_paid": true
       }
     ],
     "own_articles_performance": [
@@ -670,6 +670,12 @@
         "title": "【Toproad公式・先着10部¥980】AutoFlow完全版｜請求・入金管理・補助金申請・採用選考をコピペ5分で自動化する全50選AI×GASパック",
         "likes": 8,
         "price": 980
+      },
+      {
+        "key": "n9e58e4e08293",
+        "title": "【無料コピペOK】売掛金の入金消込チェック＆角が立たない入金確認リマインドメール自動作成をAIとGASで自動化して月18時間浮かす実践レシピ",
+        "likes": 2,
+        "price": 0
       },
       {
         "key": "n83246a4e932d",
