@@ -82,9 +82,9 @@
       "hourly_wage": 2500,
       "actual_likes": 8,
       "matched_own_articles": 3,
-      "trend_matches": 0,
+      "trend_matches": 1,
       "affiliate_synergy": false,
-      "demand_score": 128.0,
+      "demand_score": 141.1,
       "status": "growing"
     },
     {
@@ -94,9 +94,9 @@
       "hourly_wage": 2200,
       "actual_likes": 6,
       "matched_own_articles": 2,
-      "trend_matches": 0,
+      "trend_matches": 1,
       "affiliate_synergy": false,
-      "demand_score": 103.0,
+      "demand_score": 118.1,
       "status": "growing"
     },
     {
@@ -106,9 +106,9 @@
       "hourly_wage": 2800,
       "actual_likes": 2,
       "matched_own_articles": 1,
-      "trend_matches": 0,
+      "trend_matches": 1,
       "affiliate_synergy": false,
-      "demand_score": 89.7,
+      "demand_score": 104.8,
       "status": "growing"
     },
     {
@@ -118,9 +118,9 @@
       "hourly_wage": 2500,
       "actual_likes": 6,
       "matched_own_articles": 2,
-      "trend_matches": 0,
+      "trend_matches": 2,
       "affiliate_synergy": true,
-      "demand_score": 119.0,
+      "demand_score": 148.4,
       "status": "growing"
     },
     {
@@ -154,9 +154,9 @@
       "hourly_wage": 3000,
       "actual_likes": 17,
       "matched_own_articles": 4,
-      "trend_matches": 1,
+      "trend_matches": 0,
       "affiliate_synergy": false,
-      "demand_score": 186.5,
+      "demand_score": 179.0,
       "status": "winner"
     },
     {
@@ -526,9 +526,9 @@
       "hourly_wage": 2700,
       "actual_likes": 9,
       "matched_own_articles": 4,
-      "trend_matches": 1,
+      "trend_matches": 0,
       "affiliate_synergy": true,
-      "demand_score": 144.3,
+      "demand_score": 136.8,
       "status": "growing"
     },
     {
@@ -564,9 +564,9 @@
       "hourly_wage": 3000,
       "actual_likes": 17,
       "matched_own_articles": 4,
-      "trend_matches": 1,
+      "trend_matches": 0,
       "affiliate_synergy": false,
-      "demand_score": 186.5,
+      "demand_score": 179.0,
       "status": "winner"
     },
     {
@@ -586,7 +586,7 @@
     "analyzed_at": "2026-12-12T03:01:02.396252+09:00",
     "api_status": {
       "own_api": "live",
-      "trend_api": "live"
+      "trend_api": "fallback"
     },
     "market_summary": "実測スキ反響（42記事）と外部市場トレンド（15件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」「個人事業主・副業の青色申告65万円控除＆経費レシート自動仕訳」。",
     "top_winner_niches": [
@@ -609,9 +609,9 @@
         "hourly_wage": 3000,
         "actual_likes": 17,
         "matched_own_articles": 4,
-        "trend_matches": 1,
+        "trend_matches": 0,
         "affiliate_synergy": false,
-        "demand_score": 186.5,
+        "demand_score": 179.0,
         "status": "winner"
       },
       {
@@ -630,10 +630,17 @@
     "external_trends_top5": [
       {
         "query": "GAS 自動化",
-        "title": "コピペで動いた、で終わってない？ Gemini×GAS・HTMLで「長く使える仕組み」を作るコツ",
-        "likes": 0,
-        "price": 0,
-        "is_paid": false
+        "title": "スプレッドシート×GASで請求書・集計作業を完全自動化する実務テンプレート",
+        "likes": 45,
+        "price": 980,
+        "is_paid": true
+      },
+      {
+        "query": "AI 業務効率化 プロンプト",
+        "title": "コピペで使えるAI構造化プロンプト＆SNS・営業メール半自動化ガイド",
+        "likes": 38,
+        "price": 980,
+        "is_paid": true
       },
       {
         "query": "GAS 自動化",
