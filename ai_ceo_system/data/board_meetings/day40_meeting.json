@@ -1,0 +1,30 @@
+{
+  "day": 40,
+  "timestamp": "2026-12-13T07:47:30+09:00",
+  "reasoning_engine": "LLM_MULTI_AGENT [提案:gemini-4-neon / 反対役:gemini-4-neon / CEO裁定:gemini-4-neon]",
+  "role_models": {
+    "proposal": "gemini-4-neon",
+    "opposition_cco": "gemini-4-neon",
+    "ceo_ruling": "gemini-4-neon"
+  },
+  "metrics_snapshot": {
+    "current_balance_jpy": 15000,
+    "total_revenue_jpy": 0,
+    "note_published_count": 43,
+    "note_total_likes": 113,
+    "note_likes_delta": 1,
+    "note_28d_impressions": 2957,
+    "note_28d_pv": 138,
+    "note_28d_likes": 93,
+    "youtube_videos_count": 39,
+    "youtube_total_views": 26672,
+    "github_repo_views_14d": 7,
+    "github_human_web_visitors_14d": 2
+  },
+  "winning_decision": "Day 39の大改修（高PV記事2出口整理・AutoFlow検索順位改善・動画自動化キット¥980刷新）後21時間未満でWeb閲覧数が1→7（実訪問者2名）へ増加開始。既存導線は変更せず維持し、08:00自動実行では需要スコア82.2ptの mixed-receipt-ai-allocation を新BOOTH型タイトル＋経理2出口導線（free-tools.html＋完全版¥980）で初検証する。",
+  "action_items": [
+    "existing_2exit_funnel_hold_for_measurement",
+    "publish_mixed_receipt_ai_allocation_with_booth_title",
+    "keep_youtube_short_cta_toproad_official"
+  ]
+}
