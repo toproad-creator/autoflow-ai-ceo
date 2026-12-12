@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-12T08:01:07.688046+09:00",
-  "day": 39,
+  "generated_at": "2026-12-13T08:01:57.063800+09:00",
+  "day": 40,
   "market_needs_insight": {
     "api_status": {
       "own_api": "live",
       "trend_api": "live"
     },
-    "summary": "実測スキ反響（43記事）と外部市場トレンド（15件）を統合分析。現在の最上位ニーズTOP3は「個人事業主・副業の青色申告65万円控除＆経費レシート自動仕訳」「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」。",
+    "summary": "実測スキ反響（43記事）と外部市場トレンド（15件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」「EC・物販の在庫管理＆価格改定自動化」。",
     "external_trends_top5": [
       {
         "query": "GAS 自動化",
@@ -38,27 +38,20 @@
       },
       {
         "query": "GAS 自動化",
-        "title": "【1件1万円の受託から】GAS・Python自動化の副業ロードマップ｜比較表・テンプレ11点つき",
+        "title": "GASを書いたことがない人が、Claudeでスプレッドシートを自動化するまで｜最初の1本を動かす手順【非エンジニア向け】",
         "likes": 0,
-        "price": 2980,
-        "is_paid": true
+        "price": 0,
+        "is_paid": false
       }
     ]
   },
   "selection_and_focus": {
     "winners_top3": [
       {
-        "slug": "mixed-receipt-ai-allocation",
-        "title": "混在レシートの事業用・個人用AI項目按分＆クラウド会計インポート作成",
-        "demand_score": 82.2,
-        "actual_likes": 0,
-        "action": "トップページ＆セールスLPの最上位枠へ自動昇格・集中訴求"
-      },
-      {
-        "slug": "freelance-blue-tax-return",
-        "title": "個人事業主・副業の青色申告65万円控除＆経費レシート自動仕訳",
-        "demand_score": 201.0,
-        "actual_likes": 17,
+        "slug": "ec-inventory",
+        "title": "EC・物販の在庫管理＆価格改定自動化",
+        "demand_score": 176.0,
+        "actual_likes": 16,
         "action": "トップページ＆セールスLPの最上位枠へ自動昇格・集中訴求"
       },
       {
@@ -66,6 +59,13 @@
         "title": "補助金申請・融資用の事業計画書ドラフト＆収支表自動作成",
         "demand_score": 193.5,
         "actual_likes": 16,
+        "action": "トップページ＆セールスLPの最上位枠へ自動昇格・集中訴求"
+      },
+      {
+        "slug": "hr-resume-screening",
+        "title": "採用・人事の職務経歴書スクリーニング＆面接質問自動生成",
+        "demand_score": 186.5,
+        "actual_likes": 17,
         "action": "トップページ＆セールスLPの最上位枠へ自動昇格・集中訴求"
       }
     ],
@@ -88,42 +88,32 @@
     ]
   },
   "dynamic_offer_config": {
-    "updated_at": "2026-12-13T07:47:30+09:00",
-    "board_sync_note": "Day 40 Neon経営会議：Web閲覧1→7増を確認し、既存2出口導線を維持したまま経理ニッチ(82.2pt)を新BOOTH型タイトルで検証",
-    "internal_goal_ref": "Day 39改修後のWeb閲覧1→7・実訪問者2名への伸長を受け、既存2出口導線と¥980ラインを据え置きつつ、mixed-receipt-ai-allocation（新BOOTH型タイトル）とToproad公式CTAで初売上獲得を狙う。",
+    "updated_at": "2026-12-13T08:01:57.063216+09:00",
+    "board_sync_note": "Day 40 経営会議＆市場ニーズ調査をサイト・LPへ自動反映済",
+    "internal_goal_ref": "新規テーマ開発を凍結し、既読最上位のEC競合調査記事と最新外注記事へのYT/X単一検索誘導および2出口成約導線を同期開通させ、有料note初売上またはアフィリエ",
     "board_directives": {
-      "priority_niche_slug": "mixed-receipt-ai-allocation",
-      "web_hero_hook": "混在レシート按分・入金消込から補助金・採用まで、無料GASと¥0公式連携で月18時間以上削減",
-      "free_tools_lead_copy": "スプレッドシート集計は無料GASで自動化し、銀行明細・レシート取込・確定申告など保守が重い領域だけ初期費用¥0の公式サービスを使うのが最短です。",
-      "note_persuasion_angle": "記事のGASでまずは手元の集計ミスを即ゼロにし、口座・レシート連携が必要な経理作業は無料公式ツール、全業務一括導入は完成版キットへ進むと失敗しません。",
-      "short_opening_hook": "確定申告前のレシート仕分けを手作業でやってるなら即停止。AIが30秒で按分する裏側を公開します"
+      "priority_niche_slug": "ec-inventory",
+      "web_hero_hook": "コピペで動くGAS自動化でEC競合調査と外注比較の毎月20時間を今日からゼロへ",
+      "free_tools_lead_copy": "GASの自作で作業は激減しますが、仕様変更対応やデザイン・専門外注、法改正に沿う経理処理には限界もあります。初期費用0円の公式無料サービスを賢く併用し、手作業を完全に手放しましょう。",
+      "note_persuasion_angle": "無料コード単体でも即完動しますが、複数店舗一括やエラー自動復旧まで即導入するなら500円/980円版、専門外注や経理丸投げは無料公式ツール併用が最短で失敗しない分岐点です。",
+      "short_opening_hook": "まだEC価格調査と相見積もりを手作業してる？月21時間浮く実演とnote検索ワードを30秒で公開"
     },
     "hero_badge": "注目レシピTOP3反映中｜先着10部限定 50%OFF（¥1,980 ➔ ¥980）",
-    "spotlight_headline": "今もっとも選ばれている自動化テーマ：混在レシートの事業用・個人用AI項目按分＆クラウド会計インポート作成",
-    "spotlight_subcopy": "実務ユーザーの要望が多い「混在レシートの事業用・個人用AI項目按分＆クラウド会計インポート作成」「個人事業主・副業の青色申告65万円控除＆経費レシート自動仕訳」「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」をはじめ、全10業種・50種類のコピペ完結テンプレートを収録。無料エリアで実物完成コード2本をそのままお試しいただけます。",
+    "spotlight_headline": "今もっとも選ばれている自動化テーマ：EC・物販の在庫管理＆価格改定自動化",
+    "spotlight_subcopy": "実務ユーザーの要望が多い「EC・物販の在庫管理＆価格改定自動化」「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」をはじめ、全10業種・50種類のコピペ完結テンプレートを収録。無料エリアで実物完成コード2本をそのままお試しいただけます。",
     "winner_highlights": [
       {
         "rank": 1,
-        "slug": "mixed-receipt-ai-allocation",
-        "title": "混在レシートの事業用・個人用AI項目按分＆クラウド会計インポート作成",
-        "avg_hours_saved_monthly": 18,
-        "hourly_wage": 3200,
-        "yearly_yen": 691200,
-        "demand_score": 82.2,
-        "actual_likes": 0
+        "slug": "ec-inventory",
+        "title": "EC・物販の在庫管理＆価格改定自動化",
+        "avg_hours_saved_monthly": 42,
+        "hourly_wage": 2500,
+        "yearly_yen": 1260000,
+        "demand_score": 176.0,
+        "actual_likes": 16
       },
       {
         "rank": 2,
-        "slug": "freelance-blue-tax-return",
-        "title": "個人事業主・副業の青色申告65万円控除＆経費レシート自動仕訳",
-        "avg_hours_saved_monthly": 36,
-        "hourly_wage": 3000,
-        "yearly_yen": 1296000,
-        "demand_score": 201.0,
-        "actual_likes": 17
-      },
-      {
-        "rank": 3,
         "slug": "subsidy-business-plan",
         "title": "補助金申請・融資用の事業計画書ドラフト＆収支表自動作成",
         "avg_hours_saved_monthly": 45,
@@ -131,6 +121,16 @@
         "yearly_yen": 1890000,
         "demand_score": 193.5,
         "actual_likes": 16
+      },
+      {
+        "rank": 3,
+        "slug": "hr-resume-screening",
+        "title": "採用・人事の職務経歴書スクリーニング＆面接質問自動生成",
+        "avg_hours_saved_monthly": 32,
+        "hourly_wage": 3000,
+        "yearly_yen": 1152000,
+        "demand_score": 186.5,
+        "actual_likes": 17
       }
     ]
   },
@@ -155,7 +155,7 @@
       "price_label": "限定 ¥980（定価 ¥1,980 / 先着10部）",
       "target": "エラー対策済みの実用コード50本を今すぐ現場導入したい方",
       "features": [
-        "需要TOP3（混在レシートの事業用・個人用等）含む全50本収録",
+        "需要TOP3（EC・物販の在庫管理＆価格改等）含む全50本収録",
         "エラーリトライ・通知連携付きの完成GASコード",
         "購入前に無料部分で実物2本＆全50一覧を確認可能"
       ],
@@ -220,7 +220,7 @@
         "role": "市場ニーズ調査AI",
         "hired_reason": "「何が求められているか」を外の市場データから毎日特定し、企画の空回りを防ぐため",
         "status": "active",
-        "today_task": "noteトレンドと実測スキを分析し「混在レシートの事業用・個人用AI項目按分＆クラウド会計インポート作成」など上位3需要を特定"
+        "today_task": "noteトレンドと実測スキを分析し「EC・物販の在庫管理＆価格改定自動化」など上位3需要を特定"
       },
       {
         "id": "copy_optimizer_ai",
@@ -263,7 +263,7 @@
       "name": "AutoFlow Suite（GAS×AI 業務自動化ツール＆50選テンプレート販売）",
       "stage": "初期収益化（0→1突破最優先）",
       "allocation_pct": 65,
-      "kpis": "累計売上 ¥0 / ツール利用 268回 / noteスキ 112件",
+      "kpis": "累計売上 ¥0 / ツール利用 273回 / noteスキ 113件",
       "next_milestone": "先着10部 ¥980 パック・単品¥500初成約と導線確立"
     },
     {

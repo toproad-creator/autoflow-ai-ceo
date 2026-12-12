@@ -1,6 +1,6 @@
 {
-  "day": 39,
-  "timestamp": "2026-12-12T12:05:02.373468+00:00",
+  "day": 40,
+  "timestamp": "2026-12-13T08:00:23.116945+09:00",
   "financials": {
     "initial_balance": 15000,
     "current_balance": 15000,
@@ -120,22 +120,23 @@
           "url": "https://note.com/toproad_1989/n/n83246a4e932d"
         }
       ],
-      "likes_delta": 1,
+      "likes_delta": 0,
       "notes_delta": 0
     },
     "note_dashboard_metrics": {
-      "impressions_28d": 2950,
-      "pageviews_28d": 139,
-      "dashboard_likes_28d": 96,
+      "impressions_28d": 2957,
+      "pageviews_28d": 138,
+      "dashboard_likes_28d": 93,
       "sales_28d_jpy": 0,
       "all_time_sales_jpy": 0,
-      "source": "cached"
+      "synced_at": "2026-12-13T08:00:14.114886+09:00",
+      "source": "live_dashboard"
     },
     "youtube_live_metrics": {
       "videos_count": 39,
-      "total_views": 26595,
+      "total_views": 26672,
       "total_likes": 75,
-      "avg_views_per_video": 682,
+      "avg_views_per_video": 684,
       "winning_concept": "リアル経営ドキュメンタリー回",
       "top_videos": [
         {
@@ -186,16 +187,16 @@
       ]
     },
     "github_traffic_metrics": {
-      "repo_views_14d": 1,
-      "repo_uniques_14d": 1,
-      "clones_14d": 268,
+      "repo_views_14d": 7,
+      "repo_uniques_14d": 2,
+      "clones_14d": 273,
       "unique_cloners_14d": 100,
-      "human_web_visitors_14d": 1,
+      "human_web_visitors_14d": 2,
       "note_automated_clones_included": true
     }
   },
   "traffic_diagnosis": {
-    "bottleneck": "YouTube累計26,595再生に対しnote閲覧は28日間139PV（表示2,950回・スキ113件・Web訪問1名）。動画視聴者が『Toproad / AutoFlow』でnoteへ迷わず到達できる検索指名導線と、人気テーマ『【無料コピペOK】Amazon・楽天の競合商品レ』の¥500/¥980即決訴求が最重要。",
+    "bottleneck": "YouTube累計26,672再生に対しnote閲覧は28日間138PV（表示2,957回・スキ113件・Web訪問2名）。動画視聴者が『Toproad / AutoFlow』でnoteへ迷わず到達できる検索指名導線と、人気テーマ『【無料コピペOK】Amazon・楽天の競合商品レ』の¥500/¥980即決訴求が最重要。",
     "countermeasure": "①YouTube再生上位パターン（リアル経営ドキュメンタリー回）×『Toproad / AutoFlow』検索導線でnote流入を倍増、②高スキ領域の有料商品8本（¥500単品＋¥980完全版）を全無料記事・README・ツールへ直結"
   },
   "system_health": {

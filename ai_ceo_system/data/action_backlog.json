@@ -1,34 +1,34 @@
 {
-  "updated_at": "2026-12-12T12:05:45.768122+00:00",
-  "day": 39,
+  "updated_at": "2026-12-13T08:05:23.124671+09:00",
+  "day": 40,
   "previous_pending_count": 0,
   "today_total_actions": 4,
   "today_resolved_count": 4,
   "today_pending_count": 0,
   "items": [
     {
-      "id": "DAY39-ACT1",
-      "action": "【CMO/検索＆CTR抜本改善・完了】note_auto_publisher.pyで#AutoFlowタグ廃止＆BOOTH型高CTR疑問タイトル生成＋slug重複防止、daily_short_pipeline.pyで『Toproad公式』検索誘導へ統一",
+      "id": "DAY40-ACT1",
+      "action": "【CRO/商品・LP】補助金新規開発を凍結し、最上位反応のAmazon・楽天競合調査記事と最新・相見積もり外注記事の有料冒頭サンプル・エラー処理／一括パック訴求の¥500/¥980二段リンク・pro-pack.htmlを同期強化する",
       "status": "resolved",
-      "verification_evidence": "Web側LP同期:True / note有料記事冒頭安全同期:skipped_github_actions"
+      "verification_evidence": "単品¥500有料note実稼働:7本 / LP＆ツール¥500導線実装:True / 高スキ無料記事リンク一致:True"
     },
     {
-      "id": "DAY39-ACT2",
-      "action": "【CRO/実PV9本修復・完了】repair_free_note_links.pyでBOOTH(12PV)・MEO(6PV)・電帳法・確定申告・旧AutoFlow無料9本を2出口化＆AutoFlowタイトル文字除去完了",
+      "id": "DAY40-ACT2",
+      "action": "【CRO/アフィリエイト】free-tools.htmlの1ゴール構成を維持した上で、外注記事・EC記事の末尾最大2出口から「自作GASの限界→読者負担¥0のココナラ外注比較・MF/freee無料登録」への納得誘導を集中配置する",
       "status": "resolved",
-      "verification_evidence": "Web側LP同期:True / note有料記事冒頭安全同期:skipped_github_actions"
+      "verification_evidence": "無料note記事の実用GASコード＆列設計監査:True / 高スキ無料記事リンク一致:True"
     },
     {
-      "id": "DAY39-ACT3",
-      "action": "【CRO/AIメディア¥980即日強化・完了】n4a80f91b6198タイトル短縮(49字)＋Pythonコード見本・比較・FAQ追加完了（価格¥980・有料6,331字保護）",
+      "id": "DAY40-ACT3",
+      "action": "【CMO/動画・note】YouTubeショート台本（ドキュメンタリー×EC/外注時短実演フック）とX140字実利投稿をEC競合調査＆相見積もり自動化へ統一し、note単一指名検索誘導からの流入遷移率を引き上げる",
       "status": "resolved",
-      "verification_evidence": "Web側LP同期:True / note有料記事冒頭安全同期:skipped_github_actions"
+      "verification_evidence": "X 140字整形:True / ショート台本実物監査＆検索誘導:True"
     },
     {
-      "id": "DAY39-ACT4",
-      "action": "【CRO/主力¥980安定化・完了】n5d0e28a74f91タイトルを実サンプル3本と一致する固定版へ更新し再編集チャタリング停止（価格¥980・有料73,629字保護）",
+      "id": "DAY40-ACT4",
+      "action": "【CTO/QA同期】対象2記事の完動GASコード・列設計（無料版劣化なし）と有料版冒頭サンプル、GitHub README.md・LP・free-tools.html間の全導線リンクおよび価格表記の同期を検査・完了する",
       "status": "resolved",
-      "verification_evidence": "Web側LP同期:True / note有料記事冒頭安全同期:skipped_github_actions"
+      "verification_evidence": "README.md 最新セール価格(¥980)＆単品¥500キット掲載検証:True（公開単品数:7本）"
     }
   ],
   "pending_for_next_board": []

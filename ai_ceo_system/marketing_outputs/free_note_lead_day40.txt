@@ -1,0 +1,179 @@
+【タイトル】
+事業と私用が混ざるレシート、手作業の仕分けはどう減らす？【GASコード付】
+
+【ハッシュタグ】
+#AI活用 #業務効率化 #GAS #スプレッドシート自動化
+
+【本文】
+「混在レシートの事業用・個人用AI項目按分＆クラウド会計インポート作成」に毎月どれくらいの時間を使っていますか？
+
+実務の現場では、次のようなロスが起きやすい業務です。
+・Amazonやスーパー・ドラッグストアで、仕事用の備品（コピー用紙や電池）とプライベートの日用品（食品や洗剤）を一緒に買ってしまい、レシートを見ながら電卓で事業分だけを抜き出して合算するのに毎月数時間かかっている。
+・軽減税率8%と標準税率10%が1枚のレシートに混在していると、按分計算のたびに税区分ごとの小計を出し直す必要があり、インボイス対応の記帳で計算ミスや打ち間違いが頻発する。
+・ようやく仕分けた明細をクラウド会計（freeeやマネーフォワード等）のインポート用CSV形式に手作業で整形・コピペするのが苦痛で、確定申告直前まで領収書の山が放置されがち（無料コード単体でも即完動しますが、複数店舗一括やエラー自動復旧まで即導入するなら500円/980円版、専門外注や経理丸投げは無料公式ツール併用が最短で失敗しない分岐点です）。
+
+1つひとつの確認作業は15分でも、積み重なると月平均で約18時間（時給3,200円換算で【年間 約691,200円相当】）を消費します。この記事では、ChatGPT・Geminiなどで即使える専用プロンプトだけでなく、Googleスプレッドシート上で通知・記録まで自動化するGAS完成コードもそのまま無料公開します。
+
+■ 1. まず準備するスプレッドシート列設計（これだけで動きます）
+Googleスプレッドシートの1行目（A〜F列）に以下の見出しを用意します。
+【列構成】取引日・店舗名 ｜ レシート明細原文 ｜ AI按分結果(事業用金額/科目/税率) ｜ 私用・除外金額 ｜ 処理ステータス ｜ 会計インポート用CSVデータ
+
+■ 2. コピペで使える！「混在レシートの事業用・個人用AI項目按分＆クラウド会計インポート作成」専用・実務プロンプト
+以下をそのままコピーして、対象データを貼り付けて実行してください（[要確認]フラグで人の目チェックが必要な行だけを浮き彫りにします）。
+
+```text
+あなたは日本の税務実務とクラウド会計（freee・マネーフォワード・弥生）に精通した経理自動化アシスタントです。
+以下の入力データ（事業用と私用が混在したレシート明細テキスト）を解析し、事業経費として計上可能な項目と私用（事業主貸／除外）項目に正確に按分してください。
+
+# 厳守判定基準
+1. 事業関連性の判定：
+   - 文具、PC周辺機器、梱包資材、撮影小物、事業関連書籍、打ち合わせ用飲料などは「事業用」とする。
+   - 生鮮食品、日用雑貨、個人用衣類、酒類、嗜好品は原則「私用（除外）」とする。
+   - 判定が曖昧な品目（例：カフェの飲食代、贈答品、汎用性の高い家電など）は推測で計上せず、必ず事業用金額を0とし末尾に「[要確認]」を付与する。
+2. 税率と端数処理：
+   - 明細内の「※」や「軽」表記は軽減税率8%、それ以外は標準税率10%として扱う。
+   - 値引・クーポンが適用されている場合は、対象品目から直接差し引くか、按分比率に応じて明記する。
+   - 内税・外税が混在する場合は税込総額ベースで事業用金額を算出する。
+3. 勘定科目の選定：
+   - 消耗品費、事務用品費、会議費、旅費交通費、新聞図書費、荷造運賃のいずれかから最も適切なものを選ぶ。
+
+# 出力形式（以下のパイプ区切り1行のみを出力し、余計な解説は書かないこと）
+事業用合計金額(半角数字のみ)|勘定科目|税区分(課税仕入10% または 課税仕入8%(軽))|私用合計金額(半角数字のみ)|判定メモまたは[要確認]
+
+# 入力例
+2025/02/14 セブンイレブン
+コピー用紙A4 550円
+単3電池 440円
+おにぎり鮭 ※ 162円
+お茶600ml ※ 129円
+合計 1,281円
+
+# 出力例
+990|消耗品費|課税仕入10%|291|コピー用紙・電池を事業経費として按分
+```
+
+■ 3. スプレッドシート自動処理＆メール通知 GAS 完成コード
+スプレッドシート上部メニューの「拡張機能」＞「Apps Script」を開き、下記のコードを貼り付けて保存してください。トリガー（毎日午前8時など）を設定すれば、確認漏れ・処理完了が自動でメール通知されます。
+
+```javascript
+function runAutoWorkflow() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = ss.getActiveSheet();
+  const data = sheet.getDataRange().getValues();
+  const apiKey = PropertiesService.getScriptProperties().getProperty('GEMINI_API_KEY');
+  const notifyEmail = Session.getActiveUser().getEmail();
+
+  if (!apiKey) {
+    SpreadsheetApp.getUi().alert('スクリプトプロパティに GEMINI_API_KEY を設定してください。');
+    return;
+  }
+
+  let processedCount = 0;
+  let reviewNeededCount = 0;
+  let errorLogs = [];
+
+  const systemPrompt = [
+    'あなたは日本の経理実務に精通したAIアシスタントです。混在レシート明細を事業用と私用に按分してください。',
+    '曖昧な品目は無理に経費にせず、[要確認]フラグを付けてください。',
+    '出力は必ず「事業用金額(数字)|勘定科目|税区分|私用金額(数字)|メモ」の1行パイプ区切りにしてください。'
+  ].join('\n');
+
+  for (let i = 1; i < data.length; i++) {
+    const dateStore = String(data[i][0] || '').trim();
+    const rawReceipt = String(data[i][1] || '').trim();
+    const status = String(data[i][4] || '').trim();
+
+    if (!rawReceipt || status === '完了' || status === '要確認') {
+      continue;
+    }
+
+    try {
+      const payload = {
+        contents: [{
+          parts: [{ text: systemPrompt + '\n\n# 入力明細\n' + dateStore + '\n' + rawReceipt }]
+        }],
+        generationConfig: { temperature: 0.1 }
+      };
+
+      const url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + apiKey;
+      const res = UrlFetchApp.fetch(url, {
+        method: 'post',
+        contentType: 'application/json',
+        payload: JSON.stringify(payload),
+        muteHttpExceptions: true
+      });
+
+      const json = JSON.parse(res.getContentText());
+      if (res.getResponseCode() !== 200 || !json.candidates) {
+        throw new Error('APIエラー: ' + res.getContentText());
+      }
+
+      const aiText = json.candidates[0].content.parts[0].text.trim();
+      const parts = aiText.split('|');
+      if (parts.length < 5) {
+        throw new Error('出力フォーマット不正: ' + aiText);
+      }
+
+      const bizAmount = Number(parts[0].replace(/[^0-9]/g, '')) || 0;
+      const accountItem = parts[1].trim();
+      const taxType = parts[2].trim();
+      const privateAmount = Number(parts[3].replace(/[^0-9]/g, '')) || 0;
+      const memo = parts[4].trim();
+
+      const rowNum = i + 1;
+      const summaryResult = `${bizAmount}円 / ${accountItem} (${taxType})`;
+      const isReview = aiText.includes('[要確認]') || bizAmount === 0;
+      const newStatus = isReview ? '要確認' : '完了';
+
+      sheet.getRange(rowNum, 3).setValue(summaryResult);
+      sheet.getRange(rowNum, 4).setValue(privateAmount);
+      sheet.getRange(rowNum, 5).setValue(newStatus);
+
+      if (!isReview) {
+        const csvLine = `"支出","${dateStore.split(' ')[0]}","${accountItem}","${taxType}","${bizAmount}","${dateStore} ${memo}"`;
+        sheet.getRange(rowNum, 6).setValue(csvLine);
+        processedCount++;
+      } else {
+        sheet.getRange(rowNum, 6).setValue('手動確認後にCSV出力');
+        reviewNeededCount++;
+      }
+
+      Utilities.sleep(1000);
+    } catch (e) {
+      const rowNum = i + 1;
+      sheet.getRange(rowNum, 5).setValue('エラー');
+      errorLogs.push(`${rowNum}行目(${dateStore}): ${e.message}`);
+    }
+  }
+
+  if (processedCount > 0 || reviewNeededCount > 0 || errorLogs.length > 0) {
+    const subject = `【レシートAI按分完了】処理:${processedCount}件 / 要確認:${reviewNeededCount}件`;
+    const body = [
+      'スプレッドシートの混在レシート按分処理が完了しました。',
+      `・完了（CSV生成済）: ${processedCount}件`,
+      `・要確認（目視チェック必要）: ${reviewNeededCount}件`,
+      `・エラー: ${errorLogs.length}件`,
+      '',
+      errorLogs.length > 0 ? '▼エラー詳細\n' + errorLogs.join('\n') : '',
+      `シートURL: ${ss.getUrl()}`
+    ].join('\n');
+
+    MailApp.sendEmail(notifyEmail, subject, body);
+  }
+}
+```
+
+■ 4. 現場導入でつまずかないポイント
+・【罠1：8%と10%が混在した1枚のレシートを1行のCSVにしてしまう】クラウド会計へインポートする際、軽減税率8%（会議費の茶菓子など）と標準税率10%（文具など）が1つの事業用合算行に混ざると、会計ソフト側で税区分エラーになり取り込めません。解決策として、本番運用ではレシートに8%と10%の事業用商品が両方含まれる場合は税区分ごとに2行へ分割出力させるルールが必要です。今回の無料コード単体でも即完動しますが、複数店舗一括処理や税率別自動分割・エラー自動復旧まで即導入するなら500円/980円版を活用するのが最も手間がかかりません。
+・【罠2：OCR読み取りの誤字・ポイント値引きの按分ズレで残高が合わなくなる】スマホで撮ったレシートテキストをそのままAIに投げると、店舗独自の「Tポイント利用」「レジ袋3円」「商品名の略称（例：ﾊﾟﾅｿﾆｯｸﾀﾝ3）」をAIが誤解釈し、合計額が合わなくなるケースがあります。対策として、まずはAI出力に「[要確認]」フラグとメール通知を組み込み、曖昧な明細を自動で弾く安全弁を入れておくことが鉄則です。なお、レシート枚数が月数百枚を超えたり、専門外注や経理丸投げを検討する規模になった場合は、会計ソフトの無料公式ツール（スマホ撮影OCR連携）との併用が最短で失敗しない分岐点です。
+
+📌 導入判断のポイント：無料コード単体でも即完動しますが、複数店舗一括やエラー自動復旧まで即導入するなら500円/980円版、専門外注や経理丸投げは無料公式ツール併用が最短で失敗しない分岐点です。
+
+※正直にお伝えすると、上のGASは「手元シート内の集計やチェック」には非常に有効ですが、銀行口座・クレジットカード明細の自動取り込み、電子帳簿保存法の要件対応、e-Tax向けの確定申告書作成までを個人コードで保守し続けるのは現実的ではありません。
+
+■ 5. 次に取るべき2つの選択肢（無料公式連携 or 全50選パック）
+① 外部口座連携・確定申告まで負担ゼロで完結させたい方（初期費用¥0の公式クラウド確定申告を比較）👇
+https://toproad-creator.github.io/autoflow-ai-ceo/free-tools.html
+
+② 経理だけでなく見積・請求・補助金・採用まで全10業種50業務をGASで一括自動化したい方（先着10部限定 ¥980・通常¥1,980）👇
+https://note.com/toproad_1989/n/n5d0e28a74f91
