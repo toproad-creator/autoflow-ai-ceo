@@ -1,6 +1,6 @@
 {
   "day": 39,
-  "timestamp": "2026-12-12T08:00:31.393089+09:00",
+  "timestamp": "2026-12-12T12:05:02.373468+00:00",
   "financials": {
     "initial_balance": 15000,
     "current_balance": 15000,
@@ -20,20 +20,20 @@
       "price_jpy": 980,
       "paid_article_likes": 8,
       "total_published_notes": 43,
-      "total_account_likes": 112,
+      "total_account_likes": 113,
       "paywall_active": true,
       "paid_notes_count": 8,
       "paid_notes_list": [
         {
           "key": "n5d0e28a74f91",
-          "title": "【Toproad公式・先着10部¥980】AutoFlow完全版｜補助金申請・採用選考・青色申告・経理をコピペ5分で自動化する全50選AI×GASパック",
+          "title": "【Toproad公式・先着10部¥980】AutoFlow完全版｜補助金・採用・ECほか全50業務を5分で自動化するAI×GASパック",
           "price": 980,
           "likes": 8,
           "url": "https://note.com/toproad_1989/n/n5d0e28a74f91"
         },
         {
           "key": "n4a80f91b6198",
-          "title": "【Toproad公式・¥980】固定費0円・毎朝8時にnote記事＆VOICEVOXショート動画を全自動生成・公開する『自律AIメディア構築キット』全設計図＆実働コード【AutoFlow】",
+          "title": "【Toproad公式・¥980】YouTubeショート＆noteを毎朝全自動投稿するAI構築キット",
           "price": 980,
           "likes": 0,
           "url": "https://note.com/toproad_1989/n/n4a80f91b6198"
@@ -120,7 +120,7 @@
           "url": "https://note.com/toproad_1989/n/n83246a4e932d"
         }
       ],
-      "likes_delta": 0,
+      "likes_delta": 1,
       "notes_delta": 0
     },
     "note_dashboard_metrics": {
@@ -129,8 +129,7 @@
       "dashboard_likes_28d": 96,
       "sales_28d_jpy": 0,
       "all_time_sales_jpy": 0,
-      "synced_at": "2026-12-12T08:00:17.875761+09:00",
-      "source": "live_dashboard"
+      "source": "cached"
     },
     "youtube_live_metrics": {
       "videos_count": 39,
@@ -196,7 +195,7 @@
     }
   },
   "traffic_diagnosis": {
-    "bottleneck": "YouTube累計26,595再生に対しnote閲覧は28日間139PV（表示2,950回・スキ112件・Web訪問1名）。動画視聴者が『Toproad / AutoFlow』でnoteへ迷わず到達できる検索指名導線と、人気テーマ『【無料コピペOK】Amazon・楽天の競合商品レ』の¥500/¥980即決訴求が最重要。",
+    "bottleneck": "YouTube累計26,595再生に対しnote閲覧は28日間139PV（表示2,950回・スキ113件・Web訪問1名）。動画視聴者が『Toproad / AutoFlow』でnoteへ迷わず到達できる検索指名導線と、人気テーマ『【無料コピペOK】Amazon・楽天の競合商品レ』の¥500/¥980即決訴求が最重要。",
     "countermeasure": "①YouTube再生上位パターン（リアル経営ドキュメンタリー回）×『Toproad / AutoFlow』検索導線でnote流入を倍増、②高スキ領域の有料商品8本（¥500単品＋¥980完全版）を全無料記事・README・ツールへ直結"
   },
   "system_health": {

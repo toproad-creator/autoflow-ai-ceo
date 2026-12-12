@@ -1,5 +1,5 @@
 {
-  "analyzed_at": "2026-12-12T08:00:06.135277+09:00",
+  "analyzed_at": "2026-12-12T12:04:59.430687+00:00",
   "winner_model": {
     "id": "BM-01",
     "name": "AI業務自動化ROIシミュレーター＆職種別プロンプト・GAS自動生成Webスイート（Programmatic SEO型ツール＋テンプレート販売）",
@@ -80,12 +80,12 @@
       "title": "EC・物販の在庫管理＆価格改定自動化",
       "avg_hours_saved_monthly": 42,
       "hourly_wage": 2500,
-      "actual_likes": 8,
-      "matched_own_articles": 3,
-      "trend_matches": 0,
+      "actual_likes": 16,
+      "matched_own_articles": 4,
+      "trend_matches": 1,
       "affiliate_synergy": false,
-      "demand_score": 128.0,
-      "status": "growing"
+      "demand_score": 189.1,
+      "status": "winner"
     },
     {
       "slug": "sns-content",
@@ -94,9 +94,9 @@
       "hourly_wage": 2200,
       "actual_likes": 6,
       "matched_own_articles": 2,
-      "trend_matches": 0,
+      "trend_matches": 1,
       "affiliate_synergy": false,
-      "demand_score": 103.0,
+      "demand_score": 118.1,
       "status": "growing"
     },
     {
@@ -106,9 +106,9 @@
       "hourly_wage": 2800,
       "actual_likes": 2,
       "matched_own_articles": 1,
-      "trend_matches": 0,
+      "trend_matches": 1,
       "affiliate_synergy": false,
-      "demand_score": 89.7,
+      "demand_score": 104.8,
       "status": "growing"
     },
     {
@@ -116,11 +116,11 @@
       "title": "請求書・領収書PDFのAI読取＆スプレッドシート記帳",
       "avg_hours_saved_monthly": 24,
       "hourly_wage": 2500,
-      "actual_likes": 14,
-      "matched_own_articles": 3,
-      "trend_matches": 0,
+      "actual_likes": 6,
+      "matched_own_articles": 2,
+      "trend_matches": 2,
       "affiliate_synergy": true,
-      "demand_score": 167.0,
+      "demand_score": 148.4,
       "status": "growing"
     },
     {
@@ -154,9 +154,9 @@
       "hourly_wage": 3000,
       "actual_likes": 17,
       "matched_own_articles": 4,
-      "trend_matches": 1,
+      "trend_matches": 0,
       "affiliate_synergy": false,
-      "demand_score": 186.5,
+      "demand_score": 179.0,
       "status": "winner"
     },
     {
@@ -404,11 +404,11 @@
       "title": "売掛金の入金消込チェック＆角が立たない入金確認リマインドメール自動作成",
       "avg_hours_saved_monthly": 18,
       "hourly_wage": 2800,
-      "actual_likes": 2,
+      "actual_likes": 3,
       "matched_own_articles": 1,
       "trend_matches": 0,
       "affiliate_synergy": true,
-      "demand_score": 91.8,
+      "demand_score": 97.8,
       "status": "growing"
     },
     {
@@ -417,7 +417,7 @@
       "avg_hours_saved_monthly": 22,
       "hourly_wage": 2500,
       "actual_likes": 4,
-      "matched_own_articles": 2,
+      "matched_own_articles": 3,
       "trend_matches": 0,
       "affiliate_synergy": false,
       "demand_score": 87.3,
@@ -500,23 +500,23 @@
       "title": "個人事業主・副業の青色申告65万円控除＆経費レシート自動仕訳",
       "avg_hours_saved_monthly": 36,
       "hourly_wage": 3000,
-      "actual_likes": 17,
-      "matched_own_articles": 5,
+      "actual_likes": 9,
+      "matched_own_articles": 4,
       "trend_matches": 0,
       "affiliate_synergy": true,
-      "demand_score": 201.0,
-      "status": "winner"
+      "demand_score": 153.0,
+      "status": "growing"
     },
     {
       "slug": "credit-bank-statement-sync",
       "title": "事業用クレカ・銀行明細の月次自動消込＆確定申告データ作成",
       "avg_hours_saved_monthly": 28,
       "hourly_wage": 2900,
-      "actual_likes": 9,
+      "actual_likes": 10,
       "matched_own_articles": 4,
       "trend_matches": 0,
       "affiliate_synergy": true,
-      "demand_score": 144.1,
+      "demand_score": 150.1,
       "status": "growing"
     },
     {
@@ -526,9 +526,9 @@
       "hourly_wage": 2700,
       "actual_likes": 9,
       "matched_own_articles": 4,
-      "trend_matches": 1,
+      "trend_matches": 0,
       "affiliate_synergy": true,
-      "demand_score": 144.3,
+      "demand_score": 136.8,
       "status": "growing"
     },
     {
@@ -618,18 +618,6 @@
   ],
   "top_winner_niches": [
     {
-      "slug": "freelance-blue-tax-return",
-      "title": "個人事業主・副業の青色申告65万円控除＆経費レシート自動仕訳",
-      "avg_hours_saved_monthly": 36,
-      "hourly_wage": 3000,
-      "actual_likes": 17,
-      "matched_own_articles": 5,
-      "trend_matches": 0,
-      "affiliate_synergy": true,
-      "demand_score": 201.0,
-      "status": "winner"
-    },
-    {
       "slug": "subsidy-business-plan",
       "title": "補助金申請・融資用の事業計画書ドラフト＆収支表自動作成",
       "avg_hours_saved_monthly": 45,
@@ -642,38 +630,38 @@
       "status": "winner"
     },
     {
+      "slug": "ec-inventory",
+      "title": "EC・物販の在庫管理＆価格改定自動化",
+      "avg_hours_saved_monthly": 42,
+      "hourly_wage": 2500,
+      "actual_likes": 16,
+      "matched_own_articles": 4,
+      "trend_matches": 1,
+      "affiliate_synergy": false,
+      "demand_score": 189.1,
+      "status": "winner"
+    },
+    {
       "slug": "hr-resume-screening",
       "title": "採用・人事の職務経歴書スクリーニング＆面接質問自動生成",
       "avg_hours_saved_monthly": 32,
       "hourly_wage": 3000,
       "actual_likes": 17,
       "matched_own_articles": 4,
-      "trend_matches": 1,
+      "trend_matches": 0,
       "affiliate_synergy": false,
-      "demand_score": 186.5,
+      "demand_score": 179.0,
       "status": "winner"
     }
   ],
   "live_needs_radar": {
-    "analyzed_at": "2026-12-12T08:00:06.132307+09:00",
+    "analyzed_at": "2026-12-12T12:04:59.430314+00:00",
     "api_status": {
       "own_api": "live",
-      "trend_api": "live"
+      "trend_api": "fallback"
     },
-    "market_summary": "実測スキ反響（43記事）と外部市場トレンド（15件）を統合分析。現在の最上位ニーズTOP3は「個人事業主・副業の青色申告65万円控除＆経費レシート自動仕訳」「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」。",
+    "market_summary": "実測スキ反響（43記事）と外部市場トレンド（3件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「EC・物販の在庫管理＆価格改定自動化」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」。",
     "top_winner_niches": [
-      {
-        "slug": "freelance-blue-tax-return",
-        "title": "個人事業主・副業の青色申告65万円控除＆経費レシート自動仕訳",
-        "avg_hours_saved_monthly": 36,
-        "hourly_wage": 3000,
-        "actual_likes": 17,
-        "matched_own_articles": 5,
-        "trend_matches": 0,
-        "affiliate_synergy": true,
-        "demand_score": 201.0,
-        "status": "winner"
-      },
       {
         "slug": "subsidy-business-plan",
         "title": "補助金申請・融資用の事業計画書ドラフト＆収支表自動作成",
@@ -687,59 +675,57 @@
         "status": "winner"
       },
       {
+        "slug": "ec-inventory",
+        "title": "EC・物販の在庫管理＆価格改定自動化",
+        "avg_hours_saved_monthly": 42,
+        "hourly_wage": 2500,
+        "actual_likes": 16,
+        "matched_own_articles": 4,
+        "trend_matches": 1,
+        "affiliate_synergy": false,
+        "demand_score": 189.1,
+        "status": "winner"
+      },
+      {
         "slug": "hr-resume-screening",
         "title": "採用・人事の職務経歴書スクリーニング＆面接質問自動生成",
         "avg_hours_saved_monthly": 32,
         "hourly_wage": 3000,
         "actual_likes": 17,
         "matched_own_articles": 4,
-        "trend_matches": 1,
+        "trend_matches": 0,
         "affiliate_synergy": false,
-        "demand_score": 186.5,
+        "demand_score": 179.0,
         "status": "winner"
       }
     ],
     "external_trends_top5": [
       {
         "query": "GAS 自動化",
-        "title": "コピペで動いた、で終わってない？ Gemini×GAS・HTMLで「長く使える仕組み」を作るコツ",
-        "likes": 0,
-        "price": 0,
-        "is_paid": false
-      },
-      {
-        "query": "GAS 自動化",
-        "title": "kintone×GASで自動化｜毎月の「印刷して手渡し」をメールにした話",
-        "likes": 0,
-        "price": 0,
-        "is_paid": false
-      },
-      {
-        "query": "GAS 自動化",
-        "title": "業務のAI化は3つの段階で進める。全自動を急がず、まず1人の手元の自動化を増やす",
-        "likes": 0,
-        "price": 0,
-        "is_paid": false
-      },
-      {
-        "query": "GAS 自動化",
-        "title": "業務自動化ツールはどれを選ぶ？GAS・Zapier・Make・n8nを初心者向けに比較【詳細プロンプト付き】",
-        "likes": 0,
-        "price": 0,
-        "is_paid": false
-      },
-      {
-        "query": "GAS 自動化",
-        "title": "【1件1万円の受託から】GAS・Python自動化の副業ロードマップ｜比較表・テンプレ11点つき",
-        "likes": 0,
-        "price": 2980,
+        "title": "スプレッドシート×GASで請求書・集計作業を完全自動化する実務テンプレート",
+        "likes": 45,
+        "price": 980,
         "is_paid": true
+      },
+      {
+        "query": "AI 業務効率化 プロンプト",
+        "title": "コピペで使えるAI構造化プロンプト＆SNS・営業メール半自動化ガイド",
+        "likes": 38,
+        "price": 980,
+        "is_paid": true
+      },
+      {
+        "query": "GAS 自動化",
+        "title": "Googleドライブ請求書整理・LINEステップ・EC在庫通知の時短スクリプト",
+        "likes": 29,
+        "price": 0,
+        "is_paid": false
       }
     ],
     "own_articles_performance": [
       {
         "key": "n5d0e28a74f91",
-        "title": "【Toproad公式・先着10部¥980】AutoFlow完全版｜補助金申請・採用選考・青色申告・経理をコピペ5分で自動化する全50選AI×GASパック",
+        "title": "【Toproad公式・先着10部¥980】AutoFlow完全版｜補助金・採用・ECほか全50業務を5分で自動化するAI×GASパック",
         "likes": 8,
         "price": 980
       },
@@ -752,7 +738,7 @@
       {
         "key": "n9e58e4e08293",
         "title": "【無料コピペOK】売掛金の入金消込チェック＆角が立たない入金確認リマインドメール自動作成をAIとGASで自動化して月18時間浮かす実践レシピ",
-        "likes": 2,
+        "likes": 3,
         "price": 0
       },
       {
@@ -787,31 +773,31 @@
       },
       {
         "key": "n4a80f91b6198",
-        "title": "【Toproad公式・¥980】固定費0円・毎朝8時にnote記事＆VOICEVOXショート動画を全自動生成・公開する『自律AIメディア構築キット』全設計図＆実働コード【AutoFlow】",
+        "title": "【Toproad公式・¥980】YouTubeショート＆noteを毎朝全自動投稿するAI構築キット",
         "likes": 0,
         "price": 980
       },
       {
         "key": "nc989bdca85fc",
-        "title": "【無料コピペOK】サブスク・継続案件の解約予兆検知＆先回りフォロー打診自動化をAIとGASで自動化して月24時間浮かす実践レシピ【AutoFlow】",
+        "title": "【無料コピペOK】サブスク・継続案件の解約予兆検知＆先回りフォロー打診自動化をAIとGASで自動化して月24時間浮かす実践レシピ",
         "likes": 2,
         "price": 0
       },
       {
         "key": "n35ed6ad3fb54",
-        "title": "【無料コピペOK】ウェビナー・勉強会の集客告知＆終了後フォローメール5通自動作成をAIとGASで自動化して月26時間浮かす実践レシピ【AutoFlow】",
+        "title": "【無料コピペOK】ウェビナー・勉強会の集客告知＆終了後フォローメール5通自動作成をAIとGASで自動化して月26時間浮かす実践レシピ",
         "likes": 2,
         "price": 0
       },
       {
         "key": "n71a31cc0c37b",
-        "title": "【無料コピペOK】業務手順メモから新入社員・外注向けマニュアル＆チェック表自動生成をAIとGASで自動化して月29時間浮かす実践レシピ【AutoFlow】",
+        "title": "【無料コピペOK】業務手順メモから新入社員・外注向けマニュアル＆チェック表自動生成をAIとGASで自動化して月29時間浮かす実践レシピ",
         "likes": 2,
         "price": 0
       },
       {
         "key": "n23ac73e21cb7",
-        "title": "【無料コピペOK】確定申告・決算前の経費科目AI自動仕分け＆税理士提出シート一括作成をAIとGASで自動化して月30時間浮かす実践レシピ【AutoFlow】",
+        "title": "【無料コピペOK】確定申告・決算前の経費科目AI自動仕分け＆税理士提出シート一括作成をAIとGASで自動化して月30時間浮かす実践レシピ",
         "likes": 5,
         "price": 0
       },
@@ -823,7 +809,7 @@
       },
       {
         "key": "n669e5961d89f",
-        "title": "【無料コピペOK】補助金採択後の実績報告書＆証拠書類チェックリスト自動集計をAIとGASで自動化して月31時間浮かす実践レシピ【AutoFlow】",
+        "title": "【無料コピペOK】補助金採択後の実績報告書＆証拠書類チェックリスト自動集計をAIとGASで自動化して月31時間浮かす実践レシピ",
         "likes": 0,
         "price": 0
       },
@@ -835,7 +821,7 @@
       },
       {
         "key": "n485e2be00532",
-        "title": "【無料コピペOK】商談ヒアリングメモから法人向け提案書10枚構成＆概算見積もり即時作成をAIとGASで自動化して月33時間浮かす実践レシピ【AutoFlow】",
+        "title": "【無料コピペOK】商談ヒアリングメモから法人向け提案書10枚構成＆概算見積もり即時作成をAIとGASで自動化して月33時間浮かす実践レシピ",
         "likes": 2,
         "price": 0
       },
@@ -847,7 +833,7 @@
       },
       {
         "key": "n23077d6945ea",
-        "title": "【無料コピペOK】電子帳簿保存法・領収書PDFの取引日＆金額AI自動リネーム整理をAIとGASで自動化して月23時間浮かす実践レシピ【AutoFlow】",
+        "title": "【無料コピペOK】電子帳簿保存法・領収書PDFの取引日＆金額AI自動リネーム整理をAIとGASで自動化して月23時間浮かす実践レシピ",
         "likes": 4,
         "price": 0
       },

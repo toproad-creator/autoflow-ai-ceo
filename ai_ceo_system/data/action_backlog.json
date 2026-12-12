@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T08:03:57.740409+09:00",
+  "updated_at": "2026-12-12T12:05:45.768122+00:00",
   "day": 39,
   "previous_pending_count": 0,
   "today_total_actions": 4,
@@ -8,27 +8,27 @@
   "items": [
     {
       "id": "DAY39-ACT1",
-      "action": "【CTO/Neonロック】Day 39 Neon会議を確定保存し08:00の軽量モデル上書きを防止",
+      "action": "【CMO/検索＆CTR抜本改善・完了】note_auto_publisher.pyで#AutoFlowタグ廃止＆BOOTH型高CTR疑問タイトル生成＋slug重複防止、daily_short_pipeline.pyで『Toproad公式』検索誘導へ統一",
       "status": "resolved",
-      "verification_evidence": "全ページE2E・禁止ワード0件(51件)・README同期:True・構文検証:True"
+      "verification_evidence": "Web側LP同期:True / note有料記事冒頭安全同期:skipped_github_actions"
     },
     {
       "id": "DAY39-ACT2",
-      "action": "【CTO/Web修復】08:00のDeveloperAgent自動ビルドで新設6テーマの404ページを生成・公開同期",
+      "action": "【CRO/実PV9本修復・完了】repair_free_note_links.pyでBOOTH(12PV)・MEO(6PV)・電帳法・確定申告・旧AutoFlow無料9本を2出口化＆AutoFlowタイトル文字除去完了",
       "status": "resolved",
-      "verification_evidence": "全ページE2E・禁止ワード0件(51件)・README同期:True・構文検証:True"
+      "verification_evidence": "Web側LP同期:True / note有料記事冒頭安全同期:skipped_github_actions"
     },
     {
       "id": "DAY39-ACT3",
-      "action": "【CRO/計測維持】昨日完成した無料TOP6×単品¥500全6本×¥980×free-tools.htmlの2出口導線を48時間固定維持",
+      "action": "【CRO/AIメディア¥980即日強化・完了】n4a80f91b6198タイトル短縮(49字)＋Pythonコード見本・比較・FAQ追加完了（価格¥980・有料6,331字保護）",
       "status": "resolved",
-      "verification_evidence": "単品¥500有料note実稼働:7本 / LP＆ツール¥500導線実装:True / 高スキ無料記事リンク一致:True"
+      "verification_evidence": "Web側LP同期:True / note有料記事冒頭安全同期:skipped_github_actions"
     },
     {
       "id": "DAY39-ACT4",
-      "action": "【CRO/Day 40予約】0スキのn4a80f91b6198（自律AIメディア¥980）へのFAQ・比較ブロック追加をDay 40課題に予約",
+      "action": "【CRO/主力¥980安定化・完了】n5d0e28a74f91タイトルを実サンプル3本と一致する固定版へ更新し再編集チャタリング停止（価格¥980・有料73,629字保護）",
       "status": "resolved",
-      "verification_evidence": "全ページE2E・禁止ワード0件(51件)・README同期:True・構文検証:True"
+      "verification_evidence": "Web側LP同期:True / note有料記事冒頭安全同期:skipped_github_actions"
     }
   ],
   "pending_for_next_board": []
