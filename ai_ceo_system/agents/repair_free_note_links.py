@@ -228,7 +228,13 @@ def repair_mismatched_links(limit: int = 8) -> dict:
 
 FREE_TOOLS_HUB_URL = "https://toproad-creator.github.io/autoflow-ai-ceo/free-tools.html"
 AFFILIATE_PRIORITY_KEYWORDS = ("確定申告", "青色申告", "領収書", "請求書", "電子帳簿", "経費", "外注", "クレカ", "会計", "売掛金")
-NON_AFFILIATE_PROTECTED_KEYS = {"n60a203f72855", "n45f6c425ee66", "n129393b66060", "ncafc405d047e", "nbbe8ff68a0a2", "n70171b631e61", "na1be86c95ee8"}
+NON_AFFILIATE_PROTECTED_KEYS = {
+    "n60a203f72855", "n45f6c425ee66", "n129393b66060",
+    "ncafc405d047e", "nbbe8ff68a0a2", "n70171b631e61",
+    "na1be86c95ee8", "n5479e7b81a01", "nc8b418af6a45",
+    "n669e5961d89f", "n71a31cc0c37b", "nc989bdca85fc",
+    "n35ed6ad3fb54", "n485e2be00532",
+}
 
 
 def find_notes_missing_free_tools_hub(limit: int = 5) -> list[dict]:
@@ -551,6 +557,18 @@ def _build_clean_two_exit_footer_html(mode: str, note_angle: str = "", specialis
             "<p><strong>② 補助金・採用・EC・経理まで全10業種50選を1本あたり約19円でまとめて導入したい方</strong>（先着10部限定 ¥980・通常¥1,980）👇<br>"
             f'<a href="{FLAGSHIP_50_URL}" target="_blank" rel="noopener">{FLAGSHIP_50_URL}</a></p>'
         )
+    if mode == "business_general":
+        return (
+            f"{angle_block}"
+            "<p>※定型データの整理・下書きは上のプロンプト＆GASコードで今日からそのまま自動化できます。</p>"
+            "<p><br></p>"
+            "<h2>■ 5. この自動化をさらに広げる2つの選択肢（全50選¥980 or ¥0公式サービス比較）</h2>"
+            "<p><strong>① 全10業種50業務の完成GAS＆プロンプトを1本あたり約19円でまとめて導入したい方</strong>（先着10部限定 ¥980・通常¥1,980）👇<br>"
+            f'<a href="{FLAGSHIP_50_URL}" target="_blank" rel="noopener">{FLAGSHIP_50_URL}</a></p>'
+            "<p><br></p>"
+            "<p><strong>② 制作・開発や経理申告など、プロや公式ツールに負担¥0で頼める無料サービスを比較したい方</strong>👇<br>"
+            '<a href="https://toproad-creator.github.io/autoflow-ai-ceo/free-tools.html" target="_blank" rel="noopener">https://toproad-creator.github.io/autoflow-ai-ceo/free-tools.html</a></p>'
+        )
     if mode == "accounting":
         return (
             f"{angle_block}"
@@ -639,6 +657,19 @@ def simplify_recent_free_note_exits(targets: list[tuple] | None = None) -> dict:
 
                 body_box = page.locator('.ProseMirror, div[contenteditable="true"]').first
                 body_box.wait_for(state="visible", timeout=20000)
+                try:
+                    title_box = page.locator('textarea[placeholder*="タイトル"], [placeholder*="タイトル"], [data-placeholder*="タイトル"]').first
+                    if title_box.is_visible(timeout=2500):
+                        cur_title = (title_box.input_value(timeout=2000) or "").strip()
+                        if "AutoFlow" in cur_title or "autoflow" in cur_title.lower():
+                            clean_title = re.sub(r"\s*【\s*AutoFlow\s*】\s*", "", cur_title, flags=re.IGNORECASE)
+                            clean_title = re.sub(r"\s*AutoFlow\s*", "", clean_title, flags=re.IGNORECASE).strip()
+                            if len(clean_title) >= 10:
+                                title_box.click()
+                                title_box.fill(clean_title)
+                                time.sleep(0.5)
+                except Exception:
+                    pass
                 orig_html = page.evaluate(
                     """() => {
                         const ed = document.querySelector('.ProseMirror') || document.querySelector('div[contenteditable="true"]');
@@ -719,7 +750,20 @@ if __name__ == "__main__":
             lim = int(a.split("=", 1)[1])
         elif a == "--apply-angle" and i < len(sys.argv) - 1:
             target_key = sys.argv[i + 1]
-    if "--simplify-next3" in sys.argv:
+    if "--clean-high-pv-and-autoflow" in sys.argv:
+        carbon_targets = [
+            ("n5479e7b81a01", "accounting", "", ""),
+            ("n23ac73e21cb7", "accounting", "", ""),
+            ("n23077d6945ea", "accounting", "", ""),
+            ("nc8b418af6a45", "business_general", "", ""),
+            ("n71a31cc0c37b", "business_general", "", ""),
+            ("nc989bdca85fc", "business_general", "", ""),
+            ("n35ed6ad3fb54", "business_general", "", ""),
+            ("n669e5961d89f", "specialist", "https://note.com/toproad_1989/n/n26ebbea33691", "補助金申請・融資の事業計画書＆5カ年収支表自動作成キット（¥500）"),
+            ("n485e2be00532", "business_general", "", ""),
+        ]
+        res = simplify_recent_free_note_exits(targets=carbon_targets)
+    elif "--simplify-next3" in sys.argv:
         next3_targets = [
             ("ncafc405d047e", "specialist", "https://note.com/toproad_1989/n/n48455e1040ef", "SEO記事の構成案・見出し設計＆FAQ構造化データ量産キット（¥500）"),
             ("nbbe8ff68a0a2", "specialist", "https://note.com/toproad_1989/n/n84d9d82de3ce", "スタッフ希望シフト回収＆スプレッドシート自動編成キット（¥500）"),

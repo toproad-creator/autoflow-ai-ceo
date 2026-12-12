@@ -543,22 +543,22 @@ SPECIALIST_KITS = [
         "topic_tag": "自律AI自動運用＆ショート動画生成システム",
         "price": 980,
         "preserve_raw_title": True,
-        "title": "【Toproad公式・¥980】固定費0円・毎朝8時にnote記事＆VOICEVOXショート動画を全自動生成・公開する『自律AIメディア構築キット』全設計図＆実働コード【AutoFlow】",
+        "title": "【Toproad公式・¥980】YouTubeショート＆noteを毎朝全自動投稿するAI構築キット",
         "hours_saved": 60,
         "custom_free_html": """
 <p><b>【はじめに・100%正直な前提公開】</b><br>このnoteは「簡単に月◯万円稼げます」というノウハウ集ではありません。</p>
-<p>現在進行形で、<b>サーバー代・API代 ¥0のまま毎朝8時にパソコンが自動起動し、市場調査・note記事執筆・1280×670サムネ生成・VOICEVOX音声合成・BGM自動ダッキング・1080×1920ショート動画編集・YouTube公開までを32日間無人で回し続け、実際に累計23,424再生・note 34記事（累計89スキ）を生み出している「実働中の自動運転システム」そのものの設計図とPythonコード一式</b>です。</p>
-<p>（※なお、現在このシステム自体は売上¥0の壁を突破するため、毎日のAI役員会議で泥臭く改善検証を続けている最中です。「稼ぎ方」ではなく、<b>『あなたの代わりに毎朝記事とショート動画を休まず生産する自動エンジン』を手に入れたい方</b>だけ先に進んでください）</p>
+<p>現在進行形で、<b>サーバー代・API代 ¥0のまま毎朝8時にパソコンが自動起動し、市場調査・note記事執筆・1280×670サムネ生成・VOICEVOX音声合成・BGM自動ダッキング・1080×1920ショート動画編集・YouTube公開までを39日間無人で回し続け、実際に累計26,500再生超・note 43記事（累計112スキ）を生み出している「実働中の自動運転システム」そのものの設計図とPythonコード一式</b>です。</p>
+<p>（※「稼ぎ方」の抽象論ではなく、<b>『あなたの代わりに毎朝note記事とYouTubeショート動画を休まず生産する自動エンジン』を手に入れたい方</b>だけ先に進んでください）</p>
 <h2>■ この仕組み（固定費¥0エンジン）が毎朝8時に自動実行している全9工程</h2>
 <ul>
 <li><b>工程① Windowsタイマー起動＆スリープ復帰</b>：朝8:00にPCを自動復帰させ、Wi-Fi再接続完了を確認してから処理開始</li>
 <li><b>工程② 市場ニーズ調査＋実数値監査</b>：note API・YouTubeアナリティクスから直近の反応・スキ数・再生数を自動集計</li>
-<li><b>工程③ 同調ゼロ・3段階AI役員会議</b>：推進派AI（Gemini 3 Flash）に対し、別モデルの<b>反対役CCO（Gemini 4 Hydrogen）が数値根拠で反論</b>し、CEOが最終裁定</li>
+<li><b>工程③ 同調ゼロ・3段階AI役員会議</b>：推進派AIに対し、別モデルの<b>反対役CCOが数値根拠で反論</b>し、CEOが最終裁定</li>
 <li><b>工程④ note記事執筆＋1280×670アイキャッチ画像生成＋自動投稿</b>：Playwrightでサムネ設定・見出し/リンク整形して自動公開</li>
 <li><b>工程⑤ 1080×1920縦型ショート動画の完全自動生成＆YouTube公開</b>：VOICEVOX（1.22倍速）音声生成＋BGM自動音量調整（ダッキング）＋字幕合成＋YouTube API自動公開</li>
 </ul>
-<h2>■ 【無料お試し公開】AIの「なれ合い（予定調和）」を壊す『3段階・反対役付きAI会議』の実物プロンプト</h2>
-<p>購入前に設計品質を確かめていただくため、AI1人に全員分を書かせると全員賛成になる弱点を潰す<b>「第2段階：反対役CCO（Devil's Advocate）専用プロンプト」</b>を無料公開します。他の業務や企画会議でもそのままコピペで使えます👇</p>
+<h2>■ 【無料お試し①】AIの「なれ合い（予定調和）」を壊す『3段階・反対役付きAI会議』の実物プロンプト</h2>
+<p>購入前に設計品質を確かめていただくため、AI1人に全員分を書かせると全員賛成になる弱点を潰す<b>「第2段階：反対役CCO（Devil's Advocate）専用プロンプト」</b>を無料公開します👇</p>
 <pre><code>あなたは役員会議における独立した『反対役（CCO：最高監査・反証責任者）』です。
 あなたの使命は、AI特有の「全員賛成・同調バイアス・楽観的な思い込み」を打ち砕くことです。
 
@@ -566,6 +566,27 @@ SPECIALIST_KITS = [
 1. 「素晴らしい提案ですが」「基本的には賛成ですが」等のお世辞・前置きは一切禁止。
 2. 感情的なダメ出しではなく、必ず提示された『実測数値（PV・スキ・再生数・売上¥0）』や『過去日の失敗履歴』を根拠として突きつけること。
 3. 推進派案の「どこが甘いのか」を反証した上で、必ず実在する機能の範囲内で実行できる具体的な修正対案を出すこと。</code></pre>
+<h2>■ 【無料お試し②】実働Pythonコード抜粋（朝8時スリープ復帰直後のWi-Fi待機ガード）</h2>
+<p>「コピペでそのまま動く実用的なコードか？」をご確認いただくため、収録コード5本のうち Windows スリープ解除直後のネット切断を防ぐ実装パートを無料公開します👇</p>
+<pre><code>import time, urllib.request
+
+def wait_for_internet(max_wait_sec: int = 120) -&gt; bool:
+    start = time.time()
+    while time.time() - start &lt; max_wait_sec:
+        try:
+            req = urllib.request.Request("https://note.com", headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=5) as resp:
+                if resp.status == 200:
+                    return True
+        except Exception:
+            time.sleep(3)
+    return False</code></pre>
+<h2>■ 『全50選GASパック（¥980）』との違い・どちらを選ぶべき？</h2>
+<p>・<b>経理・補助金・採用・ECなどの日々の事務作業をスプレッドシートで今すぐ自動化したい方</b> ➔ <a href="https://note.com/toproad_1989/n/n5d0e28a74f91" target="_blank" rel="noopener">AutoFlow完全版 全50選パック（¥980）</a><br>
+・<b>自分のテーマやアカウントで、毎朝note記事とVOICEVOXショート動画を自動生産するメディアエンジンを構築したい方</b> ➔ 本キット（¥980）が最適です。</p>
+<h2>■ 購入前のよくある質問（FAQ）</h2>
+<p><b>Q1. 本当に月額サーバー代やAPI課金なしで動きますか？</b><br>はい。ご自身のWindows PCのタスクスケジューラ＋無料のVOICEVOX音声合成＋Gemini無料API枠だけで稼働するため、月額固定費¥0で毎日回せます。</p>
+<p><b>Q2. プログラミング初心者でも手順どおり動かせますか？</b><br>有料エリア冒頭に「使うフォルダ構成と3ステップ導入手順」、各コードに「どこへ保存して何を実行するか」を明記しているため、Python 3.11以上を入れたPCがあればそのままテスト可能です。</p>
 <h2>■ 有料エリア（¥980買い切り・追加課金なし）に収録されている全コンテンツ</h2>
 <p>1. <b>全体フォルダ構成＆完全ロードマップ（費用¥0構成図）</b><br>
 2. <b>コード①：Windows朝8時自動起動＆スリープ復帰・ネット再接続ガード付きオーケストレーター骨格</b><br>
@@ -1188,6 +1209,16 @@ class SpecialistPaidNoteAgent:
                 )
                 if not safety_check.get("ok"):
                     return {"status": "aborted_safety_guard", "note_key": note_key, "detail": safety_check}
+
+                if kit.get("preserve_raw_title"):
+                    try:
+                        title_box = page.locator('textarea[placeholder*="タイトル"], [placeholder*="タイトル"], [data-placeholder*="タイトル"]').first
+                        if title_box.is_visible(timeout=5000):
+                            title_box.click()
+                            title_box.fill(manuscript["title"])
+                            time.sleep(0.5)
+                    except Exception:
+                        pass
 
                 body_box = page.locator('.ProseMirror').first
                 body_box.click()

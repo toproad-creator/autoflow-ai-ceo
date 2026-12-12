@@ -207,35 +207,8 @@ def build_high_converting_free_preview_html(top_winners: list[dict] | None = Non
 
 
 def _build_top3_title(top_winners: list[dict] | None = None) -> str:
-    slug_labels = {
-        "subsidy-business-plan": "補助金申請",
-        "hr-resume-screening": "採用選考",
-        "ec-inventory": "EC在庫管理",
-        "ec-customer-support": "EC顧客対応",
-        "seo-article-outline": "SEO記事作成",
-        "shift-schedule-gas": "シフト編成",
-        "amazon-rakuten-review": "ECレビュー分析",
-        "accounts-receivable-chase": "請求・入金管理",
-        "accounting-invoice": "請求書・経理",
-        "freelance-blue-tax-return": "青色申告・経理",
-    }
-    winners = _resolve_top_winners(top_winners)
-    short_tags = []
-    for w in winners[:3]:
-        sl = w.get("slug", "")
-        lbl = slug_labels.get(sl)
-        if not lbl:
-            raw = _sanitize_note_copy(w.get("title", "")).split("・")[0]
-            lbl = raw[:6] if len(raw) <= 6 else ""
-        if lbl and lbl not in short_tags:
-            short_tags.append(lbl)
-    for fallback_lbl in ("補助金申請", "採用選考", "EC在庫管理"):
-        if len(short_tags) >= 3:
-            break
-        if fallback_lbl not in short_tags:
-            short_tags.append(fallback_lbl)
-    tag_str = "・".join(short_tags[:3])
-    return f"【Toproad公式・先着10部¥980】AutoFlow完全版｜{tag_str}をコピペ5分で自動化する全50選AI×GASパック"
+    # 無料サンプル3本（補助金・採用・EC）と一致し、日次ローテーションで無駄にタイトルが揺れない固定タイトル
+    return "【Toproad公式・先着10部¥980】AutoFlow完全版｜補助金・採用・ECほか全50業務を5分で自動化するAI×GASパック"
 
 
 def update_paid_note_and_price(top_winners: list[dict] | None = None) -> dict:
@@ -440,7 +413,7 @@ def update_paid_note_and_price(top_winners: list[dict] | None = None) -> dict:
 
         sync_record = {
             "synced_at": datetime.now().astimezone().isoformat(),
-            "preview_schema_version": 5,
+            "preview_schema_version": 6,
             "top3_slugs": [w.get("slug", "") for w in winners[:3]],
             "top3_titles": [_sanitize_note_copy(w.get("title", "")) for w in winners[:3]],
             "title_applied": new_title,
@@ -464,7 +437,7 @@ def sync_paid_note_safely_if_needed(top_winners: list[dict] | None = None, force
         try:
             with open(PAID_NOTE_SYNC_STATE_PATH, "r", encoding="utf-8") as f:
                 prev = json.load(f)
-            if prev.get("status") == "synced" and prev.get("top3_slugs") == target_slugs and prev.get("preview_schema_version", 1) >= 5:
+            if prev.get("status") == "synced" and prev.get("title_applied") == _build_top3_title() and prev.get("preview_schema_version", 1) >= 6:
                 return {
                     "status": "already_synced_with_current_top3",
                     "top3_slugs": target_slugs,

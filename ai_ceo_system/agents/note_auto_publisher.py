@@ -37,6 +37,7 @@ PROFILE_DIR = os.path.join(DATA_DIR, "note_browser_profile")
 SCREENSHOT_PATH = os.path.join(DATA_DIR, "note_autopost_latest.png")
 UPGRADED_STATE_PATH = os.path.join(DATA_DIR, "upgraded_free_notes_state.json")
 SPECIALIST_STATE_PATH = os.path.join(DATA_DIR, "specialist_paid_notes.json")
+PUBLISHED_SLUGS_PATH = os.path.join(DATA_DIR, "published_niche_slugs.json")
 PAID_NOTE_URL = "https://note.com/toproad_1989/n/n5d0e28a74f91"
 BLUEPRINT_NOTE_URL = "https://note.com/toproad_1989/n/n4a80f91b6198"
 WEB_TOOL_URL = "https://toproad-creator.github.io/autoflow-ai-ceo/"
@@ -152,6 +153,7 @@ note読者が無料で読んで「ここまで具体的で即動くなら、有�
 
 【出力JSON仕様（これのみ出力）】
 {{
+  "human_title": "スマホ一覧で思わず開きたくなる自然な疑問形または現場課題タイトル（26〜38文字・『BOOTHの売上・手数料・入金額、収支表には何を記録する？』のように具体的な現場の困りごとから入り、末尾に【GASコード付】等を添える。『無料コピペOK』『月◯時間浮かす実践レシピ』『AutoFlow』等の量産テンプレ語は禁止）",
   "pain_points": ["現場の具体的な悩み1", "悩み2", "悩み3"],
   "sheet_columns": ["A列見出し", "B列見出し", "C列見出し", "D列見出し", "E列見出し", "F列見出し"],
   "expert_prompt": "18行以上の実務特化プロンプト全文（前提役割・厳守判定基準・出力列・例外時の[要確認]ルール・入力例を含む）",
@@ -275,12 +277,22 @@ note読者が無料で読んで「ここまで具体的で即動くなら、有�
         hrs = niche.get("avg_hours_saved_monthly", 30)
         wage = niche.get("hourly_wage", 2500)
         yearly_yen = hrs * 12 * wage
-        # 無料記事が「AutoFlow」「Toproad」検索結果を独占して有料商品を埋没させないよう、無料記事タイトルにはブランド名を付けない
-        title = _sanitize_customer_note(f"【無料コピペOK】{n_title}をAIとGASで自動化して月{hrs}時間浮かす実践レシピ")
 
         b_dir = self._load_board_directives()
         note_angle = _sanitize_customer_note(b_dir.get("note_persuasion_angle", ""))
         parts = self._generate_llm_practitioner_article(niche, note_angle=note_angle) or self._build_rich_fallback_article_parts(niche)
+        raw_human_title = (
+            _sanitize_customer_note(str(parts.get("human_title") or ""))
+            .replace("【AutoFlow】", "")
+            .replace("AutoFlow", "")
+            .replace("【無料コピペOK】", "")
+            .strip()
+        )
+        # 無料記事が「AutoFlow」「Toproad」検索結果を独占して有料商品を埋没させず、かつスマホ一覧でクリックされる自然な疑問形タイトルにする
+        if 20 <= len(raw_human_title) <= 46:
+            title = raw_human_title
+        else:
+            title = _sanitize_customer_note(f"{n_title[:24]}、手作業ミスなく自動処理するには？【GAS付】")
         pains_md = "\n".join(f"・{_sanitize_customer_note(p)}" for p in parts["pain_points"][:3])
         cols_str = " ｜ ".join(_sanitize_customer_note(c) for c in parts["sheet_columns"][:6])
         pitfalls_md = "\n".join(f"・{_sanitize_customer_note(p)}" for p in parts["pitfalls"][:3])
@@ -363,9 +375,13 @@ Googleスプレッドシートの1行目（A〜F列）に以下の見出しを�
 
 {bridge_section}"""
 
-        raw_tags = parts.get("domain_hashtags") or ["AI活用", "業務効率化", "GAS", "スプレッドシート", "AutoFlow"]
-        hashtags = [_sanitize_customer_note(str(h)).replace("#", "").strip() for h in raw_tags[:4] if str(h).strip()]
-        for must_tag in ("GAS", "AutoFlow"):
+        raw_tags = parts.get("domain_hashtags") or ["AI活用", "業務効率化", "GAS", "スプレッドシート"]
+        hashtags = [
+            _sanitize_customer_note(str(h)).replace("#", "").strip()
+            for h in raw_tags[:5]
+            if str(h).strip() and "autoflow" not in str(h).lower()
+        ][:4]
+        for must_tag in ("GAS", "業務効率化"):
             if must_tag not in hashtags:
                 hashtags.append(must_tag)
 
@@ -858,6 +874,13 @@ Googleスプレッドシートの1行目（A〜F列）に以下の見出しを�
 
         existing_titles = {item["title"] for item in existing}
         existing_cores = {self._normalize_topic_core(item["title"]) for item in existing if item.get("title")}
+        published_slugs = set()
+        if os.path.exists(PUBLISHED_SLUGS_PATH):
+            try:
+                with open(PUBLISHED_SLUGS_PATH, "r", encoding="utf-8") as sf:
+                    published_slugs = set(json.load(sf).get("slugs", []))
+            except Exception:
+                published_slugs = set()
 
         prio_slug = (
             ((board_record or {}).get("ceo_final_decision", {}).get("execution_directives") or {}).get("priority_niche_slug")
@@ -867,10 +890,16 @@ Googleスプレッドシートの1行目（A〜F列）に以下の見出しを�
 
         target_niche = None
         for n in ordered_niches:
+            slug_val = n.get("slug", "")
             cand_core = self._normalize_topic_core(n["title"])
             cand_title_v1 = f"【無料コピペOK】{n['title']}をAIとGASで自動化して月{n['avg_hours_saved_monthly']}時間浮かす実践レシピ"
             cand_title_v2 = f"{cand_title_v1}【AutoFlow】"
-            if cand_core not in existing_cores and cand_title_v1 not in existing_titles and cand_title_v2 not in existing_titles:
+            if (
+                slug_val not in published_slugs
+                and cand_core not in existing_cores
+                and cand_title_v1 not in existing_titles
+                and cand_title_v2 not in existing_titles
+            ):
                 target_niche = n
                 break
 
@@ -881,7 +910,15 @@ Googleスプレッドシートの1行目（A〜F列）に以下の見出しを�
             }
 
         art = self.generate_daily_free_lead_article(day=day, niche=target_niche)
-        return self.auto_publish_headless(art)
+        res = self.auto_publish_headless(art)
+        if res.get("status") == "published" and target_niche.get("slug"):
+            published_slugs.add(target_niche["slug"])
+            try:
+                with open(PUBLISHED_SLUGS_PATH, "w", encoding="utf-8") as sf:
+                    json.dump({"slugs": sorted(published_slugs)}, sf, ensure_ascii=False, indent=2)
+            except Exception:
+                pass
+        return res
 
     def repurpose_duplicate_article(self, note_key: str, new_niche: dict, day: int = 26) -> dict:
         """誤って重複投稿された無料記事のタイトル・サムネイル・本文を未公開の新テーマ記事へ安全に差し替える。"""

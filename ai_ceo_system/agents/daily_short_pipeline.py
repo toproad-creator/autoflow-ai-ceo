@@ -338,20 +338,20 @@ class DailyShortPipelineAgent:
 - ★本日のAI社長(CEO)直接演出命令（Scene 1のフックと全体構成へ必ず反映）: {day_ctx['short_opening_hook']}
 - note公開記事: {metrics_ctx['total_notes']}本（累計スキ{metrics_ctx['total_likes']}件）
 - 案内する導線（動画のテーマに自然に合う方を選ぶ）：
-  * ① 負担¥0の無料活用ルート：自作GASでできる範囲の限界（銀行連携・e-Tax確定申告やデザイン・動画外注など）と、登録無料で使える公式おすすめサービス比較（概要欄またはnoteで「Toproad」検索からアクセス可）
+  * ① 負担¥0の無料活用ルート：自作GASでできる範囲の限界（銀行連携・e-Tax確定申告やデザイン・動画外注など）と、登録無料で使える公式おすすめサービス比較（概要欄またはnoteで「Toproad公式」と検索）
   * ② 本命有料キットルート：固定費0円・朝8時自動運用の『自律AIメディア構築キット（¥980）』＆全50選パック（先着10部 ¥{metrics_ctx['price_jpy']:,}）
 
 【絶対厳守ルール】
-1. ★1動画＝1テーマ厳守：1本の動画（50秒）に「解約防止」「EC」「補助金」など複数の別テーマを絶対に混ぜないこと！Scene 1〜Scene 5まで本日の主役テーマ『{clean_niche_title}』（またはAI役員会議の対立ドラマ1本）だけに最初から最後まで一貫させ、視聴者が迷わず「noteで『Toproad』と検索」したくなる一本道の構成にすること。
+1. ★1動画＝1テーマ厳守：1本の動画（50秒）に「解約防止」「EC」「補助金」など複数の別テーマを絶対に混ぜないこと！Scene 1〜Scene 5まで本日の主役テーマ『{clean_niche_title}』（またはAI役員会議の対立ドラマ1本）だけに最初から最後まで一貫させ、視聴者が迷わず「noteで『Toproad公式』と検索」したくなる一本道の構成にすること。
 2. Scene 5の2択アンケート（[A: ...] [B: ...]）も必ず動画と同じテーマに絞ること（動画の前半と無関係な別テーマを選択肢に混ぜない）。
 3. `video_title` は82文字以内・括弧バランス完璧・末尾に必ず ` #Shorts` を付け、1,500再生級の強い引きを作ること。先着10部などの途切れ表記や、過去動画と同じテンプレは厳禁。
-4. YouTubeショートの仕様上、概要欄やコメント欄のURLは押せないため、「コメント欄のリンク」「概要欄のリンク」「リンクから詳細をチェック」は絶対禁止。誘導時は必ず **「noteで『Toproad』と検索（固定記事）」** と案内すること（これで100%確実に有料noteへ到達できます）。
+4. YouTubeショートの仕様上、概要欄やコメント欄のURLは押せないため、「コメント欄のリンク」「概要欄のリンク」「リンクから詳細をチェック」は絶対禁止。誘導時は必ず **「noteで『Toproad公式』と検索（全50選またはAIメディア構築キット）」** と案内すること（検索結果1〜2位に確実に有料noteが出ます）。
 5. 5シーンすべての `narration`・`text`・画面表示カード（`card`）を本日固有の内容として新しく書き下ろすこと。定型文の使い回しは厳禁。
 6. 以下の過去回タイトルおよびセリフと一字一句同じ文は絶対に使わないこと：
 過去タイトル: {prev_titles_sample}
 過去セリフ抜粋:
 {prev_narr_sample}
-7. 各シーンの `narration` は話し言葉で40〜68文字（約5〜7秒で読み切れるテンポ）。Scene 1は衝撃のフック、Scene 2は数値根拠、Scene 3は具体実演・裏側公開、Scene 4はAI役員会議での軌道修正ドラマ、Scene 5は同一テーマでの2択コメント誘導CTA（[A: ...] [B: ...]）＋「noteでToproadと検索」誘導。
+7. 各シーンの `narration` は話し言葉で40〜68文字（約5〜7秒で読み切れるテンポ）。Scene 1は衝撃のフック、Scene 2は数値根拠、Scene 3は具体実演・裏側公開、Scene 4はAI役員会議での軌道修正ドラマ、Scene 5は同一テーマでの2択コメント誘導CTA（[A: ...] [B: ...]）＋「noteで『Toproad公式』と検索」誘導。
 8. 出力は次のスキーマの純粋なJSONのみ（説明文不要）を返すこと：
 {{
   "video_title": "【Day{day}】... #Shorts",
@@ -464,7 +464,7 @@ class DailyShortPipelineAgent:
                         "headline": f"{clean_niche_title} 実践ガイド",
                         "bullets": ["そのまま貼り付けて動くプロンプト全文", "現場で迷わないエラー回避のチェック表"],
                         "highlight_label": "無料レシピ入手方法",
-                        "highlight_body": f"チャンネルトップのURLか、noteで「AutoFlow」と検索（{total_notes}本目）",
+                        "highlight_body": f"チャンネルURL、またはnoteで「Toproad公式」と検索",
                     },
                 },
                 {
@@ -774,7 +774,7 @@ class DailyShortPipelineAgent:
                 f"本日の注目無料レシピ：『{clean_niche_title}』 / 需要1位：『{day_ctx['top1_short']}』\n"
                 f"本日の会議テーマ：{day_ctx['agenda']}\n"
                 f"▼ 無料おすすめツール比較＆自動化シミュレーター：https://toproad-creator.github.io/autoflow-ai-ceo/free-tools.html\n"
-                f"▼ 無料レシピ・単品¥500キット・50選¥{price_jpy}パックは、noteで「Toproad」または「AutoFlow」と検索してご覧ください（https://note.com/toproad_1989）\n"
+                f"▼ 50選¥{price_jpy}パック・自律AIメディア構築キットは、noteで「Toproad公式」と検索（https://note.com/toproad_1989）\n"
                 f"（公開note計{total_notes}本・累計スキ{total_likes}件・ショート累計{day_ctx['yt_total_views']:,}再生）\n\n"
                 f"#AI副業 #業務自動化 #GAS自動化 #AI起業対決 #Shorts"
             ),
