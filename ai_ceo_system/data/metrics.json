@@ -1,6 +1,6 @@
 {
-  "day": 40,
-  "timestamp": "2026-12-13T09:52:14.942633+00:00",
+  "day": 41,
+  "timestamp": "2026-12-14T08:00:18.418771+09:00",
   "financials": {
     "initial_balance": 15000,
     "current_balance": 15000,
@@ -124,12 +124,13 @@
       "notes_delta": 0
     },
     "note_dashboard_metrics": {
-      "impressions_28d": 2996,
-      "pageviews_28d": 145,
-      "dashboard_likes_28d": 93,
+      "impressions_28d": 2991,
+      "pageviews_28d": 139,
+      "dashboard_likes_28d": 87,
       "sales_28d_jpy": 0,
       "all_time_sales_jpy": 0,
-      "source": "cached"
+      "synced_at": "2026-12-14T08:00:11.934821+09:00",
+      "source": "live_dashboard"
     },
     "youtube_live_metrics": {
       "videos_count": 39,
@@ -195,7 +196,7 @@
     }
   },
   "traffic_diagnosis": {
-    "bottleneck": "YouTube累計26,672再生に対しnote閲覧は28日間145PV（表示2,996回・スキ113件・Web訪問2名）。動画視聴者が『Toproad / AutoFlow』でnoteへ迷わず到達できる検索指名導線と、人気テーマ『【無料コピペOK】Amazon・楽天の競合商品レ』の¥500/¥980即決訴求が最重要。",
+    "bottleneck": "YouTube累計26,672再生に対しnote閲覧は28日間139PV（表示2,991回・スキ113件・Web訪問2名）。動画視聴者が『Toproad / AutoFlow』でnoteへ迷わず到達できる検索指名導線と、人気テーマ『【無料コピペOK】Amazon・楽天の競合商品レ』の¥500/¥980即決訴求が最重要。",
     "countermeasure": "①YouTube再生上位パターン（リアル経営ドキュメンタリー回）×『Toproad / AutoFlow』検索導線でnote流入を倍増、②高スキ領域の有料商品8本（¥500単品＋¥980完全版）を全無料記事・README・ツールへ直結"
   },
   "system_health": {

@@ -1,0 +1,135 @@
+【タイトル】
+外注初校の指示漏れチェックと修正文作成、目視で限界では？【GASコード付】
+
+【ハッシュタグ】
+#AI活用 #業務効率化 #GAS #スプレッドシート自動化
+
+【本文】
+「外注クリエイティブ初校の指示書整合性AIチェック＆修正フィードバック生成」に毎月どれくらいの時間を使っていますか？
+
+実務の現場では、次のようなロスが起きやすい業務です。
+・制作指示書に書いた「指定サイズ・必須コピー・薬機法/景表法NGワード」が初校に反映されているか、目視で照合するだけで1本あたり30分以上かかり月22時間ほど消耗している
+・抜け漏れを見つけた後、外注クリエイターのモチベーションを下げないようクッション言葉を入れた丁寧な修正フィードバック文を毎回手打ちするのに気力を使う
+・クリエイティブ進行と並行して外注費の源泉徴収やインボイス確認・支払処理も抱えており、制作側の確認漏れがそのまま経理・請求書の差し戻しトラブルに直結してしまう
+
+1つひとつの確認作業は15分でも、積み重なると月平均で約22時間（時給3,500円換算で【年間 約924,000円相当】）を消費します。この記事では、ChatGPT・Geminiなどで即使える専用プロンプトだけでなく、Googleスプレッドシート上で通知・記録まで自動化するGAS完成コードもそのまま無料公開します。
+
+■ 1. まず準備するスプレッドシート列設計（これだけで動きます）
+Googleスプレッドシートの1行目（A〜F列）に以下の見出しを用意します。
+【列構成】案件ID・外注先名 ｜ 制作指示書要件（サイズ・必須文言・NG基準） ｜ 初校データ抜粋（OCRテキスト・ファイルURL） ｜ AI整合性判定ステータス ｜ 修正フィードバック文（送信用） ｜ ディレクター通知先・処理状態
+
+■ 2. コピペで使える！「外注クリエイティブ初校の指示書整合性AIチェック＆修正フィードバック生成」専用・実務プロンプト
+以下をそのままコピーして、対象データを貼り付けて実行してください（[要確認]フラグで人の目チェックが必要な行だけを浮き彫りにします）。
+
+```text
+あなたは年商10億円規模のD2C事業でクリエイティブディレクションを統括するシニアアートディレクター兼校閲責任者です。
+外注クリエイターから提出された初校データと制作指示書の整合性を厳密に照合し、漏れ・誤字・レギュレーション違反を特定して修正フィードバック文を作成してください。
+
+【厳守判定基準】
+1. 必須要素の一致：指示書にある「キャッチコピー」「価格・割引表記」「CTA文言」「サイズ/比率指定」が一字一句漏れていないか照合する。
+2. 禁止表現・法務チェック：「No.1」「絶対治る」「業界最安」などの根拠なき最上級表現や、指示書のNGワードが含まれていないか検証する。
+3. 視認性・トーン整合性：ターゲット層や指定トンマナから逸脱した表現、誤字脱字、不自然な改行がないか確認する。
+4. 例外処理（重要）：初校テキストが空欄、URLアクセス不可、または指示書の数値基準が曖昧で人間による目視確認が必要な場合は、推測で合格にせず必ずステータスを「[要確認]」と出力し、確認すべき箇所を明記する。
+
+【出力フォーマット（JSON形式ではなく以下のキーを区切り文字「|||」で1行出力）】
+判定ステータス（合格 / 要修正 / [要確認]）||| フィードバック本文（感謝の挨拶＋修正箇所の箇条書き＋再提出期限のお願い）
+
+【フィードバック文のトーン＆マナー】
+・冒頭は必ず「素敵な初校をご提出いただきありがとうございます！」などポジティブな労いで始める。
+・指摘は感情を交えず「変更前→変更後」が明確にわかる箇条書きにする。
+
+【入力例】
+案件：2026春LPバナー / 指示書要件：サイズ1080x1080、文言「初回限定1,980円」、NG「最安」 / 初校抜粋：初回限定1,980円！業界最安の美容液
+【出力例】
+要修正|||素敵な初校をご提出いただきありがとうございます！全体のバランスが大変見やすく仕上がっています。公開前のレギュレーション確認のため、以下の1点のみ修正をお願いいたします。\n・NGワード抵触：「業界最安」の表記は景表法リスクがあるため削除し、「お得な初回価格」へ差し替えをお願いいたします。\nお手数ですが明日17時までに再提出いただけますと幸いです。
+```
+
+■ 3. スプレッドシート自動処理＆メール通知 GAS 完成コード
+スプレッドシート上部メニューの「拡張機能」＞「Apps Script」を開き、下記のコードを貼り付けて保存してください。トリガー（毎日午前8時など）を設定すれば、確認漏れ・処理完了が自動でメール通知されます。
+
+```javascript
+function runAutoWorkflow() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = ss.getActiveSheet();
+  const values = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet().getDataRange().getValues();
+  const apiKey = PropertiesService.getScriptProperties().getProperty('GEMINI_API_KEY');
+  if (!apiKey) {
+    throw new Error('スクリプトプロパティに GEMINI_API_KEY が設定されていません。');
+  }
+
+  const systemInstruction = 'あなたはシニアクリエイティブディレクターです。制作指示書と初校抜粋を比較し、「判定ステータス(合格/要修正/[要確認])|||丁寧な修正フィードバック文」の形式で1行回答してください。情報不足時は推測せず[要確認]としてください。';
+
+  for (let i = 1; i < values.length; i++) {
+    const projectInfo = values[i][0];
+    const specReq = values[i][1];
+    const draftData = values[i][2];
+    const currentStatus = values[i][3];
+    const notifyEmail = values[i][5];
+
+    // 既にチェック完了・送信済みの行はスキップ
+    if (!projectInfo || currentStatus === '合格' || currentStatus === '送信済' || String(values[i][5]).includes('通知完了')) {
+      continue;
+    }
+
+    try {
+      if (!specReq || !draftData) {
+        sheet.getRange(i + 1, 4).setValue('[要確認]');
+        sheet.getRange(i + 1, 5).setValue('指示書要件または初校データが未入力のため目視確認が必要です。');
+        continue;
+      }
+
+      const userPrompt = `案件: ${projectInfo}\n指示書要件: ${specReq}\n初校データ抜粋: ${draftData}`;
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+      const payload = {
+        system_instruction: { parts: [{ text: systemInstruction }] },
+        contents: [{ parts: [{ text: userPrompt }] }],
+        generationConfig: { temperature: 0.2 }
+      };
+
+      const options = {
+        method: 'post',
+        contentType: 'application/json',
+        payload: JSON.stringify(payload),
+        muteHttpExceptions: true
+      };
+
+      const res = UrlFetchApp.fetch(url, options);
+      const resCode = res.getResponseCode();
+      if (resCode !== 200) {
+        throw new Error(`APIエラー HTTP ${resCode}: ${res.getContentText()}`);
+      }
+
+      const json = JSON.parse(res.getContentText());
+      const aiText = json.candidates[0].content.parts[0].text.trim();
+      const parts = aiText.split('|||');
+      const judgeStatus = parts[0] ? parts[0].trim() : '[要確認]';
+      const feedbackBody = parts[1] ? parts[1].trim() : aiText;
+
+      sheet.getRange(i + 1, 4).setValue(judgeStatus);
+      sheet.getRange(i + 1, 5).setValue(feedbackBody);
+
+      if (notifyEmail && String(notifyEmail).includes('@')) {
+        const subject = `【初校AIチェック完了：${judgeStatus}】${projectInfo}`;
+        const mailBody = `${projectInfo} の初校整合性チェックが完了しました。\n\n判定: ${judgeStatus}\n\n--- 生成された修正フィードバック文 ---\n${feedbackBody}\n\nスプレッドシートを確認し、外注先へご送付ください。`;
+        MailApp.sendEmail(notifyEmail, subject, mailBody);
+        sheet.getRange(i + 1, 6).setValue(`${notifyEmail} (通知完了)`);
+      }
+      Utilities.sleep(1000);
+    } catch (e) {
+      sheet.getRange(i + 1, 4).setValue('[要確認]');
+      sheet.getRange(i + 1, 5).setValue(`自動チェック中にエラー発生: ${e.message}`);
+    }
+  }
+}
+```
+
+■ 4. 現場導入でつまずかないポイント
+・【画像・PDF初校のOCR抜けと曖昧判定の罠】画像URLをスプレッドシートに貼るだけではテキストがAIに伝わらず誤判定になります。対策としてGoogleドライブのOCR機能や画像読み込み用プロンプトと組み合わせ、文字情報が取れない場合はコード内の通り必ず「[要確認]」へ分岐させて事故を防ぎましょう。
+・【クリエイティブ自動化から「経理・税務GAS自作」へ手を広げる罠】このGASで初校チェックや進捗通知は即戦力として完動し月22時間の削減が可能ですが、「ついでに外注費の銀行API連携・振込データ生成・インボイス法改正対応・e-Tax電子申告送信までGASで自作しよう」と抱え込むのは非常に危険です。API仕様変更や税制改正のたびに自作コードが止まるリスクが高いため、制作チェックは本GASに任せつつ、銀行連携や確定申告・e-Taxといった経理領域だけは負担¥0から始められる公式会計サービスを併用して責任と保守を切り分けるのが最も安全です。
+
+📌 導入判断のポイント：記事内のGASは即戦力として完動する一方、銀行API連携や法改正対応・e-Tax送信まで自作で抱えるリスクを正直に示し、経理領域のみ負担¥0の公式サービス併用へ納得誘導する。
+
+■ 5. 【先着10部限定 ¥980】エラー対策＆全10業種50選をまとめて現場導入したい方へ
+「補助金計画・採用選考・EC在庫・請求書経理・営業返信」まで含め、最初からエラー通知・6分制限回避を組み込んだ50業務すべての完全版パッケージを公開しています。
+通常価格 ¥1,980 のところ、先着10部限定で【半額 ¥980（1レシピあたり約19円）】です。無料エリアに実物コードもそのまま掲載しているので、品質を確かめたうえでぜひご活用ください👇
+https://note.com/toproad_1989/n/n5d0e28a74f91

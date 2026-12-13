@@ -1,13 +1,13 @@
 {
-  "synced_at": "2026-12-13T14:39:52.437824+09:00",
+  "synced_at": "2026-12-14T08:07:19.802426+09:00",
   "preview_schema_version": 6,
   "top3_slugs": [
-    "ec-inventory",
+    "credit-bank-statement-sync",
     "subsidy-business-plan",
     "hr-resume-screening"
   ],
   "top3_titles": [
-    "EC・物販の在庫管理＆価格改定自動化",
+    "事業用クレカ・銀行明細の月次自動消込＆確定申告データ作成",
     "補助金申請・融資用の事業計画書ドラフト＆収支表自動作成",
     "採用・人事の職務経歴書スクリーニング＆面接質問自動生成"
   ],

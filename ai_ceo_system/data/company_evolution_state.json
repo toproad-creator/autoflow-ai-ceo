@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-13T14:37:05.453936+09:00",
-  "day": 40,
+  "generated_at": "2026-12-14T08:04:27.079816+09:00",
+  "day": 41,
   "market_needs_insight": {
     "api_status": {
       "own_api": "live",
@@ -48,10 +48,10 @@
   "selection_and_focus": {
     "winners_top3": [
       {
-        "slug": "ec-inventory",
-        "title": "EC・物販の在庫管理＆価格改定自動化",
-        "demand_score": 176.0,
-        "actual_likes": 16,
+        "slug": "credit-bank-statement-sync",
+        "title": "事業用クレカ・銀行明細の月次自動消込＆確定申告データ作成",
+        "demand_score": 150.1,
+        "actual_likes": 10,
         "action": "トップページ＆セールスLPの最上位枠へ自動昇格・集中訴求"
       },
       {
@@ -88,29 +88,29 @@
     ]
   },
   "dynamic_offer_config": {
-    "updated_at": "2026-12-14T07:48:00+09:00",
-    "board_sync_note": "Day 41 Neon経営会議：昨日公開の混在レシート記事(n278f4e7be0b1)を計測継続し、本日の新規ニッチを外注クリエイティブ初校チェック(80.7pt)へ切替",
-    "internal_goal_ref": "既存2出口導線と¥980ラインを維持したまま、本日08:00は未投稿TOPのcreative-deliverable-ai-feedbackを新BOOTH型タイトルで公開し、Toproad公式CTAからの初売上を狙う。",
+    "updated_at": "2026-12-14T08:04:27.079677+09:00",
+    "board_sync_note": "Day 41 経営会議＆市場ニーズ調査をサイト・LPへ自動反映済",
+    "internal_goal_ref": "確定申告・外注テーマの無料比較ハブ直結とEC競合・需要TOP3の¥500単品決済を完全分離し、本日中に初売上またはアフィリエイト無料登録を1件以上獲得する。",
     "board_directives": {
-      "priority_niche_slug": "creative-deliverable-ai-feedback",
-      "web_hero_hook": "外注初校チェック・混在レシート按分から補助金・採用まで、無料GASと¥0公式連携で月18時間以上削減",
-      "free_tools_lead_copy": "スプレッドシート集計は無料GASで自動化し、銀行明細・レシート取込・確定申告など保守が重い領域だけ初期費用¥0の公式サービスを使うのが最短です。",
-      "note_persuasion_angle": "記事のGASでまずは手元のチェック・集計ミスを即ゼロにし、口座・レシート連携が必要な経理作業は無料公式ツール、全業務一括導入は完成版キットへ進むと失敗しません。",
-      "short_opening_hook": "外注から届いた初校の確認作業、まだ目視で何時間もかけていませんか？『noteでToproad公式と検索』で使える時短の仕組みを公開します"
+      "priority_niche_slug": "credit-bank-statement-sync",
+      "web_hero_hook": "コピペで動く業務自動化GASと、銀行連携・確定申告に最適な無料公式ツールを一括案内。",
+      "free_tools_lead_copy": "銀行口座との自動連携やe-Tax申告、プロ品質のデザイン制作は自作GASでは維持コストが膨らみます。まずは初期費用・負担¥0で始められる公式ツールを厳選比較しました。",
+      "note_persuasion_angle": "記事内のGASは即戦力として完動する一方、銀行API連携や法改正対応・e-Tax送信まで自作で抱えるリスクを正直に示し、経理領域のみ負担¥0の公式サービス併用へ納得誘導する。",
+      "short_opening_hook": "「レシート仕分けをGASで自動化したのに確定申告で詰んだ理由」を実務画面とともに冒頭2秒で突きつけ、無料公式ツールへ誘導。"
     },
     "hero_badge": "注目レシピTOP3反映中｜先着10部限定 50%OFF（¥1,980 ➔ ¥980）",
-    "spotlight_headline": "今もっとも選ばれている自動化テーマ：EC・物販の在庫管理＆価格改定自動化",
-    "spotlight_subcopy": "実務ユーザーの要望が多い「EC・物販の在庫管理＆価格改定自動化」「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」をはじめ、全10業種・50種類のコピペ完結テンプレートを収録。無料エリアで実物完成コード2本をそのままお試しいただけます。",
+    "spotlight_headline": "今もっとも選ばれている自動化テーマ：事業用クレカ・銀行明細の月次自動消込＆確定申告データ作成",
+    "spotlight_subcopy": "実務ユーザーの要望が多い「事業用クレカ・銀行明細の月次自動消込＆確定申告データ作成」「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」をはじめ、全10業種・50種類のコピペ完結テンプレートを収録。無料エリアで実物完成コード2本をそのままお試しいただけます。",
     "winner_highlights": [
       {
         "rank": 1,
-        "slug": "ec-inventory",
-        "title": "EC・物販の在庫管理＆価格改定自動化",
-        "avg_hours_saved_monthly": 42,
-        "hourly_wage": 2500,
-        "yearly_yen": 1260000,
-        "demand_score": 176.0,
-        "actual_likes": 16
+        "slug": "credit-bank-statement-sync",
+        "title": "事業用クレカ・銀行明細の月次自動消込＆確定申告データ作成",
+        "avg_hours_saved_monthly": 28,
+        "hourly_wage": 2900,
+        "yearly_yen": 974400,
+        "demand_score": 150.1,
+        "actual_likes": 10
       },
       {
         "rank": 2,
@@ -155,7 +155,7 @@
       "price_label": "限定 ¥980（定価 ¥1,980 / 先着10部）",
       "target": "エラー対策済みの実用コード50本を今すぐ現場導入したい方",
       "features": [
-        "需要TOP3（EC・物販の在庫管理＆価格改等）含む全50本収録",
+        "需要TOP3（事業用クレカ・銀行明細の月次等）含む全50本収録",
         "エラーリトライ・通知連携付きの完成GASコード",
         "購入前に無料部分で実物2本＆全50一覧を確認可能"
       ],
@@ -220,7 +220,7 @@
         "role": "市場ニーズ調査AI",
         "hired_reason": "「何が求められているか」を外の市場データから毎日特定し、企画の空回りを防ぐため",
         "status": "active",
-        "today_task": "noteトレンドと実測スキを分析し「EC・物販の在庫管理＆価格改定自動化」など上位3需要を特定"
+        "today_task": "noteトレンドと実測スキを分析し「事業用クレカ・銀行明細の月次自動消込＆確定申告データ作成」など上位3需要を特定"
       },
       {
         "id": "copy_optimizer_ai",
