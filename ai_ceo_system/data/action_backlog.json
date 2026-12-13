@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T08:05:23.124671+09:00",
+  "updated_at": "2026-12-13T14:39:55.571108+09:00",
   "day": 40,
   "previous_pending_count": 0,
   "today_total_actions": 4,
@@ -8,25 +8,25 @@
   "items": [
     {
       "id": "DAY40-ACT1",
-      "action": "【CRO/商品・LP】補助金新規開発を凍結し、最上位反応のAmazon・楽天競合調査記事と最新・相見積もり外注記事の有料冒頭サンプル・エラー処理／一括パック訴求の¥500/¥980二段リンク・pro-pack.htmlを同期強化する",
+      "action": "【CRO/商品・LP】補助金新規公開を却下し、最上位反応のEC競合記事を「¥500単品＋¥980完全版」の2出口へ純化、pro-pack.htmlと有料note冒頭サンプルを同期し初決済導線を完成させる。",
       "status": "resolved",
       "verification_evidence": "単品¥500有料note実稼働:7本 / LP＆ツール¥500導線実装:True / 高スキ無料記事リンク一致:True"
     },
     {
       "id": "DAY40-ACT2",
-      "action": "【CRO/アフィリエイト】free-tools.htmlの1ゴール構成を維持した上で、外注記事・EC記事の末尾最大2出口から「自作GASの限界→読者負担¥0のココナラ外注比較・MF/freee無料登録」への納得誘導を集中配置する",
+      "action": "【CRO/アフィリエイト】最新レシート仕分け記事の末尾を最大2出口内で「自作GASの税法・保存限界→読者負担¥0公式ツール比較」へ刷新し、free-tools.htmlのMF・freee無料登録へ集中誘導する。",
       "status": "resolved",
       "verification_evidence": "無料note記事の実用GASコード＆列設計監査:True / 高スキ無料記事リンク一致:True"
     },
     {
       "id": "DAY40-ACT3",
-      "action": "【CMO/動画・note】YouTubeショート台本（ドキュメンタリー×EC/外注時短実演フック）とX140字実利投稿をEC競合調査＆相見積もり自動化へ統一し、note単一指名検索誘導からの流入遷移率を引き上げる",
+      "action": "【CMO/動画・note】YouTubeショート勝ちパターン（ドキュメンタリー×時短実演）で「AutoFlow」検索と上記2テーマを案内し、Xで具体的削減時間フックの140字投稿を投下して外部クリックを開通させる。",
       "status": "resolved",
       "verification_evidence": "X 140字整形:True / ショート台本実物監査＆検索誘導:True"
     },
     {
       "id": "DAY40-ACT4",
-      "action": "【CTO/QA同期】対象2記事の完動GASコード・列設計（無料版劣化なし）と有料版冒頭サンプル、GitHub README.md・LP・free-tools.html間の全導線リンクおよび価格表記の同期を検査・完了する",
+      "action": "【CTO/QA同期】対象2記事（EC競合・レシート）とpro-pack.html・free-tools.html・GitHub READMEの価格・リンク・モバイル表示・内部NGワード非混入を自動監査・同期し、2出口ルール遵守を確定する。",
       "status": "resolved",
       "verification_evidence": "README.md 最新セール価格(¥980)＆単品¥500キット掲載検証:True（公開単品数:7本）"
     }
