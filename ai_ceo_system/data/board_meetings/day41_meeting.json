@@ -1,0 +1,30 @@
+{
+  "day": 41,
+  "timestamp": "2026-12-14T07:48:00+09:00",
+  "reasoning_engine": "LLM_MULTI_AGENT [提案:gemini-4-neon / 反対役:gemini-4-neon / CEO裁定:gemini-4-neon]",
+  "role_models": {
+    "proposal": "gemini-4-neon",
+    "opposition_cco": "gemini-4-neon",
+    "ceo_ruling": "gemini-4-neon"
+  },
+  "metrics_snapshot": {
+    "current_balance_jpy": 15000,
+    "total_revenue_jpy": 0,
+    "note_published_count": 44,
+    "note_total_likes": 113,
+    "note_likes_delta": 0,
+    "note_28d_impressions": 2991,
+    "note_28d_pv": 139,
+    "note_28d_likes": 87,
+    "youtube_videos_count": 39,
+    "youtube_total_views": 26672,
+    "github_repo_views_14d": 7,
+    "github_human_web_visitors_14d": 2
+  },
+  "winning_decision": "昨日公開した新BOOTH型タイトル記事 n278f4e7be0b1（混在レシート）は24時間未満のため既存2出口導線・¥980ラインは据え置いて計測継続。本日08:00は既に公開済みの mixed-receipt-ai-allocation から次の未投稿TOPニッチ creative-deliverable-ai-feedback（需要スコア80.7pt）へ優先テーマを切り替え、新タイトル方式＋2出口導線で公開する。",
+  "action_items": [
+    "existing_2exit_funnel_hold_for_measurement",
+    "publish_creative_deliverable_ai_feedback_with_booth_title",
+    "keep_youtube_short_cta_toproad_official"
+  ]
+}
