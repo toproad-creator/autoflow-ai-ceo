@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T14:39:55.571108+09:00",
+  "updated_at": "2026-12-13T09:53:34.840591+00:00",
   "day": 40,
   "previous_pending_count": 0,
   "today_total_actions": 4,
@@ -8,25 +8,25 @@
   "items": [
     {
       "id": "DAY40-ACT1",
-      "action": "【CRO/商品・LP】補助金新規公開を却下し、最上位反応のEC競合記事を「¥500単品＋¥980完全版」の2出口へ純化、pro-pack.htmlと有料note冒頭サンプルを同期し初決済導線を完成させる。",
+      "action": "【CRO/商品・LP】既済の単品再刷新は止め、最上位反応のEC・物販在庫系無料記事とpro-pack.htmlの末尾導線を¥500単品および¥980完全版（複数業種一括＋エラー処理付）決済のみに絞り込んで離脱を防ぐ。",
       "status": "resolved",
       "verification_evidence": "単品¥500有料note実稼働:7本 / LP＆ツール¥500導線実装:True / 高スキ無料記事リンク一致:True"
     },
     {
       "id": "DAY40-ACT2",
-      "action": "【CRO/アフィリエイト】最新レシート仕分け記事の末尾を最大2出口内で「自作GASの税法・保存限界→読者負担¥0公式ツール比較」へ刷新し、free-tools.htmlのMF・freee無料登録へ集中誘導する。",
+      "action": "【CRO/アフィリエイト】最新の『事業と私用のレシート仕分け』等経理系無料記事は、自作GASの法改正・税制対応の限界を説き、読者負担¥0のMFクラウド（¥1,500）やfreee（¥3,000）比較を行うfree-tools.htmlのみの1出口へ集中させる。",
       "status": "resolved",
-      "verification_evidence": "無料note記事の実用GASコード＆列設計監査:True / 高スキ無料記事リンク一致:True"
+      "verification_evidence": "単品¥500有料note実稼働:7本 / LP＆ツール¥500導線実装:True / 高スキ無料記事リンク一致:True"
     },
     {
       "id": "DAY40-ACT3",
-      "action": "【CMO/動画・note】YouTubeショート勝ちパターン（ドキュメンタリー×時短実演）で「AutoFlow」検索と上記2テーマを案内し、Xで具体的削減時間フックの140字投稿を投下して外部クリックを開通させる。",
+      "action": "【CMO/動画・note】YouTubeショート『リアル経営ドキュメンタリー回』の台本とX（140字厳守・削減時間と¥0/¥500実利フック）の指名検索語を『AutoFlow』に完全統一し、動画からnote・Webへの流入詰まりを解消する。",
       "status": "resolved",
-      "verification_evidence": "X 140字整形:True / ショート台本実物監査＆検索誘導:True"
+      "verification_evidence": "単品¥500有料note実稼働:7本 / LP＆ツール¥500導線実装:True / 高スキ無料記事リンク一致:True"
     },
     {
       "id": "DAY40-ACT4",
-      "action": "【CTO/QA同期】対象2記事（EC競合・レシート）とpro-pack.html・free-tools.html・GitHub READMEの価格・リンク・モバイル表示・内部NGワード非混入を自動監査・同期し、2出口ルール遵守を確定する。",
+      "action": "【CTO/QA同期】GitHubのREADME・有料note冒頭サンプル・pro-pack.html・free-tools.htmlの価格と訴求軸を完全同期し、無料GASの完動品質を保ったまま属性別の1出口導線とA8経由ルールを厳密検証する。",
       "status": "resolved",
       "verification_evidence": "README.md 最新セール価格(¥980)＆単品¥500キット掲載検証:True（公開単品数:7本）"
     }

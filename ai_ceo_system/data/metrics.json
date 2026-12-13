@@ -1,6 +1,6 @@
 {
   "day": 40,
-  "timestamp": "2026-12-13T14:28:22.885988+09:00",
+  "timestamp": "2026-12-13T09:52:14.942633+00:00",
   "financials": {
     "initial_balance": 15000,
     "current_balance": 15000,
@@ -121,7 +121,7 @@
         }
       ],
       "likes_delta": 0,
-      "notes_delta": 1
+      "notes_delta": 0
     },
     "note_dashboard_metrics": {
       "impressions_28d": 2996,
@@ -129,8 +129,7 @@
       "dashboard_likes_28d": 93,
       "sales_28d_jpy": 0,
       "all_time_sales_jpy": 0,
-      "synced_at": "2026-12-13T14:28:06.644039+09:00",
-      "source": "live_dashboard"
+      "source": "cached"
     },
     "youtube_live_metrics": {
       "videos_count": 39,
