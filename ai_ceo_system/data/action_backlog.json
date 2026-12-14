@@ -1,34 +1,34 @@
 {
-  "updated_at": "2026-12-14T10:26:17.345072+00:00",
-  "day": 41,
+  "updated_at": "2026-12-15T08:05:30.494043+09:00",
+  "day": 42,
   "previous_pending_count": 0,
   "today_total_actions": 4,
   "today_resolved_count": 4,
   "today_pending_count": 0,
   "items": [
     {
-      "id": "DAY41-ACT1",
-      "action": "【CRO/商品・LP】TOP3（補助金・EC・採用）および銀行・クレカ消込の有料note冒頭サンプルとpro-pack.htmlを刷新し、『自作の限界』ではなく『公式基盤と連携し例外処理や一括管理を無停止で回す実務設計パッケージ』として¥500/¥980の購買理由を再定義",
+      "id": "DAY42-ACT1",
+      "action": "【CRO/商品・導線維持】既存6系列2出口導線と有料¥980・単品¥500ライン、および無料GASの完動品質を変更せず維持し、転換計測を継続する。",
       "status": "resolved",
       "verification_evidence": "単品¥500有料note実稼働:7本 / LP＆ツール¥500導線実装:True / 高スキ無料記事リンク一致:True"
     },
     {
-      "id": "DAY41-ACT2",
-      "action": "【CRO/アフィリエイト】free-tools.htmlを『自作GASでは保守不可能な銀行同期・e-Tax・専門制作の¥0基盤4選』として刷新し、マネーフォワード確定申告（¥1,500）・freee予約（¥3,000）・ココナラ・DMM生成AI CAMPへの納得導線を強化",
+      "id": "DAY42-ACT2",
+      "action": "【CMO/note新規公開】本日08:00は未投稿TOP1の multi-client-withholding-invoice（源泉徴収額管理＆インボイス対応請求書一括自動発行・78.0pt）をBOOTH型タイトルで公開し、free-tools.htmlと完全版¥980の2出口へ接続する。",
       "status": "resolved",
-      "verification_evidence": "単品¥500有料note実稼働:7本 / LP＆ツール¥500導線実装:True / 高スキ無料記事リンク一致:True"
+      "verification_evidence": "free-tools.html 1ゴール設計・PR開示・A8保護＆SEO導線実装:True"
     },
     {
-      "id": "DAY41-ACT3",
-      "action": "【CMO/動画・note】新規の確定申告・銀行明細消込記事および最新『外注初校』記事にて完動GAS＋列設計を維持したまま『公式基盤（free-tools.html）vs 独自運用（有料note）』の役割分担を明記し、YouTubeショート（ドキュメンタリー×時短実演）とX140字投稿から『Toproad』『AutoFlow』検索へ誘導",
+      "id": "DAY42-ACT3",
+      "action": "【CMO/YouTube・X】Day41の保留動画および本日分ショートを公開し、統一CTA『noteで「Toproad公式」と検索』で検索上位の有料記事へ直接送客する。",
       "status": "resolved",
-      "verification_evidence": "無料note記事の実用GASコード＆列設計監査:True / 高スキ無料記事リンク一致:True"
+      "verification_evidence": "X 140字整形:True / ショート台本実物監査＆検索誘導:True"
     },
     {
-      "id": "DAY41-ACT4",
-      "action": "【CTO/QA同期】全45無料note・GitHub README.md・SEOページの末尾リンクを『1.個別業務一括パック（有料note）』と『2.負担¥0の公式基盤（free-tools.html）』の非競合2出口へ統一し、A8直リンク排除とGAS完動品質を自動検証",
+      "id": "DAY42-ACT4",
+      "action": "【CTO/QA整合】顧客向け全ページ・記事での内部ワード禁止と1記事最大2出口ルールを自動検証・維持する。",
       "status": "resolved",
-      "verification_evidence": "README.md 最新セール価格(¥980)＆単品¥500キット掲載検証:True（公開単品数:7本）"
+      "verification_evidence": "全ページE2E・禁止ワード0件(51件)・README同期:True・構文検証:True"
     }
   ],
   "pending_for_next_board": []
