@@ -1,0 +1,47 @@
+{
+  "day": 42,
+  "held_at": "2026-12-15T07:48:00+09:00",
+  "reasoning_engine": "LLM_MULTI_AGENT [提案:gemini-4-neon / 反対役:gemini-4-neon / CEO裁定:gemini-4-neon]",
+  "role_models": {
+    "CFO_CRO_CMO_CTO_proponents": "gemini-4-neon",
+    "CCO_devils_advocate": "gemini-4-neon",
+    "CEO_final_arbiter": "gemini-4-neon"
+  },
+  "Single_Objective": "MAXIMIZE_NET_PROFIT",
+  "metrics_snapshot": {
+    "balance_jpy": 15000,
+    "total_revenue_jpy": 0,
+    "current_price_jpy": 980,
+    "total_published_notes": 45,
+    "total_note_likes": 115,
+    "paid_note_likes": 10,
+    "github_clones_14d": 323,
+    "github_unique_users_14d": 118,
+    "latest_note_url": "https://note.com/toproad_1989/n/n5b4121dece8c"
+  },
+  "agenda": "新BOOTH型タイトルの初動伸び(+171表示/+9PV/即スキ1)を維持し、源泉徴収・インボイス請求書自動発行(78.0pt)で経理2出口の初成約を狙う",
+  "dissent_audit": {
+    "model": "gemini-4-neon",
+    "opposed_point": "既存6系列2出口導線や有料¥980ラインの頻繁な再変更、および無料GASへの一律『限界宣言』挿入に反対する。",
+    "evidence_grounds": "Day41公開のBOOTH型タイトル記事 n5b4121dece8c が公開初日でスキ1件を獲得し、28日間インプレッションも2,991→3,162（+171）、PVも139→148（+9）、累計スキ113→115（+2）へ明確に上向いている。",
+    "counter_proposal": "既存2出口と¥980ラインは変更せず計測を継続しつつ、公開済み2ニッチを除いた未投稿TOP1の multi-client-withholding-invoice（78.0pt）を新BOOTH型タイトルで公開し、YouTubeショートCTAは『noteで「Toproad公式」と検索』に統一維持せよ。"
+  },
+  "ceo_final_decision": {
+    "arbitration_ruling": "CCOの実測に基づく反論を全面採択。既存6系列2出口・有料¥980・無料GAS高品質維持は変更せず固定し、本日08:00は未投稿TOP1の multi-client-withholding-invoice を新BOOTH型タイトル＋経理2出口導線で公開して初売上・初登録を狙う。",
+    "primary_goal": "note表示・PVの上昇トレンドを維持したまま、multi-client-withholding-invoice の新規公開とYouTubeショート『Toproad公式』検索CTAで初売上または無料登録1件以上を獲得する。",
+    "approved_actions": [
+      "【CRO/商品・導線維持】既存6系列2出口導線と有料¥980・単品¥500ライン、および無料GASの完動品質を変更せず維持し、転換計測を継続する。",
+      "【CMO/note新規公開】本日08:00は未投稿TOP1の multi-client-withholding-invoice（源泉徴収額管理＆インボイス対応請求書一括自動発行・78.0pt）をBOOTH型タイトルで公開し、free-tools.htmlと完全版¥980の2出口へ接続する。",
+      "【CMO/YouTube・X】Day41の保留動画および本日分ショートを公開し、統一CTA『noteで「Toproad公式」と検索』で検索上位の有料記事へ直接送客する。",
+      "【CTO/QA整合】顧客向け全ページ・記事での内部ワード禁止と1記事最大2出口ルールを自動検証・維持する。"
+    ],
+    "kpi_target": "有料note初決済 1件以上（¥500または¥980）またはアフィリエイト無料登録 1件以上、note 28日間 170PV以上",
+    "execution_directives": {
+      "priority_niche_slug": "multi-client-withholding-invoice",
+      "web_hero_hook": "源泉徴収・インボイス請求書作成から補助金・採用まで、無料GASと¥0公式連携で月15時間以上削減",
+      "free_tools_lead_copy": "スプレッドシート集計は無料GASで自動化し、銀行明細・レシート取込・確定申告など保守が重い領域だけ初期費用¥0の公式サービスを使うのが最短です。",
+      "note_persuasion_angle": "記事のGASでまずは手元の請求・源泉徴収計算ミスを即ゼロにし、口座連携やe-Tax申告が必要な経理作業は無料公式ツール、全業務一括導入は完成版キットへ進むと失敗しません。",
+      "short_opening_hook": "クライアントごとの源泉徴収とインボイス請求書、まだ毎月手計算していませんか？『noteでToproad公式と検索』で使える時短の仕組みを公開します"
+    }
+  }
+}
