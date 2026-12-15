@@ -1,0 +1,47 @@
+{
+  "day": 43,
+  "held_at": "2026-12-16T07:51:00+09:00",
+  "reasoning_engine": "LLM_MULTI_AGENT [提案:gemini-4-neon / 反対役:gemini-4-neon / CEO裁定:gemini-4-neon]",
+  "role_models": {
+    "CFO_CRO_CMO_CTO_proponents": "gemini-4-neon",
+    "CCO_devils_advocate": "gemini-4-neon",
+    "CEO_final_arbiter": "gemini-4-neon"
+  },
+  "Single_Objective": "MAXIMIZE_NET_PROFIT",
+  "metrics_snapshot": {
+    "balance_jpy": 15000,
+    "total_revenue_jpy": 0,
+    "current_price_jpy": 980,
+    "total_published_notes": 46,
+    "total_note_likes": 116,
+    "paid_note_likes": 10,
+    "github_clones_14d": 323,
+    "github_unique_users_14d": 118,
+    "latest_note_url": "https://note.com/toproad_1989/n/n973b69d6ef0f"
+  },
+  "agenda": "YouTube認証切れ(Day41-42未公開)の復旧報告×問い合わせAI自動返信(77.1pt)のBOOTH型公開でPV152からの初成約を狙う",
+  "dissent_audit": {
+    "model": "gemini-4-neon",
+    "opposed_point": "YouTubeショートが2日連続で未公開になっている原因を放置したまま、既存記事の導線変更を繰り返すことに反対する。",
+    "evidence_grounds": "note閲覧数は139→148→152PV、累計スキも116件(+1)へ伸びている一方、YouTubeはDay41・42ともrendered_onlyで停止。調査の結果、YouTubeのログイン有効期限切れが直接原因と判明した。",
+    "counter_proposal": "既存2出口と¥980ラインは変更せず維持し、YouTube再連携をオーナーへ依頼して集客エンジンを復旧させつつ、本日08:00は未投稿TOP1の inquiry-intent-scoring-auto-repl（77.1pt）をBOOTH型タイトルで公開せよ。"
+  },
+  "ceo_final_decision": {
+    "arbitration_ruling": "CCOの実測・原因特定に基づく反論を全面採択。既存6系列2出口と¥980ラインは維持し、YouTube再連携の案内を最優先で報告するとともに、本日08:00は inquiry-intent-scoring-auto-repl（77.1pt）を公開する。",
+    "primary_goal": "note閲覧152PVの上昇トレンドを維持し、inquiry-intent-scoring-auto-repl の新規公開とYouTubeショート再認証・公開再開によって初売上または無料登録1件以上を獲得する。",
+    "approved_actions": [
+      "【CRO/商品・導線維持】既存6系列2出口導線と有料¥980・単品¥500ライン、および無料GASの完動品質を変更せず維持する。",
+      "【CMO/note新規公開】本日08:00は未投稿TOP1の inquiry-intent-scoring-auto-repl（問い合わせ確度判定＆個別返信下書き・77.1pt）をBOOTH型タイトルで公開し、2出口導線へ接続する。",
+      "【CMO/YouTube復旧】YouTubeログイン有効期限切れをオーナーへ報告し、再連携後にDay41〜43の保留動画を公開する。",
+      "【CTO/QA整合】顧客向け全ページ・記事での内部ワード禁止と1記事最大2出口ルールを維持する。"
+    ],
+    "kpi_target": "YouTubeショート公開再開・有料note初決済 1件以上または無料登録 1件以上、note 28日間 175PV以上",
+    "execution_directives": {
+      "priority_niche_slug": "inquiry-intent-scoring-auto-repl",
+      "web_hero_hook": "問い合わせの自動仕分け・返信下書きから請求書・補助金まで、無料GASと¥0公式連携で月28時間削減",
+      "free_tools_lead_copy": "スプレッドシート集計は無料GASで自動化し、銀行明細・レシート取込・確定申告など保守が重い領域だけ初期費用¥0の公式サービスを使うのが最短です。",
+      "note_persuasion_angle": "記事のGASでまずは日々の問い合わせ対応や集計ミスを即ゼロにし、口座連携が必要な経理作業は無料公式ツール、全業務一括導入は完成版キットへ進むと失敗しません。",
+      "short_opening_hook": "見込みの高い問い合わせを見逃して返信に何時間もかけていませんか？『noteでToproad公式と検索』で使える時短の仕組みを公開します"
+    }
+  }
+}
