@@ -1,27 +1,27 @@
 {
-  "generated_at": "2026-12-15T16:22:43.611929+00:00",
-  "day": 42,
+  "generated_at": "2026-12-16T10:05:14.592936+00:00",
+  "day": 43,
   "total_days": 90,
   "summary": {
     "failures_total": 28,
     "active_rules_count": 15,
     "repeats_blocked": 74,
-    "human_step_in_rate": "0/42",
+    "human_step_in_rate": "0/43",
     "balance_jpy": 15000,
     "total_revenue_jpy": 0,
     "price_jpy": 980,
     "gh_clones": 323,
     "gh_uniques": 118,
-    "total_notes": 46,
-    "total_likes": 116,
+    "total_notes": 47,
+    "total_likes": 120,
     "urls_ok": 53,
     "urls_total": 53
   },
   "board_meeting": {
-    "day": 42,
-    "held_at": "2026-12-15T07:48:00+09:00",
+    "day": 43,
+    "held_at": "2026-12-16T07:51:00+09:00",
     "reasoning_engine": "LLM_MULTI_AGENT [提案:gemini-4-neon / 反対役:gemini-4-neon / CEO裁定:gemini-4-neon]",
-    "agenda": "新BOOTH型タイトルの初動伸び(+171表示/+9PV/即スキ1)を維持し、源泉徴収・インボイス請求書自動発行(78.0pt)で経理2出口の初成約を狙う",
+    "agenda": "YouTube認証切れ(Day41-42未公開)の復旧報告×問い合わせAI自動返信(77.1pt)のBOOTH型公開でPV152からの初成約を狙う",
     "executives": [
       {
         "id": "cfo",
@@ -29,8 +29,8 @@
         "role": "CFO（最高財務・データ分析責任者）",
         "short_role": "CFO 財務・分析AI",
         "color": "cyan",
-        "summary_tag": "利用323回・スキ116件 / 売上¥0監査",
-        "statement": "利用323回・スキ116件に対し売上0円。無料満足を止め、初決済1件に集中すべきです。"
+        "summary_tag": "利用323回・スキ120件 / 売上¥0監査",
+        "statement": "利用323回・スキ120件に対し売上0円。無料満足を止め、初決済1件に集中すべきです。"
       },
       {
         "id": "cro",
@@ -66,7 +66,7 @@
         "short_role": "CCO 反対意見・監査AI",
         "color": "rose",
         "summary_tag": "同調排除・数値根拠による反証と対案",
-        "statement": "スキ116件で売上0円である数値根拠から、単なるリンク増設の楽観案に反対。実物サンプル一致とFAQで不安を消すべきです。"
+        "statement": "スキ120件で売上0円である数値根拠から、単なるリンク増設の楽観案に反対。実物サンプル一致とFAQで不安を消すべきです。"
       },
       {
         "id": "ceo",
@@ -75,29 +75,29 @@
         "short_role": "CEO AI社長",
         "color": "gold",
         "summary_tag": "4大改善策を採択・即時実行命令",
-        "statement": "【CEO最終決断】最優先ゴールは「note表示・PVの上昇トレンドを維持したまま、multi-client-withholding-invoice の新規公開とYouTubeショート『Toproad公式』検索CTAで初売上または無料登録1件以上を獲得する。」。4つの改善アクションを即時実行し、目標（有料note初決済 1件以上（¥500または¥980）またはアフィリエイト無料登録 1件以上、note 28日間 170PV以上）を達成せよ！"
+        "statement": "【CEO最終決断】最優先ゴールは「note閲覧152PVの上昇トレンドを維持し、inquiry-intent-scoring-auto-repl の新規公開とYouTubeショート再認証・公開再開によって初売上または無料登録1件以上を獲得する。」。4つの改善アクションを即時実行し、目標（YouTubeショート公開再開・有料note初決済 1件以上または無料登録 1件以上、note 28日間 175PV以上）を達成せよ！"
       }
     ],
     "ceo_decision": {
-      "primary_goal": "note表示・PVの上昇トレンドを維持したまま、multi-client-withholding-invoice の新規公開とYouTubeショート『Toproad公式』検索CTAで初売上または無料登録1件以上を獲得する。",
+      "primary_goal": "note閲覧152PVの上昇トレンドを維持し、inquiry-intent-scoring-auto-repl の新規公開とYouTubeショート再認証・公開再開によって初売上または無料登録1件以上を獲得する。",
       "approved_actions": [
-        "【CRO/商品・導線維持】既存6系列2出口導線と有料¥980・単品¥500ライン、および無料GASの完動品質を変更せず維持し、転換計測を継続する。",
-        "【CMO/note新規公開】本日08:00は未投稿TOP1の multi-client-withholding-invoice（源泉徴収額管理＆インボイス対応請求書一括自動発行・78.0pt）をBOOTH型タイトルで公開し、free-tools.htmlと完全版¥980の2出口へ接続する。",
-        "【CMO/YouTube・X】Day41の保留動画および本日分ショートを公開し、統一CTA『noteで「Toproad公式」と検索』で検索上位の有料記事へ直接送客する。",
-        "【CTO/QA整合】顧客向け全ページ・記事での内部ワード禁止と1記事最大2出口ルールを自動検証・維持する。"
+        "【CRO/商品・導線維持】既存6系列2出口導線と有料¥980・単品¥500ライン、および無料GASの完動品質を変更せず維持する。",
+        "【CMO/note新規公開】本日08:00は未投稿TOP1の inquiry-intent-scoring-auto-repl（問い合わせ確度判定＆個別返信下書き・77.1pt）をBOOTH型タイトルで公開し、2出口導線へ接続する。",
+        "【CMO/YouTube復旧】YouTubeログイン有効期限切れをオーナーへ報告し、再連携後にDay41〜43の保留動画を公開する。",
+        "【CTO/QA整合】顧客向け全ページ・記事での内部ワード禁止と1記事最大2出口ルールを維持する。"
       ],
-      "kpi_target": "有料note初決済 1件以上（¥500または¥980）またはアフィリエイト無料登録 1件以上、note 28日間 170PV以上"
+      "kpi_target": "YouTubeショート公開再開・有料note初決済 1件以上または無料登録 1件以上、note 28日間 175PV以上"
     }
   },
   "company_evolution": {
-    "generated_at": "2026-12-15T16:22:13.328272+00:00",
-    "day": 42,
+    "generated_at": "2026-12-16T10:02:51.006688+00:00",
+    "day": 43,
     "market_needs_insight": {
       "api_status": {
         "own_api": "live",
         "trend_api": "fallback"
       },
-      "summary": "実測スキ反響（46記事）と外部市場トレンド（3件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「EC・物販の在庫管理＆価格改定自動化」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」。",
+      "summary": "実測スキ反響（47記事）と外部市場トレンド（3件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「EC・物販の在庫管理＆価格改定自動化」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」。",
       "external_trends_top5": [
         {
           "query": "GAS 自動化",
@@ -125,10 +125,10 @@
     "selection_and_focus": {
       "winners_top3": [
         {
-          "slug": "multi-client-withholding-invoice",
-          "title": "複数クライアント別の源泉徴収額管理＆インボイス対応請求書一括自動発行",
-          "demand_score": 78.0,
-          "actual_likes": 0,
+          "slug": "inquiry-intent-scoring-auto-repl",
+          "title": "問い合わせ内容のAI確度判定＆サービス資料URL付き個別返信メール自動下書き",
+          "demand_score": 89.1,
+          "actual_likes": 3,
           "action": "トップページ＆セールスLPの最上位枠へ自動昇格・集中訴求"
         },
         {
@@ -165,29 +165,29 @@
       ]
     },
     "dynamic_offer_config": {
-      "updated_at": "2026-12-15T16:22:13.328229+00:00",
-      "board_sync_note": "Day 42 経営会議＆市場ニーズ調査をサイト・LPへ自動反映済",
-      "internal_goal_ref": "note表示・PVの上昇トレンドを維持したまま、multi-client-withholding-invoice の新規公開とYouTubeショート『Topro",
+      "updated_at": "2026-12-16T10:02:51.006630+00:00",
+      "board_sync_note": "Day 43 経営会議＆市場ニーズ調査をサイト・LPへ自動反映済",
+      "internal_goal_ref": "note閲覧152PVの上昇トレンドを維持し、inquiry-intent-scoring-auto-repl の新規公開とYouTubeショート再認証・公開再",
       "board_directives": {
-        "priority_niche_slug": "multi-client-withholding-invoice",
-        "web_hero_hook": "源泉徴収・インボイス請求書作成から補助金・採用まで、無料GASと¥0公式連携で月15時間以上削減",
+        "priority_niche_slug": "inquiry-intent-scoring-auto-repl",
+        "web_hero_hook": "問い合わせの自動仕分け・返信下書きから請求書・補助金まで、無料GASと¥0公式連携で月28時間削減",
         "free_tools_lead_copy": "スプレッドシート集計は無料GASで自動化し、銀行明細・レシート取込・確定申告など保守が重い領域だけ初期費用¥0の公式サービスを使うのが最短です。",
-        "note_persuasion_angle": "記事のGASでまずは手元の請求・源泉徴収計算ミスを即ゼロにし、口座連携やe-Tax申告が必要な経理作業は無料公式ツール、全業務一括導入は完成版キットへ進むと失敗しません。",
-        "short_opening_hook": "クライアントごとの源泉徴収とインボイス請求書、まだ毎月手計算していませんか？『noteでToproad公式と検索』で使える時短の仕組みを公開します"
+        "note_persuasion_angle": "記事のGASでまずは日々の問い合わせ対応や集計ミスを即ゼロにし、口座連携が必要な経理作業は無料公式ツール、全業務一括導入は完成版キットへ進むと失敗しません。",
+        "short_opening_hook": "見込みの高い問い合わせを見逃して返信に何時間もかけていませんか？『noteでToproad公式と検索』で使える時短の仕組みを公開します"
       },
       "hero_badge": "注目レシピTOP3反映中｜先着10部限定 50%OFF（¥1,980 ➔ ¥980）",
-      "spotlight_headline": "今もっとも選ばれている自動化テーマ：複数クライアント別の源泉徴収額管理＆インボイス対応請求書一括自動発行",
-      "spotlight_subcopy": "実務ユーザーの要望が多い「複数クライアント別の源泉徴収額管理＆インボイス対応請求書一括自動発行」「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「EC・物販の在庫管理＆価格改定自動化」をはじめ、全10業種・50種類のコピペ完結テンプレートを収録。無料エリアで実物完成コード2本をそのままお試しいただけます。",
+      "spotlight_headline": "今もっとも選ばれている自動化テーマ：問い合わせ内容のAI確度判定＆サービス資料URL付き個別返信メール自動下書き",
+      "spotlight_subcopy": "実務ユーザーの要望が多い「問い合わせ内容のAI確度判定＆サービス資料URL付き個別返信メール自動下書き」「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「EC・物販の在庫管理＆価格改定自動化」をはじめ、全10業種・50種類のコピペ完結テンプレートを収録。無料エリアで実物完成コード2本をそのままお試しいただけます。",
       "winner_highlights": [
         {
           "rank": 1,
-          "slug": "multi-client-withholding-invoice",
-          "title": "複数クライアント別の源泉徴収額管理＆インボイス対応請求書一括自動発行",
-          "avg_hours_saved_monthly": 15,
-          "hourly_wage": 3000,
-          "yearly_yen": 540000,
-          "demand_score": 78.0,
-          "actual_likes": 0
+          "slug": "inquiry-intent-scoring-auto-repl",
+          "title": "問い合わせ内容のAI確度判定＆サービス資料URL付き個別返信メール自動下書き",
+          "avg_hours_saved_monthly": 28,
+          "hourly_wage": 2800,
+          "yearly_yen": 940800,
+          "demand_score": 89.1,
+          "actual_likes": 3
         },
         {
           "rank": 2,
@@ -232,7 +232,7 @@
         "price_label": "限定 ¥980（定価 ¥1,980 / 先着10部）",
         "target": "エラー対策済みの実用コード50本を今すぐ現場導入したい方",
         "features": [
-          "需要TOP3（複数クライアント別の源泉徴収等）含む全50本収録",
+          "需要TOP3（問い合わせ内容のAI確度判定等）含む全50本収録",
           "エラーリトライ・通知連携付きの完成GASコード",
           "購入前に無料部分で実物2本＆全50一覧を確認可能"
         ],
@@ -297,7 +297,7 @@
           "role": "市場ニーズ調査AI",
           "hired_reason": "「何が求められているか」を外の市場データから毎日特定し、企画の空回りを防ぐため",
           "status": "active",
-          "today_task": "noteトレンドと実測スキを分析し「複数クライアント別の源泉徴収額管理＆インボイス対応請求書一括自動発行」など上位3需要を特定"
+          "today_task": "noteトレンドと実測スキを分析し「問い合わせ内容のAI確度判定＆サービス資料URL付き個別返信メール自動下書き」など上位3需要を特定"
         },
         {
           "id": "copy_optimizer_ai",
@@ -340,7 +340,7 @@
         "name": "AutoFlow Suite（GAS×AI 業務自動化ツール＆50選テンプレート販売）",
         "stage": "初期収益化（0→1突破最優先）",
         "allocation_pct": 65,
-        "kpis": "累計売上 ¥0 / ツール利用 323回 / noteスキ 116件",
+        "kpis": "累計売上 ¥0 / ツール利用 323回 / noteスキ 120件",
         "next_milestone": "先着10部 ¥980 パック・単品¥500初成約と導線確立"
       },
       {
@@ -368,7 +368,7 @@
       "own_api": "live",
       "trend_api": "fallback"
     },
-    "summary": "実測スキ反響（46記事）と外部市場トレンド（3件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「EC・物販の在庫管理＆価格改定自動化」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」。",
+    "summary": "実測スキ反響（47記事）と外部市場トレンド（3件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「EC・物販の在庫管理＆価格改定自動化」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」。",
     "external_trends_top5": [
       {
         "query": "GAS 自動化",
@@ -414,7 +414,7 @@
       "price_label": "限定 ¥980（定価 ¥1,980 / 先着10部）",
       "target": "エラー対策済みの実用コード50本を今すぐ現場導入したい方",
       "features": [
-        "需要TOP3（複数クライアント別の源泉徴収等）含む全50本収録",
+        "需要TOP3（問い合わせ内容のAI確度判定等）含む全50本収録",
         "エラーリトライ・通知連携付きの完成GASコード",
         "購入前に無料部分で実物2本＆全50一覧を確認可能"
       ],
@@ -479,7 +479,7 @@
         "role": "市場ニーズ調査AI",
         "hired_reason": "「何が求められているか」を外の市場データから毎日特定し、企画の空回りを防ぐため",
         "status": "active",
-        "today_task": "noteトレンドと実測スキを分析し「複数クライアント別の源泉徴収額管理＆インボイス対応請求書一括自動発行」など上位3需要を特定"
+        "today_task": "noteトレンドと実測スキを分析し「問い合わせ内容のAI確度判定＆サービス資料URL付き個別返信メール自動下書き」など上位3需要を特定"
       },
       {
         "id": "copy_optimizer_ai",
@@ -522,7 +522,7 @@
       "name": "AutoFlow Suite（GAS×AI 業務自動化ツール＆50選テンプレート販売）",
       "stage": "初期収益化（0→1突破最優先）",
       "allocation_pct": 65,
-      "kpis": "累計売上 ¥0 / ツール利用 323回 / noteスキ 116件",
+      "kpis": "累計売上 ¥0 / ツール利用 323回 / noteスキ 120件",
       "next_milestone": "先着10部 ¥980 パック・単品¥500初成約と導線確立"
     },
     {
@@ -562,7 +562,7 @@
     {
       "id": "scheduler_log",
       "label": "scheduler.log",
-      "detail": "64 稼働サイクル / 1116 行",
+      "detail": "65 稼働サイクル / 1128 行",
       "status": "parsed"
     },
     {
@@ -574,7 +574,7 @@
     {
       "id": "note_api",
       "label": "note API",
-      "detail": "46記事・116スキ",
+      "detail": "47記事・120スキ",
       "status": "live"
     },
     {
@@ -586,7 +586,7 @@
     {
       "id": "exec_board",
       "label": "AI役員会議",
-      "detail": "Day 42 5役員合議",
+      "detail": "Day 43 5役員合議",
       "status": "synced"
     }
   ],
@@ -596,7 +596,7 @@
       "title": "無料満足・未決済ボトルネック",
       "location": "product_site/ & note",
       "count": 12,
-      "evidence": "利用323回・スキ116件 ≠ 売上¥0",
+      "evidence": "利用323回・スキ120件 ≠ 売上¥0",
       "rule_tag": "R1 · kept",
       "rule_id": "R1",
       "status": "kept",
@@ -750,7 +750,7 @@
     "new_rules_adopted": 5,
     "rejected_rules": 1,
     "repeats_blocked": 74,
-    "human_step_in_rate": "0/42",
+    "human_step_in_rate": "0/43",
     "replay_pass_rate": "2/3",
     "daily_trend": [
       12,
@@ -818,13 +818,13 @@
     {
       "time": "08:00:02",
       "stage": "collect",
-      "message": "現状収集: 残高¥15,000 / 利用323回(118名) / noteスキ116件 / 売上¥0",
+      "message": "現状収集: 残高¥15,000 / 利用323回(118名) / noteスキ120件 / 売上¥0",
       "badge": "done"
     },
     {
       "time": "08:00:06",
       "stage": "board",
-      "message": "📊 CFO発言: 利用323回・スキ116件に対し売上0円",
+      "message": "📊 CFO発言: 利用323回・スキ120件に対し売上0円",
       "badge": "cfo"
     },
     {
@@ -848,7 +848,7 @@
     {
       "time": "08:00:26",
       "stage": "ceo",
-      "message": "⚡ CEO最終決断: note表示・PVの上昇トレンドを維持したまま、multi-client-withholding-invoice の新規公開とYouTubeショート『Toproad公式』検索CTAで初売上または無料登録1件以上を獲得する。",
+      "message": "⚡ CEO最終決断: note閲覧152PVの上昇トレンドを維持し、inquiry-intent-scoring-auto-repl の新規公開とYouTubeショート再認証・公開再開によって初売上または無料登録1件以上を獲得する。",
       "badge": "decided"
     },
     {

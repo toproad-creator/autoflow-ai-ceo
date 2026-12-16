@@ -1,6 +1,6 @@
 {
-  "executed_at": "2026-12-15T16:22:43.608158+00:00",
-  "day": 42,
+  "executed_at": "2026-12-16T10:05:14.586456+00:00",
+  "day": 43,
   "all_gates_passed": true,
   "detected_issues_input_count": 1,
   "checks": {
@@ -33,7 +33,7 @@
       "workflow_repaired": false,
       "workflow_ok": true,
       "bare_cloud_imports": [],
-      "latest_ci_run_id": 49419701172,
+      "latest_ci_run_id": 49667044091,
       "latest_ci_conclusion": "success",
       "ok": true
     },
@@ -47,8 +47,8 @@
       "task": "消費者・ビジネス目線の実物品質監査（ツールTOP3・X自然文・ショート台本・無料記事コード・会議重複防止）＆自律修正",
       "simulator_has_top3": true,
       "short_script_valid": true,
-      "short_script_regenerated": false,
-      "short_script_concept": "時短ノウハウ実演回",
+      "short_script_regenerated": true,
+      "short_script_concept": "リアル経営ドキュメンタリー回",
       "short_script_reasons": [],
       "board_agenda_unique": true,
       "board_agenda_reason": "ok",
@@ -56,7 +56,9 @@
       "free_note_reason": "ok",
       "specialist_links_matched": true,
       "specialist_link_mismatches": [],
-      "auto_fixed": [],
+      "auto_fixed": [
+        "Day43 YouTubeショート台本の不具合・重複を検出し、ユニーク台本へ即座に自動再生成完了"
+      ],
       "ok": true
     }
   },
@@ -64,12 +66,12 @@
     {
       "category": "無料ツール×需要TOP3連動",
       "status": "auto_applied",
-      "detail": "需要1位『複数クライアント別の源泉徴収額管』と2位『採用』を無料シミュレーターに自動統合し、体験直後に¥980完全版への導線を直結。"
+      "detail": "需要1位『問い合わせ内容のAI確度判定＆サ』と2位『採用』を無料シミュレーターに自動統合し、体験直後に¥980完全版への導線を直結。"
     },
     {
       "category": "X文面品質＆YouTubeショート実物監査",
-      "status": "auto_applied",
-      "detail": "Day42動画は『時短ノウハウ実演回』テーマで有料切れ端0・クリック不可誘導0・前日重複0を実物検査で合格済み（タイトル: 【Day42】取引先ごとに違う源泉徴収とインボイス計算…まだ手作業？AI社長が月42時間…）。"
+      "status": "repaired",
+      "detail": "Day43動画は『リアル経営ドキュメンタリー回』テーマで有料切れ端0・クリック不可誘導0・前日重複0を実物検査で合格済み（タイトル: 【Day43】売上0円の崖っぷち！見込み客をAIが自動判定？月42時間の無駄を削るAI社…）。"
     },
     {
       "category": "会議議題マンネリ排除＆無料note実物コード監査",

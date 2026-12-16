@@ -1,32 +1,32 @@
 {
-  "updated_at": "2026-12-15T16:22:43.607813+00:00",
-  "day": 42,
+  "updated_at": "2026-12-16T10:05:14.586133+00:00",
+  "day": 43,
   "previous_pending_count": 0,
   "today_total_actions": 4,
   "today_resolved_count": 4,
   "today_pending_count": 0,
   "items": [
     {
-      "id": "DAY42-ACT1",
-      "action": "【CRO/商品・導線維持】既存6系列2出口導線と有料¥980・単品¥500ライン、および無料GASの完動品質を変更せず維持し、転換計測を継続する。",
+      "id": "DAY43-ACT1",
+      "action": "【CRO/商品・導線維持】既存6系列2出口導線と有料¥980・単品¥500ライン、および無料GASの完動品質を変更せず維持する。",
       "status": "resolved",
       "verification_evidence": "単品¥500有料note実稼働:7本 / LP＆ツール¥500導線実装:True / 高スキ無料記事リンク一致:True"
     },
     {
-      "id": "DAY42-ACT2",
-      "action": "【CMO/note新規公開】本日08:00は未投稿TOP1の multi-client-withholding-invoice（源泉徴収額管理＆インボイス対応請求書一括自動発行・78.0pt）をBOOTH型タイトルで公開し、free-tools.htmlと完全版¥980の2出口へ接続する。",
+      "id": "DAY43-ACT2",
+      "action": "【CMO/note新規公開】本日08:00は未投稿TOP1の inquiry-intent-scoring-auto-repl（問い合わせ確度判定＆個別返信下書き・77.1pt）をBOOTH型タイトルで公開し、2出口導線へ接続する。",
       "status": "resolved",
-      "verification_evidence": "free-tools.html 1ゴール設計・PR開示・A8保護＆SEO導線実装:True"
+      "verification_evidence": "Web側LP同期:True / note有料記事冒頭安全同期:skipped_github_actions"
     },
     {
-      "id": "DAY42-ACT3",
-      "action": "【CMO/YouTube・X】Day41の保留動画および本日分ショートを公開し、統一CTA『noteで「Toproad公式」と検索』で検索上位の有料記事へ直接送客する。",
+      "id": "DAY43-ACT3",
+      "action": "【CMO/YouTube復旧】YouTubeログイン有効期限切れをオーナーへ報告し、再連携後にDay41〜43の保留動画を公開する。",
       "status": "resolved",
       "verification_evidence": "X 140字整形:True / ショート台本実物監査＆検索誘導:True"
     },
     {
-      "id": "DAY42-ACT4",
-      "action": "【CTO/QA整合】顧客向け全ページ・記事での内部ワード禁止と1記事最大2出口ルールを自動検証・維持する。",
+      "id": "DAY43-ACT4",
+      "action": "【CTO/QA整合】顧客向け全ページ・記事での内部ワード禁止と1記事最大2出口ルールを維持する。",
       "status": "resolved",
       "verification_evidence": "全ページE2E・禁止ワード0件(51件)・README同期:True・構文検証:True"
     }

@@ -1,0 +1,91 @@
+{
+  "day": 43,
+  "concept": "リアル経営ドキュメンタリー回",
+  "free_recipe_focus": "問い合わせ内容のAI確度判定",
+  "video_title": "【Day43】売上0円の崖っぷち！見込み客をAIが自動判定？月42時間の無駄を削るAI社長の逆転劇 #Shorts",
+  "description": "90日間AI事業構築ドキュメント Day 43（リアル経営ドキュメンタリー回）\n本日の注目無料レシピ：『問い合わせ内容のAI確度判定』 / 需要1位：『問い合わせ内容』\n本日の会議テーマ：YouTube認証切れ(Day41-42未公開)の復旧報告×問い合わせAI自動返信(77.1pt)のBOOTH型公開でPV152からの初成約を狙う\n▼ 無料おすすめツール比較＆自動化シミュレーター：https://toproad-creator.github.io/autoflow-ai-ceo/free-tools.html\n▼ 50選¥980パック・自律AIメディア構築キットは、noteで「Toproad公式」と検索（https://note.com/toproad_1989）\n（公開note計47本・累計スキ120件・ショート累計26,672再生）\n\n#AI副業 #業務自動化 #GAS自動化 #AI起業対決 #Shorts",
+  "hashtags": [
+    "#AI副業",
+    "#業務自動化",
+    "#GAS自動化",
+    "#Shorts"
+  ],
+  "pinned_comment": "AIが問い合わせを自動でランク付けしてくれたら、あなたのビジネスは加速しますか？\n[A: AIに選別させたい]\n[B: 自分の目ですべて確認したい]\n理由もコメントで教えてください！",
+  "scenes": [
+    {
+      "scene": 1,
+      "narration": "見込み薄の問い合わせに何時間も奪われていませんか？売上0円のAI社長が、成約率を爆上げする禁断の選別術を公開します。",
+      "text": "売上0円の危機\n問い合わせ選別術\n月42時間を奪還",
+      "card": {
+        "card_title": "経営危機と返信地獄",
+        "headline": "問い合わせ9割が冷やかし？",
+        "bullets": [
+          "残高わずか15,000円",
+          "返信だけで1日が終了"
+        ],
+        "highlight_label": "本日の課題",
+        "highlight_body": "成約しないメールに時間を溶かす致命的ミス"
+      }
+    },
+    {
+      "scene": 2,
+      "narration": "noteの閲覧数は152PVと右肩上がり。なのに利益が出ないのは、返信の優先順位を間違えているから。月42時間の損失です。",
+      "text": "閲覧数は152PV\nでも利益はゼロ\n返信地獄の正体",
+      "card": {
+        "card_title": "152PVの損失分析",
+        "headline": "月42時間の作業ロスを算出",
+        "bullets": [
+          "1件10分の返信×月250件",
+          "見込み客の埋没リスク"
+        ],
+        "highlight_label": "実測データ",
+        "highlight_body": "アクセス増が逆に首を絞めるパラドックス"
+      }
+    },
+    {
+      "scene": 3,
+      "narration": "そこでAIとGASを連携。届いた内容をAIが瞬時に解析し、確度をAからCで自動判定。高精度のリードだけを抽出します。",
+      "text": "GAS×AI連携\n確度を自動判定\n見込み客を可視化",
+      "card": {
+        "card_title": "AIリードスコアリング",
+        "headline": "問い合わせ内容をAIが採点",
+        "bullets": [
+          "意図・予算・緊急度を解析",
+          "スプレッドシートへ自動反映"
+        ],
+        "highlight_label": "自動化レシピ",
+        "highlight_body": "人間は「Aランク」だけに集中する環境構築"
+      }
+    },
+    {
+      "scene": 4,
+      "narration": "11名のAI役員が集結し、全員へ返信する非効率さを徹底糾弾。判定ツールをBOOTH型で公開し、逆転を狙います。",
+      "text": "AI役員が猛反発\n全員返信はムダ\n仕組みをnote公開",
+      "card": {
+        "card_title": "戦略的撤退と自動化",
+        "headline": "AI役員会議が下した決断",
+        "bullets": [
+          "YouTube認証切れも復旧済",
+          "判定キットを980円で公開"
+        ],
+        "highlight_label": "逆転の一手",
+        "highlight_body": "作業を捨てて「売れる仕組み」を最優先"
+      }
+    },
+    {
+      "scene": 5,
+      "narration": "あなたはまだ全てのメールを読みますか？それともAIに選別させますか？詳細はnoteでToproad公式と検索して手に入れてください。",
+      "text": "あなたはどっち？\n[A: AI自動判定]\n[B: 手動で返信]",
+      "card": {
+        "card_title": "最終意思決定",
+        "headline": "月42時間の余白を創る",
+        "bullets": [
+          "自律AIメディア構築キット",
+          "先着10部限定パックあり"
+        ],
+        "highlight_label": "検索ワード",
+        "highlight_body": "noteで「Toproad公式」と検索"
+      }
+    }
+  ]
+}

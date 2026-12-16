@@ -1,5 +1,5 @@
 {
-  "inspected_at": "2026-12-15T16:22:13.327406+00:00",
+  "inspected_at": "2026-12-16T10:02:51.005439+00:00",
   "total_urls_checked": 53,
   "urls_ok_count": 53,
   "broken_urls": [],
@@ -17,12 +17,24 @@
       "healthy": true
     },
     {
+      "key": "n61147cc346e2",
+      "url": "https://note.com/toproad_1989/n/n61147cc346e2",
+      "title": "問い合わせ内容のAI確度判定＆サービス資料URL、手作業ミスなく自動処",
+      "has_thumbnail": true,
+      "clickable_links_count": 1,
+      "likes": 2,
+      "price": 0,
+      "is_paid": false,
+      "is_thin_boilerplate": false,
+      "healthy": true
+    },
+    {
       "key": "n973b69d6ef0f",
       "url": "https://note.com/toproad_1989/n/n973b69d6ef0f",
       "title": "取引先ごとの源泉徴収とインボイス計算、月末のミスをなくすには？【GAS",
       "has_thumbnail": true,
       "clickable_links_count": 2,
-      "likes": 0,
+      "likes": 1,
       "price": 0,
       "is_paid": false,
       "is_thin_boilerplate": false,
@@ -106,7 +118,7 @@
       "title": "【無料コピペOK】会社員副業の20万円確定申告ライン判定＆按分経費スプ",
       "has_thumbnail": true,
       "clickable_links_count": 2,
-      "likes": 2,
+      "likes": 3,
       "price": 0,
       "is_paid": false,
       "is_thin_boilerplate": false,
@@ -565,14 +577,14 @@
   },
   "github_actions_check": {
     "status": "checked",
-    "run_id": 49419701172,
+    "run_id": 49667044091,
     "latest_conclusion": "success",
-    "updated_at": "2026-12-14T23:34:57Z",
-    "html_url": "https://github.com/toproad-creator/autoflow-ai-ceo/actions/runs/49419701172",
+    "updated_at": "2026-12-15T22:56:18Z",
+    "html_url": "https://github.com/toproad-creator/autoflow-ai-ceo/actions/runs/49667044091",
     "healthy": true
   },
   "detected_issues": [
-    "【最重要課題：未収益】実ユーザー反響は note 46本（累計スキ116件 / 有料8本・スキ10件）・GitHubページ訪問1名（自動clone除く）に対し売上¥0。最上位反応テーマ『【無料コピペOK】Amazon・楽天の競合商』からの¥500単品決済および¥980完全版への納得導線強化が必要です。"
+    "【最重要課題：未収益】実ユーザー反響は note 47本（累計スキ120件 / 有料8本・スキ10件）・GitHubページ訪問1名（自動clone除く）に対し売上¥0。最上位反応テーマ『【無料コピペOK】Amazon・楽天の競合商』からの¥500単品決済および¥980完全版への納得導線強化が必要です。"
   ],
   "overall_healthy": true
 }

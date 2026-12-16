@@ -1,0 +1,127 @@
+【タイトル】
+EC・物販の在庫管理＆価格改定自動化、手作業ミスなく自動処理するには？【GAS付】
+
+【ハッシュタグ】
+#EC運営 #在庫管理 #GAS #スプレッドシート自動化 #業務効率化
+
+【本文】
+「EC・物販の在庫管理＆価格改定自動化」に毎月どれくらいの時間を使っていますか？
+
+実務の現場では、次のようなロスが起きやすい業務です。
+・他モールで売れた際の在庫同期が遅れ、欠品による注文キャンセルとアカウント評価下落が発生している
+・仕入値や送料の変動が激しく、実は赤字で販売してしまっている商品があるが、集計が追いつかず把握できていない
+・競合の価格改定に追従するために毎日手動でURLを確認しており、本来やるべき商品選定や改善に時間が割けない
+
+1つひとつの確認作業は15分でも、積み重なると月平均で約42時間（時給2,500円換算で【年間 約1,260,000円相当】）を消費します。この記事では、ChatGPT・Geminiなどで即使える専用プロンプトだけでなく、Googleスプレッドシート上で通知・記録まで自動化するGAS完成コードもそのまま無料公開します。
+
+■ 1. まず準備するスプレッドシート列設計（これだけで動きます）
+Googleスプレッドシートの1行目（A〜F列）に以下の見出しを用意します。
+【列構成】管理SKU ｜ 商品名 ｜ 仕入原価(税込) ｜ 販売価格 ｜ 在庫数 ｜ プラットフォーム手数料率(%)
+
+■ 2. コピペで使える！「EC・物販の在庫管理＆価格改定自動化」専用・実務プロンプト
+以下をそのままコピーして、対象データを貼り付けて実行してください（[要確認]フラグで人の目チェックが必要な行だけを浮き彫りにします）。
+
+```text
+あなたはEC店舗の利益最大化を担うシニア運用コンサルタントです。以下のスプレッドシートデータを分析し、価格改定と在庫補充の意思決定を支援してください。
+
+### 判定基準とロジック:
+1. [利益警告]: 販売価格から（仕入原価 + 販売価格×手数料率 + 配送料）を引いた利益額が、販売価格の10%を下回る場合、または赤字の場合。出力は「[利益警告] 粗利◯◯円」とする。
+2. [価格改定案]: 競合最安値が自社販売価格より低い場合、かつ利益率15%を確保できる範囲で「競合-10円」の価格を提案せよ。条件を満たさない場合は「[要確認] 競合安値あり」と出力。
+3. [補充アラート]: 在庫数が3個以下になった場合、「[要補充] 残り◯個」と出力。
+4. [正常]: 上記いずれにも該当しない場合は「正常」と出力。
+
+### 入力データ例:
+- 仕入原価: 2000, 販売価格: 4500, 在庫: 2, 手数料: 10, 送料: 500, 競合: 4400
+
+### 出力ルール:
+- 更新ステータス列に書き込む文言のみを出力すること。
+- 複数のアラートが重なる場合は、改行して全て表示すること。
+- 計算ミスは許されません。端数は切り捨てで処理してください。
+```
+
+■ 3. スプレッドシート自動処理＆メール通知 GAS 完成コード
+スプレッドシート上部メニューの「拡張機能」＞「Apps Script」を開き、下記のコードを貼り付けて保存してください。トリガー（毎日午前8時など）を設定すれば、確認漏れ・処理完了が自動でメール通知されます。
+
+```javascript
+function runAutoWorkflow() {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  const data = sheet.getDataRange().getValues();
+  const header = data.shift(); // ヘッダー行を除外
+  
+  const recipientEmail = Session.getActiveUser().getEmail();
+  let alertMessages = [];
+
+  data.forEach((row, index) => {
+    try {
+      const rowIndex = index + 2; // スプレッドシートの行番号に合わせる
+      const [sku, name, cost, price, stock, feeRate, shipping, , , competitorPrice] = row;
+      
+      // 利益計算ロジック
+      const fee = Math.floor(price * (feeRate / 100));
+      const profit = price - (cost + fee + shipping);
+      const profitMargin = (profit / price) * 100;
+      
+      let status = "";
+      
+      // 在庫チェック
+      if (stock <= 3) {
+        status += `[要補充] 残り${stock}個\n`;
+      }
+      
+      // 利益チェック
+      if (profitMargin < 10) {
+        status += `[利益警告] 粗利${profit}円 (${profitMargin.toFixed(1)}%)\n`;
+      }
+      
+      // 競合価格チェック
+      if (competitorPrice > 0 && competitorPrice < price) {
+        const suggestedPrice = competitorPrice - 10;
+        const suggestedProfit = suggestedPrice - (cost + Math.floor(suggestedPrice * (feeRate / 100)) + shipping);
+        if ((suggestedProfit / suggestedPrice) >= 0.15) {
+          status += `[価格改定案] ${suggestedPrice}円へ変更推奨\n`;
+        } else {
+          status += `[要確認] 競合安値あり(追従不可)\n`;
+        }
+      }
+
+      if (status === "") status = "正常";
+      
+      // シートへの書き戻し（利益額、利益率、ステータス）
+      sheet.getRange(rowIndex, 8).setValue(profit);
+      sheet.getRange(rowIndex, 9).setValue(profitMargin.toFixed(1) + "%");
+      sheet.getRange(rowIndex, 11).setValue(status);
+
+      if (status.includes("警告") || status.includes("補充")) {
+        alertMessages.push(`${sku} (${name}): ${status.replace(/\n/g, " ")}`);
+      }
+
+    } catch (e) {
+      sheet.getRange(index + 2, 11).setValue("エラー: " + e.message);
+    }
+  });
+
+  // アラートがある場合のみメール送信
+  if (alertMessages.length > 0) {
+    MailApp.sendEmail({
+      to: recipientEmail,
+      subject: "【重要】在庫・価格改定アラート通知",
+      body: "以下の商品に確認が必要です。\n\n" + alertMessages.join("\n")
+    });
+  }
+}
+```
+
+■ 4. 現場導入でつまずかないポイント
+・【罠】競合価格の自動取得（スクレイピング）を短時間で回しすぎると、サイト側からIPブロックを受け、スプレッドシート全体の動作が止まる。解決策：まずは手動入力またはAPI連携を前提とし、GASは「計算と通知」に特化させることから始めるのが定石です。
+・【罠】「ポイント還元」や「クーポン」を無視して価格改定を行うと、実質価格で負けて売れなくなる。解決策：手数料率の列に、実質的なコスト（ポイント原資など）を加算した数値を入力する運用ルールを徹底することで、集計ミスを即ゼロにできます。
+
+📌 導入判断のポイント：記事のGASでまずは日々の問い合わせ対応や集計ミスを即ゼロにし、口座連携が必要な経理作業は無料公式ツール、全業務一括導入は完成版キットへ進むと失敗しません。
+
+※正直にお伝えすると、上のGASは「手元シート内の集計やチェック」には非常に有効ですが、銀行口座・クレジットカード明細の自動取り込み、電子帳簿保存法の要件対応、e-Tax向けの確定申告書作成までを個人コードで保守し続けるのは現実的ではありません。
+
+■ 5. 次に取るべき2つの選択肢（無料公式連携 or 全50選パック）
+① 外部口座連携・確定申告まで負担ゼロで完結させたい方（初期費用¥0の公式クラウド確定申告を比較）👇
+https://toproad-creator.github.io/autoflow-ai-ceo/free-tools.html
+
+② 経理だけでなく見積・請求・補助金・採用まで全10業種50業務をGASで一括自動化したい方（先着10部限定 ¥980・通常¥1,980）👇
+https://note.com/toproad_1989/n/n5d0e28a74f91
