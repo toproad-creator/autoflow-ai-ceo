@@ -1150,3 +1150,5 @@ Call log:
 [2026-12-17T20:31:57.802877+09:00] [7.2/9 CMO & Sales Agent] Generated Board-Driven X Posts + Pinged IndexNow (52 URLs)
 [2026-12-17T20:35:13.860190+09:00] [7.5/9 Auto-Remediation & Verification] All Gates OK: True | Paid Note Sync: synced | Backlog Resolved: 4/4
 [2026-12-17T20:35:14.082371+09:00] [7.8/9 Learning Loop] Failures: 28 | Active Rules: 15 | Repeats Blocked: 74
+[2026-12-17T20:58:27.931763+09:00] [8/9 CMO Short Pipeline] Day 43 Status: uploaded_public | URL: https://youtube.com/shorts/JshhD0gxlhA
+[2026-12-17T21:12:34.728657+09:00] [8/9 CMO Short Pipeline] Day 44 Status: uploaded_public | URL: https://youtube.com/shorts/ocuFjvCooWA
