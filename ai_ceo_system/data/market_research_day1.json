@@ -1,5 +1,5 @@
 {
-  "analyzed_at": "2026-12-16T10:02:28.736493+00:00",
+  "analyzed_at": "2026-12-17T02:57:10.919576+00:00",
   "winner_model": {
     "id": "BM-01",
     "name": "AI業務自動化ROIシミュレーター＆職種別プロンプト・GAS自動生成Webスイート（Programmatic SEO型ツール＋テンプレート販売）",
@@ -212,11 +212,11 @@
       "title": "Amazon・楽天の競合商品レビュー分析＆改善アイデア抽出",
       "avg_hours_saved_monthly": 22,
       "hourly_wage": 2600,
-      "actual_likes": 8,
+      "actual_likes": 9,
       "matched_own_articles": 2,
       "trend_matches": 0,
       "affiliate_synergy": false,
-      "demand_score": 112.1,
+      "demand_score": 118.1,
       "status": "growing"
     },
     {
@@ -655,7 +655,7 @@
     }
   ],
   "live_needs_radar": {
-    "analyzed_at": "2026-12-16T10:02:28.735966+00:00",
+    "analyzed_at": "2026-12-17T02:57:10.918988+00:00",
     "api_status": {
       "own_api": "live",
       "trend_api": "fallback"
@@ -882,7 +882,7 @@
       {
         "key": "n60a203f72855",
         "title": "【無料コピペOK】Amazon・楽天の競合商品レビュー分析＆改善アイデア抽出をAIとGASで自動化して月22時間浮かす実践レシピ",
-        "likes": 8,
+        "likes": 9,
         "price": 0
       },
       {

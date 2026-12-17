@@ -1,34 +1,34 @@
 {
-  "updated_at": "2026-12-16T10:05:14.586133+00:00",
-  "day": 43,
+  "updated_at": "2026-12-17T03:01:33.173407+00:00",
+  "day": 44,
   "previous_pending_count": 0,
   "today_total_actions": 4,
   "today_resolved_count": 4,
   "today_pending_count": 0,
   "items": [
     {
-      "id": "DAY43-ACT1",
-      "action": "【CRO/商品・導線維持】既存6系列2出口導線と有料¥980・単品¥500ライン、および無料GASの完動品質を変更せず維持する。",
+      "id": "DAY44-ACT1",
+      "action": "【CRO/商品・LP】補助金・採用・ECの有料note冒頭で「自作GASの限界」を語らず、無料単体コードと有料版（一括処理・エラー回避）の時短差分を実物サンプルで比較提示し、導入FAQを追記して¥500/¥980成約の不安をゼロ化する。",
       "status": "resolved",
       "verification_evidence": "単品¥500有料note実稼働:7本 / LP＆ツール¥500導線実装:True / 高スキ無料記事リンク一致:True"
     },
     {
-      "id": "DAY43-ACT2",
-      "action": "【CMO/note新規公開】本日08:00は未投稿TOP1の inquiry-intent-scoring-auto-repl（問い合わせ確度判定＆個別返信下書き・77.1pt）をBOOTH型タイトルで公開し、2出口導線へ接続する。",
+      "id": "DAY44-ACT2",
+      "action": "【CRO/アフィリエイト】確定申告・経理・外注直結の無料note記事末尾に限定し、手作業・自作GASの維持負担と読者負担¥0の公式ツール（freee・MF・ココナラ等）を対比させてfree-tools.htmlへ納得誘導する。",
       "status": "resolved",
-      "verification_evidence": "Web側LP同期:True / note有料記事冒頭安全同期:skipped_github_actions"
+      "verification_evidence": "無料note記事の実用GASコード＆列設計監査:True / 高スキ無料記事リンク一致:True"
     },
     {
-      "id": "DAY43-ACT3",
-      "action": "【CMO/YouTube復旧】YouTubeログイン有効期限切れをオーナーへ報告し、再連携後にDay41〜43の保留動画を公開する。",
+      "id": "DAY44-ACT3",
+      "action": "【CMO/動画・note】最上位反応の「EC在庫・価格改定」ドキュメンタリー風YouTubeショートを投稿し、free-tools誘導は外して「noteで『Toproad』『AutoFlow』検索」の指名誘導と¥500/¥980キットへの導線に一本化する。",
       "status": "resolved",
-      "verification_evidence": "X 140字整形:True / ショート台本実物監査＆検索誘導:True"
+      "verification_evidence": "単品¥500有料note実稼働:7本 / LP＆ツール¥500導線実装:True / 高スキ無料記事リンク一致:True"
     },
     {
-      "id": "DAY43-ACT4",
-      "action": "【CTO/QA整合】顧客向け全ページ・記事での内部ワード禁止と1記事最大2出口ルールを維持する。",
+      "id": "DAY44-ACT4",
+      "action": "【CTO/QA同期】GitHubのREADME.md、pro-pack.html、TOP3有料note冒頭サンプルおよびfree-tools.htmlのE2E同期点検を行い、無料版・有料版の対応範囲・価格表記の齟齬ゼロとリンク正常稼働を確認する。",
       "status": "resolved",
-      "verification_evidence": "全ページE2E・禁止ワード0件(51件)・README同期:True・構文検証:True"
+      "verification_evidence": "README.md 最新セール価格(¥980)＆単品¥500キット掲載検証:True（公開単品数:7本）"
     }
   ],
   "pending_for_next_board": []

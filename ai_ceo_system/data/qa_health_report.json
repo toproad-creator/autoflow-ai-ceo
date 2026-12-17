@@ -1,5 +1,5 @@
 {
-  "inspected_at": "2026-12-16T10:02:51.005439+00:00",
+  "inspected_at": "2026-12-17T02:57:32.245277+00:00",
   "total_urls_checked": 53,
   "urls_ok_count": 53,
   "broken_urls": [],
@@ -322,7 +322,7 @@
       "title": "【無料コピペOK】Amazon・楽天の競合商品レビュー分析＆改善アイデ",
       "has_thumbnail": true,
       "clickable_links_count": 2,
-      "likes": 8,
+      "likes": 9,
       "price": 0,
       "is_paid": false,
       "is_thin_boilerplate": false,
@@ -577,14 +577,14 @@
   },
   "github_actions_check": {
     "status": "checked",
-    "run_id": 49667044091,
+    "run_id": 49770280380,
     "latest_conclusion": "success",
-    "updated_at": "2026-12-15T22:56:18Z",
-    "html_url": "https://github.com/toproad-creator/autoflow-ai-ceo/actions/runs/49667044091",
+    "updated_at": "2026-12-16T10:05:35Z",
+    "html_url": "https://github.com/toproad-creator/autoflow-ai-ceo/actions/runs/49770280380",
     "healthy": true
   },
   "detected_issues": [
-    "【最重要課題：未収益】実ユーザー反響は note 47本（累計スキ120件 / 有料8本・スキ10件）・GitHubページ訪問1名（自動clone除く）に対し売上¥0。最上位反応テーマ『【無料コピペOK】Amazon・楽天の競合商』からの¥500単品決済および¥980完全版への納得導線強化が必要です。"
+    "【最重要課題：未収益】実ユーザー反響は note 47本（累計スキ121件 / 有料8本・スキ10件）・GitHubページ訪問1名（自動clone除く）に対し売上¥0。最上位反応テーマ『【無料コピペOK】Amazon・楽天の競合商』からの¥500単品決済および¥980完全版への納得導線強化が必要です。"
   ],
   "overall_healthy": true
 }
