@@ -291,7 +291,7 @@ class ExecutiveBoardAgent:
 1. 無料note新規テーマ開拓＆既存無料記事の「実用GAS完成コード＋列設計＋¥500/¥980二段リンク＋自作の限界からfree-tools.htmlへの納得誘導」自動刷新
 2. 高スキ人気テーマ（補助金・採用・EC・SEO・シフト管理・レビュー分析等）の「単品¥500特化キット」拡充と¥980完全版へのアップセル連携
 3. Webシミュレーター・LP（`pro-pack.html`）・専用アフィリエイト比較ハブ（`free-tools.html`：セール帯なしの1ゴール構成）・GitHub `README.md`・有料note冒頭サンプルの同期
-4. YouTubeショート台本への「1,200再生超えドキュメンタリー×時短実演フック」適用と「noteで『Toproad公式』検索」指名誘導＋free-tools.html誘導の徹底
+4. YouTubeショート台本への「AI起業実験のリアルな実績・失敗・AI役員会議の対立ドキュメント構成」適用と、控えめな「noteで『Toproad公式』検索」記録案内の徹底（視聴者への宣伝煽り禁止）
 5. X（140字厳守）での具体的削減時間＆¥500/¥980実利・無料公式ツールオファー投稿文の生成
 6. アフィリエイト収益部門（free-tools.html）：確定申告・経理・外注など提携案件直結テーマの重点開拓と、無料note記事・全SEOページからの「自作GASの限界 → 読者負担¥0の無料公式サービス比較」納得誘導
 ※【絶対禁止】顧客向けnote記事・Webサイトに「AI起業対決」「AI CEO」「実験」「対決」などの内部ワードを出さないこと。note本文にA8直リンクは貼らず必ず free-tools.html を経由させること。
@@ -411,7 +411,7 @@ class ExecutiveBoardAgent:
     "web_hero_hook": "トップページ(index.html)とLPに即座に表示する顧客向けキャッチコピー（30〜52文字・『実験』『対決』『AI CEO』等の内部語句は絶対禁止）",
     "free_tools_lead_copy": "比較ページ(free-tools.html)冒頭に表示する、読者が納得して無料公式ツール（確定申告・外注）を試したくなるリード文（55〜105文字・内部語句禁止）",
     "note_persuasion_angle": "note無料記事の解説パートに盛り込む、本日の会議で決めた具体的な納得切り口（55〜105文字・内部語句禁止）",
-    "short_opening_hook": "本日のYouTubeショート冒頭でスクロールを止める具体的な演出・問いかけ方針（35〜65文字）"
+    "short_opening_hook": "本日のYouTubeショート（AI起業実験ドキュメンタリー）冒頭で伝える『今日のリアルな実験実績・失敗・AI役員の対立ポイント』（※視聴者への『まだ手作業？』等の宣伝煽りや価格売り込みは禁止）"
   }}
 }}"""
 
@@ -434,7 +434,7 @@ class ExecutiveBoardAgent:
             "web_hero_hook": str(raw_dir.get("web_hero_hook") or "").strip() or "手元集計は無料GAS、口座連携・確定申告や専門制作は公式無料サービスで最短自動化",
             "free_tools_lead_copy": str(raw_dir.get("free_tools_lead_copy") or "").strip() or "手作業の集計はスプレッドシートで試しつつ、銀行連携・確定申告や専門デザインは無料の公式ツールで完結させるのが最も確実です。",
             "note_persuasion_angle": str(raw_dir.get("note_persuasion_angle") or "").strip() or "まず無料コードで手元集計を体験し、口座自動連携やe-Tax申告など保守が重い領域だけ負担ゼロの公式ツールを併用すると失敗しません。",
-            "short_opening_hook": str(raw_dir.get("short_opening_hook") or "").strip() or "毎月何十時間も奪う手作業のリアル損失から入り、30秒で自動化する衝撃ビフォーアフターを見せる",
+            "short_opening_hook": str(raw_dir.get("short_opening_hook") or "").strip() or "AIに1.5万円を渡した実験の最新数値（閲覧・スキ・売上0円の壁）と、本日AI役員会議が反対役の批判を受けて実行した軌道修正をありのまま報告する",
         }
 
         final_agenda = s3_data["agenda"]

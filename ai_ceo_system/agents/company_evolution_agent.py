@@ -235,7 +235,7 @@ class CompanyEvolutionAgent:
             "web_hero_hook": self.sanitize_customer_copy(raw_dir.get("web_hero_hook", "")) or "手元集計は無料GAS、口座連携・確定申告や専門制作は公式無料サービスで最短自動化",
             "free_tools_lead_copy": self.sanitize_customer_copy(raw_dir.get("free_tools_lead_copy", "")) or "手作業の集計はスプレッドシートで試しつつ、銀行連携・確定申告や専門デザインは無料の公式ツールで完結させるのが最も確実です。",
             "note_persuasion_angle": self.sanitize_customer_copy(raw_dir.get("note_persuasion_angle", "")) or "まず無料コードで手元集計を体験し、口座自動連携やe-Tax申告など保守が重い領域だけ負担ゼロの公式ツールを併用すると失敗しません。",
-            "short_opening_hook": str(raw_dir.get("short_opening_hook") or "").strip() or "毎月何十時間も奪う手作業のリアル損失から入り、30秒で自動化する衝撃ビフォーアフターを見せる",
+            "short_opening_hook": str(raw_dir.get("short_opening_hook") or "").strip() or "AIに1.5万円を渡した実験の最新数値（閲覧・スキ・売上0円の壁）と、本日AI役員会議が反対役の批判を受けて実行した軌道修正をありのまま報告する",
         }
 
         top1_title = self.sanitize_customer_copy(top_winners[0]["title"]) if len(top_winners) > 0 else "EC・物販の在庫管理＆価格改定自動化"
