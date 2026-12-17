@@ -48,14 +48,23 @@ def prepare_morning_context(advance_day: bool = True) -> dict:
     existing_notes = note_pub.fetch_published_titles()
     existing_titles = {it.get("title", "") for it in existing_notes}
     existing_cores = {note_pub._normalize_topic_core(it.get("title", "")) for it in existing_notes if it.get("title")}
+    pub_slugs_path = os.path.join(ROOT_DIR, "ai_ceo_system", "data", "published_niche_slugs.json")
+    published_slugs = set()
+    if os.path.exists(pub_slugs_path):
+        try:
+            with open(pub_slugs_path, "r", encoding="utf-8") as sf:
+                published_slugs = set(json.load(sf).get("slugs", []))
+        except Exception:
+            published_slugs = set()
 
     unposted_candidates = []
     for n in ranked_niches:
+        slug_val = n.get("slug", "")
         cand_core = note_pub._normalize_topic_core(n.get("title", ""))
         cand_v1 = f"【無料コピペOK】{n.get('title', '')}をAIとGASで自動化して月{n.get('avg_hours_saved_monthly', 30)}時間浮かす実践レシピ"
-        if cand_core not in existing_cores and cand_v1 not in existing_titles:
+        if slug_val not in published_slugs and cand_core not in existing_cores and cand_v1 not in existing_titles:
             unposted_candidates.append({
-                "slug": n.get("slug"),
+                "slug": slug_val,
                 "title": n.get("title"),
                 "demand_score": n.get("demand_score"),
                 "avg_hours_saved_monthly": n.get("avg_hours_saved_monthly"),

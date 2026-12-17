@@ -45,6 +45,22 @@ class CompanyEvolutionAgent:
         cleaned = re.sub(r"\s{2,}", " ", cleaned).strip()
         return cleaned
 
+    @staticmethod
+    def _short_topic_label(title: str, max_len: int = 16) -> str:
+        """商品カードの箇条書き等で日本語が途中で切れないよう自然な区切り位置で短縮する。"""
+        text = (title or "").strip()
+        if len(text) <= max_len:
+            return text
+        for sep in ("＆", "・", "（"):
+            if sep in text:
+                head = text.split(sep, 1)[0].strip()
+                if 6 <= len(head) <= max_len:
+                    return head
+        m = re.match(r"^(.{6," + str(max_len) + r"}?)(?:を|の|・|＆)", text)
+        if m:
+            return m.group(1).strip()
+        return text[:max_len].strip()
+
     def load_state(self) -> dict:
         if os.path.exists(EVOLUTION_STATE_PATH):
             try:
@@ -273,7 +289,7 @@ class CompanyEvolutionAgent:
                 "price_label": f"限定 ¥{price_jpy:,}（定価 ¥1,980 / 先着10部）",
                 "target": "エラー対策済みの実用コード50本を今すぐ現場導入したい方",
                 "features": [
-                    f"需要TOP3（{top1_title[:14]}等）含む全50本収録",
+                    f"需要TOP3（{self._short_topic_label(top1_title)}等）含む全50本収録",
                     "エラーリトライ・通知連携付きの完成GASコード",
                     "購入前に無料部分で実物2本＆全50一覧を確認可能",
                 ],

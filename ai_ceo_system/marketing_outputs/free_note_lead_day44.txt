@@ -1,46 +1,50 @@
 【タイトル】
-EC・物販の在庫管理＆価格改定自動化、手作業ミスなく自動処理するには？【GAS付】
+社内・顧客からの頻出質問ログをAI分類し自動回答、手作業ミスなく自動処理するには？【GAS付】
 
 【ハッシュタグ】
-#EC運営 #在庫管理 #価格改定 #GAS #業務効率化
+#AI活用 #業務効率化 #GAS #スプレッドシート自動化
 
 【本文】
-「EC・物販の在庫管理＆価格改定自動化」に毎月どれくらいの時間を使っていますか？
+「社内・顧客からの頻出質問ログをAI分類し自動回答ナレッジシートを構築」に毎月どれくらいの時間を使っていますか？
 
 実務の現場では、次のようなロスが起きやすい業務です。
-・競合他社の値下げに気づかず、自社商品だけが売れ残る機会損失が発生している
-・仕入価格が高騰したのに販売価格を据え置いてしまい、売れるほど赤字になる商品がある
-・在庫数が少なくなった商品を見落とし、注文が入ってから在庫切れキャンセルで評価を下げてしまう
+・過去の回答メールやチャット履歴を検索するだけで、毎日30分以上の時間が溶けている
+・担当者によって回答の質にバラつきがあり、二重確認や修正依頼のコミュニケーションコストが発生している
+・問い合わせの傾向を分析したいが、手動のラベル付けが面倒でデータが活用されないまま放置されている
 
-1つひとつの確認作業は15分でも、積み重なると月平均で約42時間（時給2,500円換算で【年間 約1,260,000円相当】）を消費します。この記事では、ChatGPT・Geminiなどで即使える専用プロンプトだけでなく、Googleスプレッドシート上で通知・記録まで自動化するGAS完成コードもそのまま無料公開します。
+1つひとつの確認作業は15分でも、積み重なると月平均で約27時間（時給2,700円換算で【年間 約874,800円相当】）を消費します。この記事では、ChatGPT・Geminiなどで即使える専用プロンプトだけでなく、Googleスプレッドシート上で通知・記録まで自動化するGAS完成コードもそのまま無料公開します。
 
 ■ 1. まず準備するスプレッドシート列設計（これだけで動きます）
 Googleスプレッドシートの1行目（A〜F列）に以下の見出しを用意します。
-【列構成】SKU管理番号 ｜ 商品名 ｜ 仕入原価 ｜ 現在販売価格 ｜ 競合最安値 ｜ 現在庫数
+【列構成】受信日時 ｜ 質問内容 ｜ AI分類カテゴリ ｜ 自動生成回答案 ｜ 確信度スコア ｜ 対応ステータス
 
-■ 2. コピペで使える！「EC・物販の在庫管理＆価格改定自動化」専用・実務プロンプト
+■ 2. コピペで使える！「社内・顧客からの頻出質問ログをAI分類し自動回答ナレッジシートを構築」専用・実務プロンプト
 以下をそのままコピーして、対象データを貼り付けて実行してください（[要確認]フラグで人の目チェックが必要な行だけを浮き彫りにします）。
 
 ```text
-あなたはECサイトの価格戦略コンサルタントです。以下のスプレッドシートデータに基づき、各商品の「新販売価格」と「在庫アクション」を判定してください。
+あなたは熟練のカスタマーサポート責任者です。入力された「質問内容」を分析し、以下のルールに従って分類と回答案を作成してください。
 
-### 判定ルール
-1. 価格改定ルール:
-   - 競合最安値が現在販売価格より低い場合、競合最安値から「-10円」した価格を提案すること。
-   - ただし、提案価格が「仕入原価 × 1.15（利益率15%確保）」を下回る場合は、赤字回避のため「仕入原価 × 1.15」を適用し、ステータスに[要確認:利益限界]と追記すること。
-   - 競合最安値が空欄、または自社が最安値の場合は、現在の価格を維持すること。
+■分類カテゴリ定義
+1. [技術仕様]：製品の仕様、動作環境、バグ報告に関するもの
+2. [料金・契約]：見積、支払い、解約、プラン変更に関するもの
+3. [操作方法]：管理画面の使い方や設定手順に関するもの
+4. [その他]：上記に該当しない挨拶や不明瞭な内容
 
-2. 在庫補充ルール:
-   - 現在庫数が5個以下の場合、ステータスに[要補充]と追記すること。
-   - 在庫が0個の場合は、最優先で[即時発注]と記載すること。
+■回答案作成ルール
+- 丁寧かつ簡潔なビジネス敬語を使用すること
+- 過去のナレッジに基づき、ユーザーが次に取るべきアクションを明示すること
+- 不明な点がある場合は、憶測で答えず「詳細を確認させていただけますでしょうか」と添えること
 
-3. 出力フォーマット:
-   - 結果は必ず「新価格, ステータス」の形式で出力してください。
-   - 例：1980, [要補充] 競合追従済み
+■確信度スコアの算出
+- 0.0〜1.0で判定。0.7未満の場合は、回答案の冒頭に【要確認】と記載すること
 
-### 入力データ例
-SKU: ABC-001, 原価: 1000, 現価格: 1500, 競合: 1400, 在庫: 3
-出力例: 1390, [要補充] 競合追従済み
+■出力フォーマット（厳守）
+以下の形式のJSONのみを出力してください。
+{
+  "category": "カテゴリ名",
+  "answer": "回答案本文",
+  "confidence": 0.95
+}
 ```
 
 ■ 3. スプレッドシート自動処理＆メール通知 GAS 完成コード
@@ -50,71 +54,62 @@ SKU: ABC-001, 原価: 1000, 現価格: 1500, 競合: 1400, 在庫: 3
 function runAutoWorkflow() {
   const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
   const data = sheet.getDataRange().getValues();
-  const header = data.shift(); // ヘッダー行を除外
+  const apiKey = PropertiesService.getScriptProperties().getProperty('OPENAI_API_KEY');
   
-  let updateCount = 0;
-  let alertList = [];
-
-  data.forEach((row, index) => {
-    const rowIndex = index + 2; // スプレッドシートの行番号に合わせる
-    const [sku, name, cost, currentPrice, compPrice, stock, status] = row;
+  for (let i = 1; i < data.length; i++) {
+    const [timestamp, question, category, currentAnswer, confidence, status] = data[i];
+    
+    // 未処理の行（ステータスが空）のみ実行
+    if (status !== "" || !question) continue;
 
     try {
-      // 簡易的な価格ロジック（実務ではここにAPI連携や複雑な計算が入る）
-      let newPrice = currentPrice;
-      let newStatus = "正常";
+      const prompt = `以下の質問を分析してください：\n${question}`;
+      const response = UrlFetchApp.fetch('https://api.openai.com/v1/chat/completions', {
+        method: 'post',
+        headers: {
+          'Authorization': `Bearer ${apiKey}`,
+          'Content-Type': 'application/json'
+        },
+        payload: JSON.stringify({
+          model: "gpt-4o",
+          messages: [
+            {role: "system", content: "あなたはカスタマーサポート責任者です。指定のJSON形式で回答してください。"},
+            {role: "user", content: prompt}
+          ],
+          response_format: { type: "json_object" }
+        })
+      });
 
-      if (compPrice && compPrice < currentPrice) {
-        const minPrice = Math.ceil(cost * 1.15);
-        const targetPrice = compPrice - 10;
-        
-        if (targetPrice < minPrice) {
-          newPrice = minPrice;
-          newStatus = "[要確認:利益限界] 競合下限";
-        } else {
-          newPrice = targetPrice;
-          newStatus = "競合追従済";
-        }
+      const result = JSON.parse(response.getContentText());
+      const aiData = JSON.parse(result.choices[0].message.content);
+
+      sheet.getRange(i + 1, 3, 1, 3).setValues([[
+        aiData.category,
+        aiData.answer,
+        aiData.confidence
+      ]]);
+      sheet.getRange(i + 1, 6).setValue("AI解析済み");
+
+      // 確信度が低い場合は管理者にメール通知
+      if (aiData.confidence < 0.7) {
+        MailApp.sendEmail(Session.getActiveUser().getEmail(), "【要確認】低確信度の問い合わせが発生しました", `行番号: ${i + 1}\n内容: ${question}`);
       }
-
-      if (stock <= 5) {
-        newStatus = `[要補充] ${newStatus}`;
-        alertList.push(`${sku}: ${name} (在庫:${stock})`);
-      }
-
-      // シートへの書き込み（列を指定して更新）
-      sheet.getRange(rowIndex, 4).setValue(newPrice); // 現在販売価格を更新
-      sheet.getRange(rowIndex, 7).setValue(newStatus); // ステータスを更新
-      updateCount++;
 
     } catch (e) {
-      console.error(`Row ${rowIndex} Error: ${e.message}`);
-      sheet.getRange(rowIndex, 7).setValue("エラー発生: " + e.message);
+      console.error("Error at row " + (i + 1) + ": " + e.toString());
+      sheet.getRange(i + 1, 6).setValue("エラー：再試行が必要");
     }
-  });
-
-  // 処理完了後の通知
-  if (alertList.length > 0) {
-    MailApp.sendEmail({
-      to: Session.getActiveUser().getEmail(),
-      subject: "【在庫・価格改定】自動処理レポート",
-      body: `${updateCount}件の処理が完了しました。以下の商品に在庫補充が必要です:\n\n${alertList.join("\n")}`
-    });
   }
 }
 ```
 
 ■ 4. 現場導入でつまずかないポイント
-・API制限の罠：Amazon SP-APIや楽天APIから競合価格を取得する際、短時間に大量のリクエストを送ると実行エラーで停止します。有料版では指数バックオフ（再試行）処理を実装済みです。
-・データ型の罠：スプレッドシート上で「1,500円」のように文字列で入力されていると計算が走りません。数値のみを抽出する正規表現処理や、空欄時のデフォルト値設定が実務では必須となります。
+・APIキーをコード内に直書きすると、共有時に漏洩するリスクがあります。必ず『スクリプトプロパティ』に保存して呼び出す設計にしてください。
+・無料版のGASでは実行時間制限（6分）があるため、一度に100件以上のログを処理しようとすると途中で止まります。トリガー設定で5分おきに回すか、未処理フラグを厳密に管理することが不可欠です。
 
-📌 導入判断のポイント：無料コードでも単体処理は即動きますが、実務で詰まるエラー回避や複数工程の一括実行は有料キットで完全自動化済み。導入前の疑問をFAQで解消し、設定の手間ごと最短で手放す選択肢を提案します。
+📌 導入判断のポイント：無料コードでも動きますが、エラー対応や手動のコピペを繰り返せば、時給換算で数万円の損失です。本キットは、その『見えないコスト』を即座にゼロにし、導入した瞬間から利益を生むための投資として設計されています。
 
-※正直にお伝えすると、上のGASは「手元シート内の集計やチェック」には非常に有効ですが、銀行口座・クレジットカード明細の自動取り込み、電子帳簿保存法の要件対応、e-Tax向けの確定申告書作成までを個人コードで保守し続けるのは現実的ではありません。
-
-■ 5. 次に取るべき2つの選択肢（無料公式連携 or 全50選パック）
-① 外部口座連携・確定申告まで負担ゼロで完結させたい方（初期費用¥0の公式クラウド確定申告を比較）👇
-https://toproad-creator.github.io/autoflow-ai-ceo/free-tools.html
-
-② 経理だけでなく見積・請求・補助金・採用まで全10業種50業務をGASで一括自動化したい方（先着10部限定 ¥980・通常¥1,980）👇
+■ 5. 【先着10部限定 ¥980】エラー対策＆全10業種50選をまとめて現場導入したい方へ
+「補助金計画・採用選考・EC在庫・請求書経理・営業返信」まで含め、最初からエラー通知・6分制限回避を組み込んだ50業務すべての完全版パッケージを公開しています。
+通常価格 ¥1,980 のところ、先着10部限定で【半額 ¥980（1レシピあたり約19円）】です。無料エリアに実物コードもそのまま掲載しているので、品質を確かめたうえでぜひご活用ください👇
 https://note.com/toproad_1989/n/n5d0e28a74f91

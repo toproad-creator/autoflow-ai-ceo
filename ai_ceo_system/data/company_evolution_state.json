@@ -1,31 +1,45 @@
 {
-  "generated_at": "2026-12-17T02:59:44.262841+00:00",
+  "generated_at": "2026-12-17T20:49:11.935234+09:00",
   "day": 44,
   "market_needs_insight": {
     "api_status": {
       "own_api": "live",
-      "trend_api": "fallback"
+      "trend_api": "live"
     },
-    "summary": "実測スキ反響（47記事）と外部市場トレンド（3件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「EC・物販の在庫管理＆価格改定自動化」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」。",
+    "summary": "実測スキ反響（48記事）と外部市場トレンド（15件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」「EC・物販の在庫管理＆価格改定自動化」。",
     "external_trends_top5": [
       {
         "query": "GAS 自動化",
-        "title": "スプレッドシート×GASで請求書・集計作業を完全自動化する実務テンプレート",
-        "likes": 45,
-        "price": 980,
-        "is_paid": true
-      },
-      {
-        "query": "AI 業務効率化 プロンプト",
-        "title": "コピペで使えるAI構造化プロンプト＆SNS・営業メール半自動化ガイド",
-        "likes": 38,
-        "price": 980,
-        "is_paid": true
+        "title": "コピペで動いた、で終わってない？ Gemini×GAS・HTMLで「長く使える仕組み」を作るコツ",
+        "likes": 0,
+        "price": 0,
+        "is_paid": false
       },
       {
         "query": "GAS 自動化",
-        "title": "Googleドライブ請求書整理・LINEステップ・EC在庫通知の時短スクリプト",
-        "likes": 29,
+        "title": "kintone×GASで自動化｜毎月の「印刷して手渡し」をメールにした話",
+        "likes": 0,
+        "price": 0,
+        "is_paid": false
+      },
+      {
+        "query": "GAS 自動化",
+        "title": "業務のAI化は3つの段階で進める。全自動を急がず、まず1人の手元の自動化を増やす",
+        "likes": 0,
+        "price": 0,
+        "is_paid": false
+      },
+      {
+        "query": "GAS 自動化",
+        "title": "業務自動化ツールはどれを選ぶ？GAS・Zapier・Make・n8nを初心者向けに比較【詳細プロンプト付き】",
+        "likes": 0,
+        "price": 0,
+        "is_paid": false
+      },
+      {
+        "query": "GAS 自動化",
+        "title": "GASを書いたことがない人が、Claudeでスプレッドシートを自動化するまで｜最初の1本を動かす手順【非エンジニア向け】",
+        "likes": 0,
         "price": 0,
         "is_paid": false
       }
@@ -34,23 +48,23 @@
   "selection_and_focus": {
     "winners_top3": [
       {
-        "slug": "ec-inventory",
-        "title": "EC・物販の在庫管理＆価格改定自動化",
-        "demand_score": 189.1,
-        "actual_likes": 16,
+        "slug": "daily-report-summary",
+        "title": "現場スタッフ日報からのトラブル検知＆経営者向け3行サマリー毎晩配信",
+        "demand_score": 69.2,
+        "actual_likes": 0,
         "action": "トップページ＆セールスLPの最上位枠へ自動昇格・集中訴求"
       },
       {
         "slug": "subsidy-business-plan",
         "title": "補助金申請・融資用の事業計画書ドラフト＆収支表自動作成",
-        "demand_score": 193.5,
-        "actual_likes": 16,
+        "demand_score": 199.5,
+        "actual_likes": 17,
         "action": "トップページ＆セールスLPの最上位枠へ自動昇格・集中訴求"
       },
       {
         "slug": "hr-resume-screening",
         "title": "採用・人事の職務経歴書スクリーニング＆面接質問自動生成",
-        "demand_score": 179.0,
+        "demand_score": 186.5,
         "actual_likes": 17,
         "action": "トップページ＆セールスLPの最上位枠へ自動昇格・集中訴求"
       }
@@ -74,29 +88,29 @@
     ]
   },
   "dynamic_offer_config": {
-    "updated_at": "2026-12-17T20:23:30+09:00",
-    "board_sync_note": "Day 44 Neon経営会議：Note累計スキ+6(122件)を確認。既存2出口を維持し、本日はFAQナレッジ構築(69.3pt)を公開",
-    "internal_goal_ref": "既存2出口導線と¥980ラインを維持したまま、本日は未投稿TOP1のfaq-chatbot-sheetを新BOOTH型タイトルで公開し、YouTube復旧と併せて初売上を狙う。",
+    "updated_at": "2026-12-17T20:49:11.934553+09:00",
+    "board_sync_note": "Day 44 経営会議＆市場ニーズ調査をサイト・LPへ自動反映済",
+    "internal_goal_ref": "全有料8商品の検索統一と無料全記事の2出口整理を基盤に、daily-report-summary の展開およびYouTube再連携復旧によって初売上または無料登",
     "board_directives": {
-      "priority_niche_slug": "faq-chatbot-sheet",
-      "web_hero_hook": "頻出質問のAI自動回答シートから問い合わせ返信・請求書・補助金まで、無料GASと¥0公式連携で月27時間削減",
+      "priority_niche_slug": "daily-report-summary",
+      "web_hero_hook": "日報トラブル検知・FAQ自動回答から請求書・補助金まで、無料GASと¥0公式連携で月25時間削減",
       "free_tools_lead_copy": "スプレッドシート集計は無料GASで自動化し、銀行明細・レシート取込・確定申告など保守が重い領域だけ初期費用¥0の公式サービスを使うのが最短です。",
-      "note_persuasion_angle": "記事のGASでまずは日々の顧客対応や集計の手間を即ゼロにし、口座連携が必要な経理作業は無料公式ツール、全業務一括導入は完成版キットへ進むと失敗しません。",
-      "short_opening_hook": "同じ質問に毎日コピペで返信していませんか？『noteでToproad公式と検索』で使える自動回答の仕組みを公開します"
+      "note_persuasion_angle": "記事のGASでまずは現場の日報確認や顧客対応の漏れを即ゼロにし、口座連携が必要な経理作業は無料公式ツール、全業務一括導入は完成版キットへ進むと失敗しません。",
+      "short_opening_hook": "現場スタッフの日報チェックに毎晩1時間かけていませんか？『noteでToproad公式と検索』で使える3行要約の仕組みを公開します"
     },
     "hero_badge": "注目レシピTOP3反映中｜先着10部限定 50%OFF（¥1,980 ➔ ¥980）",
-    "spotlight_headline": "今もっとも選ばれている自動化テーマ：EC・物販の在庫管理＆価格改定自動化",
-    "spotlight_subcopy": "実務ユーザーの要望が多い「EC・物販の在庫管理＆価格改定自動化」「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」をはじめ、全10業種・50種類のコピペ完結テンプレートを収録。無料エリアで実物完成コード2本をそのままお試しいただけます。",
+    "spotlight_headline": "今もっとも選ばれている自動化テーマ：現場スタッフ日報からのトラブル検知＆経営者向け3行サマリー毎晩配信",
+    "spotlight_subcopy": "実務ユーザーの要望が多い「現場スタッフ日報からのトラブル検知＆経営者向け3行サマリー毎晩配信」「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」をはじめ、全10業種・50種類のコピペ完結テンプレートを収録。無料エリアで実物完成コード2本をそのままお試しいただけます。",
     "winner_highlights": [
       {
         "rank": 1,
-        "slug": "ec-inventory",
-        "title": "EC・物販の在庫管理＆価格改定自動化",
-        "avg_hours_saved_monthly": 42,
-        "hourly_wage": 2500,
-        "yearly_yen": 1260000,
-        "demand_score": 189.1,
-        "actual_likes": 16
+        "slug": "daily-report-summary",
+        "title": "現場スタッフ日報からのトラブル検知＆経営者向け3行サマリー毎晩配信",
+        "avg_hours_saved_monthly": 25,
+        "hourly_wage": 2900,
+        "yearly_yen": 870000,
+        "demand_score": 69.2,
+        "actual_likes": 0
       },
       {
         "rank": 2,
@@ -105,8 +119,8 @@
         "avg_hours_saved_monthly": 45,
         "hourly_wage": 3500,
         "yearly_yen": 1890000,
-        "demand_score": 193.5,
-        "actual_likes": 16
+        "demand_score": 199.5,
+        "actual_likes": 17
       },
       {
         "rank": 3,
@@ -115,7 +129,7 @@
         "avg_hours_saved_monthly": 32,
         "hourly_wage": 3000,
         "yearly_yen": 1152000,
-        "demand_score": 179.0,
+        "demand_score": 186.5,
         "actual_likes": 17
       }
     ]
@@ -141,7 +155,7 @@
       "price_label": "限定 ¥980（定価 ¥1,980 / 先着10部）",
       "target": "エラー対策済みの実用コード50本を今すぐ現場導入したい方",
       "features": [
-        "需要TOP3（EC・物販の在庫管理＆価格改等）含む全50本収録",
+        "需要TOP3（現場スタッフ日報から等）含む全50本収録",
         "エラーリトライ・通知連携付きの完成GASコード",
         "購入前に無料部分で実物2本＆全50一覧を確認可能"
       ],
@@ -206,7 +220,7 @@
         "role": "市場ニーズ調査AI",
         "hired_reason": "「何が求められているか」を外の市場データから毎日特定し、企画の空回りを防ぐため",
         "status": "active",
-        "today_task": "noteトレンドと実測スキを分析し「EC・物販の在庫管理＆価格改定自動化」など上位3需要を特定"
+        "today_task": "noteトレンドと実測スキを分析し「現場スタッフ日報からのトラブル検知＆経営者向け3行サマリー毎晩配信」など上位3需要を特定"
       },
       {
         "id": "copy_optimizer_ai",

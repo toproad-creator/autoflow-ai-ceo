@@ -1,5 +1,5 @@
 {
-  "inspected_at": "2026-12-17T02:57:32.245277+00:00",
+  "inspected_at": "2026-12-17T20:52:10.661044+09:00",
   "total_urls_checked": 53,
   "urls_ok_count": 53,
   "broken_urls": [],
@@ -17,11 +17,23 @@
       "healthy": true
     },
     {
+      "key": "ne20541c64f9e",
+      "url": "https://note.com/toproad_1989/n/ne20541c64f9e",
+      "title": "社内・顧客のよくある質問、AI分類で自動回答シートを作るには？【GAS",
+      "has_thumbnail": true,
+      "clickable_links_count": 2,
+      "likes": 0,
+      "price": 0,
+      "is_paid": false,
+      "is_thin_boilerplate": false,
+      "healthy": true
+    },
+    {
       "key": "n61147cc346e2",
       "url": "https://note.com/toproad_1989/n/n61147cc346e2",
-      "title": "問い合わせ内容のAI確度判定＆サービス資料URL、手作業ミスなく自動処",
+      "title": "問い合わせの見込み判定と資料メール返信、手作業をゼロにするには？【GA",
       "has_thumbnail": true,
-      "clickable_links_count": 1,
+      "clickable_links_count": 2,
       "likes": 2,
       "price": 0,
       "is_paid": false,
@@ -211,7 +223,7 @@
     {
       "key": "nc879221c3023",
       "url": "https://note.com/toproad_1989/n/nc879221c3023",
-      "title": "【単品¥500】Amazon・楽天の競合レビュー感情分析＆商品改善タス",
+      "title": "【Toproad公式・単品¥500】Amazon・楽天の競合レビュー感",
       "has_thumbnail": true,
       "clickable_links_count": 2,
       "likes": 0,
@@ -235,7 +247,7 @@
     {
       "key": "n84d9d82de3ce",
       "url": "https://note.com/toproad_1989/n/n84d9d82de3ce",
-      "title": "【単品¥500】スタッフ希望シフト回収＆スプレッドシート自動編成を完結",
+      "title": "【Toproad公式・単品¥500】スタッフ希望シフト回収＆スプレッド",
       "has_thumbnail": true,
       "clickable_links_count": 2,
       "likes": 0,
@@ -259,7 +271,7 @@
     {
       "key": "n48455e1040ef",
       "url": "https://note.com/toproad_1989/n/n48455e1040ef",
-      "title": "【単品¥500】SEO記事の構成案・見出し設計＆FAQ構造化データを量",
+      "title": "【Toproad公式・単品¥500】SEO記事の構成案・見出し設計＆F",
       "has_thumbnail": true,
       "clickable_links_count": 2,
       "likes": 0,
@@ -331,7 +343,7 @@
     {
       "key": "n284acdc747a4",
       "url": "https://note.com/toproad_1989/n/n284acdc747a4",
-      "title": "【単品¥500】EC・物販の在庫切れ検知・競合価格監視＆自動通知を仕組",
+      "title": "【Toproad公式・単品¥500】EC・物販の在庫切れ検知・競合価格",
       "has_thumbnail": true,
       "clickable_links_count": 2,
       "likes": 2,
@@ -345,7 +357,7 @@
       "url": "https://note.com/toproad_1989/n/n33ccabb9db88",
       "title": "【無料コピペOK】Google広告・Meta広告の検索見出し15本＆説",
       "has_thumbnail": true,
-      "clickable_links_count": 6,
+      "clickable_links_count": 2,
       "likes": 2,
       "price": 0,
       "is_paid": false,
@@ -355,7 +367,7 @@
     {
       "key": "nfc0f1324e42d",
       "url": "https://note.com/toproad_1989/n/nfc0f1324e42d",
-      "title": "【単品¥500】採用の書類選考・候補者スコアリング＆面接質問を自動化す",
+      "title": "【Toproad公式・単品¥500】採用の書類選考・候補者スコアリング",
       "has_thumbnail": true,
       "clickable_links_count": 2,
       "likes": 0,
@@ -367,7 +379,7 @@
     {
       "key": "n26ebbea33691",
       "url": "https://note.com/toproad_1989/n/n26ebbea33691",
-      "title": "【単品¥500】補助金申請・融資の事業計画書＆5カ年収支表をコピペ自動",
+      "title": "【Toproad公式・単品¥500】補助金申請・融資の事業計画書＆5カ",
       "has_thumbnail": true,
       "clickable_links_count": 2,
       "likes": 0,
@@ -381,7 +393,7 @@
       "url": "https://note.com/toproad_1989/n/nf8dd1c6c63ee",
       "title": "【無料コピペOK】業務委託契約書・NDAの不利条項チェック＆修正案プロ",
       "has_thumbnail": true,
-      "clickable_links_count": 6,
+      "clickable_links_count": 2,
       "likes": 2,
       "price": 0,
       "is_paid": false,
@@ -393,7 +405,7 @@
       "url": "https://note.com/toproad_1989/n/n7d25bf40f239",
       "title": "【無料コピペOK】ECショップの発送連絡・返品問い合わせAI自動一次返",
       "has_thumbnail": true,
-      "clickable_links_count": 7,
+      "clickable_links_count": 2,
       "likes": 1,
       "price": 0,
       "is_paid": false,
@@ -405,7 +417,7 @@
       "url": "https://note.com/toproad_1989/n/n19ad6d43489f",
       "title": "【無料コピペOK】LINE公式アカウントの友だち追加後ステップ配信シナ",
       "has_thumbnail": true,
-      "clickable_links_count": 6,
+      "clickable_links_count": 2,
       "likes": 1,
       "price": 0,
       "is_paid": false,
@@ -417,7 +429,7 @@
       "url": "https://note.com/toproad_1989/n/nace6344e241f",
       "title": "【無料コピペOK】商談・社内会議の文字起こし要約＆タスク自動割り振りを",
       "has_thumbnail": true,
-      "clickable_links_count": 6,
+      "clickable_links_count": 2,
       "likes": 3,
       "price": 0,
       "is_paid": false,
@@ -429,7 +441,7 @@
       "url": "https://note.com/toproad_1989/n/n2bbc94ec8da3",
       "title": "【無料コピペOK】Instagramリール・TikTok縦型ショート動",
       "has_thumbnail": true,
-      "clickable_links_count": 7,
+      "clickable_links_count": 2,
       "likes": 4,
       "price": 0,
       "is_paid": false,
@@ -441,7 +453,7 @@
       "url": "https://note.com/toproad_1989/n/n5d7337e2ed8c",
       "title": "【無料コピペOK】競合ランディングページ(LP)の訴求軸分解＆ABテス",
       "has_thumbnail": true,
-      "clickable_links_count": 6,
+      "clickable_links_count": 2,
       "likes": 3,
       "price": 0,
       "is_paid": false,
@@ -478,7 +490,7 @@
       "title": "【無料コピペOK】補助金申請・融資用の事業計画書ドラフト＆収支表自動作",
       "has_thumbnail": true,
       "clickable_links_count": 2,
-      "likes": 8,
+      "likes": 9,
       "price": 0,
       "is_paid": false,
       "is_thin_boilerplate": false,
@@ -501,7 +513,7 @@
       "url": "https://note.com/toproad_1989/n/n7ecd98d031ad",
       "title": "【無料コピペOK】不動産物件マイソク・ポータル入稿文面のAI自動作成を",
       "has_thumbnail": true,
-      "clickable_links_count": 6,
+      "clickable_links_count": 2,
       "likes": 1,
       "price": 0,
       "is_paid": false,
@@ -513,7 +525,7 @@
       "url": "https://note.com/toproad_1989/n/n1c4995075b64",
       "title": "【無料コピペOK】YouTube/ショート動画の構成・台本・メタデータ",
       "has_thumbnail": true,
-      "clickable_links_count": 6,
+      "clickable_links_count": 2,
       "likes": 1,
       "price": 0,
       "is_paid": false,
@@ -525,7 +537,7 @@
       "url": "https://note.com/toproad_1989/n/n49963f8d62b9",
       "title": "【無料コピペOK】請求書・領収書PDFのAI読取＆スプレッドシート記帳",
       "has_thumbnail": true,
-      "clickable_links_count": 7,
+      "clickable_links_count": 2,
       "likes": 2,
       "price": 0,
       "is_paid": false,
@@ -537,7 +549,7 @@
       "url": "https://note.com/toproad_1989/n/n2b36747c935d",
       "title": "【無料コピペOK】BtoB営業リスト抽出＆パーソナライズ文面自動化をA",
       "has_thumbnail": true,
-      "clickable_links_count": 6,
+      "clickable_links_count": 2,
       "likes": 2,
       "price": 0,
       "is_paid": false,
@@ -549,7 +561,7 @@
       "url": "https://note.com/toproad_1989/n/n9a7bd90cf282",
       "title": "【無料コピペOK】X/Threads 毎日投稿＆バズ構文自動生成をAI",
       "has_thumbnail": true,
-      "clickable_links_count": 6,
+      "clickable_links_count": 2,
       "likes": 3,
       "price": 0,
       "is_paid": false,
@@ -570,21 +582,54 @@
     }
   ],
   "browser_e2e": {
-    "status": "skipped_no_playwright"
+    "status": "passed",
+    "js_console_errors": [],
+    "tools_tested": {
+      "index_tool": {
+        "title": "AutoFlow AI | 30秒で業務削減額を算出＆自動化プロンプト/GASコード即時生成ツール",
+        "rendered_ok": true,
+        "note_cta_count": 5
+      },
+      "prompt_builder_tool": {
+        "title": "AutoPrompt Studio | 1行の指示を「深津式・構造化プロンプト」へ0秒変換する無料ジェネレーター",
+        "interactive_buttons": 1,
+        "note_cta_count": 5
+      },
+      "gas_debugger_tool": {
+        "title": "AutoFix AI | Google Apps Script(GAS)エラー＆AIプロンプト3秒診断・自動修正ツール",
+        "interactive_buttons": 1,
+        "note_cta_count": 5
+      },
+      "free_templates_page": {
+        "title": "無料サンプル5選 vs 完全版50選 | AutoFlow AI プロンプト＆GAS自動化レシピ",
+        "sample_copy_buttons": 5,
+        "note_cta_count": 4
+      },
+      "free_tools_hub": {
+        "title": "設定不要・無料登録で使えるおすすめ業務自動化サービス比較 | AutoFlow",
+        "a8_links_count": 4,
+        "note_cta_count": 1
+      },
+      "sales_lp": {
+        "title": "AutoFlow Pro Pack | 全職種対応50種AIプロンプト＆GAS自動化テンプレート完全版 (先着10部限定 ¥980)",
+        "note_cta_count": 3
+      }
+    }
   },
   "windows_scheduler_check": {
-    "status": "cloud_linux_env"
+    "registered": true,
+    "raw_summary": "\nFolder: \\\nHostName:                             DESKTOP-T8LTA9P\nTaskName:                             \\Antigravity_AI_CEO_Daily\nNext Run Time:                        2026/12/18 8:00:00\nStatus:                               Running\nLogon Mode:                           Interactive only\nLast Run Time:                        2026/12/17 11:50:36\nLast Result:                          267009\nAuthor:                               DESKTOP-T8LTA9P\\山内　裕加里\nTask To Run:                          C:\\Users\\yukar\\AppData\\Local\\Programs\\Python\\Python314\\python.exe C:\\Users\\yukar\\Desktop\\Frontier_clone\\ai_ceo_"
   },
   "github_actions_check": {
     "status": "checked",
-    "run_id": 49770280380,
+    "run_id": 50041705518,
     "latest_conclusion": "success",
-    "updated_at": "2026-12-16T10:05:35Z",
-    "html_url": "https://github.com/toproad-creator/autoflow-ai-ceo/actions/runs/49770280380",
+    "updated_at": "2026-12-17T11:26:40Z",
+    "html_url": "https://github.com/toproad-creator/autoflow-ai-ceo/actions/runs/50041705518",
     "healthy": true
   },
   "detected_issues": [
-    "【最重要課題：未収益】実ユーザー反響は note 47本（累計スキ121件 / 有料8本・スキ10件）・GitHubページ訪問1名（自動clone除く）に対し売上¥0。最上位反応テーマ『【無料コピペOK】Amazon・楽天の競合商』からの¥500単品決済および¥980完全版への納得導線強化が必要です。"
+    "【最重要課題：未収益】実ユーザー反響は note 48本（累計スキ122件 / 有料8本・スキ10件）・GitHubページ訪問1名（自動clone除く）に対し売上¥0。最上位反応テーマ『【無料コピペOK】Amazon・楽天の競合商』からの¥500単品決済および¥980完全版への納得導線強化が必要です。"
   ],
   "overall_healthy": true
 }

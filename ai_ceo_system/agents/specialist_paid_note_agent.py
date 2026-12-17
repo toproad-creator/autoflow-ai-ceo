@@ -51,7 +51,8 @@ SPECIALIST_KITS = [
         "slug": "subsidy-business-plan",
         "topic_tag": "補助金・融資 事業計画書",
         "price": 500,
-        "title": "【単品¥500】補助金申請・融資の事業計画書＆5カ年収支表をコピペ自動作成する実践AI×GASキット",
+        "preserve_raw_title": True,
+        "title": "【Toproad公式・単品¥500】補助金申請・融資の事業計画書＆5カ年収支表をコピペ自動作成する実践AI×GASキット",
         "hours_saved": 45,
         "problem_hook": "ものづくり補助金・小規模事業者持続化補助金・事業再構築・金融機関融資の計画書作成は、ゼロから書くと40〜60時間かかります。しかも審査員が重視する『根拠ある数値連動』や『付加価値額・給与支給総額の計算整合』が崩れると減点対象になります。",
         "kit_outcomes": [
@@ -173,7 +174,8 @@ SPECIALIST_KITS = [
         "slug": "hr-resume-screening",
         "topic_tag": "採用・書類選考＆面接質問",
         "price": 500,
-        "title": "【単品¥500】採用の書類選考・候補者スコアリング＆面接質問を自動化する実践AI×GASキット",
+        "preserve_raw_title": True,
+        "title": "【Toproad公式・単品¥500】採用の書類選考・候補者スコアリング＆面接質問を自動化する実践AI×GASキット",
         "hours_saved": 32,
         "problem_hook": "毎月何十通も届く職務経歴書を読み込み、評価をスプレッドシートにまとめ、候補者ごとに合わせた面接質問を考えるだけで月30時間以上消えていませんか？評価基準のバラつきと返信の遅れは、そのまま優秀層の辞退に繋がります。",
         "kit_outcomes": [
@@ -249,7 +251,8 @@ SPECIALIST_KITS = [
         "slug": "ec-inventory",
         "topic_tag": "EC・物販 在庫＆価格改定",
         "price": 500,
-        "title": "【単品¥500】EC・物販の在庫切れ検知・競合価格監視＆自動通知を仕組み化する実践AI×GASキット",
+        "preserve_raw_title": True,
+        "title": "【Toproad公式・単品¥500】EC・物販の在庫切れ検知・競合価格監視＆自動通知を仕組み化する実践AI×GASキット",
         "hours_saved": 42,
         "problem_hook": "売れ筋商品の在庫切れによる機会損失と、競合値下げへの気づき遅れ・赤字価格改定はEC利益を静かに削り続けます。目視パトロールを手放し、スプレッドシートが毎朝あなたへ判断済みリストを届ける仕組みを作ります。",
         "kit_outcomes": [
@@ -329,7 +332,8 @@ SPECIALIST_KITS = [
         "slug": "seo-article-outline",
         "topic_tag": "SEO記事・FAQ構造化データ量産",
         "price": 500,
-        "title": "【単品¥500】SEO記事の構成案・見出し設計＆FAQ構造化データを量産する実践AI×GASキット【AutoFlow】",
+        "preserve_raw_title": True,
+        "title": "【Toproad公式・単品¥500】SEO記事の構成案・見出し設計＆FAQ構造化データを量産する実践AI×GASキット",
         "hours_saved": 40,
         "problem_hook": "オウンドメディアやブログで検索上位を取るための『検索意図の網羅』『H2/H3見出し構成』『JSON-LD構造化データ作成』を1記事ずつ手作業でやると1本3〜4時間消えていきます。スプレッドシートに対策キーワードを並べるだけで構成案と品質監査が自動完了する仕組みを提供します。",
         "kit_outcomes": [
@@ -405,7 +409,8 @@ SPECIALIST_KITS = [
         "slug": "shift-schedule-gas",
         "topic_tag": "希望シフト回収＆自動編成",
         "price": 500,
-        "title": "【単品¥500】スタッフ希望シフト回収＆スプレッドシート自動編成を完結させる実践AI×GASキット【AutoFlow】",
+        "preserve_raw_title": True,
+        "title": "【Toproad公式・単品¥500】スタッフ希望シフト回収＆スプレッドシート自動編成を完結させる実践AI×GASキット",
         "hours_saved": 20,
         "problem_hook": "LINEや紙でバラバラに届く希望シフトを転記し、人員不足の時間帯をパズルのように埋める作業に毎月20時間以上かかっていませんか？フォーム集計から不足枠のヘルプ募集連絡までスプレッドシートで自動化します。",
         "kit_outcomes": [
@@ -474,7 +479,8 @@ SPECIALIST_KITS = [
         "slug": "amazon-rakuten-review",
         "topic_tag": "EC競合レビュー分析＆改善抽出",
         "price": 500,
-        "title": "【単品¥500】Amazon・楽天の競合レビュー感情分析＆商品改善タスク抽出を自動化するAI×GASキット【AutoFlow】",
+        "preserve_raw_title": True,
+        "title": "【Toproad公式・単品¥500】Amazon・楽天の競合レビュー感情分析＆商品改善タスク抽出を自動化するAI×GASキット",
         "hours_saved": 22,
         "problem_hook": "競合商品の低評価レビューには『お客さんが本当にお金を払ってでも解決したい不満』がすべて書かれています。何百件ものレビューを目視で読む作業をゼロにし、勝てる商品改良・LP訴求軸を一瞬で抽出します。",
         "kit_outcomes": [
@@ -835,7 +841,7 @@ class SpecialistPaidNoteAgent:
         full_html = f"{free_html}\n{paid_html}"
         return {
             "slug": kit["slug"],
-            "title": _sanitize_customer_text(kit["title"]),
+            "title": raw_title,
             "price": kit["price"],
             "free_html": free_html,
             "paid_html": paid_html,

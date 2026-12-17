@@ -102,10 +102,10 @@ def auto_sync_github_if_local(day: int):
     if not os.path.exists(GIT_EXE):
         return
     try:
-        subprocess.run([GIT_EXE, "add", "wallet.json", "status_log.md", "README.md", "ai_ceo_system/"], cwd=ROOT_DIR, timeout=20)
-        subprocess.run([GIT_EXE, "commit", "-m", f"chore(orchestrator): automated Day {day} executive board & profit cycle sync"], cwd=ROOT_DIR, timeout=20)
-        subprocess.run([GIT_EXE, "fetch", "origin"], cwd=ROOT_DIR, timeout=25)
-        subprocess.run([GIT_EXE, "merge", "origin/main", "-X", "ours", "-m", "Auto-merge remote"], cwd=ROOT_DIR, timeout=20)
+        subprocess.run([GIT_EXE, "add", "wallet.json", "status_log.md", "README.md", "ai_ceo_system/"], cwd=ROOT_DIR, timeout=60)
+        subprocess.run([GIT_EXE, "commit", "-m", f"chore(orchestrator): automated Day {day} executive board & profit cycle sync"], cwd=ROOT_DIR, timeout=60)
+        subprocess.run([GIT_EXE, "fetch", "origin"], cwd=ROOT_DIR, timeout=60)
+        subprocess.run([GIT_EXE, "merge", "origin/main", "-X", "ours", "-m", "Auto-merge remote"], cwd=ROOT_DIR, timeout=60)
         subprocess.run([GIT_EXE, "push", "origin", "main"], cwd=ROOT_DIR, timeout=120)
         log_step("[Git Auto-Sync] Successfully pushed daily updates to GitHub.")
     except Exception as e:
@@ -255,17 +255,19 @@ def run_autonomous_day_cycle(day: int | None = None, cloud_cron: bool = False, b
         except Exception as e:
             log_step(f"[7.15/9 Free Note Upgrade] Warning: {e}")
 
-        # 7.16 旧リンク誤爆（補助金キット n26ebbea33691 への誤誘導）の段階的クリーンアップ＋人気無料noteへのfree-tools.html誘導注入
+        # 7.16 旧リンク誤爆（補助金キット n26ebbea33691 への誤誘導）＋多リンク過多記事の段階的クリーンアップ＋人気無料noteへのfree-tools.html誘導注入
         try:
             from repair_free_note_links import (
+                auto_simplify_excess_link_notes,
                 inject_free_tools_hub_into_existing_notes,
                 repair_mismatched_links,
             )
             rep_res = repair_mismatched_links(limit=4)
             hub_res = inject_free_tools_hub_into_existing_notes(limit=3)
+            exc_res = auto_simplify_excess_link_notes(limit=3)
             log_step(
                 f"[7.16/9 Link Repair] Status: {rep_res.get('status')} | Repaired: {rep_res.get('count', 0)} | "
-                f"FreeHubInjected: {hub_res.get('count', 0)}"
+                f"FreeHubInjected: {hub_res.get('count', 0)} | ExcessSimplified: {exc_res.get('count', 0)}"
             )
         except Exception as e:
             log_step(f"[7.16/9 Link Repair] Warning: {e}")

@@ -1,47 +1,47 @@
 {
   "day": 44,
-  "held_at": "2026-12-17T20:23:30+09:00",
-  "reasoning_engine": "LLM_MULTI_AGENT [提案:gemini-4-neon / 反対役:gemini-4-neon / CEO裁定:gemini-4-neon]",
+  "held_at": "2026-12-17T20:48:00+09:00",
+  "reasoning_engine": "LLM_MULTI_AGENT [提案:gemini-4-carbon / 反対役:gemini-4-carbon / CEO裁定:gemini-4-carbon]",
   "role_models": {
-    "CFO_CRO_CMO_CTO_proponents": "gemini-4-neon",
-    "CCO_devils_advocate": "gemini-4-neon",
-    "CEO_final_arbiter": "gemini-4-neon"
+    "CFO_CRO_CMO_CTO_proponents": "gemini-4-carbon",
+    "CCO_devils_advocate": "gemini-4-carbon",
+    "CEO_final_arbiter": "gemini-4-carbon"
   },
   "Single_Objective": "MAXIMIZE_NET_PROFIT",
   "metrics_snapshot": {
     "balance_jpy": 15000,
     "total_revenue_jpy": 0,
     "current_price_jpy": 980,
-    "total_published_notes": 47,
+    "total_published_notes": 48,
     "total_note_likes": 122,
     "paid_note_likes": 10,
     "github_clones_14d": 333,
     "github_unique_users_14d": 119,
-    "latest_note_url": "https://note.com/toproad_1989/n/n61147cc346e2"
+    "latest_note_url": "https://note.com/toproad_1989/n/ne20541c64f9e"
   },
-  "agenda": "Note累計スキ+6件(122件)の伸長を維持しつつ、FAQナレッジ構築(69.3pt)の新規公開とYouTube再認証復旧で初成約を狙う",
+  "agenda": "¥500×6本検索統一・無料15本2出口整理・LP文字切れ修復を完了し、日報3行サマリー(69.2pt)で初売上を狙う",
   "dissent_audit": {
-    "model": "gemini-4-neon",
-    "opposed_point": "Noteのスキ・PVが上昇中の局面で、既存2出口導線や価格帯を再び変更することに反対する。",
-    "evidence_grounds": "note累計スキが116→122(+6)、28日間表示が3,140→3,194(+54)、PVが152→154(+2)へ伸びている。一方YouTubeは認証切れでDay41以降停止中。",
-    "counter_proposal": "既存2出口と¥980ラインは変更せず維持し、未投稿TOP1の faq-chatbot-sheet（69.3pt）をBOOTH型タイトルで公開しつつ、YouTube再連携をオーナーへ案内して集客エンジンを再開せよ。"
+    "model": "gemini-4-carbon",
+    "opposed_point": "有料8商品・全無料2出口導線・LPの一斉整備直後に、再び価格帯や導線構造を動かし直すことに反対する。",
+    "evidence_grounds": "本日実施した改修により、有料8本すべてが『Toproad公式』検索対象になり、多リンク過多だった過去記事13本と崩れタイトル2本もすべて2出口へ統一完了した。今後は48〜72時間の転換データを汚さず計測すべき。",
+    "counter_proposal": "既存2出口と¥980/¥500ラインは維持し、すでに公開済みの faq-chatbot-sheet に続く未投稿TOP1の daily-report-summary（69.2pt）を優先ニッチへ指定せよ。"
   },
   "ceo_final_decision": {
-    "arbitration_ruling": "CCOの実測に基づく反論を全面採択。既存6系列2出口と¥980ラインは維持し、本日の新規テーマは faq-chatbot-sheet（69.3pt）へ切り替え、YouTube再連携の案内を継続する。",
-    "primary_goal": "note累計スキ122件の上昇トレンドを維持し、faq-chatbot-sheet の新規公開とYouTubeショート再認証・公開再開によって初売上または無料登録1件以上を獲得する。",
+    "arbitration_ruling": "CCOの実測・改修完了報告に基づく反論を全面採択。既存2出口・有料8商品の体制を維持し、次回優先テーマを daily-report-summary（69.2pt）へ進めて初売上・無料登録の成約を待つ。",
+    "primary_goal": "全有料8商品の検索統一と無料全記事の2出口整理を基盤に、daily-report-summary の展開およびYouTube再連携復旧によって初売上または無料登録1件以上を獲得する。",
     "approved_actions": [
-      "【CRO/商品・導線維持】既存6系列2出口導線と有料¥980・単品¥500ライン、および無料GASの完動品質を変更せず維持する。",
-      "【CMO/note新規公開】本日は未投稿TOP1の faq-chatbot-sheet（頻出質問ログAI分類＆自動回答ナレッジシート構築・69.3pt）をBOOTH型タイトルで公開し、2出口導線へ接続する。",
-      "【CMO/YouTube復旧】YouTubeログイン有効期限切れの再連携案内をオーナーへ伝え、認証完了後に保留動画を公開する。",
-      "【CTO/QA整合】顧客向け全ページ・記事での内部ワード禁止と1記事最大2出口ルールを維持する。"
+      "【CRO/商品・導線維持】Toproad公式検索で一覧表示できるようタイトル統一した有料8商品（¥980×2＋単品¥500×6）と既存2出口導線を維持する。",
+      "【CMO/note新規公開】次回優先ニッチを未投稿TOP1の daily-report-summary（現場スタッフ日報トラブル検知＆3行サマリー・69.2pt）へ設定し、自然な疑問形タイトル＋2出口で展開する。",
+      "【CMO/YouTube復旧】YouTube認証ハング防止・1クリック再連携バッチ（reauth_youtube_and_upload.bat）を用意し、認証復旧後に保留動画を公開してToproad公式検索へ送客する。",
+      "【CTO/QA同期】Git不要バイナリ除外・LP文字切れ修復・日次超過リンク自動清掃（auto_simplify_excess_link_notes）により全導線の品質を自動維持する。"
     ],
-    "kpi_target": "YouTubeショート公開再開・有料note初決済 1件以上または無料登録 1件以上、note 28日間 175PV以上",
+    "kpi_target": "YouTubeショート公開再開・有料note初決済 1件以上または無料登録 1件以上、note 28日間 180PV以上",
     "execution_directives": {
-      "priority_niche_slug": "faq-chatbot-sheet",
-      "web_hero_hook": "頻出質問のAI自動回答シートから問い合わせ返信・請求書・補助金まで、無料GASと¥0公式連携で月27時間削減",
+      "priority_niche_slug": "daily-report-summary",
+      "web_hero_hook": "日報トラブル検知・FAQ自動回答から請求書・補助金まで、無料GASと¥0公式連携で月25時間削減",
       "free_tools_lead_copy": "スプレッドシート集計は無料GASで自動化し、銀行明細・レシート取込・確定申告など保守が重い領域だけ初期費用¥0の公式サービスを使うのが最短です。",
-      "note_persuasion_angle": "記事のGASでまずは日々の顧客対応や集計の手間を即ゼロにし、口座連携が必要な経理作業は無料公式ツール、全業務一括導入は完成版キットへ進むと失敗しません。",
-      "short_opening_hook": "同じ質問に毎日コピペで返信していませんか？『noteでToproad公式と検索』で使える自動回答の仕組みを公開します"
+      "note_persuasion_angle": "記事のGASでまずは現場の日報確認や顧客対応の漏れを即ゼロにし、口座連携が必要な経理作業は無料公式ツール、全業務一括導入は完成版キットへ進むと失敗しません。",
+      "short_opening_hook": "現場スタッフの日報チェックに毎晩1時間かけていませんか？『noteでToproad公式と検索』で使える3行要約の仕組みを公開します"
     }
   }
 }

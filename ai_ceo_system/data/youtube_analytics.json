@@ -1,23 +1,23 @@
 {
-  "synced_at": "2026-12-12T23:00:20.216Z",
-  "videos_count": 39,
-  "total_views": 26672,
+  "synced_at": "2026-12-17T11:53:31.732Z",
+  "videos_count": 40,
+  "total_views": 26678,
   "total_likes": 75,
   "total_comments": 2,
-  "avg_views_per_video": 684,
+  "avg_views_per_video": 667,
   "winning_concept": "リアル経営ドキュメンタリー回",
   "concept_performance": [
     {
       "concept": "リアル経営ドキュメンタリー回",
-      "videos_count": 25,
-      "total_views": 21537,
-      "avg_views": 861,
+      "videos_count": 26,
+      "total_views": 21542,
+      "avg_views": 829,
       "total_likes": 64
     },
     {
       "concept": "時短ノウハウ実演回",
       "videos_count": 7,
-      "total_views": 3878,
+      "total_views": 3879,
       "avg_views": 554,
       "total_likes": 7
     },

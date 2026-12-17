@@ -836,7 +836,7 @@ class DailyShortPipelineAgent:
         if auto_upload:
             try:
                 subprocess.run(
-                    ["node", str(VIDEO_CREATOR_DIR / "upload_ai_ceo_shorts.js"), str(day)],
+                    ["node", str(VIDEO_CREATOR_DIR / "upload_ai_ceo_shorts.js"), str(day), "--non-interactive"],
                     cwd=str(VIDEO_CREATOR_DIR),
                     check=True,
                     timeout=180,

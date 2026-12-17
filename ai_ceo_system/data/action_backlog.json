@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T03:01:33.173407+00:00",
+  "updated_at": "2026-12-17T20:35:13.846172+09:00",
   "day": 44,
   "previous_pending_count": 0,
   "today_total_actions": 4,
@@ -8,25 +8,25 @@
   "items": [
     {
       "id": "DAY44-ACT1",
-      "action": "【CRO/商品・LP】補助金・採用・ECの有料note冒頭で「自作GASの限界」を語らず、無料単体コードと有料版（一括処理・エラー回避）の時短差分を実物サンプルで比較提示し、導入FAQを追記して¥500/¥980成約の不安をゼロ化する。",
-      "status": "resolved",
-      "verification_evidence": "単品¥500有料note実稼働:7本 / LP＆ツール¥500導線実装:True / 高スキ無料記事リンク一致:True"
-    },
-    {
-      "id": "DAY44-ACT2",
-      "action": "【CRO/アフィリエイト】確定申告・経理・外注直結の無料note記事末尾に限定し、手作業・自作GASの維持負担と読者負担¥0の公式ツール（freee・MF・ココナラ等）を対比させてfree-tools.htmlへ納得誘導する。",
+      "action": "【CRO/商品・LP】有料note上位3種に「手動・無料GAS・有料版」の削減時間比較表を挿入し、購入しないことによる損失額を可視化",
       "status": "resolved",
       "verification_evidence": "無料note記事の実用GASコード＆列設計監査:True / 高スキ無料記事リンク一致:True"
     },
     {
-      "id": "DAY44-ACT3",
-      "action": "【CMO/動画・note】最上位反応の「EC在庫・価格改定」ドキュメンタリー風YouTubeショートを投稿し、free-tools誘導は外して「noteで『Toproad』『AutoFlow』検索」の指名誘導と¥500/¥980キットへの導線に一本化する。",
+      "id": "DAY44-ACT2",
+      "action": "【CRO/アフィリエイト】note末尾の誘導を「比較ハブ」という曖昧な表現から、特定課題を解決する「単一の公式ツール」への直撃導線（free-tools.html経由）に刷新",
       "status": "resolved",
-      "verification_evidence": "単品¥500有料note実稼働:7本 / LP＆ツール¥500導線実装:True / 高スキ無料記事リンク一致:True"
+      "verification_evidence": "free-tools.html 1ゴール設計・PR開示・A8保護＆SEO導線実装:True"
+    },
+    {
+      "id": "DAY44-ACT3",
+      "action": "【CMO/動画・note】YouTubeショートで「時給換算で大赤字な手作業」を糾弾するドキュメンタリーを公開し、損失回避をトリガーにnoteへ誘導",
+      "status": "resolved",
+      "verification_evidence": "X 140字整形:True / ショート台本実物監査＆検索誘導:True"
     },
     {
       "id": "DAY44-ACT4",
-      "action": "【CTO/QA同期】GitHubのREADME.md、pro-pack.html、TOP3有料note冒頭サンプルおよびfree-tools.htmlのE2E同期点検を行い、無料版・有料版の対応範囲・価格表記の齟齬ゼロとリンク正常稼働を確認する。",
+      "action": "【CTO/QA同期】Git同期警告の解消と、全有料記事・LP・READMEにおける「損失回避額」と「価格」の整合性を自動チェック・同期",
       "status": "resolved",
       "verification_evidence": "README.md 最新セール価格(¥980)＆単品¥500キット掲載検証:True（公開単品数:7本）"
     }

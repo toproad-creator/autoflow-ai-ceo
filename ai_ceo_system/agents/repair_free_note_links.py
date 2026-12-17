@@ -627,6 +627,7 @@ def simplify_recent_free_note_exits(targets: list[tuple] | None = None) -> dict:
                 mode = item[1]
                 sp_url = item[2] if len(item) > 2 else ""
                 sp_label = item[3] if len(item) > 3 else ""
+                custom_title = item[4] if len(item) > 4 else ""
                 try:
                     req = urllib.request.Request(f"https://note.com/api/v3/notes/{key}", headers={"User-Agent": "Mozilla/5.0"})
                     ndata = json.loads(urllib.request.urlopen(req, timeout=8).read().decode("utf-8")).get("data", {})
@@ -661,7 +662,11 @@ def simplify_recent_free_note_exits(targets: list[tuple] | None = None) -> dict:
                     title_box = page.locator('textarea[placeholder*="タイトル"], [placeholder*="タイトル"], [data-placeholder*="タイトル"]').first
                     if title_box.is_visible(timeout=2500):
                         cur_title = (title_box.input_value(timeout=2000) or "").strip()
-                        if "AutoFlow" in cur_title or "autoflow" in cur_title.lower():
+                        if custom_title and len(custom_title) >= 10:
+                            title_box.click()
+                            title_box.fill(custom_title)
+                            time.sleep(0.5)
+                        elif "AutoFlow" in cur_title or "autoflow" in cur_title.lower():
                             clean_title = re.sub(r"\s*【\s*AutoFlow\s*】\s*", "", cur_title, flags=re.IGNORECASE)
                             clean_title = re.sub(r"\s*AutoFlow\s*", "", clean_title, flags=re.IGNORECASE).strip()
                             if len(clean_title) >= 10:
@@ -681,8 +686,9 @@ def simplify_recent_free_note_exits(targets: list[tuple] | None = None) -> dict:
                     r"<h2[^>]*>■\s*あわせて読まれている",
                     r"<p[^>]*>[^<]*※正直にお伝えすると",
                     r"<p[^>]*>[^<]*※定型データの収集",
+                    r"<p[^>]*>[^<]*※定型データの整理",
                     r"<p[^>]*>[^<]*※定型作業の効率化",
-                    r"<p[^>]*>[^<]*📌 導入判断のポイント",
+                    r"<p[^>]*>(?:<[^>]+>)*\s*📌\s*導入判断のポイント",
                     r"<h2[^>]*>■\s*5\.",
                 )
                 cut_candidates = [m.start() for pat in cut_patterns for m in [re.search(pat, orig_html)] if m]
@@ -740,6 +746,65 @@ def simplify_recent_free_note_exits(targets: list[tuple] | None = None) -> dict:
             except Exception:
                 pass
     return {"status": "simplified" if updated else "no_updates", "count": len(updated), "updated": updated}
+
+
+def auto_simplify_excess_link_notes(limit: int = 3) -> dict:
+    """公開済み無料noteを自動点検し、リンク数が3件以上の記事を2出口へ整理する。"""
+    if os.getenv("GITHUB_ACTIONS", "").lower() == "true" or sync_playwright is None:
+        return {"status": "skipped", "count": 0, "updated": []}
+
+    notes = []
+    try:
+        for p in range(1, 15):
+            req = urllib.request.Request(
+                f"https://note.com/api/v2/creators/toproad_1989/contents?kind=note&page={p}",
+                headers={"User-Agent": "Mozilla/5.0"},
+            )
+            with urllib.request.urlopen(req, timeout=8) as resp:
+                d = json.loads(resp.read().decode("utf-8")).get("data", {})
+            notes.extend(d.get("contents", []))
+            if d.get("isLastPage", True) or not d.get("contents"):
+                break
+    except Exception:
+        return {"status": "fetch_failed", "count": 0, "updated": []}
+
+    acct_kws = ("確定申告", "青色申告", "経費", "領収書", "請求書", "レシート", "仕訳", "源泉", "インボイス", "入金消込")
+    media_kws = ("youtube", "sns", "ショート", "動画", "tiktok", "instagram", "リール", "x/", "threads", "コメント", "note")
+    candidates = []
+    for c in notes:
+        if (c.get("price") or 0) > 0:
+            continue
+        k = c.get("key")
+        if not k or k == "n5d0e28a74f91":
+            continue
+        name = c.get("name") or ""
+        try:
+            req = urllib.request.Request(f"https://note.com/api/v3/notes/{k}", headers={"User-Agent": "Mozilla/5.0"})
+            body = json.loads(urllib.request.urlopen(req, timeout=8).read().decode("utf-8")).get("data", {}).get("body", "") or ""
+        except Exception:
+            continue
+        links = re.findall(r'href="https?://[^"]+"', body)
+        if len(links) > 2:
+            low = name.lower()
+            if k in EXACT_MATCH_OVERRIDES:
+                kit_key, kit_label = EXACT_MATCH_OVERRIDES[k]
+                mode, sp_url, sp_label = "specialist", f"https://note.com/toproad_1989/n/{kit_key}", kit_label
+            elif any(w in name for w in acct_kws):
+                mode, sp_url, sp_label = "accounting", "", ""
+            elif any(w in low for w in media_kws):
+                mode, sp_url, sp_label = "ai_media", "", ""
+            else:
+                mode, sp_url, sp_label = "business_general", "", ""
+            candidates.append((c.get("likeCount", 0) or 0, (k, mode, sp_url, sp_label)))
+
+    if not candidates:
+        return {"status": "all_free_notes_clean", "count": 0, "updated": []}
+
+    candidates.sort(key=lambda x: x[0], reverse=True)
+    selected = [t for _, t in candidates[:limit]]
+    res = simplify_recent_free_note_exits(targets=selected)
+    res["remaining_excess"] = max(0, len(candidates) - len(res.get("updated", [])))
+    return res
 
 
 if __name__ == "__main__":

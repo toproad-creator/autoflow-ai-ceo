@@ -252,9 +252,19 @@ class ExecutiveBoardAgent:
         past_list = past_agendas or []
         active_offers = load_active_offers()
         offer_names_str = "・".join(o.get("name", "") for o in active_offers) or "マネーフォワード クラウド確定申告・ココナラ"
-        ranked_cand = sorted(available_niches or [], key=lambda x: x.get("demand_score", 0), reverse=True)
+        ranked_all = sorted(available_niches or [], key=lambda x: x.get("demand_score", 0), reverse=True)
+        pub_slugs_path = os.path.join(ROOT_DIR, "ai_ceo_system", "data", "published_niche_slugs.json")
+        published_slugs = set()
+        if os.path.exists(pub_slugs_path):
+            try:
+                with open(pub_slugs_path, "r", encoding="utf-8") as sf:
+                    published_slugs = set(json.load(sf).get("slugs", []))
+            except Exception:
+                published_slugs = set()
+        unposted_cand = [n for n in ranked_all if n.get("slug") not in published_slugs]
+        ranked_cand = unposted_cand if unposted_cand else ranked_all
         cand_slugs_list = [f"{n.get('slug')}（{n.get('title', '')[:24]}）" for n in ranked_cand[:10] if n.get("slug")]
-        candidate_slugs_str = ", ".join(cand_slugs_list) or "freelance-blue-tax-return, accounting-invoice, subsidy-business-plan, ec-inventory"
+        candidate_slugs_str = ", ".join(cand_slugs_list) or "daily-report-summary, mercari-yahoo-listing, press-release-writer"
         valid_slug_set = {n.get("slug") for n in (available_niches or []) if n.get("slug")}
 
         data_context = f"""【本日（Day {day} / 90）の集中スプリントテーマ】
@@ -281,7 +291,7 @@ class ExecutiveBoardAgent:
 1. 無料note新規テーマ開拓＆既存無料記事の「実用GAS完成コード＋列設計＋¥500/¥980二段リンク＋自作の限界からfree-tools.htmlへの納得誘導」自動刷新
 2. 高スキ人気テーマ（補助金・採用・EC・SEO・シフト管理・レビュー分析等）の「単品¥500特化キット」拡充と¥980完全版へのアップセル連携
 3. Webシミュレーター・LP（`pro-pack.html`）・専用アフィリエイト比較ハブ（`free-tools.html`：セール帯なしの1ゴール構成）・GitHub `README.md`・有料note冒頭サンプルの同期
-4. YouTubeショート台本への「1,200再生超えドキュメンタリー×時短実演フック」適用と「noteで『Toproad』『AutoFlow』検索」指名誘導＋free-tools.html誘導の徹底
+4. YouTubeショート台本への「1,200再生超えドキュメンタリー×時短実演フック」適用と「noteで『Toproad公式』検索」指名誘導＋free-tools.html誘導の徹底
 5. X（140字厳守）での具体的削減時間＆¥500/¥980実利・無料公式ツールオファー投稿文の生成
 6. アフィリエイト収益部門（free-tools.html）：確定申告・経理・外注など提携案件直結テーマの重点開拓と、無料note記事・全SEOページからの「自作GASの限界 → 読者負担¥0の無料公式サービス比較」納得誘導
 ※【絶対禁止】顧客向けnote記事・Webサイトに「AI起業対決」「AI CEO」「実験」「対決」などの内部ワードを出さないこと。note本文にA8直リンクは貼らず必ず free-tools.html を経由させること。
@@ -299,7 +309,7 @@ class ExecutiveBoardAgent:
   "draft_agenda": "本日Day {day}専用・過去と被らない会議議題案（50文字以内・『{sprint_theme[:14]}』にフォーカス）",
   "cfo_statement": "CFOの発言（YouTube {yt_total_views:,}再生→note {note_pv_28d:,}PV→売上¥{total_revenue:,}の転換率、及び有料課金と無料登録アフィリエイト¥1,500比較の数値監査・120〜180文字）",
   "cro_statement": "CROの発言（『{sprint_theme[:18]}』に基づく有料note［¥500/¥{price_jpy:,}］とアフィリエイト部門［free-tools.html無料登録］の両面成約率改善案・140〜200文字）",
-  "cmo_statement": "CMOの発言（YouTube勝ち筋『{yt_winning_concept}』×『Toproad/AutoFlow』検索誘導・確定申告/外注テーマ記事からのfree-tools.html誘導案・140〜200文字）",
+  "cmo_statement": "CMOの発言（YouTube勝ち筋『{yt_winning_concept}』×『Toproad公式』検索誘導・確定申告/外注テーマ記事からのfree-tools.html誘導案・140〜200文字）",
   "cto_statement": "CTO/QAの発言（Web・free-tools.html・note・README価格同期・品質ゲートによるE2E保証案・120〜180文字）",
   "draft_actions": [
     "【CRO/商品・LP】実働機能1〜3に基づく提案アクション1",
@@ -487,7 +497,8 @@ class ExecutiveBoardAgent:
                 eng_upper = str(existing_record.get("reasoning_engine", "")).upper()
                 rm_lower = json.dumps(existing_record.get("role_models", {}), ensure_ascii=False).lower()
                 is_frontier_held = any(tag in eng_upper or tag.lower() in rm_lower for tag in ("CARBON", "NEON"))
-                if is_frontier_held and existing_record.get("ceo_final_decision", {}).get("approved_actions"):
+                is_cloud_cron = os.getenv("GITHUB_ACTIONS", "").lower() == "true"
+                if (is_frontier_held or is_cloud_cron) and existing_record.get("ceo_final_decision", {}).get("approved_actions"):
                     snap = existing_record.setdefault("metrics_snapshot", {})
                     snap.update({
                         "balance_jpy": balance,

@@ -289,10 +289,15 @@ note読者が無料で読んで「ここまで具体的で即動くなら、有�
             .strip()
         )
         # 無料記事が「AutoFlow」「Toproad」検索結果を独占して有料商品を埋没させず、かつスマホ一覧でクリックされる自然な疑問形タイトルにする
-        if 20 <= len(raw_human_title) <= 46:
+        if 18 <= len(raw_human_title) <= 68:
             title = raw_human_title
         else:
-            title = _sanitize_customer_note(f"{n_title[:24]}、手作業ミスなく自動処理するには？【GAS付】")
+            clean_topic = re.split(r"[＆・（(]", n_title)[0].strip()
+            if len(clean_topic) < 8:
+                clean_topic = n_title
+            if len(clean_topic) > 26:
+                clean_topic = re.split(r"[のをにで]", clean_topic)[0].strip() or clean_topic[:24]
+            title = _sanitize_customer_note(f"{clean_topic}、手作業のミスや手間をなくすには？【GASコード付】")
         pains_md = "\n".join(f"・{_sanitize_customer_note(p)}" for p in parts["pain_points"][:3])
         cols_str = " ｜ ".join(_sanitize_customer_note(c) for c in parts["sheet_columns"][:6])
         pitfalls_md = "\n".join(f"・{_sanitize_customer_note(p)}" for p in parts["pitfalls"][:3])
@@ -339,10 +344,12 @@ note読者が無料で読んで「ここまで具体的で即動くなら、有�
         else:
             bridge_section = (
                 f"{angle_prefix}"
-                "■ 5. 【先着10部限定 ¥980】エラー対策＆全10業種50選をまとめて現場導入したい方へ\n"
-                "「補助金計画・採用選考・EC在庫・請求書経理・営業返信」まで含め、最初からエラー通知・6分制限回避を組み込んだ50業務すべての完全版パッケージを公開しています。\n"
-                "通常価格 ¥1,980 のところ、先着10部限定で【半額 ¥980（1レシピあたり約19円）】です。無料エリアに実物コードもそのまま掲載しているので、品質を確かめたうえでぜひご活用ください👇\n"
-                f"{PAID_NOTE_URL}\n"
+                "※定型データの整理・下書きは上のプロンプト＆GASコードで今日からそのまま自動化できます。\n\n"
+                "■ 5. この自動化をさらに広げる2つの選択肢（全50選¥980 or ¥0公式サービス比較）\n"
+                "① 全10業種50業務の完成GAS＆プロンプトを1本あたり約19円でまとめて導入したい方（先着10部限定 ¥980・通常¥1,980）👇\n"
+                f"{PAID_NOTE_URL}\n\n"
+                "② 制作・開発や経理申告など、プロや公式ツールに負担¥0で頼める無料サービスを比較したい方👇\n"
+                f"{FREE_TOOLS_HUB_URL}\n"
             )
 
         body = f"""「{n_title}」に毎月どれくらいの時間を使っていますか？
