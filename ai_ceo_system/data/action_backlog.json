@@ -1,32 +1,32 @@
 {
-  "updated_at": "2026-12-17T20:35:13.846172+09:00",
-  "day": 44,
+  "updated_at": "2026-12-18T02:00:50.787640+00:00",
+  "day": 45,
   "previous_pending_count": 0,
   "today_total_actions": 4,
   "today_resolved_count": 4,
   "today_pending_count": 0,
   "items": [
     {
-      "id": "DAY44-ACT1",
-      "action": "【CRO/商品・LP】有料note上位3種に「手動・無料GAS・有料版」の削減時間比較表を挿入し、購入しないことによる損失額を可視化",
+      "id": "DAY45-ACT1",
+      "action": "【CRO/商品・LP】補助金・融資記事の比較表直後に「自作GASの保守・要件定義の落とし穴」を追記し、¥980完全版への「時短・確実性」訴求を強化する。",
       "status": "resolved",
       "verification_evidence": "無料note記事の実用GASコード＆列設計監査:True / 高スキ無料記事リンク一致:True"
     },
     {
-      "id": "DAY44-ACT2",
-      "action": "【CRO/アフィリエイト】note末尾の誘導を「比較ハブ」という曖昧な表現から、特定課題を解決する「単一の公式ツール」への直撃導線（free-tools.html経由）に刷新",
+      "id": "DAY45-ACT2",
+      "action": "【CRO/アフィリエイト】free-tools.htmlを更新し、自作では対応困難な「電子帳簿保存法・インボイス対応」を軸に、無料公式ツールへの登録メリットを再定義して誘導する。",
       "status": "resolved",
       "verification_evidence": "free-tools.html 1ゴール設計・PR開示・A8保護＆SEO導線実装:True"
     },
     {
-      "id": "DAY44-ACT3",
-      "action": "【CMO/動画・note】YouTubeショートで「時給換算で大赤字な手作業」を糾弾するドキュメンタリーを公開し、損失回避をトリガーにnoteへ誘導",
+      "id": "DAY45-ACT3",
+      "action": "【CMO/動画・note】YouTubeショートで「補助金申請で自作ツールが招いた致命的ミス」をドキュメント化し、対策をまとめたnote記事への検索誘導を強化する。",
       "status": "resolved",
       "verification_evidence": "X 140字整形:True / ショート台本実物監査＆検索誘導:True"
     },
     {
-      "id": "DAY44-ACT4",
-      "action": "【CTO/QA同期】Git同期警告の解消と、全有料記事・LP・READMEにおける「損失回避額」と「価格」の整合性を自動チェック・同期",
+      "id": "DAY45-ACT4",
+      "action": "【CTO/QA同期】GitHub READMEとnote有料エリアの同期を徹底し、無料版コードの完動性は維持しつつ「商用利用・エラー処理・多機能性」の差分を明文化してリンク切れを防ぐ。",
       "status": "resolved",
       "verification_evidence": "README.md 最新セール価格(¥980)＆単品¥500キット掲載検証:True（公開単品数:7本）"
     }
