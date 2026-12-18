@@ -1,8 +1,8 @@
 {
-  "executed_at": "2026-12-17T20:35:13.849354+09:00",
-  "day": 44,
+  "executed_at": "2026-12-18T19:30:42.729475+09:00",
+  "day": 45,
   "all_gates_passed": true,
-  "detected_issues_input_count": 2,
+  "detected_issues_input_count": 1,
   "checks": {
     "web_funnel": {
       "task": "Webツール利用後レコメンド導線・TOP3・3段階商品階段の自動実装＆検証",
@@ -28,17 +28,17 @@
       "status": "synced",
       "ok": true,
       "detail": {
-        "synced_at": "2026-12-17T20:35:10.516831+09:00",
+        "synced_at": "2026-12-18T19:29:38.521944+09:00",
         "preview_schema_version": 6,
         "top3_slugs": [
-          "freelance-blue-tax-return",
-          "accounting-invoice",
-          "subsidy-business-plan"
+          "daily-report-summary",
+          "subsidy-business-plan",
+          "hr-resume-screening"
         ],
         "top3_titles": [
-          "個人事業主・副業の青色申告65万円控除＆経費レシート自動仕訳",
-          "請求書・領収書PDFのAI読取＆スプレッドシート記帳",
-          "補助金申請・融資用の事業計画書ドラフト＆収支表自動作成"
+          "現場スタッフ日報からのトラブル検知＆経営者向け3行サマリー毎晩配信",
+          "補助金申請・融資用の事業計画書ドラフト＆収支表自動作成",
+          "採用・人事の職務経歴書スクリーニング＆面接質問自動生成"
         ],
         "title_applied": "【Toproad公式・先着10部¥980】AutoFlow完全版｜補助金・採用・ECほか全50業務を5分で自動化するAI×GASパック",
         "paid_area_chars_preserved": 73629,
@@ -50,7 +50,7 @@
       "workflow_repaired": false,
       "workflow_ok": true,
       "bare_cloud_imports": [],
-      "latest_ci_run_id": 50041705518,
+      "latest_ci_run_id": 50204821194,
       "latest_ci_conclusion": "success",
       "ok": true
     },
@@ -64,8 +64,8 @@
       "task": "消費者・ビジネス目線の実物品質監査（ツールTOP3・X自然文・ショート台本・無料記事コード・会議重複防止）＆自律修正",
       "simulator_has_top3": true,
       "short_script_valid": true,
-      "short_script_regenerated": false,
-      "short_script_concept": "手作業損失ビフォーアフター比較回",
+      "short_script_regenerated": true,
+      "short_script_concept": "AI役員会議の対立・軌道修正ドキュメント",
       "short_script_reasons": [],
       "board_agenda_unique": true,
       "board_agenda_reason": "ok",
@@ -73,7 +73,9 @@
       "free_note_reason": "ok",
       "specialist_links_matched": true,
       "specialist_link_mismatches": [],
-      "auto_fixed": [],
+      "auto_fixed": [
+        "Day45 YouTubeショート台本の不具合・重複を検出し、ユニーク台本へ即座に自動再生成完了"
+      ],
       "ok": true
     }
   },
@@ -81,12 +83,12 @@
     {
       "category": "無料ツール×需要TOP3連動",
       "status": "auto_applied",
-      "detail": "需要1位『個人事業主・副業の青色申告65万』と2位『採用』を無料シミュレーターに自動統合し、体験直後に¥980完全版への導線を直結。"
+      "detail": "需要1位『現場スタッフ日報からのトラブル検』と2位『採用』を無料シミュレーターに自動統合し、体験直後に¥980完全版への導線を直結。"
     },
     {
       "category": "X文面品質＆YouTubeショート実物監査",
-      "status": "auto_applied",
-      "detail": "Day44動画は『手作業損失ビフォーアフター比較回』テーマで有料切れ端0・クリック不可誘導0・前日重複0を実物検査で合格済み（タイトル: 【Day44】問い合わせ対応で月42時間が消滅？残高1.5万のAI社長がGAS1本で10…）。"
+      "status": "repaired",
+      "detail": "Day45動画は『AI役員会議の対立・軌道修正ドキュメント』テーマで有料切れ端0・クリック不可誘導0・前日重複0を実物検査で合格済み（タイトル: 【Day45】YouTube2.6万再生でも売上0円。実験折り返しでAI社長が直面した「…）。"
     },
     {
       "category": "会議議題マンネリ排除＆無料note実物コード監査",

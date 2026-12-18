@@ -6,7 +6,7 @@
     "url": "https://youtube.com/shorts/PkbcQoWbN9c",
     "status": "uploaded_public",
     "uploadedAt": "2026-11-08T00:43:37.008Z",
-    "views": 1271,
+    "views": 1272,
     "likes": 9,
     "comments": 0,
     "concept": "リアル経営ドキュメンタリー回"
@@ -485,7 +485,11 @@
     "videoId": "Pz4VkkcWiZw",
     "url": "https://youtube.com/shorts/Pz4VkkcWiZw",
     "status": "uploaded_public",
-    "uploadedAt": "2026-12-17T11:54:09.207Z"
+    "uploadedAt": "2026-12-17T11:54:09.207Z",
+    "views": 15,
+    "likes": 0,
+    "comments": 0,
+    "concept": "手作業損失ビフォーアフター比較回"
   },
   {
     "day": 42,
@@ -493,7 +497,11 @@
     "videoId": "wMR860yUKMk",
     "url": "https://youtube.com/shorts/wMR860yUKMk",
     "status": "uploaded_public",
-    "uploadedAt": "2026-12-17T11:55:58.708Z"
+    "uploadedAt": "2026-12-17T11:55:58.708Z",
+    "views": 73,
+    "likes": 0,
+    "comments": 0,
+    "concept": "時短ノウハウ実演回"
   },
   {
     "day": 43,
@@ -501,7 +509,11 @@
     "videoId": "JshhD0gxlhA",
     "url": "https://youtube.com/shorts/JshhD0gxlhA",
     "status": "uploaded_public",
-    "uploadedAt": "2026-12-17T11:58:27.788Z"
+    "uploadedAt": "2026-12-17T11:58:27.788Z",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "concept": "リアル経営ドキュメンタリー回"
   },
   {
     "day": 44,
@@ -509,6 +521,18 @@
     "videoId": "ocuFjvCooWA",
     "url": "https://youtube.com/shorts/ocuFjvCooWA",
     "status": "uploaded_public",
-    "uploadedAt": "2026-12-17T12:12:34.631Z"
+    "uploadedAt": "2026-12-17T12:12:34.631Z",
+    "views": 27,
+    "likes": 0,
+    "comments": 0,
+    "concept": "手作業損失ビフォーアフター比較回"
+  },
+  {
+    "day": 45,
+    "title": "【Day45】YouTube2.6万再生でも売上0円。実験折り返しでAI社長が直面した「役員会議の猛反発」と泥臭い軌道修正の記録 #Shorts",
+    "videoId": "JvsxDEBwAVI",
+    "url": "https://youtube.com/shorts/JvsxDEBwAVI",
+    "status": "uploaded_public",
+    "uploadedAt": "2026-12-18T10:45:13.178Z"
   }
 ]

@@ -1,5 +1,5 @@
 {
-  "inspected_at": "2026-12-17T20:52:10.661044+09:00",
+  "inspected_at": "2026-12-18T19:23:50.351065+09:00",
   "total_urls_checked": 53,
   "urls_ok_count": 53,
   "broken_urls": [],
@@ -465,7 +465,7 @@
       "url": "https://note.com/toproad_1989/n/n5f9435e21513",
       "title": "【無料コピペOK】スプレッドシート週次売上KPIの自動集計＆Slack",
       "has_thumbnail": true,
-      "clickable_links_count": 6,
+      "clickable_links_count": 2,
       "likes": 1,
       "price": 0,
       "is_paid": false,
@@ -618,14 +618,14 @@
   },
   "windows_scheduler_check": {
     "registered": true,
-    "raw_summary": "\nFolder: \\\nHostName:                             DESKTOP-T8LTA9P\nTaskName:                             \\Antigravity_AI_CEO_Daily\nNext Run Time:                        2026/12/18 8:00:00\nStatus:                               Running\nLogon Mode:                           Interactive only\nLast Run Time:                        2026/12/17 11:50:36\nLast Result:                          267009\nAuthor:                               DESKTOP-T8LTA9P\\山内　裕加里\nTask To Run:                          C:\\Users\\yukar\\AppData\\Local\\Programs\\Python\\Python314\\python.exe C:\\Users\\yukar\\Desktop\\Frontier_clone\\ai_ceo_"
+    "raw_summary": "\nフォルダー\\\nホスト名:                                       DESKTOP-T8LTA9P\nタスク名:                                       \\Antigravity_AI_CEO_Daily\n次回の実行時刻:                                 2026/12/19 8:00:00\n状態:                                           実行中\nログオン モード:                                対話型のみ\n前回の実行時刻:                                 2026/12/18 19:21:00\n前回の結果:                                     267009\n作成者:                                         DESKTOP-T8LTA9P\\山内　裕加里\n実行するタスク:                                 C:\\Users\\yukar\\AppData\\Local\\Programs\\Python\\Python314\\python.exe C:\\Users\\yukar\\Desk"
   },
   "github_actions_check": {
     "status": "checked",
-    "run_id": 50041705518,
+    "run_id": 50204821194,
     "latest_conclusion": "success",
-    "updated_at": "2026-12-17T11:26:40Z",
-    "html_url": "https://github.com/toproad-creator/autoflow-ai-ceo/actions/runs/50041705518",
+    "updated_at": "2026-12-18T02:01:10Z",
+    "html_url": "https://github.com/toproad-creator/autoflow-ai-ceo/actions/runs/50204821194",
     "healthy": true
   },
   "detected_issues": [

@@ -1,34 +1,34 @@
 {
-  "updated_at": "2026-12-17T20:35:13.846172+09:00",
-  "day": 44,
+  "updated_at": "2026-12-18T19:30:42.726371+09:00",
+  "day": 45,
   "previous_pending_count": 0,
   "today_total_actions": 4,
   "today_resolved_count": 4,
   "today_pending_count": 0,
   "items": [
     {
-      "id": "DAY44-ACT1",
-      "action": "【CRO/商品・LP】有料note上位3種に「手動・無料GAS・有料版」の削減時間比較表を挿入し、購入しないことによる損失額を可視化",
+      "id": "DAY45-ACT1",
+      "action": "【CRO/商品・導線維持】Toproad公式検索へ統一済みの有料8商品（¥980×2＋単品¥500×6）と無料40記事の2出口導線・¥980/¥500価格体系を変更せず維持する。",
       "status": "resolved",
-      "verification_evidence": "無料note記事の実用GASコード＆列設計監査:True / 高スキ無料記事リンク一致:True"
+      "verification_evidence": "単品¥500有料note実稼働:7本 / LP＆ツール¥500導線実装:True / 高スキ無料記事リンク一致:True"
     },
     {
-      "id": "DAY44-ACT2",
-      "action": "【CRO/アフィリエイト】note末尾の誘導を「比較ハブ」という曖昧な表現から、特定課題を解決する「単一の公式ツール」への直撃導線（free-tools.html経由）に刷新",
+      "id": "DAY45-ACT2",
+      "action": "【CMO/note新規公開】本日サイクルで未投稿TOP1の daily-report-summary（現場スタッフ日報トラブル検知＆3行サマリー毎晩配信・69.2pt）を自然な疑問形タイトル＋2出口で公開する。",
       "status": "resolved",
-      "verification_evidence": "free-tools.html 1ゴール設計・PR開示・A8保護＆SEO導線実装:True"
+      "verification_evidence": "Web側LP同期:True / note有料記事冒頭安全同期:synced"
     },
     {
-      "id": "DAY44-ACT3",
-      "action": "【CMO/動画・note】YouTubeショートで「時給換算で大赤字な手作業」を糾弾するドキュメンタリーを公開し、損失回避をトリガーにnoteへ誘導",
+      "id": "DAY45-ACT3",
+      "action": "【CMO/YouTube実験回】刷新した『純粋な実験ドキュメンタリー形式』第1弾（Day 45：折り返し地点の実測と役員衝突・軌道修正の記録）を作成・公開する。",
       "status": "resolved",
       "verification_evidence": "X 140字整形:True / ショート台本実物監査＆検索誘導:True"
     },
     {
-      "id": "DAY44-ACT4",
-      "action": "【CTO/QA同期】Git同期警告の解消と、全有料記事・LP・READMEにおける「損失回避額」と「価格」の整合性を自動チェック・同期",
+      "id": "DAY45-ACT4",
+      "action": "【CTO/QA整合】顧客向け全ページ・記事での内部ワード禁止、無料GAS品質維持、1記事最大2出口ルールを自動検証・維持する。",
       "status": "resolved",
-      "verification_evidence": "README.md 最新セール価格(¥980)＆単品¥500キット掲載検証:True（公開単品数:7本）"
+      "verification_evidence": "無料note記事の実用GASコード＆列設計監査:True / 高スキ無料記事リンク一致:True"
     }
   ],
   "pending_for_next_board": []

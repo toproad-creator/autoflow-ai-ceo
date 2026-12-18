@@ -1,5 +1,5 @@
 {
-  "analyzed_at": "2026-12-17T20:50:01.809914+09:00",
+  "analyzed_at": "2026-12-18T19:21:11.383961+09:00",
   "winner_model": {
     "id": "BM-01",
     "name": "AI業務自動化ROIシミュレーター＆職種別プロンプト・GAS自動生成Webスイート（Programmatic SEO型ツール＋テンプレート販売）",
@@ -154,9 +154,9 @@
       "hourly_wage": 3000,
       "actual_likes": 17,
       "matched_own_articles": 4,
-      "trend_matches": 1,
+      "trend_matches": 0,
       "affiliate_synergy": false,
-      "demand_score": 186.5,
+      "demand_score": 179.0,
       "status": "winner"
     },
     {
@@ -636,9 +636,9 @@
       "hourly_wage": 3000,
       "actual_likes": 17,
       "matched_own_articles": 4,
-      "trend_matches": 1,
+      "trend_matches": 0,
       "affiliate_synergy": false,
-      "demand_score": 186.5,
+      "demand_score": 179.0,
       "status": "winner"
     },
     {
@@ -655,7 +655,7 @@
     }
   ],
   "live_needs_radar": {
-    "analyzed_at": "2026-12-17T20:50:01.805335+09:00",
+    "analyzed_at": "2026-12-18T19:21:11.381786+09:00",
     "api_status": {
       "own_api": "live",
       "trend_api": "live"
@@ -681,9 +681,9 @@
         "hourly_wage": 3000,
         "actual_likes": 17,
         "matched_own_articles": 4,
-        "trend_matches": 1,
+        "trend_matches": 0,
         "affiliate_synergy": false,
-        "demand_score": 186.5,
+        "demand_score": 179.0,
         "status": "winner"
       },
       {
@@ -730,7 +730,7 @@
       },
       {
         "query": "GAS 自動化",
-        "title": "GASを書いたことがない人が、Claudeでスプレッドシートを自動化するまで｜最初の1本を動かす手順【非エンジニア向け】",
+        "title": "Excel・スプレッドシートの手作業を自動化する方法｜AI・GAS・Pythonで実現する業務効率化とコスト削減",
         "likes": 0,
         "price": 0,
         "is_paid": false

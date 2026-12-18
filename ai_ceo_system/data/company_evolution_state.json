@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-17T20:49:11.935234+09:00",
-  "day": 44,
+  "generated_at": "2026-12-18T19:23:50.382866+09:00",
+  "day": 45,
   "market_needs_insight": {
     "api_status": {
       "own_api": "live",
@@ -38,7 +38,7 @@
       },
       {
         "query": "GAS 自動化",
-        "title": "GASを書いたことがない人が、Claudeでスプレッドシートを自動化するまで｜最初の1本を動かす手順【非エンジニア向け】",
+        "title": "Excel・スプレッドシートの手作業を自動化する方法｜AI・GAS・Pythonで実現する業務効率化とコスト削減",
         "likes": 0,
         "price": 0,
         "is_paid": false
@@ -64,7 +64,7 @@
       {
         "slug": "hr-resume-screening",
         "title": "採用・人事の職務経歴書スクリーニング＆面接質問自動生成",
-        "demand_score": 186.5,
+        "demand_score": 179.0,
         "actual_likes": 17,
         "action": "トップページ＆セールスLPの最上位枠へ自動昇格・集中訴求"
       }
@@ -88,15 +88,15 @@
     ]
   },
   "dynamic_offer_config": {
-    "updated_at": "2026-12-17T20:49:11.934553+09:00",
-    "board_sync_note": "Day 44 経営会議＆市場ニーズ調査をサイト・LPへ自動反映済",
-    "internal_goal_ref": "全有料8商品の検索統一と無料全記事の2出口整理を基盤に、daily-report-summary の展開およびYouTube再連携復旧によって初売上または無料登",
+    "updated_at": "2026-12-18T19:23:50.374833+09:00",
+    "board_sync_note": "Day 45 経営会議＆市場ニーズ調査をサイト・LPへ自動反映済",
+    "internal_goal_ref": "既存2出口・Toproad公式検索棚を維持したまま、本日の daily-report-summary 公開と純粋な検証ドキュメンタリー形式YouTubeショート",
     "board_directives": {
       "priority_niche_slug": "daily-report-summary",
       "web_hero_hook": "日報トラブル検知・FAQ自動回答から請求書・補助金まで、無料GASと¥0公式連携で月25時間削減",
       "free_tools_lead_copy": "スプレッドシート集計は無料GASで自動化し、銀行明細・レシート取込・確定申告など保守が重い領域だけ初期費用¥0の公式サービスを使うのが最短です。",
       "note_persuasion_angle": "記事のGASでまずは現場の日報確認や顧客対応の漏れを即ゼロにし、口座連携が必要な経理作業は無料公式ツール、全業務一括導入は完成版キットへ進むと失敗しません。",
-      "short_opening_hook": "AIに1.5万円を渡した実験の最新数値（閲覧・スキ・売上0円の壁）と、本日AI役員会議が反対役の批判を受けて実行した軌道修正をありのまま報告する"
+      "short_opening_hook": "90日実験の折り返しDay45でも売上0円。YouTube連携復旧で44本・2.67万再生へ再稼働した今朝、反対役AIの指摘で行った検索棚統一と次の一手をありのまま報告する"
     },
     "hero_badge": "注目レシピTOP3反映中｜先着10部限定 50%OFF（¥1,980 ➔ ¥980）",
     "spotlight_headline": "今もっとも選ばれている自動化テーマ：現場スタッフ日報からのトラブル検知＆経営者向け3行サマリー毎晩配信",
@@ -129,7 +129,7 @@
         "avg_hours_saved_monthly": 32,
         "hourly_wage": 3000,
         "yearly_yen": 1152000,
-        "demand_score": 186.5,
+        "demand_score": 179.0,
         "actual_likes": 17
       }
     ]
@@ -263,7 +263,7 @@
       "name": "AutoFlow Suite（GAS×AI 業務自動化ツール＆50選テンプレート販売）",
       "stage": "初期収益化（0→1突破最優先）",
       "allocation_pct": 65,
-      "kpis": "累計売上 ¥0 / ツール利用 323回 / noteスキ 121件",
+      "kpis": "累計売上 ¥0 / ツール利用 319回 / noteスキ 122件",
       "next_milestone": "先着10部 ¥980 パック・単品¥500初成約と導線確立"
     },
     {

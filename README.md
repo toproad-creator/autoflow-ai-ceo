@@ -8,12 +8,12 @@
 🔥 **6. 全10業種・50選 プロンプト＆GAS完全版パック（先着10部限定 ¥980 / 定価¥1,980）：** [https://note.com/toproad_1989/n/n5d0e28a74f91](https://note.com/toproad_1989/n/n5d0e28a74f91)
 
 ## 🎯 悩み別・ワンコイン（¥500）即戦力キット（1クリック導入）
-- 🎯 **[【単品¥500】補助金申請・融資の事業計画書＆5カ年収支表をコピペ自動作成する実践AI×GASキット（単品 ¥500）](https://note.com/toproad_1989/n/n26ebbea33691)**
-- 🎯 **[【単品¥500】採用の書類選考・候補者スコアリング＆面接質問を自動化する実践AI×GASキット（単品 ¥500）](https://note.com/toproad_1989/n/nfc0f1324e42d)**
-- 🎯 **[【単品¥500】EC・物販の在庫切れ検知・競合価格監視＆自動通知を仕組み化する実践AI×GASキット（単品 ¥500）](https://note.com/toproad_1989/n/n284acdc747a4)**
-- 🎯 **[【単品¥500】SEO記事の構成案・見出し設計＆FAQ構造化データを量産する実践AI×GASキット【AutoFlow】（単品 ¥500）](https://note.com/toproad_1989/n/n48455e1040ef)**
-- 🎯 **[【単品¥500】スタッフ希望シフト回収＆スプレッドシート自動編成を完結させる実践AI×GASキット【AutoFlow】（単品 ¥500）](https://note.com/toproad_1989/n/n84d9d82de3ce)**
-- 🎯 **[【単品¥500】Amazon・楽天の競合レビュー感情分析＆商品改善タスク抽出を自動化するAI×GASキット【AutoFlow】（単品 ¥500）](https://note.com/toproad_1989/n/nc879221c3023)**
+- 🎯 **[【Toproad公式・単品¥500】補助金申請・融資の事業計画書＆5カ年収支表をコピペ自動作成する実践AI×GASキット（単品 ¥500）](https://note.com/toproad_1989/n/n26ebbea33691)**
+- 🎯 **[【Toproad公式・単品¥500】採用の書類選考・候補者スコアリング＆面接質問を自動化する実践AI×GASキット（単品 ¥500）](https://note.com/toproad_1989/n/nfc0f1324e42d)**
+- 🎯 **[【Toproad公式・単品¥500】EC・物販の在庫切れ検知・競合価格監視＆自動通知を仕組み化する実践AI×GASキット（単品 ¥500）](https://note.com/toproad_1989/n/n284acdc747a4)**
+- 🎯 **[【Toproad公式・単品¥500】SEO記事の構成案・見出し設計＆FAQ構造化データを量産する実践AI×GASキット（単品 ¥500）](https://note.com/toproad_1989/n/n48455e1040ef)**
+- 🎯 **[【Toproad公式・単品¥500】スタッフ希望シフト回収＆スプレッドシート自動編成を完結させる実践AI×GASキット（単品 ¥500）](https://note.com/toproad_1989/n/n84d9d82de3ce)**
+- 🎯 **[【Toproad公式・単品¥500】Amazon・楽天の競合レビュー感情分析＆商品改善タスク抽出を自動化するAI×GASキット（単品 ¥500）](https://note.com/toproad_1989/n/nc879221c3023)**
 - 🎯 **[【Toproad公式・¥980】固定費0円・毎朝8時にnote記事＆VOICEVOXショート動画を全自動生成・公開する『自律AIメディア構築キット』全設計図＆実働コード【AutoFlow】（単品 ¥980）](https://note.com/toproad_1989/n/n4a80f91b6198)**
 
 ---
