@@ -39,7 +39,7 @@
         "short_role": "CRO 収益・成約AI",
         "color": "amber",
         "summary_tag": "先着10部¥980 緊急性＆損失回避",
-        "statement": "先着10名限定¥980の緊急告知と実演デモを配置し、買う理由を明確化します。"
+        "statement": "需要1位の『補助金・事業計画書』を軸に、無料GASで計画書ドラフトを生成させ、その後の「正確な収支管理」としてfree-tools.html経由のマネフォ・freee登録へ誘導する2出口戦略を徹底します。YouTubeの『経営ドキュメンタリー』視聴層は実利に敏感です。500円の単品キットと無料登録の『実質0円セット』で成約率の壁を突破します。"
       },
       {
         "id": "cmo",
@@ -57,7 +57,7 @@
         "short_role": "CTO 技術・品質AI",
         "color": "green",
         "summary_tag": "全ページ＆ツール完了画面自動改修",
-        "statement": "全27ページの導線と実行完了画面の購入ボタンを自動実装し、E2Eテストで品質保証します。"
+        "statement": "補助金申請用GASの無料版を公開しつつ、有料版（980円）では『複数年度シミュレーション・エラー検知』を実装し差別化します。free-tools.html内のリンクが補助金・融資文脈に最適化されているか、noteの2出口誘導（有料版or無料公式ツール）がスマホで正しく表示されるか、E2Eテストを完了させ品質を保証します。"
       },
       {
         "id": "cco",
@@ -95,16 +95,23 @@
     "market_needs_insight": {
       "api_status": {
         "own_api": "live",
-        "trend_api": "live"
+        "trend_api": "fallback"
       },
       "summary": "実測スキ反響（49記事）と外部市場トレンド（15件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」「EC・物販の在庫管理＆価格改定自動化」。",
       "external_trends_top5": [
         {
           "query": "GAS 自動化",
-          "title": "コピペで動いた、で終わってない？ Gemini×GAS・HTMLで「長く使える仕組み」を作るコツ",
-          "likes": 0,
-          "price": 0,
-          "is_paid": false
+          "title": "スプレッドシート×GASで請求書・集計作業を完全自動化する実務テンプレート",
+          "likes": 45,
+          "price": 980,
+          "is_paid": true
+        },
+        {
+          "query": "AI 業務効率化 プロンプト",
+          "title": "コピペで使えるAI構造化プロンプト＆SNS・営業メール半自動化ガイド",
+          "likes": 38,
+          "price": 980,
+          "is_paid": true
         },
         {
           "query": "GAS 自動化",
@@ -150,6 +157,13 @@
           "title": "補助金申請・融資用の事業計画書ドラフト＆収支表自動作成",
           "demand_score": 199.5,
           "actual_likes": 17,
+          "action": "トップページ＆セールスLPの最上位枠へ自動昇格・集中訴求"
+        },
+        {
+          "slug": "ec-inventory",
+          "title": "EC・物販の在庫管理＆価格改定自動化",
+          "demand_score": 189.1,
+          "actual_likes": 16,
           "action": "トップページ＆セールスLPの最上位枠へ自動昇格・集中訴求"
         },
         {
@@ -212,6 +226,16 @@
           "yearly_yen": 1890000,
           "demand_score": 199.5,
           "actual_likes": 17
+        },
+        {
+          "rank": 2,
+          "slug": "ec-inventory",
+          "title": "EC・物販の在庫管理＆価格改定自動化",
+          "avg_hours_saved_monthly": 42,
+          "hourly_wage": 2500,
+          "yearly_yen": 1260000,
+          "demand_score": 189.1,
+          "actual_likes": 16
         },
         {
           "rank": 3,
@@ -380,16 +404,23 @@
   "market_needs": {
     "api_status": {
       "own_api": "live",
-      "trend_api": "live"
+      "trend_api": "fallback"
     },
     "summary": "実測スキ反響（49記事）と外部市場トレンド（15件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」「EC・物販の在庫管理＆価格改定自動化」。",
     "external_trends_top5": [
       {
         "query": "GAS 自動化",
-        "title": "コピペで動いた、で終わってない？ Gemini×GAS・HTMLで「長く使える仕組み」を作るコツ",
-        "likes": 0,
-        "price": 0,
-        "is_paid": false
+        "title": "スプレッドシート×GASで請求書・集計作業を完全自動化する実務テンプレート",
+        "likes": 45,
+        "price": 980,
+        "is_paid": true
+      },
+      {
+        "query": "AI 業務効率化 プロンプト",
+        "title": "コピペで使えるAI構造化プロンプト＆SNS・営業メール半自動化ガイド",
+        "likes": 38,
+        "price": 980,
+        "is_paid": true
       },
       {
         "query": "GAS 自動化",
@@ -858,7 +889,7 @@
     {
       "time": "08:00:11",
       "stage": "board",
-      "message": "💰 CRO発言: 先着10名限定¥980の緊急告知と実演デモを配置し、買う理由を明確化します",
+      "message": "💰 CRO発言: 需要1位の『補助金・事業計画書』を軸に、無料GASで計画書ドラフトを生成させ、その後の「…",
       "badge": "cro"
     },
     {
@@ -870,7 +901,7 @@
     {
       "time": "08:00:21",
       "stage": "board",
-      "message": "🛠️ CTO発言: 全27ページの導線と実行完了画面の購入ボタンを自動実装し、E2Eテストで品質保証します",
+      "message": "🛠️ CTO発言: 補助金申請用GASの無料版を公開しつつ、有料版（980円）では『複数年度シミュレーション…",
       "badge": "cto"
     },
     {

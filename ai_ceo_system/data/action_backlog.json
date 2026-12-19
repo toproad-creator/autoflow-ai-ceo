@@ -29,6 +29,18 @@
       "action": "【CTO/QA整合】顧客向け全ページ・記事での内部ワード禁止、無料GAS品質維持、1記事最大2出口ルールを自動検証・維持する。",
       "status": "resolved",
       "verification_evidence": "無料note記事の実用GASコード＆列設計監査:True / 高スキ無料記事リンク一致:True"
+    },
+    {
+      "id": "DAY46-ACT3",
+      "action": "【CMO/動画・note】YouTubeショートで『2.6万再生でもWeb訪問1名・売上0円の現実とAI役員会議の対立』ドキュメンタリーを公開し控えめな「noteで『Toproad公式』検索」記録案内を行うとともに、X（140字厳守）で削減時間・¥500/¥980実利の検索不要直リンク検証投稿を実行する",
+      "status": "resolved",
+      "verification_evidence": "単品¥500有料note実稼働:7本 / LP＆ツール¥500導線実装:True / 高スキ無料記事リンク一致:True"
+    },
+    {
+      "id": "DAY46-ACT4",
+      "action": "【CTO/QA同期】全有料note冒頭サンプル・pro-pack.html・free-tools.html・GitHub README.mdの価格およびリンク整合性を自動検証し、Amazon記事への無関係な補助金リンク混入がないこと（2出口厳守）とfree-tools.html経由のA8誘導稼働を最終確認する",
+      "status": "resolved",
+      "verification_evidence": "README.md 最新セール価格(¥980)＆単品¥500キット掲載検証:True（公開単品数:7本）"
     }
   ],
   "pending_for_next_board": []
