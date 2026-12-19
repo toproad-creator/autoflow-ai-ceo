@@ -109,6 +109,7 @@ class NoteAutoPublisherAgent:
         """記事のslugと完全一致（または同一EC領域）する単品¥500キットのみを返す。無関係な補助金キットへの誤フォールバックを厳禁とする。"""
         alias_map = {
             "ec-customer-support": "ec-inventory",
+            "mercari-yahoo-listing": "ec-inventory",
         }
         target_slug = alias_map.get(slug, slug)
         if os.path.exists(SPECIALIST_STATE_PATH):
@@ -311,7 +312,17 @@ note読者が無料で読んで「ここまで具体的で即動くなら、有�
         angle_prefix = f"📌 導入判断のポイント：{note_angle}\n\n" if note_angle else ""
 
         # 無料記事の読者離脱（「7リンク選択肢過多による比較疲れ」）を防ぐため、出口は目的に合致した最大2つに絞る
-        if is_accounting:
+        # 単品¥500キットとテーマ一致する場合は必ず単品¥500＋完全版¥980を最優先（ACCOUNTING_KEYWORDSに含まれるec/物販より優先）
+        if specialist_note and specialist_note.get("url"):
+            bridge_section = (
+                f"{angle_prefix}"
+                "■ 5. この業務を今日から完全自動化する2つの選択肢\n"
+                f"① まずは今回の領域だけを専用プロンプト5本＋エラー通知付きGAS3本で即導入したい方（単品ワンコイン ¥{int(specialist_note.get('price', 500)):,}）👇\n"
+                f"{specialist_note['url']}\n\n"
+                "② 補助金・採用・EC・経理まで全10業種50選すべてを1本あたり約19円でまとめて手に入れたい方（先着10部限定 ¥980・通常¥1,980）👇\n"
+                f"{PAID_NOTE_URL}\n"
+            )
+        elif is_accounting:
             bridge_section = (
                 f"{angle_prefix}"
                 "※正直にお伝えすると、上のGASは「手元シート内の集計やチェック」には非常に有効ですが、"
@@ -330,15 +341,6 @@ note読者が無料で読んで「ここまで具体的で即動くなら、有�
                 "① 毎朝8時に市場調査・note記事・VOICEVOXショート動画を固定費0円で自動生成・公開している実働設計図一式（¥980）👇\n"
                 f"{BLUEPRINT_NOTE_URL}\n\n"
                 "② YouTube/SNSだけでなく確定申告・EC・採用・営業まで全10業種50選をまとめて手に入れたい方（先着10部限定 ¥980）👇\n"
-                f"{PAID_NOTE_URL}\n"
-            )
-        elif specialist_note and specialist_note.get("url"):
-            bridge_section = (
-                f"{angle_prefix}"
-                "■ 5. この業務を今日から完全自動化する2つの選択肢\n"
-                f"① まずは今回の領域だけを専用プロンプト5本＋エラー通知付きGAS3本で即導入したい方（単品ワンコイン ¥{int(specialist_note.get('price', 500)):,}）👇\n"
-                f"{specialist_note['url']}\n\n"
-                "② 補助金・採用・EC・経理まで全10業種50選すべてを1本あたり約19円でまとめて手に入れたい方（先着10部限定 ¥980・通常¥1,980）👇\n"
                 f"{PAID_NOTE_URL}\n"
             )
         else:

@@ -1,10 +1,10 @@
 {
-  "synced_at": "2026-12-18T10:21:34.681Z",
-  "videos_count": 44,
-  "total_views": 26794,
-  "total_likes": 75,
+  "synced_at": "2026-12-19T07:17:19.288Z",
+  "videos_count": 45,
+  "total_views": 27074,
+  "total_likes": 76,
   "total_comments": 2,
-  "avg_views_per_video": 609,
+  "avg_views_per_video": 602,
   "winning_concept": "リアル経営ドキュメンタリー回",
   "concept_performance": [
     {
@@ -17,9 +17,16 @@
     {
       "concept": "時短ノウハウ実演回",
       "videos_count": 8,
-      "total_views": 3952,
+      "total_views": 3953,
       "avg_views": 494,
       "total_likes": 7
+    },
+    {
+      "concept": "AI役員会議の対立・軌道修正ドキュメント",
+      "videos_count": 1,
+      "total_views": 279,
+      "avg_views": 279,
+      "total_likes": 1
     },
     {
       "concept": "手作業損失ビフォーアフター比較回",

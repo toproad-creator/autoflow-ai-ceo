@@ -1,6 +1,6 @@
 {
-  "day": 45,
-  "timestamp": "2026-12-18T19:21:54.073546+09:00",
+  "day": 46,
+  "timestamp": "2026-12-19T16:17:25.503380+09:00",
   "financials": {
     "initial_balance": 15000,
     "current_balance": 15000,
@@ -19,8 +19,8 @@
       "status": "published",
       "price_jpy": 980,
       "paid_article_likes": 8,
-      "total_published_notes": 48,
-      "total_account_likes": 122,
+      "total_published_notes": 49,
+      "total_account_likes": 125,
       "paywall_active": true,
       "paid_notes_count": 8,
       "paid_notes_list": [
@@ -82,7 +82,7 @@
         }
       ],
       "total_paid_likes": 10,
-      "free_notes_count": 40,
+      "free_notes_count": 41,
       "top_liked_free_notes": [
         {
           "key": "n60a203f72855",
@@ -124,19 +124,19 @@
       "notes_delta": 0
     },
     "note_dashboard_metrics": {
-      "impressions_28d": 3212,
-      "pageviews_28d": 148,
+      "impressions_28d": 3241,
+      "pageviews_28d": 153,
       "dashboard_likes_28d": 85,
       "sales_28d_jpy": 0,
       "all_time_sales_jpy": 0,
-      "synced_at": "2026-12-18T19:21:25.590078+09:00",
+      "synced_at": "2026-12-19T16:17:12.307355+09:00",
       "source": "live_dashboard"
     },
     "youtube_live_metrics": {
-      "videos_count": 44,
-      "total_views": 26794,
-      "total_likes": 75,
-      "avg_views_per_video": 609,
+      "videos_count": 45,
+      "total_views": 27074,
+      "total_likes": 76,
+      "avg_views_per_video": 602,
       "winning_concept": "リアル経営ドキュメンタリー回",
       "top_videos": [
         {
@@ -189,14 +189,14 @@
     "github_traffic_metrics": {
       "repo_views_14d": 6,
       "repo_uniques_14d": 1,
-      "clones_14d": 319,
-      "unique_cloners_14d": 114,
+      "clones_14d": 350,
+      "unique_cloners_14d": 123,
       "human_web_visitors_14d": 1,
       "note_automated_clones_included": true
     }
   },
   "traffic_diagnosis": {
-    "bottleneck": "YouTube累計26,794再生に対しnote閲覧は28日間148PV（表示3,212回・スキ122件・Web訪問1名）。動画視聴者が『Toproad / AutoFlow』でnoteへ迷わず到達できる検索指名導線と、人気テーマ『【無料コピペOK】Amazon・楽天の競合商品レ』の¥500/¥980即決訴求が最重要。",
+    "bottleneck": "YouTube累計27,074再生に対しnote閲覧は28日間153PV（表示3,241回・スキ125件・Web訪問1名）。動画視聴者が『Toproad / AutoFlow』でnoteへ迷わず到達できる検索指名導線と、人気テーマ『【無料コピペOK】Amazon・楽天の競合商品レ』の¥500/¥980即決訴求が最重要。",
     "countermeasure": "①YouTube再生上位パターン（リアル経営ドキュメンタリー回）×『Toproad / AutoFlow』検索導線でnote流入を倍増、②高スキ領域の有料商品8本（¥500単品＋¥980完全版）を全無料記事・README・ツールへ直結"
   },
   "system_health": {
