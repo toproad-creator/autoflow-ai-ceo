@@ -51,7 +51,7 @@ def ensure_voicevox_running():
     if os.path.exists(vv_exe):
         subprocess.Popen([vv_exe], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         import time
-        for _ in range(15):
+        for _ in range(30):
             time.sleep(1)
             try:
                 with urllib.request.urlopen("http://localhost:50021/version", timeout=2) as r:
@@ -67,7 +67,7 @@ def generate_voicevox_wav(text: str, save_path: Path, speaker_id: int = 13, spee
     encoded_text = urllib.parse.quote(text)
     query_url = f"http://localhost:50021/audio_query?text={encoded_text}&speaker={speaker_id}"
     req1 = urllib.request.Request(query_url, method="POST")
-    with urllib.request.urlopen(req1, timeout=15) as resp1:
+    with urllib.request.urlopen(req1, timeout=45) as resp1:
         query_data = json.loads(resp1.read().decode("utf-8"))
 
     query_data["speedScale"] = speed_scale
@@ -83,7 +83,7 @@ def generate_voicevox_wav(text: str, save_path: Path, speaker_id: int = 13, spee
         headers={"Content-Type": "application/json"},
         method="POST",
     )
-    with urllib.request.urlopen(req2, timeout=45) as resp2:
+    with urllib.request.urlopen(req2, timeout=90) as resp2:
         save_path.parent.mkdir(parents=True, exist_ok=True)
         save_path.write_bytes(resp2.read())
 
