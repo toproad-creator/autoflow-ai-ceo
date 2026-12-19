@@ -1,0 +1,130 @@
+【タイトル】
+ECの在庫切れと赤字価格、毎日の改定を手動で追っていませんか？【GAS付】
+
+【ハッシュタグ】
+#AI活用 #業務効率化 #GAS #スプレッドシート自動化
+
+【本文】
+「EC・物販の在庫管理＆価格改定自動化」に毎月どれくらいの時間を使っていますか？
+
+実務の現場では、次のようなロスが起きやすい業務です。
+・Amazon・楽天・自社ECごとにSKU数が増え、競合価格チェックと原価・手数料を加味した価格改定だけで毎日1〜2時間が消えている
+・送料込み原価やモール手数料の計算をうっかり見落とし、値下げ合戦に追随したつもりが1個売れるたびに赤字が出るSKUに気づけない
+・売れ筋商品の安全在庫割れを見落として機会損失を出しつつ、例外処理や確定申告用の収支整理まで同じシートで抱え込んで破綻している
+
+1つひとつの確認作業は15分でも、積み重なると月平均で約42時間（時給2,500円換算で【年間 約1,260,000円相当】）を消費します。この記事では、ChatGPT・Geminiなどで即使える専用プロンプトだけでなく、Googleスプレッドシート上で通知・記録まで自動化するGAS完成コードもそのまま無料公開します。
+
+■ 1. まず準備するスプレッドシート列設計（これだけで動きます）
+Googleスプレッドシートの1行目（A〜F列）に以下の見出しを用意します。
+【列構成】SKUコード ｜ 現在庫数 ｜ 仕入原価_送料込 ｜ 競合最安値 ｜ 推奨販売価格_判定 ｜ 処理ステータス
+
+■ 2. コピペで使える！「EC・物販の在庫管理＆価格改定自動化」専用・実務プロンプト
+以下をそのままコピーして、対象データを貼り付けて実行してください（[要確認]フラグで人の目チェックが必要な行だけを浮き彫りにします）。
+
+```text
+あなたは年商1億円規模のEC・物販事業を支える専任の在庫・価格改定アナリストです。
+入力されたSKUごとの在庫・原価・競合最安値データに基づき、赤字を絶対に防ぎつつ機会損失をなくす日次価格改定ドラフトを作成してください。
+なお、本出力は日次の価格・在庫判断ドラフト用であり、公式の収支・確定申告管理には無料公式ツール連携を必ず使用してください。
+
+【厳守判定基準】
+1. 想定モール手数料率は10%、最低確保すべき粗利率は15%とする（損益分岐販売価格 ＝ 仕入原価_送料込 ÷ 0.75 で小数点以下切り上げ）。
+2. 競合最安値が「損益分岐販売価格」以上の場合、推奨販売価格は「競合最安値 − 10円」（ただし損益分岐販売価格を下回らないこと）とする。
+3. 競合最安値が「損益分岐販売価格」未満の場合、自動値下げは行わず推奨販売価格_判定列に `[要確認] 競合が損益分岐割れ(最低維持価格:〇〇円)` と記載する。
+4. 現在庫数が「5個未満」の場合は、価格判定の末尾に ` / [発注推奨] 残〇個` を追記する。
+5. 原価・在庫・競合価格のいずれかが空欄、0以下、または数値として不適切な異常値は、自動判定せず `[要確認] データ異常` を出力する。
+
+【出力列フォーマット（タブ区切り）】
+SKUコード	現在庫数	仕入原価_送料込	競合最安値	推奨販売価格_判定	処理ステータス
+※処理ステータスは通常時「判定済」、[要確認]を含む場合は「要確認」とすること。
+
+【入力データ例】
+SKU-A001	3	1500	2400
+SKU-A002	12	1800	2100
+SKU-A003	0	1200	-
+
+【期待する出力例】
+SKU-A001	3	1500	2400	2390円 / [発注推奨] 残3個	判定済
+SKU-A002	12	1800	2100	[要確認] 競合が損益分岐割れ(最低維持価格:2400円)	要確認
+SKU-A003	0	1200	-	[要確認] データ異常	要確認
+```
+
+■ 3. スプレッドシート自動処理＆メール通知 GAS 完成コード
+スプレッドシート上部メニューの「拡張機能」＞「Apps Script」を開き、下記のコードを貼り付けて保存してください。トリガー（毎日午前8時など）を設定すれば、確認漏れ・処理完了が自動でメール通知されます。
+
+```javascript
+function runAutoWorkflow() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = ss.getActiveSheet();
+  const values = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet().getDataRange().getValues();
+  const FEE_RATE = 0.10;
+  const MIN_MARGIN_RATE = 0.15;
+  const SAFETY_STOCK = 5;
+  const alertList = [];
+  let updatedCount = 0;
+
+  try {
+    for (let i = 1; i < values.length; i++) {
+      const sku = values[i][0];
+      const stock = Number(values[i][1]);
+      const cost = Number(values[i][2]);
+      const compPrice = Number(values[i][3]);
+      const status = values[i][5];
+
+      if (!sku || status === "判定済") continue;
+
+      let decision = "";
+      let nextStatus = "判定済";
+
+      if (isNaN(stock) || isNaN(cost) || isNaN(compPrice) || cost <= 0 || compPrice <= 0) {
+        decision = "[要確認] 数値異常・欠損";
+        nextStatus = "要確認";
+        alertList.push(sku + ": " + decision);
+      } else {
+        const minSafePrice = Math.ceil(cost / (1 - FEE_RATE - MIN_MARGIN_RATE));
+        if (compPrice < minSafePrice) {
+          decision = "[要確認] 赤字リスク(最低維持:" + minSafePrice + "円)";
+          nextStatus = "要確認";
+          alertList.push(sku + ": " + decision);
+        } else {
+          const targetPrice = Math.max(minSafePrice, compPrice - 10);
+          decision = targetPrice + "円";
+        }
+        if (stock < SAFETY_STOCK) {
+          decision += " / [発注推奨] 残" + stock + "個";
+          alertList.push(sku + ": 在庫僅少(残" + stock + "個)");
+        }
+      }
+
+      sheet.getRange(i + 1, 5).setValue(decision);
+      sheet.getRange(i + 1, 6).setValue(nextStatus);
+      updatedCount++;
+    }
+
+    if (alertList.length > 0 || updatedCount > 0) {
+      const email = Session.getActiveUser().getEmail() || "owner@example.com";
+      const subject = "【EC在庫・価格改定】日次判定完了（要対応: " + alertList.length + "件）";
+      const body = "処理件数: " + updatedCount + "件\n\n▼要確認・発注アラート一覧\n" + (alertList.join("\n") || "なし");
+      MailApp.sendEmail(email, subject, body);
+    }
+  } catch (e) {
+    Logger.log("エラー発生: " + e.message);
+    const email = Session.getActiveUser().getEmail() || "owner@example.com";
+    MailApp.sendEmail(email, "【警告】在庫・価格改定GASエラー", "詳細: " + e.message);
+  }
+}
+```
+
+■ 4. 現場導入でつまずかないポイント
+・競合価格への盲目的な追随と例外SKUの手動抱え込み：タイムセールやポイント還元込みの異常安値に反応して赤字販売したり、複数モールごとの個別例外処理を手作業で直して時間を溶かす罠です。対策として、本無料GASで日次のドラフト作成や数値集計を完動させ、複数事業計画の一括出力や例外処理の自動化が必要になったら¥500/¥980版で省力化するのが安全です。
+・在庫・価格管理シートを確定申告の収支台帳として流用する罠：販売予定価格のシートで粗利を追っていると、キャンセル返金・配送遅延・決済手数料の端数ズレで年末に帳尻が合わず破綻します。価格と在庫のドラフト判定は本GASに任せ、公式の収支・確定申告管理は無料公式ツール連携を使うのが最も確実です。
+
+📌 導入判断のポイント：無料GASでドラフト作成や数値集計は完動しますが、複数事業計画の一括出力や例外処理の自動化は¥500/¥980版で省力化でき、公式の収支・確定申告管理は無料公式ツール連携が最も確実です。
+
+※正直にお伝えすると、上のGASは「手元シート内の集計やチェック」には非常に有効ですが、銀行口座・クレジットカード明細の自動取り込み、電子帳簿保存法の要件対応、e-Tax向けの確定申告書作成までを個人コードで保守し続けるのは現実的ではありません。
+
+■ 5. 次に取るべき2つの選択肢（無料公式連携 or 全50選パック）
+① 外部口座連携・確定申告まで負担ゼロで完結させたい方（初期費用¥0の公式クラウド確定申告を比較）👇
+https://toproad-creator.github.io/autoflow-ai-ceo/free-tools.html
+
+② 経理だけでなく見積・請求・補助金・採用まで全10業種50業務をGASで一括自動化したい方（先着10部限定 ¥980・通常¥1,980）👇
+https://note.com/toproad_1989/n/n5d0e28a74f91
