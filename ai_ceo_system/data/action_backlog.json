@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T06:57:05.680266+09:00",
+  "updated_at": "2026-12-21T08:03:24.702335+09:00",
   "day": 47,
   "previous_pending_count": 0,
   "today_total_actions": 4,
@@ -8,27 +8,27 @@
   "items": [
     {
       "id": "DAY47-ACT1",
-      "action": "【CRO/商品・LP】需要TOP3（補助金・採用・EC）の無料記事を刷新。GASで『下書き・管理』を自動化し、銀行連携や清算は『公式ツール』へ繋ぐハイブリッド導線を構築し、¥500キットへ誘導。",
+      "action": "【CTO/導線最適化】free-tools.html にURLパラメータ(?cat=booking等)による自動絞り込みを実装し、予約記事・経理記事から該当案件を最上段表示させる。",
       "status": "resolved",
-      "verification_evidence": "単品¥500有料note実稼働:7本 / LP＆ツール¥500導線実装:True / 高スキ無料記事リンク一致:True"
+      "verification_evidence": "free-tools.html 1ゴール設計・PR開示・A8保護＆SEO導線実装:True"
     },
     {
       "id": "DAY47-ACT2",
-      "action": "【CRO/アフィリエイト】free-tools.htmlを「GASの弱点を補完する専門サービス比較」として再定義。MF確定申告（銀行同期）とココナラ（専門家外注）を、GAS利用者が次に選ぶべき『負担0円の解決策』として配置。",
+      "action": "【CRO/既読記事修復】一晩で2スキ付いた Note #50（n0c58d0a4509d）の末尾を EC在庫・価格監視 ¥500キット（n284acdc747a4）＋ 全50選¥980完全版（n5d0e28a74f91）の2出口へ即修復する。",
       "status": "resolved",
-      "verification_evidence": "無料note記事の実用GASコード＆列設計監査:True / 高スキ無料記事リンク一致:True"
+      "verification_evidence": "単品¥500有料note実稼働:7本 / LP＆ツール¥500導線実装:True / 高スキ無料記事リンク一致:True"
     },
     {
       "id": "DAY47-ACT3",
-      "action": "【CMO/動画・note】YouTubeショートにて『AI役員会の対立：GASの限界を認めるか？』を公開。自作のこだわりを捨て、ユーザー利益のために公式ツールとの併用を推奨する経営判断の裏側をドキュメント化。",
+      "action": "【CMO/note新規公開】clinic-salon-remind を予約領域2出口（free-tools.html?cat=booking ＋ ¥980完全版）で Note #51 として公開する。",
       "status": "resolved",
-      "verification_evidence": "無料note記事の実用GASコード＆列設計監査:True / 高スキ無料記事リンク一致:True"
+      "verification_evidence": "free-tools.html 1ゴール設計・PR開示・A8保護＆SEO導線実装:True"
     },
     {
       "id": "DAY47-ACT4",
-      "action": "【CTO/QA同期】自動実行ログのタイムアウト問題を解消。需要TOP3記事の末尾が「特定テーマの¥500キット ＋ free-tools.html」の2出口ルールに完全準拠しているか、スクレイピング検収を実施。",
+      "action": "【CMO/安定稼働・YouTube】note新規遷移60秒＋リトライ1回を実装し、Day47純粋実験ドキュメンタリーショート台本を準備する。",
       "status": "resolved",
-      "verification_evidence": "単品¥500有料note実稼働:7本 / LP＆ツール¥500導線実装:True / 高スキ無料記事リンク一致:True"
+      "verification_evidence": "X 140字整形:True / ショート台本実物監査＆検索誘導:True"
     }
   ],
   "pending_for_next_board": []

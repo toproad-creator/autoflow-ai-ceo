@@ -275,5 +275,41 @@
       <guid>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/saas-subscription-cost-audit-rep.html</guid>
       <description>社内SaaS・サブスク利用状況の棚卸し＆解約候補・低価格プランAI提案を構造化プロンプトとGoogle Apps Scriptで自動化する手順と無料テンプレート。</description>
     </item>
+    <item>
+      <title>予約キャンセル空き枠のLINE公式アカウント一斉告知＆自動先着受付のAIプロンプト＆GAS自動化レシピ（年間691,200円削減）</title>
+      <link>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/reservation-cancellation-filling.html</link>
+      <guid>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/reservation-cancellation-filling.html</guid>
+      <description>予約キャンセル空き枠のLINE公式アカウント一斉告知＆自動先着受付を構造化プロンプトとGoogle Apps Scriptで自動化する手順と無料テンプレート。</description>
+    </item>
+    <item>
+      <title>銀行振込明細と領収書の突合による経費計上漏れAI自動検知システムのAIプロンプト＆GAS自動化レシピ（年間924,000円削減）</title>
+      <link>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/banking-receipt-discrepancy-dete.html</link>
+      <guid>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/banking-receipt-discrepancy-dete.html</guid>
+      <description>銀行振込明細と領収書の突合による経費計上漏れAI自動検知システムを構造化プロンプトとGoogle Apps Scriptで自動化する手順と無料テンプレート。</description>
+    </item>
+    <item>
+      <title>外注クリエイターの著作権譲渡合意書締結確認＆納品物AI検収管理のAIプロンプト＆GAS自動化レシピ（年間720,000円削減）</title>
+      <link>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/creative-copyright-and-delivery-.html</link>
+      <guid>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/creative-copyright-and-delivery-.html</guid>
+      <description>外注クリエイターの著作権譲渡合意書締結確認＆納品物AI検収管理を構造化プロンプトとGoogle Apps Scriptで自動化する手順と無料テンプレート。</description>
+    </item>
+    <item>
+      <title>最終来店・通院からの離脱予兆検知と再来促すパーソナルDM自動生成のAIプロンプト＆GAS自動化レシピ（年間720,000円削減）</title>
+      <link>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/customer-churn-prevention-person.html</link>
+      <guid>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/customer-churn-prevention-person.html</guid>
+      <description>最終来店・通院からの離脱予兆検知と再来促すパーソナルDM自動生成を構造化プロンプトとGoogle Apps Scriptで自動化する手順と無料テンプレート。</description>
+    </item>
+    <item>
+      <title>複数販路の売上合算と在庫変動を考慮した棚卸資産のAI確定申告評価のAIプロンプト＆GAS自動化レシピ（年間940,800円削減）</title>
+      <link>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/multi-channel-inventory-tax-valu.html</link>
+      <guid>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/multi-channel-inventory-tax-valu.html</guid>
+      <description>複数販路の売上合算と在庫変動を考慮した棚卸資産のAI確定申告評価を構造化プロンプトとGoogle Apps Scriptで自動化する手順と無料テンプレート。</description>
+    </item>
+    <item>
+      <title>支払通知書と請求書のインボイス登録番号AI照合＆適格性一括確認のAIプロンプト＆GAS自動化レシピ（年間648,000円削減）</title>
+      <link>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/invoice-registration-number-bulk.html</link>
+      <guid>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/invoice-registration-number-bulk.html</guid>
+      <description>支払通知書と請求書のインボイス登録番号AI照合＆適格性一括確認を構造化プロンプトとGoogle Apps Scriptで自動化する手順と無料テンプレート。</description>
+    </item>
   </channel>
 </rss>

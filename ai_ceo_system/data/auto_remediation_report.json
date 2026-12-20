@@ -1,5 +1,5 @@
 {
-  "executed_at": "2026-12-21T06:57:05.681690+09:00",
+  "executed_at": "2026-12-21T08:03:24.704128+09:00",
   "day": 47,
   "all_gates_passed": true,
   "detected_issues_input_count": 2,
@@ -12,7 +12,7 @@
     },
     "clean_html": {
       "task": "顧客向け全Webページ（command-center除く）内部ワード0件検査＆自動浄化",
-      "checked_count": 51,
+      "checked_count": 57,
       "auto_cleaned_files": [],
       "ok": true,
       "remaining_violations": []
@@ -28,17 +28,17 @@
       "status": "synced",
       "ok": true,
       "detail": {
-        "synced_at": "2026-12-21T06:55:57.656245+09:00",
+        "synced_at": "2026-12-21T08:03:23.494352+09:00",
         "preview_schema_version": 6,
         "top3_slugs": [
+          "clinic-salon-remind",
           "subsidy-business-plan",
-          "hr-resume-screening",
-          "ec-inventory"
+          "hr-resume-screening"
         ],
         "top3_titles": [
+          "サロン・医院・教室の予約前日リマインド＆再来院お礼メッセージ自動生成",
           "補助金申請・融資用の事業計画書ドラフト＆収支表自動作成",
-          "採用・人事の職務経歴書スクリーニング＆面接質問自動生成",
-          "EC・物販の在庫管理＆価格改定自動化"
+          "採用・人事の職務経歴書スクリーニング＆面接質問自動生成"
         ],
         "title_applied": "【Toproad公式・先着10部¥980】AutoFlow完全版｜補助金・採用・ECほか全50業務を5分で自動化するAI×GASパック",
         "paid_area_chars_preserved": 73629,
@@ -50,7 +50,7 @@
       "workflow_repaired": false,
       "workflow_ok": true,
       "bare_cloud_imports": [],
-      "latest_ci_run_id": 50565714661,
+      "latest_ci_run_id": 50690741744,
       "latest_ci_conclusion": "success",
       "ok": true
     },
@@ -64,7 +64,7 @@
       "task": "消費者・ビジネス目線の実物品質監査（ツールTOP3・X自然文・ショート台本・無料記事コード・会議重複防止）＆自律修正",
       "simulator_has_top3": true,
       "short_script_valid": true,
-      "short_script_regenerated": true,
+      "short_script_regenerated": false,
       "short_script_concept": "AIの失敗と自己修復ドキュメント",
       "short_script_reasons": [],
       "board_agenda_unique": true,
@@ -73,9 +73,7 @@
       "free_note_reason": "ok",
       "specialist_links_matched": true,
       "specialist_link_mismatches": [],
-      "auto_fixed": [
-        "Day47 YouTubeショート台本の不具合・重複を検出し、ユニーク台本へ即座に自動再生成完了"
-      ],
+      "auto_fixed": [],
       "ok": true
     }
   },
@@ -83,11 +81,11 @@
     {
       "category": "無料ツール×需要TOP3連動",
       "status": "auto_applied",
-      "detail": "需要1位『補助金申請・融資用の事業計画書ド』と2位『採用』を無料シミュレーターに自動統合し、体験直後に¥980完全版への導線を直結。"
+      "detail": "需要1位『サロン・医院・教室の予約前日リマ』と2位『採用』を無料シミュレーターに自動統合し、体験直後に¥980完全版への導線を直結。"
     },
     {
       "category": "X文面品質＆YouTubeショート実物監査",
-      "status": "repaired",
+      "status": "auto_applied",
       "detail": "Day47動画は『AIの失敗と自己修復ドキュメント』テーマで有料切れ端0・クリック不可誘導0・前日重複0を実物検査で合格済み（タイトル: 【Day47】再生数急増でも売上0円。AI社長が「導線ミスマッチ」をデータで突き止め、自…）。"
     },
     {
