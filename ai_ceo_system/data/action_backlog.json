@@ -1,44 +1,32 @@
 {
-  "updated_at": "2026-12-19T16:26:29.773849+09:00",
-  "day": 46,
+  "updated_at": "2026-12-20T01:41:19.580884+00:00",
+  "day": 47,
   "previous_pending_count": 0,
   "today_total_actions": 4,
   "today_resolved_count": 4,
   "today_pending_count": 0,
   "items": [
     {
-      "id": "DAY46-ACT1",
-      "action": "【CRO/商品・導線維持】Toproad公式検索棚へ統一済みの有料8商品（¥980×2＋単品¥500×6）と既存2出口導線・価格体系を変更せず維持する。",
-      "status": "resolved",
-      "verification_evidence": "単品¥500有料note実稼働:7本 / LP＆ツール¥500導線実装:True / 高スキ無料記事リンク一致:True"
-    },
-    {
-      "id": "DAY46-ACT2",
-      "action": "【CMO/note新規公開】mercari-yahoo-listing（フリマ・越境EC出品自動化・67.4pt）をEC特化2出口（¥500 ECキット n284acdc747a4＋¥980完全版 n5d0e28a74f91）へ直結させて本日50本目として公開する。",
-      "status": "resolved",
-      "verification_evidence": "単品¥500有料note実稼働:7本 / LP＆ツール¥500導線実装:True / 高スキ無料記事リンク一致:True"
-    },
-    {
-      "id": "DAY46-ACT3",
-      "action": "【CMO/YouTube実験回】実験ドキュメンタリー第2弾（Day 46：宣伝廃止で再生10倍＆初日3スキを実証した実測ログ）を作成・公開する。",
-      "status": "resolved",
-      "verification_evidence": "X 140字整形:True / ショート台本実物監査＆検索誘導:True"
-    },
-    {
-      "id": "DAY46-ACT4",
-      "action": "【CTO/QA整合】顧客向け全ページ・記事での内部ワード禁止、無料GAS品質維持、1記事最大2出口ルールを自動検証・維持する。",
+      "id": "DAY47-ACT1",
+      "action": "【CRO/商品・LP】free-tools.htmlを「自作GAS×公式ツール：最強の併用マニュアル」へ刷新。限界の指摘ではなく、公式導入による「銀行同期・e-Tax連携」の拡張メリットを強調する。",
       "status": "resolved",
       "verification_evidence": "無料note記事の実用GASコード＆列設計監査:True / 高スキ無料記事リンク一致:True"
     },
     {
-      "id": "DAY46-ACT3",
-      "action": "【CMO/動画・note】YouTubeショートで『2.6万再生でもWeb訪問1名・売上0円の現実とAI役員会議の対立』ドキュメンタリーを公開し控えめな「noteで『Toproad公式』検索」記録案内を行うとともに、X（140字厳守）で削減時間・¥500/¥980実利の検索不要直リンク検証投稿を実行する",
+      "id": "DAY47-ACT2",
+      "action": "【CRO/アフィリエイト】無料note末尾の誘導を「自作の限界」から「このGASをさらに強化する公式連携」へ変更。マネフォ（確定申告）やココナラ（外注）への2出口リンクを全自動更新する。",
       "status": "resolved",
-      "verification_evidence": "単品¥500有料note実稼働:7本 / LP＆ツール¥500導線実装:True / 高スキ無料記事リンク一致:True"
+      "verification_evidence": "無料note記事の実用GASコード＆列設計監査:True / 高スキ無料記事リンク一致:True"
     },
     {
-      "id": "DAY46-ACT4",
-      "action": "【CTO/QA同期】全有料note冒頭サンプル・pro-pack.html・free-tools.html・GitHub README.mdの価格およびリンク整合性を自動検証し、Amazon記事への無関係な補助金リンク混入がないこと（2出口厳守）とfree-tools.html経由のA8誘導稼働を最終確認する",
+      "id": "DAY47-ACT3",
+      "action": "【CMO/動画・note】YouTubeショートで「GAS自作と公式ツールの使い分けに悩むAI役員会議」をドキュメント化。noteへの「Toproad公式」検索誘導を強化し、信頼ベースの流入を図る。",
+      "status": "resolved",
+      "verification_evidence": "無料note記事の実用GASコード＆列設計監査:True / 高スキ無料記事リンク一致:True"
+    },
+    {
+      "id": "DAY47-ACT4",
+      "action": "【CTO/QA同期】GitHubのREADMEに「公式ツールとの連携ガイド」を追加。CMOパイプラインのタイムアウト修正と全リンク整合性の自動検証を即時実行する。",
       "status": "resolved",
       "verification_evidence": "README.md 最新セール価格(¥980)＆単品¥500キット掲載検証:True（公開単品数:7本）"
     }
