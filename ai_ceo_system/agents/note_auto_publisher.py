@@ -309,7 +309,7 @@ note読者が無料で読んで「ここまで具体的で即動くなら、有�
         haystack = f"{niche.get('slug', '')} {n_title}".lower()
         is_accounting = any(kw in haystack for kw in ACCOUNTING_KEYWORDS)
         is_booking = any(kw in haystack for kw in ("予約", "サロン", "医院", "クリニック", "教室", "整体", "店舗", "来店", "来院", "booking", "salon", "clinic", "remind"))
-        is_ai_media = any(kw in haystack for kw in ("youtube", "sns", "ショート", "動画", "note", "ブログ", "x投稿", "メディア", "コメント"))
+        is_ai_media = any(kw in haystack for kw in ("youtube", "sns", "ショート", "動画", "note", "ブログ", "x投稿", "オウンドメディア", "aiメディア", "動画メディア", "コメント"))
         angle_prefix = f"📌 導入判断のポイント：{note_angle}\n\n" if note_angle else ""
 
         # 無料記事の読者離脱（「7リンク選択肢過多による比較疲れ」）を防ぐため、出口は目的に合致した最大2つに絞る

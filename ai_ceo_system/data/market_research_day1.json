@@ -1,5 +1,5 @@
 {
-  "analyzed_at": "2026-12-21T06:51:30.582874+09:00",
+  "analyzed_at": "2026-12-21T07:21:05.515007+09:00",
   "winner_model": {
     "id": "BM-01",
     "name": "AI業務自動化ROIシミュレーター＆職種別プロンプト・GAS自動生成Webスイート（Programmatic SEO型ツール＋テンプレート販売）",
@@ -82,9 +82,9 @@
       "hourly_wage": 2500,
       "actual_likes": 16,
       "matched_own_articles": 4,
-      "trend_matches": 1,
+      "trend_matches": 0,
       "affiliate_synergy": false,
-      "demand_score": 189.1,
+      "demand_score": 176.0,
       "status": "winner"
     },
     {
@@ -94,9 +94,9 @@
       "hourly_wage": 2200,
       "actual_likes": 6,
       "matched_own_articles": 2,
-      "trend_matches": 1,
+      "trend_matches": 0,
       "affiliate_synergy": false,
-      "demand_score": 118.1,
+      "demand_score": 103.0,
       "status": "growing"
     },
     {
@@ -106,9 +106,9 @@
       "hourly_wage": 2800,
       "actual_likes": 2,
       "matched_own_articles": 1,
-      "trend_matches": 1,
+      "trend_matches": 0,
       "affiliate_synergy": false,
-      "demand_score": 104.8,
+      "demand_score": 89.7,
       "status": "growing"
     },
     {
@@ -118,9 +118,9 @@
       "hourly_wage": 2500,
       "actual_likes": 6,
       "matched_own_articles": 2,
-      "trend_matches": 2,
+      "trend_matches": 0,
       "affiliate_synergy": true,
-      "demand_score": 148.4,
+      "demand_score": 119.0,
       "status": "growing"
     },
     {
@@ -648,31 +648,19 @@
       "hourly_wage": 2500,
       "actual_likes": 16,
       "matched_own_articles": 4,
-      "trend_matches": 1,
-      "affiliate_synergy": false,
-      "demand_score": 189.1,
-      "status": "winner"
-    },
-    {
-      "slug": "hr-resume-screening",
-      "title": "採用・人事の職務経歴書スクリーニング＆面接質問自動生成",
-      "avg_hours_saved_monthly": 32,
-      "hourly_wage": 3000,
-      "actual_likes": 17,
-      "matched_own_articles": 4,
       "trend_matches": 0,
       "affiliate_synergy": false,
-      "demand_score": 179.0,
+      "demand_score": 176.0,
       "status": "winner"
     }
   ],
   "live_needs_radar": {
-    "analyzed_at": "2026-12-21T06:51:30.580770+09:00",
+    "analyzed_at": "2026-12-21T07:21:05.510443+09:00",
     "api_status": {
       "own_api": "live",
-      "trend_api": "fallback"
+      "trend_api": "live"
     },
-    "market_summary": "実測スキ反響（50記事）と外部市場トレンド（15件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」「EC・物販の在庫管理＆価格改定自動化」。",
+    "market_summary": "実測スキ反響（51記事）と外部市場トレンド（15件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」「EC・物販の在庫管理＆価格改定自動化」。",
     "top_winner_niches": [
       {
         "slug": "subsidy-business-plan",
@@ -705,21 +693,9 @@
         "hourly_wage": 2500,
         "actual_likes": 16,
         "matched_own_articles": 4,
-        "trend_matches": 1,
-        "affiliate_synergy": false,
-        "demand_score": 189.1,
-        "status": "winner"
-      },
-      {
-        "slug": "hr-resume-screening",
-        "title": "採用・人事の職務経歴書スクリーニング＆面接質問自動生成",
-        "avg_hours_saved_monthly": 32,
-        "hourly_wage": 3000,
-        "actual_likes": 17,
-        "matched_own_articles": 4,
         "trend_matches": 0,
         "affiliate_synergy": false,
-        "demand_score": 179.0,
+        "demand_score": 176.0,
         "status": "winner"
       }
     ],
@@ -766,6 +742,12 @@
         "title": "【Toproad公式・先着10部¥980】AutoFlow完全版｜補助金・採用・ECほか全50業務を5分で自動化するAI×GASパック",
         "likes": 8,
         "price": 980
+      },
+      {
+        "key": "n35ae15c945c0",
+        "title": "新店舗のプレスリリース、毎回ゼロから書いて配信漏れしてませんか？下書き生成から送付管理までを自動化する【GASコード付】",
+        "likes": 0,
+        "price": 0
       },
       {
         "key": "n0c58d0a4509d",

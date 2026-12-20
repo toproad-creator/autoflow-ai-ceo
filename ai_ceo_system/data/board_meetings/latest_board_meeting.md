@@ -27,5 +27,7 @@ CCOの4提案を全面採択する。既存商品の価格（¥500 / ¥980）と
 1. `developer_agent.py`（`free-tools.html` の `?cat=` 自動絞り込み実装）、`note_auto_publisher.py`（予約領域2出口追加＋`editor.note.com/new` 60秒＋リトライ1回強化）、`repair_free_note_links.py`（`n0c58d0a4509d` 特化修復登録＋予約/経理モード対応）を修正し、Webサイトを再ビルドする。
 2. 公開済み Note #50（`n0c58d0a4509d`）の末尾を EC特化2出口（`n284acdc747a4` ＋ `n5d0e28a74f91`）へ修復する。
 3. 本日の優先テーマ `clinic-salon-remind` を Note #51 として公開し、`free-tools.html?cat=booking` ＋ `n5d0e28a74f91` の2出口直結を確認する。
-4. Day 47実験ドキュメンタリーショート台本を事前生成する（動画化・YouTube公開は8:00ホスト定期実行へ引き継ぐ）。
+- 定期ジョブが先立って公開した **51本目（`n35ae15c945c0`：新店舗プレスリリース自動化）** については、本文のGAS品質を活かしたまま誤判定されていた末尾導線（`"メディア"` 誤爆によるAIメディア構築キットへの誘導）を `business_general`（全50選¥980＋`free-tools.html`）へ修復する。
+- 本命の **`clinic-salon-remind` は本日52本目として追補公開** し、`free-tools.html?cat=booking`（`freee予約` 無料登録）＋ 全50選¥980 の2出口へ直結させる。
+- なお、**Day 47 実験ドキュメンタリーショート動画**（`https://youtube.com/shorts/QStCj3QhjSQ`｜『【Day47】再生数急増でも売上0円。AI社長が「導線ミスマッチ」をデータで突き止め、自らシステムを書き換えた記録 #Shorts』）はホスト側定期実行により動画生成およびYouTube公開まで完了済み。
 - **厳守事項**: 無料GASの意図的劣化禁止、1記事最大2出口厳守、顧客向け画面での内部ワード禁止。
