@@ -1,5 +1,5 @@
 {
-  "analyzed_at": "2026-12-19T16:29:06.295301+09:00",
+  "analyzed_at": "2026-12-21T06:51:30.582874+09:00",
   "winner_model": {
     "id": "BM-01",
     "name": "AI業務自動化ROIシミュレーター＆職種別プロンプト・GAS自動生成Webスイート（Programmatic SEO型ツール＋テンプレート販売）",
@@ -630,6 +630,18 @@
       "status": "winner"
     },
     {
+      "slug": "hr-resume-screening",
+      "title": "採用・人事の職務経歴書スクリーニング＆面接質問自動生成",
+      "avg_hours_saved_monthly": 32,
+      "hourly_wage": 3000,
+      "actual_likes": 17,
+      "matched_own_articles": 4,
+      "trend_matches": 0,
+      "affiliate_synergy": false,
+      "demand_score": 179.0,
+      "status": "winner"
+    },
+    {
       "slug": "ec-inventory",
       "title": "EC・物販の在庫管理＆価格改定自動化",
       "avg_hours_saved_monthly": 42,
@@ -643,12 +655,12 @@
     }
   ],
   "live_needs_radar": {
-    "analyzed_at": "2026-12-19T16:29:06.290943+09:00",
+    "analyzed_at": "2026-12-21T06:51:30.580770+09:00",
     "api_status": {
       "own_api": "live",
       "trend_api": "live"
     },
-    "market_summary": "実測スキ反響（49記事）と外部市場トレンド（15件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」「EC・物販の在庫管理＆価格改定自動化」。",
+    "market_summary": "実測スキ反響（50記事）と外部市場トレンド（15件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」「EC・物販の在庫管理＆価格改定自動化」。",
     "top_winner_niches": [
       {
         "slug": "subsidy-business-plan",
@@ -660,6 +672,18 @@
         "trend_matches": 0,
         "affiliate_synergy": false,
         "demand_score": 199.5,
+        "status": "winner"
+      },
+      {
+        "slug": "hr-resume-screening",
+        "title": "採用・人事の職務経歴書スクリーニング＆面接質問自動生成",
+        "avg_hours_saved_monthly": 32,
+        "hourly_wage": 3000,
+        "actual_likes": 17,
+        "matched_own_articles": 4,
+        "trend_matches": 0,
+        "affiliate_synergy": false,
+        "demand_score": 179.0,
         "status": "winner"
       },
       {
@@ -678,6 +702,13 @@
     "external_trends_top5": [
       {
         "query": "GAS 自動化",
+        "title": "Excel・スプレッドシートの手作業を自動化する方法｜AI・GAS・Pythonで実現する業務効率化とコスト削減",
+        "likes": 0,
+        "price": 0,
+        "is_paid": false
+      },
+      {
+        "query": "GAS 自動化",
         "title": "コピペで動いた、で終わってない？ Gemini×GAS・HTMLで「長く使える仕組み」を作るコツ",
         "likes": 0,
         "price": 0,
@@ -692,7 +723,7 @@
       },
       {
         "query": "GAS 自動化",
-        "title": "Excel・スプレッドシートの手作業を自動化する方法｜AI・GAS・Pythonで実現する業務効率化とコスト削減",
+        "title": "業務自動化ツールはどれを選ぶ？GAS・Zapier・Make・n8nを初心者向けに比較【詳細プロンプト付き】",
         "likes": 0,
         "price": 0,
         "is_paid": false
@@ -700,13 +731,6 @@
       {
         "query": "GAS 自動化",
         "title": "業務のAI化は3つの段階で進める。全自動を急がず、まず1人の手元の自動化を増やす",
-        "likes": 0,
-        "price": 0,
-        "is_paid": false
-      },
-      {
-        "query": "GAS 自動化",
-        "title": "業務自動化ツールはどれを選ぶ？GAS・Zapier・Make・n8nを初心者向けに比較【詳細プロンプト付き】",
         "likes": 0,
         "price": 0,
         "is_paid": false
@@ -718,6 +742,12 @@
         "title": "【Toproad公式・先着10部¥980】AutoFlow完全版｜補助金・採用・ECほか全50業務を5分で自動化するAI×GASパック",
         "likes": 8,
         "price": 980
+      },
+      {
+        "key": "n0c58d0a4509d",
+        "title": "メルカリやeBayの出品、多言語説明文の作成を1件ずつ手作業で繰り返していませんか？【GASコード付】",
+        "likes": 2,
+        "price": 0
       },
       {
         "key": "n2a90b215b036",

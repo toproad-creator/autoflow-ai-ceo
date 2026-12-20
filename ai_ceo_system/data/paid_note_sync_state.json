@@ -1,15 +1,15 @@
 {
-  "synced_at": "2026-12-19T16:25:58.103704+09:00",
+  "synced_at": "2026-12-21T06:55:57.656245+09:00",
   "preview_schema_version": 6,
   "top3_slugs": [
-    "mercari-yahoo-listing",
     "subsidy-business-plan",
-    "hr-resume-screening"
+    "hr-resume-screening",
+    "ec-inventory"
   ],
   "top3_titles": [
-    "フリマ・越境EC出品タイトル＆多言語商品説明文の一括自動生成",
     "補助金申請・融資用の事業計画書ドラフト＆収支表自動作成",
-    "採用・人事の職務経歴書スクリーニング＆面接質問自動生成"
+    "採用・人事の職務経歴書スクリーニング＆面接質問自動生成",
+    "EC・物販の在庫管理＆価格改定自動化"
   ],
   "title_applied": "【Toproad公式・先着10部¥980】AutoFlow完全版｜補助金・採用・ECほか全50業務を5分で自動化するAI×GASパック",
   "paid_area_chars_preserved": 73629,

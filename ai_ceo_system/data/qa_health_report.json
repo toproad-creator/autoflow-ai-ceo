@@ -1,5 +1,5 @@
 {
-  "inspected_at": "2026-12-19T16:18:16.983342+09:00",
+  "inspected_at": "2026-12-21T06:44:54.565399+09:00",
   "total_urls_checked": 53,
   "urls_ok_count": 53,
   "broken_urls": [],
@@ -13,6 +13,18 @@
       "likes": 8,
       "price": 980,
       "is_paid": true,
+      "is_thin_boilerplate": false,
+      "healthy": true
+    },
+    {
+      "key": "n0c58d0a4509d",
+      "url": "https://note.com/toproad_1989/n/n0c58d0a4509d",
+      "title": "メルカリやeBayの出品、多言語説明文の作成を1件ずつ手作業で繰り返し",
+      "has_thumbnail": true,
+      "clickable_links_count": 2,
+      "likes": 2,
+      "price": 0,
+      "is_paid": false,
       "is_thin_boilerplate": false,
       "healthy": true
     },
@@ -630,18 +642,19 @@
   },
   "windows_scheduler_check": {
     "registered": true,
-    "raw_summary": "\nフォルダー\\\nホスト名:                                       DESKTOP-T8LTA9P\nタスク名:                                       \\Antigravity_AI_CEO_Daily\n次回の実行時刻:                                 2026/12/20 8:00:00\n状態:                                           実行中\nログオン モード:                                対話型のみ\n前回の実行時刻:                                 2026/12/19 16:16:49\n前回の結果:                                     267009\n作成者:                                         DESKTOP-T8LTA9P\\山内　裕加里\n実行するタスク:                                 C:\\Users\\yukar\\AppData\\Local\\Programs\\Python\\Python314\\python.exe C:\\Users\\yukar\\Desk"
+    "raw_summary": "\nフォルダー\\\nホスト名:                                       DESKTOP-T8LTA9P\nタスク名:                                       \\Antigravity_AI_CEO_Daily\n次回の実行時刻:                                 2026/12/21 8:00:00\n状態:                                           実行中\nログオン モード:                                対話型のみ\n前回の実行時刻:                                 2026/12/21 6:41:05\n前回の結果:                                     267009\n作成者:                                         DESKTOP-T8LTA9P\\山内　裕加里\n実行するタスク:                                 C:\\Users\\yukar\\AppData\\Local\\Programs\\Python\\Python314\\python.exe C:\\Users\\yukar\\Deskt"
   },
   "github_actions_check": {
     "status": "checked",
-    "run_id": 50427692022,
+    "run_id": 50565714661,
     "latest_conclusion": "success",
-    "updated_at": "2026-12-19T01:54:07Z",
-    "html_url": "https://github.com/toproad-creator/autoflow-ai-ceo/actions/runs/50427692022",
+    "updated_at": "2026-12-20T01:41:39Z",
+    "html_url": "https://github.com/toproad-creator/autoflow-ai-ceo/actions/runs/50565714661",
     "healthy": true
   },
   "detected_issues": [
-    "【最重要課題：未収益】実ユーザー反響は note 49本（累計スキ125件 / 有料8本・スキ10件）・GitHubページ訪問1名（自動clone除く）に対し売上¥0。最上位反応テーマ『【無料コピペOK】Amazon・楽天の競合商』からの¥500単品決済および¥980完全版への納得導線強化が必要です。"
+    "【システム警告検知】直近の自動実行ログで警告が記録されています（例: [2026-12-19T16:44:03.744249+09:00] [8/9 CMO Short Pipeline] Warning: timed out）。",
+    "【最重要課題：未収益】実ユーザー反響は note 50本（累計スキ127件 / 有料8本・スキ10件）・GitHubページ訪問1名（自動clone除く）に対し売上¥0。最上位反応テーマ『【無料コピペOK】Amazon・楽天の競合商』からの¥500単品決済および¥980完全版への納得導線強化が必要です。"
   ],
   "overall_healthy": true
 }

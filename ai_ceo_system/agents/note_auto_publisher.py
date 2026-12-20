@@ -308,6 +308,7 @@ note読者が無料で読んで「ここまで具体的で即動くなら、有�
         specialist_note = self._load_specialist_match(niche.get("slug", ""))
         haystack = f"{niche.get('slug', '')} {n_title}".lower()
         is_accounting = any(kw in haystack for kw in ACCOUNTING_KEYWORDS)
+        is_booking = any(kw in haystack for kw in ("予約", "サロン", "医院", "クリニック", "教室", "整体", "店舗", "来店", "来院", "booking", "salon", "clinic", "remind"))
         is_ai_media = any(kw in haystack for kw in ("youtube", "sns", "ショート", "動画", "note", "ブログ", "x投稿", "メディア", "コメント"))
         angle_prefix = f"📌 導入判断のポイント：{note_angle}\n\n" if note_angle else ""
 
@@ -329,8 +330,19 @@ note読者が無料で読んで「ここまで具体的で即動くなら、有�
                 "銀行口座・クレジットカード明細の自動取り込み、電子帳簿保存法の要件対応、e-Tax向けの確定申告書作成までを個人コードで保守し続けるのは現実的ではありません。\n\n"
                 "■ 5. 次に取るべき2つの選択肢（無料公式連携 or 全50選パック）\n"
                 "① 外部口座連携・確定申告まで負担ゼロで完結させたい方（初期費用¥0の公式クラウド確定申告を比較）👇\n"
-                f"{FREE_TOOLS_HUB_URL}\n\n"
+                f"{FREE_TOOLS_HUB_URL}?cat=accounting\n\n"
                 "② 経理だけでなく見積・請求・補助金・採用まで全10業種50業務をGASで一括自動化したい方（先着10部限定 ¥980・通常¥1,980）👇\n"
+                f"{PAID_NOTE_URL}\n"
+            )
+        elif is_booking:
+            bridge_section = (
+                f"{angle_prefix}"
+                "※正直にお伝えすると、上のGASは「既存台帳からのリマインドやお礼連絡の自動化」には非常に有効ですが、"
+                "新規お客様向けのネット予約受付、空き枠のリアルタイム更新、二重予約防止やキャンセル変更までを自前コードで保守し続けるのはリスクが高くなります。\n\n"
+                "■ 5. 次に取るべき2つの選択肢（¥0公式予約システム or 全50選パック）\n"
+                "① ネット予約受付・空き枠管理・自動リマインドまで初期費用・月額¥0プランから安全に始めたい方（公式の無料予約システムを見る）👇\n"
+                f"{FREE_TOOLS_HUB_URL}?cat=booking\n\n"
+                "② 予約フォローだけでなく集客・経理・採用・シフト管理まで全10業種50業務をGASで一括自動化したい方（先着10部限定 ¥980・通常¥1,980）👇\n"
                 f"{PAID_NOTE_URL}\n"
             )
         elif is_ai_media:
@@ -786,7 +798,11 @@ Googleスプレッドシートの1行目（A〜F列）に以下の見出しを�
                 page = context.pages[0] if context.pages else context.new_page()
 
                 # 1. 直接新規記事エディタへ移動し、未ログインならログイン画面で認証する
-                page.goto("https://editor.note.com/new", wait_until="domcontentloaded", timeout=30000)
+                try:
+                    page.goto("https://editor.note.com/new", wait_until="domcontentloaded", timeout=60000)
+                except Exception:
+                    time.sleep(3)
+                    page.goto("https://editor.note.com/new", wait_until="domcontentloaded", timeout=60000)
                 time.sleep(4)
                 if "login" in page.url:
                     inputs = page.locator("input")
@@ -800,7 +816,7 @@ Googleスプレッドシートの1行目（A〜F列）に以下の見出しを�
                         btn = page.locator('button:has-text("ログイン")').first
                         btn.click()
                         time.sleep(7)
-                        page.goto("https://editor.note.com/new", wait_until="domcontentloaded", timeout=30000)
+                        page.goto("https://editor.note.com/new", wait_until="domcontentloaded", timeout=60000)
                         time.sleep(5)
 
                 _safe_screenshot(page, SCREENSHOT_PATH)

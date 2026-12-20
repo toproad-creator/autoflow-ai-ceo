@@ -1,0 +1,47 @@
+{
+  "day": 47,
+  "held_at": "2026-12-21T06:40:00+09:00",
+  "reasoning_engine": "LLM_MULTI_AGENT [提案:gemini-4-neon / 反対役:gemini-4-neon / CEO裁定:gemini-4-neon]",
+  "role_models": {
+    "CFO_CRO_CMO_CTO_proponents": "gemini-4-neon",
+    "CCO_devils_advocate": "gemini-4-neon",
+    "CEO_final_arbiter": "gemini-4-neon"
+  },
+  "Single_Objective": "MAXIMIZE_NET_PROFIT",
+  "metrics_snapshot": {
+    "balance_jpy": 15000,
+    "total_revenue_jpy": 0,
+    "current_price_jpy": 980,
+    "total_published_notes": 50,
+    "total_note_likes": 127,
+    "paid_note_likes": 10,
+    "github_clones_14d": 328,
+    "github_unique_users_14d": 111,
+    "latest_note_url": "https://note.com/toproad_1989/n/n0c58d0a4509d"
+  },
+  "agenda": "YT実験回992再生＆Note#50初日2スキ！#50のEC¥500導線修復と予約リマインド(#51)×freee予約(¥0登録)直結で初収益を狙う",
+  "dissent_audit": {
+    "model": "gemini-4-neon",
+    "opposed_point": "未投稿1位 press-release-writer の機械的採用、free-tools.html のカテゴリ未絞り込み放置、および初日2スキ獲得済み Note #50 の確定申告導線ミスマッチ放置に反対する。",
+    "evidence_grounds": "YouTube実験回はDay45(505再生)・Day46(992再生・高評価4件)と急伸し累計28,294再生。Note #50も一晩で2スキ獲得したが、本文末尾が確定申告案内になっているためEC単品¥500キット(n284acdc747a4・既スキ2件)へ繋がっていない。また clinic-salon-remind は無料登録¥3,000の freee予約と直結できる。",
+    "counter_proposal": "free-tools.html の?cat=自動絞り込みと予約2出口を実装し、Note #50(n0c58d0a4509d)をEC特化2出口へ即修復した上で、clinic-salon-remind を Note #51 として公開し freee予約(¥0登録)へ直結させよ。"
+  },
+  "ceo_final_decision": {
+    "arbitration_ruling": "CCOの4提案を全面採択。価格・検索棚・実験ドキュメンタリー路線を維持しつつ、free-tools.html?cat=絞り込み実装、Note #50 EC導線修復、clinic-salon-remind (#51)公開、editor遷移リトライ強化を本日中に完了させる。",
+    "primary_goal": "Note #50のEC¥500導線修復と Note #51（clinic-salon-remind × freee予約直結）の公開、およびDay47実験ショート台本準備により、初売上（¥500/¥980 note）または無料登録成約（freee予約 ¥3,000）を1件以上発生させる。",
+    "approved_actions": [
+      "【CTO/導線最適化】free-tools.html にURLパラメータ(?cat=booking等)による自動絞り込みを実装し、予約記事・経理記事から該当案件を最上段表示させる。",
+      "【CRO/既読記事修復】一晩で2スキ付いた Note #50（n0c58d0a4509d）の末尾を EC在庫・価格監視 ¥500キット（n284acdc747a4）＋ 全50選¥980完全版（n5d0e28a74f91）の2出口へ即修復する。",
+      "【CMO/note新規公開】clinic-salon-remind を予約領域2出口（free-tools.html?cat=booking ＋ ¥980完全版）で Note #51 として公開する。",
+      "【CMO/安定稼働・YouTube】note新規遷移60秒＋リトライ1回を実装し、Day47純粋実験ドキュメンタリーショート台本を準備する。"
+    ],
+    "kpi_target": "Note #50修復＆Note #51公開完了、初決済(¥500/¥980)または無料登録(¥3,000)1件以上、YouTube Day46に続く再生維持(500再生超)",
+    "execution_directives": {
+      "priority_niche_slug": "clinic-salon-remind",
+      "web_hero_hook": "予約リマインド・再来院フォローからEC在庫・補助金・確定申告まで、無料GASと¥0公式連携で月19〜45時間削減",
+      "free_tools_lead_copy": "スプレッドシート内のリマインド・集計は無料GASで自動化し、ネット予約の二重防止や銀行明細連携など保守が重い領域だけ初期費用¥0の公式サービスを使うのが最短です。",
+      "note_persuasion_angle": "既存台帳からの前日リマインドやお礼送信は記事の無料GASで即自動化できます。一方、Web予約受付や空き枠の二重予約防止まで自前コードで保守するのは危険なため、予約受付自体は¥0から使える公式予約システムと組み合わせるのが最も安全です。",
+      "short_opening_hook": "宣伝をやめて純粋な実験記録に戻したDay46ショートが992再生・高評価4件へ急伸し、累計2万8294再生に到達。それでも売上0円の壁を破るため反対役AIが暴いた『導線ミスマッチ』とDay47の修正記録を報告する"
+    }
+  }
+}

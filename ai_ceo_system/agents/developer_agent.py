@@ -932,6 +932,12 @@ function checkEcPriceMargin() {{
           : 'filter-btn bg-slate-800 text-slate-200 hover:bg-slate-700 font-bold text-xs px-4 py-2.5 rounded-xl border border-slate-700 transition';
       }});
     }}
+    (function initCategoryFromUrl() {{
+      const cat = new URLSearchParams(window.location.search).get('cat');
+      if (cat && ['ai_learning', 'accounting', 'booking', 'outsourcing'].includes(cat)) {{
+        filterOffers(cat);
+      }}
+    }})();
   </script>
 </body>
 </html>

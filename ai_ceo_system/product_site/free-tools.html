@@ -61,7 +61,7 @@
       <span class="inline-block bg-slate-800 text-slate-200 border border-slate-600 text-xs font-bold px-3 py-1 rounded-full mb-3">【PR】本ページは提携サービスのプロモーション（広告）を含みます</span>
       <h1 class="text-3xl md:text-4xl font-extrabold mb-3">🆓 設定いらず・無料会員登録からすぐ使える<br class="hidden sm:inline" />定番業務効率化サービス診断</h1>
       <p id="boardFreeToolsLead" class="text-slate-300 text-sm max-w-2xl mx-auto leading-relaxed">
-        スプレッドシート集計は無料GASで自動化し、銀行明細・レシート取込・確定申告など保守が重い領域だけ初期費用¥0の公式サービスを使うのが最短です。
+        スプレッドシート内のリマインド・集計は無料GASで自動化し、ネット予約の二重防止や銀行明細連携など保守が重い領域だけ初期費用¥0の公式サービスを使うのが最短です。
       </p>
     </div>
 
@@ -228,6 +228,12 @@
           : 'filter-btn bg-slate-800 text-slate-200 hover:bg-slate-700 font-bold text-xs px-4 py-2.5 rounded-xl border border-slate-700 transition';
       });
     }
+    (function initCategoryFromUrl() {
+      const cat = new URLSearchParams(window.location.search).get('cat');
+      if (cat && ['ai_learning', 'accounting', 'booking', 'outsourcing'].includes(cat)) {
+        filterOffers(cat);
+      }
+    })();
   </script>
 </body>
 </html>

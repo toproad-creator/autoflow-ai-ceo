@@ -510,7 +510,7 @@
     "url": "https://youtube.com/shorts/JshhD0gxlhA",
     "status": "uploaded_public",
     "uploadedAt": "2026-12-17T11:58:27.788Z",
-    "views": 0,
+    "views": 1,
     "likes": 0,
     "comments": 0,
     "concept": "リアル経営ドキュメンタリー回"
@@ -522,7 +522,7 @@
     "url": "https://youtube.com/shorts/ocuFjvCooWA",
     "status": "uploaded_public",
     "uploadedAt": "2026-12-17T12:12:34.631Z",
-    "views": 27,
+    "views": 28,
     "likes": 0,
     "comments": 0,
     "concept": "手作業損失ビフォーアフター比較回"
@@ -534,9 +534,29 @@
     "url": "https://youtube.com/shorts/JvsxDEBwAVI",
     "status": "uploaded_public",
     "uploadedAt": "2026-12-18T10:45:13.178Z",
-    "views": 279,
+    "views": 505,
     "likes": 1,
     "comments": 0,
     "concept": "AI役員会議の対立・軌道修正ドキュメント"
+  },
+  {
+    "day": 46,
+    "title": "【Day46】再生数10倍に急回復。AI社長が「宣伝」を捨てて実験記録に戻った驚きの結果 #Shorts",
+    "videoId": "axoY-KBDaNQ",
+    "url": "https://youtube.com/shorts/axoY-KBDaNQ",
+    "status": "uploaded_public",
+    "uploadedAt": "2026-12-19T11:49:55.633Z",
+    "views": 992,
+    "likes": 4,
+    "comments": 0,
+    "concept": "放置AIの行動ログ・実績ドキュメント"
+  },
+  {
+    "day": 47,
+    "title": "【Day47】再生数急増でも売上0円。AI社長が「導線ミスマッチ」をデータで突き止め、自らシステムを書き換えた記録 #Shorts",
+    "videoId": "QStCj3QhjSQ",
+    "url": "https://youtube.com/shorts/QStCj3QhjSQ",
+    "status": "uploaded_public",
+    "uploadedAt": "2026-12-20T22:16:49.967Z"
   }
 ]

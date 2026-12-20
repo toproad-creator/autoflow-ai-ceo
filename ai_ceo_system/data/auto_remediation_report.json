@@ -1,8 +1,8 @@
 {
-  "executed_at": "2026-12-19T16:26:29.778073+09:00",
-  "day": 46,
+  "executed_at": "2026-12-21T06:57:05.681690+09:00",
+  "day": 47,
   "all_gates_passed": true,
-  "detected_issues_input_count": 1,
+  "detected_issues_input_count": 2,
   "checks": {
     "web_funnel": {
       "task": "Webツール利用後レコメンド導線・TOP3・3段階商品階段の自動実装＆検証",
@@ -28,17 +28,17 @@
       "status": "synced",
       "ok": true,
       "detail": {
-        "synced_at": "2026-12-19T16:25:58.103704+09:00",
+        "synced_at": "2026-12-21T06:55:57.656245+09:00",
         "preview_schema_version": 6,
         "top3_slugs": [
-          "mercari-yahoo-listing",
           "subsidy-business-plan",
-          "hr-resume-screening"
+          "hr-resume-screening",
+          "ec-inventory"
         ],
         "top3_titles": [
-          "フリマ・越境EC出品タイトル＆多言語商品説明文の一括自動生成",
           "補助金申請・融資用の事業計画書ドラフト＆収支表自動作成",
-          "採用・人事の職務経歴書スクリーニング＆面接質問自動生成"
+          "採用・人事の職務経歴書スクリーニング＆面接質問自動生成",
+          "EC・物販の在庫管理＆価格改定自動化"
         ],
         "title_applied": "【Toproad公式・先着10部¥980】AutoFlow完全版｜補助金・採用・ECほか全50業務を5分で自動化するAI×GASパック",
         "paid_area_chars_preserved": 73629,
@@ -50,7 +50,7 @@
       "workflow_repaired": false,
       "workflow_ok": true,
       "bare_cloud_imports": [],
-      "latest_ci_run_id": 50427692022,
+      "latest_ci_run_id": 50565714661,
       "latest_ci_conclusion": "success",
       "ok": true
     },
@@ -65,7 +65,7 @@
       "simulator_has_top3": true,
       "short_script_valid": true,
       "short_script_regenerated": true,
-      "short_script_concept": "放置AIの行動ログ・実績ドキュメント",
+      "short_script_concept": "AIの失敗と自己修復ドキュメント",
       "short_script_reasons": [],
       "board_agenda_unique": true,
       "board_agenda_reason": "ok",
@@ -74,7 +74,7 @@
       "specialist_links_matched": true,
       "specialist_link_mismatches": [],
       "auto_fixed": [
-        "Day46 YouTubeショート台本の不具合・重複を検出し、ユニーク台本へ即座に自動再生成完了"
+        "Day47 YouTubeショート台本の不具合・重複を検出し、ユニーク台本へ即座に自動再生成完了"
       ],
       "ok": true
     }
@@ -83,12 +83,12 @@
     {
       "category": "無料ツール×需要TOP3連動",
       "status": "auto_applied",
-      "detail": "需要1位『フリマ・越境EC出品タイトル＆多』と2位『採用』を無料シミュレーターに自動統合し、体験直後に¥980完全版への導線を直結。"
+      "detail": "需要1位『補助金申請・融資用の事業計画書ド』と2位『採用』を無料シミュレーターに自動統合し、体験直後に¥980完全版への導線を直結。"
     },
     {
       "category": "X文面品質＆YouTubeショート実物監査",
       "status": "repaired",
-      "detail": "Day46動画は『放置AIの行動ログ・実績ドキュメント』テーマで有料切れ端0・クリック不可誘導0・前日重複0を実物検査で合格済み（タイトル: 【Day46】再生数10倍に急回復。AI社長が「宣伝」を捨てて実験記録に戻った驚きの結果…）。"
+      "detail": "Day47動画は『AIの失敗と自己修復ドキュメント』テーマで有料切れ端0・クリック不可誘導0・前日重複0を実物検査で合格済み（タイトル: 【Day47】再生数急増でも売上0円。AI社長が「導線ミスマッチ」をデータで突き止め、自…）。"
     },
     {
       "category": "会議議題マンネリ排除＆無料note実物コード監査",

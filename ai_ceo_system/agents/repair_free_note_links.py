@@ -37,6 +37,7 @@ EXACT_MATCH_OVERRIDES = {
     "ncafc405d047e": ("n48455e1040ef", "SEO記事の構成案・見出し設計＆FAQ構造化データ量産キット（¥500）"),
     "nbbe8ff68a0a2": ("n84d9d82de3ce", "スタッフ希望シフト回収＆スプレッドシート自動編成キット（¥500）"),
     "n70171b631e61": ("n284acdc747a4", "EC・物販の在庫切れ検知・競合価格監視＆自動通知キット（¥500）"),
+    "n0c58d0a4509d": ("n284acdc747a4", "EC・物販の在庫切れ検知・競合価格監視＆自動通知キット（¥500）"),
 }
 
 
@@ -577,9 +578,22 @@ def _build_clean_two_exit_footer_html(mode: str, note_angle: str = "", specialis
             "<p><br></p>"
             "<h2>■ 5. 次に取るべき2つの選択肢（無料公式連携 or 全50選パック）</h2>"
             "<p><strong>① 外部口座連携・確定申告まで負担ゼロで完結させたい方</strong>（初期費用¥0の公式クラウド確定申告を比較）👇<br>"
-            '<a href="https://toproad-creator.github.io/autoflow-ai-ceo/free-tools.html" target="_blank" rel="noopener">https://toproad-creator.github.io/autoflow-ai-ceo/free-tools.html</a></p>'
+            '<a href="https://toproad-creator.github.io/autoflow-ai-ceo/free-tools.html?cat=accounting" target="_blank" rel="noopener">https://toproad-creator.github.io/autoflow-ai-ceo/free-tools.html?cat=accounting</a></p>'
             "<p><br></p>"
             "<p><strong>② 経理だけでなく見積・請求・補助金・採用まで全10業種50業務をGASで一括自動化したい方</strong>（先着10部限定 ¥980・通常¥1,980）👇<br>"
+            f'<a href="{FLAGSHIP_50_URL}" target="_blank" rel="noopener">{FLAGSHIP_50_URL}</a></p>'
+        )
+    if mode == "booking":
+        return (
+            f"{angle_block}"
+            "<p>※正直にお伝えすると、上のGASは「既存台帳からのリマインドやお礼連絡の自動化」には非常に有効ですが、"
+            "新規お客様向けのネット予約受付、空き枠のリアルタイム更新、二重予約防止やキャンセル変更までを自前コードで保守し続けるのはリスクが高くなります。</p>"
+            "<p><br></p>"
+            "<h2>■ 5. 次に取るべき2つの選択肢（¥0公式予約システム or 全50選パック）</h2>"
+            "<p><strong>① ネット予約受付・空き枠管理・自動リマインドまで初期費用・月額¥0プランから安全に始めたい方</strong>（公式の無料予約システムを見る）👇<br>"
+            '<a href="https://toproad-creator.github.io/autoflow-ai-ceo/free-tools.html?cat=booking" target="_blank" rel="noopener">https://toproad-creator.github.io/autoflow-ai-ceo/free-tools.html?cat=booking</a></p>'
+            "<p><br></p>"
+            "<p><strong>② 予約フォローだけでなく集客・経理・採用・シフト管理まで全10業種50業務をGASで一括自動化したい方</strong>（先着10部限定 ¥980・通常¥1,980）👇<br>"
             f'<a href="{FLAGSHIP_50_URL}" target="_blank" rel="noopener">{FLAGSHIP_50_URL}</a></p>'
         )
     blueprint_url = get_autonomous_blueprint_url() or "https://note.com/toproad_1989/n/n4a80f91b6198"
