@@ -299,6 +299,7 @@ class ResearcherAgent:
             "creative-task-outsourcing-spec": ["外注", "LPデザイン", "動画編集", "発注"],
         }
 
+        booking_synergy_kws = ("予約", "サロン", "医院", "クリニック", "教室", "整体", "店舗", "来店", "来院", "キャンセル")
         accounting_synergy_kws = ("確定申告", "青色申告", "請求書", "領収書", "電子帳簿", "経費", "クレカ", "銀行明細", "売掛", "会計", "仕訳")
         outsourcing_synergy_kws = ("外注", "相見積もり", "発注", "LP", "デザイン", "動画編集", "バナー")
 
@@ -328,7 +329,9 @@ class ResearcherAgent:
 
             title_str = copy_item.get("title", "")
             aff_boost = 0.0
-            if any(ak in title_str for ak in accounting_synergy_kws):
+            if any(bk in title_str for bk in booking_synergy_kws):
+                aff_boost = 22.0
+            elif any(ak in title_str for ak in accounting_synergy_kws):
                 aff_boost = 18.0
             elif any(ok in title_str for ok in outsourcing_synergy_kws):
                 aff_boost = 10.0
@@ -363,8 +366,20 @@ class ResearcherAgent:
                 known_slugs.add(d["slug"])
                 merged.append(d)
 
+        pub_slugs_path = os.path.join(ROOT_DIR, "ai_ceo_system", "data", "published_niche_slugs.json")
+        published_slugs = set()
+        if os.path.exists(pub_slugs_path):
+            try:
+                with open(pub_slugs_path, "r", encoding="utf-8") as sf:
+                    published_slugs = set(json.load(sf).get("slugs", []))
+            except Exception:
+                published_slugs = set()
+
         published_titles = [a.get("title", "") for a in live_signals.get("own_articles", [])]
-        unpublished_cnt = sum(1 for p in merged if not any(p["title"][:12] in pt for pt in published_titles))
+        unpublished_cnt = sum(
+            1 for p in merged
+            if p.get("slug") not in published_slugs and not any(p["title"][:12] in pt for pt in published_titles)
+        )
         if unpublished_cnt >= 6:
             return merged
 
@@ -374,7 +389,7 @@ class ResearcherAgent:
 
         existing_titles_str = "\n".join(f"- {p['title']}" for p in merged[-25:])
         prompt = f"""あなたは日本の中小企業・個人事業主向けの業務効率化リサーチャーです。
-以下の既存テーマと一切重複しない、Googleスプレッドシート(GAS)とAIで自動化需要が非常に高く、特に「確定申告・経費精算・請求書・クリエイティブ外注管理」など無料登録型クラウド会計やスキルマーケットとも相性が良い新しい実務テーマを6個考案し、JSONのみで返してください。
+以下の既存テーマと一切重複しない、Googleスプレッドシート(GAS)とAIで自動化需要が非常に高く、特に「店舗・サロン・医院・教室の予約管理・キャンセル防止（無料予約システム相性◎）」「年明け確定申告・経費レシート・副業収支・請求書整理（無料クラウド確定申告相性◎）」「クリエイティブ外注管理」など公式無料サービスや単品キットと直結する新しい実務テーマを6個考案し、JSONのみで返してください。
 
 【既存テーマ（重複禁止）】
 {existing_titles_str}

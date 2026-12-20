@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T07:49:13.614330+09:00",
+  "updated_at": "2026-12-21T07:48:10.665866+09:00",
   "niches": [
     {
       "slug": "mixed-receipt-ai-allocation",
@@ -36,6 +36,42 @@
       "title": "社内SaaS・サブスク利用状況の棚卸し＆解約候補・低価格プランAI提案",
       "avg_hours_saved_monthly": 10,
       "hourly_wage": 4000
+    },
+    {
+      "slug": "reservation-cancellation-filling",
+      "title": "予約キャンセル空き枠のLINE公式アカウント一斉告知＆自動先着受付",
+      "avg_hours_saved_monthly": 18,
+      "hourly_wage": 3200
+    },
+    {
+      "slug": "banking-receipt-discrepancy-dete",
+      "title": "銀行振込明細と領収書の突合による経費計上漏れAI自動検知システム",
+      "avg_hours_saved_monthly": 22,
+      "hourly_wage": 3500
+    },
+    {
+      "slug": "creative-copyright-and-delivery-",
+      "title": "外注クリエイターの著作権譲渡合意書締結確認＆納品物AI検収管理",
+      "avg_hours_saved_monthly": 15,
+      "hourly_wage": 4000
+    },
+    {
+      "slug": "customer-churn-prevention-person",
+      "title": "最終来店・通院からの離脱予兆検知と再来促すパーソナルDM自動生成",
+      "avg_hours_saved_monthly": 20,
+      "hourly_wage": 3000
+    },
+    {
+      "slug": "multi-channel-inventory-tax-valu",
+      "title": "複数販路の売上合算と在庫変動を考慮した棚卸資産のAI確定申告評価",
+      "avg_hours_saved_monthly": 28,
+      "hourly_wage": 2800
+    },
+    {
+      "slug": "invoice-registration-number-bulk",
+      "title": "支払通知書と請求書のインボイス登録番号AI照合＆適格性一括確認",
+      "avg_hours_saved_monthly": 12,
+      "hourly_wage": 4500
     }
   ]
 }

@@ -1,10 +1,10 @@
 {
-  "synced_at": "2026-12-20T21:37:23.567Z",
-  "videos_count": 46,
-  "total_views": 28294,
+  "synced_at": "2026-12-20T22:45:24.885Z",
+  "videos_count": 47,
+  "total_views": 28569,
   "total_likes": 80,
   "total_comments": 2,
-  "avg_views_per_video": 615,
+  "avg_views_per_video": 608,
   "winning_concept": "放置AIの行動ログ・実績ドキュメント",
   "concept_performance": [
     {
@@ -34,6 +34,13 @@
       "total_views": 3953,
       "avg_views": 494,
       "total_likes": 7
+    },
+    {
+      "concept": "AIの失敗と自己修復ドキュメント",
+      "videos_count": 1,
+      "total_views": 275,
+      "avg_views": 275,
+      "total_likes": 0
     },
     {
       "concept": "手作業損失ビフォーアフター比較回",

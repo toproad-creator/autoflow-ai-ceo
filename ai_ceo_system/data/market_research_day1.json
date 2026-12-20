@@ -1,5 +1,5 @@
 {
-  "analyzed_at": "2026-12-21T07:21:05.515007+09:00",
+  "analyzed_at": "2026-12-21T07:48:10.677872+09:00",
   "winner_model": {
     "id": "BM-01",
     "name": "AI業務自動化ROIシミュレーター＆職種別プロンプト・GAS自動生成Webスイート（Programmatic SEO型ツール＋テンプレート販売）",
@@ -167,8 +167,8 @@
       "actual_likes": 3,
       "matched_own_articles": 1,
       "trend_matches": 0,
-      "affiliate_synergy": false,
-      "demand_score": 77.4,
+      "affiliate_synergy": true,
+      "demand_score": 99.4,
       "status": "growing"
     },
     {
@@ -349,7 +349,7 @@
       "trend_matches": 0,
       "affiliate_synergy": false,
       "demand_score": 67.4,
-      "status": "growing"
+      "status": "pivot_candidate"
     },
     {
       "slug": "seminar-webinar-funnel",
@@ -395,8 +395,8 @@
       "actual_likes": 0,
       "matched_own_articles": 0,
       "trend_matches": 0,
-      "affiliate_synergy": false,
-      "demand_score": 65.0,
+      "affiliate_synergy": true,
+      "demand_score": 87.0,
       "status": "growing"
     },
     {
@@ -443,9 +443,9 @@
       "actual_likes": 0,
       "matched_own_articles": 0,
       "trend_matches": 0,
-      "affiliate_synergy": false,
-      "demand_score": 60.8,
-      "status": "pivot_candidate"
+      "affiliate_synergy": true,
+      "demand_score": 82.8,
+      "status": "growing"
     },
     {
       "slug": "daily-report-summary",
@@ -614,6 +614,78 @@
       "affiliate_synergy": false,
       "demand_score": 58.3,
       "status": "pivot_candidate"
+    },
+    {
+      "slug": "reservation-cancellation-filling",
+      "title": "予約キャンセル空き枠のLINE公式アカウント一斉告知＆自動先着受付",
+      "avg_hours_saved_monthly": 18,
+      "hourly_wage": 3200,
+      "actual_likes": 0,
+      "matched_own_articles": 0,
+      "trend_matches": 0,
+      "affiliate_synergy": true,
+      "demand_score": 86.2,
+      "status": "growing"
+    },
+    {
+      "slug": "banking-receipt-discrepancy-dete",
+      "title": "銀行振込明細と領収書の突合による経費計上漏れAI自動検知システム",
+      "avg_hours_saved_monthly": 22,
+      "hourly_wage": 3500,
+      "actual_likes": 0,
+      "matched_own_articles": 0,
+      "trend_matches": 0,
+      "affiliate_synergy": true,
+      "demand_score": 88.7,
+      "status": "growing"
+    },
+    {
+      "slug": "creative-copyright-and-delivery-",
+      "title": "外注クリエイターの著作権譲渡合意書締結確認＆納品物AI検収管理",
+      "avg_hours_saved_monthly": 15,
+      "hourly_wage": 4000,
+      "actual_likes": 0,
+      "matched_own_articles": 0,
+      "trend_matches": 0,
+      "affiliate_synergy": true,
+      "demand_score": 75.0,
+      "status": "growing"
+    },
+    {
+      "slug": "customer-churn-prevention-person",
+      "title": "最終来店・通院からの離脱予兆検知と再来促すパーソナルDM自動生成",
+      "avg_hours_saved_monthly": 20,
+      "hourly_wage": 3000,
+      "actual_likes": 0,
+      "matched_own_articles": 0,
+      "trend_matches": 0,
+      "affiliate_synergy": true,
+      "demand_score": 87.0,
+      "status": "growing"
+    },
+    {
+      "slug": "multi-channel-inventory-tax-valu",
+      "title": "複数販路の売上合算と在庫変動を考慮した棚卸資産のAI確定申告評価",
+      "avg_hours_saved_monthly": 28,
+      "hourly_wage": 2800,
+      "actual_likes": 0,
+      "matched_own_articles": 0,
+      "trend_matches": 0,
+      "affiliate_synergy": true,
+      "demand_score": 89.1,
+      "status": "growing"
+    },
+    {
+      "slug": "invoice-registration-number-bulk",
+      "title": "支払通知書と請求書のインボイス登録番号AI照合＆適格性一括確認",
+      "avg_hours_saved_monthly": 12,
+      "hourly_wage": 4500,
+      "actual_likes": 0,
+      "matched_own_articles": 0,
+      "trend_matches": 0,
+      "affiliate_synergy": true,
+      "demand_score": 81.0,
+      "status": "growing"
     }
   ],
   "top_winner_niches": [
@@ -655,12 +727,12 @@
     }
   ],
   "live_needs_radar": {
-    "analyzed_at": "2026-12-21T07:21:05.510443+09:00",
+    "analyzed_at": "2026-12-21T07:48:10.674095+09:00",
     "api_status": {
       "own_api": "live",
       "trend_api": "live"
     },
-    "market_summary": "実測スキ反響（51記事）と外部市場トレンド（15件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」「EC・物販の在庫管理＆価格改定自動化」。",
+    "market_summary": "実測スキ反響（52記事）と外部市場トレンド（15件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」「EC・物販の在庫管理＆価格改定自動化」。",
     "top_winner_niches": [
       {
         "slug": "subsidy-business-plan",
@@ -742,6 +814,12 @@
         "title": "【Toproad公式・先着10部¥980】AutoFlow完全版｜補助金・採用・ECほか全50業務を5分で自動化するAI×GASパック",
         "likes": 8,
         "price": 980
+      },
+      {
+        "key": "n7dcf6d044d1a",
+        "title": "「明日の予約、忘れてませんか？」の連絡を1件ずつ手動で送る限界。既存名簿から自動でリマインドとお礼を送る仕組み【GASコード付】",
+        "likes": 0,
+        "price": 0
       },
       {
         "key": "n35ae15c945c0",
