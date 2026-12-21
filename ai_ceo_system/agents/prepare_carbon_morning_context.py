@@ -1,7 +1,9 @@
 import json
 import os
 import sys
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
+
+JST = timezone(timedelta(hours=9))
 
 sys.path.insert(0, os.path.dirname(__file__))
 
@@ -24,8 +26,8 @@ def prepare_morning_context(advance_day: bool = True) -> dict:
 
     if advance_day:
         last_date = (wallet.get("last_updated") or "")[:10]
-        today_date = datetime.now().astimezone().isoformat()[:10]
-        if last_date and last_date != today_date:
+        today_date = datetime.now(JST).isoformat()[:10]
+        if last_date and last_date < today_date:
             wallet["day"] = min(90, int(wallet.get("day", 1) or 1) + 1)
             cfo.save_wallet(wallet)
 

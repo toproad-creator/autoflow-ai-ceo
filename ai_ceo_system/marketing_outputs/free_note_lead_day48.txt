@@ -50,50 +50,92 @@ Googleスプレッドシートの1行目（A〜F列）に以下の見出しを�
 function syncBankAndReceipts() {
   const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
   const data = sheet.getDataRange().getValues();
-  const header = data.shift();
-  let alertList = [];
+  if (data.length < 2) return;
 
-  for (let i = 0; i < data.length; i++) {
+  const TRANSFER_FEES = [110, 220, 330, 440, 660, 770, 880];
+  const DONE_STATUSES = ["[完全一致]", "[一致（手数料差額）]", "[対象外]"];
+  const SKIP_KEYWORDS = ["振替", "利息", "カード引落", "口座振替"];
+  const alertList = [];
+
+  // D列メモから金額数値を抽出・合算（例："10/3 備品代 55,000円" → 55000）
+  function extractReceiptTotal(text) {
+    const src = String(text || "").replace(/[０-９]/g, ch =>
+      String.fromCharCode(ch.charCodeAt(0) - 0xfee0)
+    ).replace(/，/g, ",");
+    // 日付(10/3 等)を避けるため「円」付き数値、または3桁以上の数値を抽出
+    const yenMatches = src.match(/\d[\d,]*\s*円/g);
+    const tokens = yenMatches
+      ? yenMatches.map(s => s.replace(/[^\d]/g, ""))
+      : (src.replace(/\d{1,4}\/\d{1,2}(\/\d{1,2})?/g, "").match(/\d[\d,]{2,}/g) || [])
+          .map(s => s.replace(/[^\d]/g, ""));
+    return tokens.reduce((sum, numStr) => sum + (Number(numStr) || 0), 0);
+  }
+
+  for (let i = 1; i < data.length; i++) {
     const row = data[i];
-    const rowIndex = i + 2;
+    const rowIndex = i + 1;
     const bankDate = row[0];
-    const bankTarget = row[1];
-    const amount = row[2];
-    const memo = row[3];
+    const bankTarget = String(row[1] || "").trim();
+    const rawAmount = String(row[2] === null || row[2] === undefined ? "" : row[2]).replace(/[^\d.-]/g, "");
+    const bankAmount = Math.abs(Number(rawAmount) || 0);
+    const memo = String(row[3] || "").trim();
+    const currentStatus = String(row[4] || "").trim();
 
     try {
-      if (!bankDate || amount === "") continue;
+      if (!bankDate || bankAmount === 0) continue;
+      // 処理完了・確認済みの行は上書きせずスキップ（毎日トリガー対応）
+      if (DONE_STATUSES.indexOf(currentStatus) !== -1) continue;
 
       let status = "";
       let reason = "";
+      let bgColor = "#ffffff";
 
-      // 基本ロジック：メモが空の場合は即座に警告
-      if (!memo) {
+      if (SKIP_KEYWORDS.some(kw => bankTarget.indexOf(kw) !== -1)) {
+        status = "[対象外]";
+        reason = "経費外項目（振替・利息・カード引落）のため自動除外";
+        bgColor = "#f1f3f4";
+      } else if (!memo) {
         status = "[計上漏れ疑い]";
-        reason = "対応する領収書メモが未入力です。";
-        sheet.getRange(rowIndex, 5).setBackground("#fff2cc");
+        reason = "対応する領収書メモが未入力です（出金 " + bankAmount.toLocaleString() + "円）";
+        bgColor = "#fff2cc";
+        alertList.push("・" + bankDate + " " + bankTarget + "（" + bankAmount.toLocaleString() + "円）：領収書未入力");
       } else {
-        // AI APIを呼び出す場合はここにUrlFetchAppを記述
-        // 今回は簡易的なステータス更新を実装
-        status = "[解析待機]";
-        reason = "AIプロンプトに貼り付けて確認してください";
+        const receiptSum = extractReceiptTotal(memo);
+        if (receiptSum === 0) {
+          status = "[要確認：金額読取不可]";
+          reason = "領収書メモに金額（例：55,000円）が見つかりません";
+          bgColor = "#fce8e6";
+          alertList.push("・" + bankDate + " " + bankTarget + "（" + bankAmount.toLocaleString() + "円）：メモ金額読取不可");
+        } else {
+          const diff = bankAmount - receiptSum;
+          if (diff === 0) {
+            status = "[完全一致]";
+            reason = "1円単位で金額一致（" + bankAmount.toLocaleString() + "円）";
+            bgColor = "#e6f4ea";
+          } else if (TRANSFER_FEES.indexOf(diff) !== -1) {
+            status = "[一致（手数料差額）]";
+            reason = "振込手数料 " + diff + "円を含めて一致（領収書計 " + receiptSum.toLocaleString() + "円）";
+            bgColor = "#e6f4ea";
+          } else {
+            status = "[要確認：差額 " + diff.toLocaleString() + "円]";
+            reason = "銀行 " + bankAmount.toLocaleString() + "円 vs 領収書計 " + receiptSum.toLocaleString() + "円（合算・税込/税抜ズレを確認）";
+            bgColor = "#fce8e6";
+            alertList.push("・" + bankDate + " " + bankTarget + "：差額 " + diff.toLocaleString() + "円（銀行" + bankAmount.toLocaleString() + " / 領収書" + receiptSum.toLocaleString() + "）");
+          }
+        }
       }
 
-      sheet.getRange(rowIndex, 5).setValue(status);
+      sheet.getRange(rowIndex, 5).setValue(status).setBackground(bgColor);
       sheet.getRange(rowIndex, 6).setValue(reason);
-
-      if (status === "[計上漏れ疑い]") {
-        alertList.push(`・${bankDate} ${bankTarget} (${amount}円)`);
-      }
     } catch (e) {
-      sheet.getRange(rowIndex, 5).setValue("[エラー]");
+      sheet.getRange(rowIndex, 5).setValue("[エラー]").setBackground("#fce8e6");
       sheet.getRange(rowIndex, 6).setValue(e.message);
     }
   }
 
   if (alertList.length > 0) {
-    const body = "以下の項目に領収書の紐付け漏れがあります。確認してください。\n\n" + alertList.join("\n");
-    MailApp.sendEmail(Session.getActiveUser().getEmail(), "【経費計上漏れ通知】突合チェック結果", body);
+    const body = "銀行明細と領収書の突き合わせで " + alertList.length + "件 の要確認が見つかりました。\n\n" + alertList.join("\n");
+    MailApp.sendEmail(Session.getActiveUser().getEmail(), "【経費突合アラート】要確認 " + alertList.length + "件", body);
   }
 }
 ```

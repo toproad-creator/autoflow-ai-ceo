@@ -20,6 +20,7 @@ jobs:
   autonomous_ceo_cycle:
     runs-on: ubuntu-latest
     env:
+      TZ: Asia/Tokyo
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
     steps:
       - name: Checkout repository
@@ -31,6 +32,7 @@ jobs:
           python-version: '3.12'
 
       - name: Run AI CEO Daily Orchestrator (Research -> Build -> Marketing -> CFO Audit)
+        if: github.event_name != 'push'
         run: python ai_ceo_system/agents/ceo_orchestrator.py --cloud-cron
 
       - name: Auto-Commit & Push Daily Growth Artifacts

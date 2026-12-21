@@ -78,11 +78,30 @@ class DeveloperAgent:
             "cron_workflow": workflow_file
         }
 
+    @staticmethod
+    def _shorten_label_naturally(title: str) -> str:
+        t = _sanitize_customer_text(title or "").strip()
+        cuts = []
+        for sep in ("による", "向けの", "をAI", "＆", "・", "（", "("):
+            idx = t.find(sep)
+            if idx >= 4:
+                cuts.append(idx)
+        if cuts:
+            t = t[: min(cuts)].strip()
+        if len(t) > 14:
+            for suffix in ("自動検知システム", "自動化システム", "自動生成", "自動作成", "管理"):
+                if t.endswith(suffix) and len(t) - len(suffix) >= 5:
+                    t = t[: -len(suffix)].rstrip("の・")
+                    break
+        if len(t) > 14 and "の" in t[:15]:
+            t = t[:14].rsplit("の", 1)[0] or t[:14]
+        return t or "業務自動化"
+
     def _get_top3_short_label(self) -> str:
         evo_state = self._load_evolution_state()
         winners = evo_state.get("dynamic_offer_config", {}).get("winner_highlights") or []
         if winners:
-            names = [_sanitize_customer_text(w.get("title", "")).split("・")[0][:8] for w in winners[:3]]
+            names = [self._shorten_label_naturally(w.get("title", "")) for w in winners[:3]]
             return "・".join([n for n in names if n]) or "補助金・採用・EC自動化"
         return "補助金・採用・EC自動化"
 
@@ -106,7 +125,7 @@ class DeveloperAgent:
           <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <div>
               <div class="text-xs font-black text-amber-300">✅ {context_hint}｜この業務をさらに完全自動化したい方へ</div>
-              <p class="text-xs text-slate-200 mt-1">今とくに需要が高い<strong>【{top3_label}】</strong>向けの<strong>単品¥500キット</strong>や、全10業種・50本の完全版パック（<strong>先着10部 ¥980</strong>・1本約19円）を即時閲覧いただけます。</p>
+              <p class="text-xs text-slate-200 mt-1">人気領域の<strong>単品¥500キット（補助金・採用・EC等）</strong>や、注目TOP3<strong>【{top3_label}】</strong>を含む全10業種・50本の完全版パック（<strong>先着10部 ¥980</strong>・1本約19円）を即時閲覧いただけます。</p>
             </div>
             <div class="flex flex-wrap gap-2 shrink-0">
               <a href="free-tools.html" class="shrink-0 bg-sky-400 hover:bg-sky-300 text-slate-950 font-black text-xs px-3.5 py-2.5 rounded-lg shadow">
@@ -141,7 +160,7 @@ class DeveloperAgent:
         return f"""
   <div class="bg-gradient-to-r from-amber-500/20 via-rose-500/20 to-indigo-500/20 border-b border-amber-400/40 py-2 px-4 text-center text-xs">
     <span class="font-black text-amber-300">🔥 【先着10部限定枠・50%OFF】</span>
-    <span class="text-slate-200 ml-1">需要TOP3（{top3_label}）含む全50選 AIプロンプト＆GAS完全版を <strong>通常¥1,980 ➔ ¥980</strong> で即時閲覧可（実物2本無料公開）</span>
+    <span class="text-slate-200 ml-1">需要TOP3（{top3_label}）含む全50選 AIプロンプト＆GAS完全版を <strong>通常¥1,980 ➔ ¥980</strong> で即時閲覧可（実物3本無料公開）</span>
     <a href="{NOTE_URL}" target="_blank" rel="noopener" class="ml-2 inline-block bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-2.5 py-0.5 rounded">今すぐ見る →</a>
   </div>
   <header class="border-b border-slate-800 py-4 px-6 flex flex-wrap justify-between items-center max-w-6xl mx-auto w-full gap-4">
@@ -238,7 +257,7 @@ class DeveloperAgent:
 
   <main class="max-w-6xl mx-auto w-full px-6 py-10 flex-1">
     <div class="text-center mb-10">
-      <p class="text-sky-400 font-semibold text-sm mb-2 uppercase tracking-wider">登録不要・完全無料・0秒生成（全4ツール稼働中）</p>
+      <p class="text-sky-400 font-semibold text-sm mb-2 uppercase tracking-wider">登録不要・完全無料・0秒生成（全5ツール＆比較ハブ稼働中）</p>
       <h1 class="text-3xl md:text-5xl font-extrabold mb-4 leading-tight">
         あなたの仕事を<span class="gradient-text">「完全自動化」</span>したら<br/>年間いくら浮くか30秒で診断＆コード生成
       </h1>
@@ -258,9 +277,9 @@ class DeveloperAgent:
 
         <label class="block text-xs text-slate-400 mb-1">業務カテゴリ</label>
         <select id="taskCategory" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2.5 text-sm mb-4 focus:outline-none focus:border-sky-400">
-          <option value="subsidy">🔥 人気1位｜補助金・事業計画：申請書ドラフト＆収支表自動作成</option>
-          <option value="hr">🔥 人気2位｜採用・人事：職務経歴書スクリーニング＆面接質問自動生成</option>
-          <option value="ec">🔥 人気3位｜EC・物販：在庫監視・価格調査・出品データ整形</option>
+          <option value="subsidy">定番｜補助金・事業計画：申請書ドラフト＆収支表自動作成</option>
+          <option value="hr">定番｜採用・人事：職務経歴書スクリーニング＆面接質問自動生成</option>
+          <option value="ec">定番｜EC・物販：在庫監視・価格調査・出品データ整形</option>
           <option value="sns">SNS運用：X/Threads 毎日投稿・バズ構文生成</option>
           <option value="sales">営業・CS：問い合わせ自動返信・営業メール作成</option>
           <option value="backoffice">経理・事務：請求書データ抽出・スプレッドシート集計</option>
@@ -518,6 +537,10 @@ class DeveloperAgent:
       document.getElementById(id).addEventListener('input', generateAutomation);
     }});
 
+    const initCat = new URLSearchParams(window.location.search).get('cat');
+    if (initCat && TEMPLATES[initCat]) {{
+      document.getElementById('taskCategory').value = initCat;
+    }}
     generateAutomation();
   </script>
 </body>
@@ -1065,9 +1088,24 @@ function checkEcPriceMargin() {{
             wage = item["hourly_wage"]
             yearly_yen = hours * 12 * wage
             starter_prompt = (
-                f"# 命令書\\nあなたは「{title}」の専門自動化アシスタントです。\\n"
+                f"# 命令書\nあなたは「{title}」の専門自動化アシスタントです。\n"
                 f"以下の入力データを解析し、手作業をゼロにするための構造化表（TSV形式）と、チェックすべき異常値アラート3点を出力してください。"
             )
+            low_h = f"{slug} {title}".lower()
+            if any(k in low_h for k in ("補助金", "融資", "subsidy", "grant")):
+                sim_cat = "subsidy"
+            elif any(k in low_h for k in ("採用", "人事", "シフト", "福利厚生", "hr", "shift", "benefit", "onboarding")):
+                sim_cat = "hr"
+            elif any(k in low_h for k in ("ec・物販", "ec在庫", "ec-", "物販", "amazon", "楽天", "メルカリ", "ebay", "出品", "在庫")):
+                sim_cat = "ec"
+            elif any(k in low_h for k in ("経理", "会計", "確定申告", "青色申告", "領収書", "請求書", "レシート", "仕訳", "インボイス", "銀行", "tax", "invoice", "receipt", "bank")):
+                sim_cat = "backoffice"
+            elif any(k in low_h for k in ("youtube", "動画", "リール", "seo", "記事", "プレスリリース", "script", "press")):
+                sim_cat = "content"
+            elif any(k in low_h for k in ("sns", "instagram", "tiktok", "line", "広告", "ads")):
+                sim_cat = "sns"
+            else:
+                sim_cat = "sales"
             page_html = f"""<!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -1117,7 +1155,7 @@ function checkEcPriceMargin() {{
       さらにGoogleスプレッドシートの自動トリガー（GAS）を組み合わせることで、毎日の定型チェックや転記・通知まで人間の手作業ゼロで完結できます。
     </p>
     <div class="flex flex-wrap gap-3 mt-5">
-      <a href="../index.html" class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold px-5 py-2.5 rounded-lg text-sm">
+      <a href="../index.html?cat={sim_cat}" class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold px-5 py-2.5 rounded-lg text-sm">
         無料シミュレーターで専用コードを生成する →
       </a>
       <a href="{NOTE_URL}" target="_blank" rel="noopener" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-5 py-2.5 rounded-lg text-sm">
@@ -1227,6 +1265,7 @@ jobs:
   autonomous_ceo_cycle:
     runs-on: ubuntu-latest
     env:
+      TZ: Asia/Tokyo
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
     steps:
       - name: Checkout repository
@@ -1238,6 +1277,7 @@ jobs:
           python-version: '3.12'
 
       - name: Run AI CEO Daily Orchestrator (Research -> Build -> Marketing -> CFO Audit)
+        if: github.event_name != 'push'
         run: python ai_ceo_system/agents/ceo_orchestrator.py --cloud-cron
 
       - name: Auto-Commit & Push Daily Growth Artifacts

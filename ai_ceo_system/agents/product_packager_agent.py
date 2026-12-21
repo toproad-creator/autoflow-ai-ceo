@@ -343,6 +343,19 @@ class ProductPackagerAgent:
     </div>
   </main>
 
+  <div class="fixed bottom-0 left-0 right-0 z-50 bg-slate-950/95 backdrop-blur border-t-2 border-amber-400/70 py-2.5 px-4 shadow-2xl">
+    <div class="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="text-xs">
+        <span class="bg-rose-500 text-white font-black px-2 py-0.5 rounded mr-1.5">先着10部限定</span>
+        <span class="text-slate-100 font-bold">全50選 AIプロンプト＆GAS完全版（買い切り・1本約19円）</span>
+      </div>
+      <a href="{NOTE_CHECKOUT_URL}" target="_blank" rel="noopener" onclick="triggerCheckout()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs px-4 py-2 rounded-lg shadow-lg shrink-0">
+        🔥 限定 ¥980 で今すぐ入手する →
+      </a>
+    </div>
+  </div>
+  <div class="h-16"></div>
+
   <script>
     function triggerCheckout() {{
       try {{ localStorage.setItem('af_checkout_intent', new Date().toISOString()); }} catch (e) {{}}

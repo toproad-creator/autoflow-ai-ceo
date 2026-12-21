@@ -251,7 +251,7 @@ class CompanyEvolutionAgent:
             "spotlight_headline": f"今もっとも選ばれている自動化テーマ：{top1_title}",
             "spotlight_subcopy": (
                 f"実務ユーザーの要望が多い「{top1_title}」「{top2_title}」「{top3_title}」をはじめ、"
-                f"全10業種・50種類のコピペ完結テンプレートを収録。無料エリアで実物完成コード2本をそのままお試しいただけます。"
+                f"全10業種・50種類のコピペ完結テンプレートを収録。無料エリアで実物3本をそのままお試しいただけます。"
             ),
             "winner_highlights": [
                 {
@@ -291,7 +291,7 @@ class CompanyEvolutionAgent:
                 "features": [
                     f"需要TOP3（{self._short_topic_label(top1_title)}等）含む全50本収録",
                     "エラーリトライ・通知連携付きの完成GASコード",
-                    "購入前に無料部分で実物2本＆全50一覧を確認可能",
+                    "購入前に無料部分で実物3本＆全50一覧を確認可能",
                 ],
                 "cta_label": f"🔥 限定 ¥{price_jpy:,} で今すぐ入手する →",
                 "cta_url": NOTE_CHECKOUT_URL,

@@ -289,14 +289,14 @@ def _inject_hub_block_html(orig_html: str, is_accounting: bool) -> str:
             '<p>※正直にお伝えすると、手元シート内の集計は上のGASで十分自動化できますが、'
             '「銀行口座・クレカ明細の自動取り込み」「電子帳簿保存法対応」「e-Tax向けの確定申告書類作成」までを個人コードで保守するのは現実的ではありません。'
             '外部連携まで丸ごと自動化したい場合は、無料会員登録から試せる公式クラウド会計サービスと使い分けるのが一番失敗しません👇</p>'
-            f'<p><a href="{FREE_TOOLS_HUB_URL}" target="_blank" rel="noopener">{FREE_TOOLS_HUB_URL}</a></p>'
+            f'<p><a href="{FREE_TOOLS_HUB_URL}?cat=accounting" target="_blank" rel="noopener">{FREE_TOOLS_HUB_URL}?cat=accounting</a></p>'
         )
     else:
         bridge_html = (
             '<p>※正直にお伝えすると、定型作業の自動化スクリプトは自作できても、'
             '「LP・画像デザイン・動画編集・複雑なツール構築」までゼロから自分で作ろうとすると本業の時間が大きく削られてしまいます。'
             '苦手な専門作業だけは、無料会員登録で実績と相場を比較できるプロ外注窓口と上手に使い分けるのが近道です👇</p>'
-            f'<p><a href="{FREE_TOOLS_HUB_URL}" target="_blank" rel="noopener">{FREE_TOOLS_HUB_URL}</a></p>'
+            f'<p><a href="{FREE_TOOLS_HUB_URL}?cat=outsourcing" target="_blank" rel="noopener">{FREE_TOOLS_HUB_URL}?cat=outsourcing</a></p>'
         )
 
     m = re.search(r"<h2[^>]*>■\s*5\.", orig_html)
@@ -558,6 +558,18 @@ def _build_clean_two_exit_footer_html(mode: str, note_angle: str = "", specialis
             "<p><strong>② 補助金・採用・EC・経理まで全10業種50選を1本あたり約19円でまとめて導入したい方</strong>（先着10部限定 ¥980・通常¥1,980）👇<br>"
             f'<a href="{FLAGSHIP_50_URL}" target="_blank" rel="noopener">{FLAGSHIP_50_URL}</a></p>'
         )
+    if mode == "outsourcing":
+        return (
+            f"{angle_block}"
+            "<p>※定型チェックや進行管理表の自動化は上のプロンプト＆GASコードで今日からそのまま効率化できます。一方で、LP・バナーデザイン・動画編集・専門システム開発そのものまで自作で抱えると何十時間も本業が止まります。</p>"
+            "<p><br></p>"
+            "<h2>■ 5. この業務をさらに加速させる2つの選択肢（無料プロ相場比較 or 全50選パック）</h2>"
+            "<p><strong>① 制作・デザイン・専門作業を実績あるプロへ無料会員登録だけで相場比較・相談したい方</strong>👇<br>"
+            '<a href="https://toproad-creator.github.io/autoflow-ai-ceo/free-tools.html?cat=outsourcing" target="_blank" rel="noopener">https://toproad-creator.github.io/autoflow-ai-ceo/free-tools.html?cat=outsourcing</a></p>'
+            "<p><br></p>"
+            "<p><strong>② 外注管理だけでなく集客・経理・EC・採用まで全10業種50業務をGASで一括自動化したい方</strong>（先着10部限定 ¥980・通常¥1,980）👇<br>"
+            f'<a href="{FLAGSHIP_50_URL}" target="_blank" rel="noopener">{FLAGSHIP_50_URL}</a></p>'
+        )
     if mode == "business_general":
         return (
             f"{angle_block}"
@@ -782,7 +794,7 @@ def auto_simplify_excess_link_notes(limit: int = 3) -> dict:
     except Exception:
         return {"status": "fetch_failed", "count": 0, "updated": []}
 
-    acct_kws = ("確定申告", "青色申告", "経費", "領収書", "請求書", "レシート", "仕訳", "源泉", "インボイス", "入金消込")
+    from affiliate_manager import classify_affiliate_category
     media_kws = ("youtube", "sns", "ショート", "動画", "tiktok", "instagram", "リール", "x/", "threads", "コメント", "note")
     candidates = []
     for c in notes:
@@ -800,13 +812,18 @@ def auto_simplify_excess_link_notes(limit: int = 3) -> dict:
         links = re.findall(r'href="https?://[^"]+"', body)
         if len(links) > 2:
             low = name.lower()
+            cat = classify_affiliate_category(slug="", title=name)
             if k in EXACT_MATCH_OVERRIDES:
                 kit_key, kit_label = EXACT_MATCH_OVERRIDES[k]
                 mode, sp_url, sp_label = "specialist", f"https://note.com/toproad_1989/n/{kit_key}", kit_label
-            elif any(w in name for w in acct_kws):
+            elif cat == "booking":
+                mode, sp_url, sp_label = "booking", "", ""
+            elif cat == "accounting":
                 mode, sp_url, sp_label = "accounting", "", ""
             elif any(w in low for w in media_kws):
                 mode, sp_url, sp_label = "ai_media", "", ""
+            elif cat == "outsourcing" and any(w in name for w in ("外注", "デザイン", "動画編集", "発注", "検収", "契約書", "相見積もり")):
+                mode, sp_url, sp_label = "outsourcing", "", ""
             else:
                 mode, sp_url, sp_label = "business_general", "", ""
             candidates.append((c.get("likeCount", 0) or 0, (k, mode, sp_url, sp_label)))

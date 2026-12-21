@@ -82,17 +82,38 @@ BOOKING_KEYWORDS = (
     "医院",
     "クリニック",
     "教室",
+    "整体",
     "店舗",
-    "ウェビナー",
-    "セミナー",
+    "来店",
+    "来院",
+    "通院",
+    "再来",
+    "空き枠",
+    "キャンセル枠",
     "booking",
     "salon",
     "clinic",
-    "seminar",
+    "remind",
+)
+
+OUTSOURCING_KEYWORDS = (
+    "外注",
+    "クリエイター",
+    "デザイン",
+    "バナー",
+    "動画編集",
+    "発注",
+    "検収",
+    "相見積もり",
+    "制作",
+    "契約書",
+    "nda",
+    "outsourcing",
+    "vendor",
 )
 
 AI_LEARNING_KEYWORDS = (
-    "ai",
+    "生成ai",
     "chatgpt",
     "プロンプト",
     "youtube",
@@ -119,8 +140,6 @@ ACCOUNTING_KEYWORDS = (
     "収支",
     "経費",
     "仕訳",
-    "ec",
-    "物販",
     "accounting",
     "tax",
     "invoice",
@@ -129,6 +148,20 @@ ACCOUNTING_KEYWORDS = (
     "finance",
     "backoffice",
 )
+
+
+def classify_affiliate_category(slug: str = "", title: str = "") -> str:
+    """テーマ(slug/title)から最適なアフィリエイトカテゴリを単一ルールで分類する。"""
+    haystack = f"{slug} {title}".lower()
+    if any(kw in haystack for kw in BOOKING_KEYWORDS):
+        return "booking"
+    if any(kw in haystack for kw in OUTSOURCING_KEYWORDS):
+        return "outsourcing"
+    if any(kw in haystack for kw in ACCOUNTING_KEYWORDS):
+        return "accounting"
+    if any(kw in haystack for kw in AI_LEARNING_KEYWORDS):
+        return "ai_learning"
+    return "outsourcing"
 
 
 def load_active_offers() -> list[dict]:
@@ -188,15 +221,14 @@ def pick_offers_for_topic(slug: str = "", title: str = "") -> list[dict]:
     if len(offers) <= 1:
         return offers
 
-    haystack = f"{slug} {title}".lower()
-    if any(kw in haystack for kw in BOOKING_KEYWORDS):
-        preferred_id = "freee_yoyaku"
-    elif any(kw in haystack for kw in ACCOUNTING_KEYWORDS):
-        preferred_id = "mf_tax"
-    elif any(kw in haystack for kw in AI_LEARNING_KEYWORDS):
-        preferred_id = "dmm_ai_camp"
-    else:
-        preferred_id = "coconala_order"
+    cat = classify_affiliate_category(slug=slug, title=title)
+    cat_to_offer = {
+        "booking": "freee_yoyaku",
+        "accounting": "mf_tax",
+        "ai_learning": "dmm_ai_camp",
+        "outsourcing": "coconala_order",
+    }
+    preferred_id = cat_to_offer.get(cat, "coconala_order")
 
     ordered = sorted(offers, key=lambda o: 0 if o.get("id") == preferred_id else 1)
     return ordered

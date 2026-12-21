@@ -27,3 +27,15 @@ CCOの3提案を全面採択する。価格体系（¥500 / ¥980）・「Toproa
 2. `note_auto_publisher.py`（`is_booking` 優先順化＋`is_outsourcing` 新設）と `affiliate_manager.py`（SEOページ下部の `?cat=` 自動付与）を改修し、Webサイトを再ビルドする。
 3. 08:00 前に文法・クラウド互換検証を完了し MinGit 経由で GitHub へ保存・反映する。
 - **厳守事項**: 無料GASの意図的劣化禁止、1記事最大2出口厳守、顧客向け画面での内部ワード禁止。
+
+## 4. Gemini Carbon（High）独立点検による発見事項と全件修正記録
+1. **[Critical-1] 本番GitHub PagesがUTC日付逆転バグで架空Day 49に上書きされていた問題**:
+   - `ceo_orchestrator.py` / `prepare_carbon_morning_context.py` を JST (`+09:00`) かつ `<` 比較へ統一し、`autonomous_daily_cron.yml` に `TZ: Asia/Tokyo` と `if: github.event_name != 'push'` を追加して本番上書きを根治。
+2. **[Critical-2] 本日公開 Note #53（`n12efa8b33f5c`）の手抜きスタブGAS混入**:
+   - 金額抽出・合算・振込手数料差額（110/220/330/440/660/770/880円）自動判定・完了行スキップ・通知付きの完動GASへ即時差し替え、`STUB_GAS_MARKERS` 検査を `note_auto_publisher.py` と `auto_remediation_agent.py` に永久追加。
+3. **[High-1〜3] 誤カテゴリ誘導・文字切れ・壊れたサンプル改行**:
+   - `affiliate_manager.py` に共通分類関数 `classify_affiliate_category` を導入し、`"ec"`/`"ai"`/`"ウェビナー"` 誤爆を完全排除（`creative-task-outsourcing-spec` 等がココナラ `?cat=outsourcing` へ直結）。
+   - `developer_agent.py` の `_shorten_label_naturally` により「銀行振込明細と領」等の文字切れを解消、`free-templates.html` サンプル#3改行と全51枚SEOページのリテラル `\n` を修正。
+4. **[Medium-1〜3 / Low-1〜2]**:
+   - 既存高スキ無料Note上位5本を `?cat=outsourcing` / `?cat=accounting` 直結へ更新。
+   - SEOページ→`index.html?cat=` 連動、Note投稿後の `total_notes` 再同期（`52本`→`53本`）、有料パックサンプル③の `【①】` 補完と `pro-pack.html` 下部固定決済バー追加を実施。

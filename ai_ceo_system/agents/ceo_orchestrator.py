@@ -5,7 +5,9 @@ import sys
 import time
 import traceback
 import urllib.request
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
+
+JST = timezone(timedelta(hours=9))
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
@@ -120,8 +122,8 @@ def run_autonomous_day_cycle(day: int | None = None, cloud_cron: bool = False, b
     wallet = cfo.load_wallet()
     if cloud_cron:
         last_date = wallet.get("last_updated", "")[:10]
-        today_date = datetime.now().astimezone().isoformat()[:10]
-        if last_date and last_date != today_date:
+        today_date = datetime.now(JST).isoformat()[:10]
+        if last_date and last_date < today_date:
             wallet["day"] = min(90, wallet.get("day", 1) + 1)
             cfo.save_wallet(wallet)
     if day is None:
@@ -274,6 +276,9 @@ def run_autonomous_day_cycle(day: int | None = None, cloud_cron: bool = False, b
 
     # Re-fetch published notes so new daily post is reflected in X & status_log
     published_notes = fetch_all_published_notes() or published_notes
+    if published_notes:
+        total_notes = len(published_notes)
+        paid_notes_count = sum(1 for n in published_notes if (n.get("price", 0) or 0) > 0)
     latest_free_note = pick_latest_free_note(published_notes)
     if latest_free_note:
         latest_note_url = latest_free_note["url"]

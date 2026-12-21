@@ -569,7 +569,7 @@ class AutoRemediationAgent:
         free_note_ok = True
         free_note_reason = "ok"
         try:
-            from note_auto_publisher import NoteAutoPublisherAgent, THIN_BOILERPLATE_MARKER
+            from note_auto_publisher import NoteAutoPublisherAgent, STUB_GAS_MARKERS, THIN_BOILERPLATE_MARKER
             day_note_file = MARKETING_DIR / f"free_note_lead_day{day}.txt"
             if not day_note_file.exists():
                 top_niche = niches[0] if niches else {"slug": "subsidy-business-plan", "title": "補助金・事業計画自動化", "avg_hours_saved_monthly": 45, "hourly_wage": 3500}
@@ -579,18 +579,24 @@ class AutoRemediationAgent:
                 has_gas = "function " in fn_txt and "SpreadsheetApp" in fn_txt
                 is_rich = len(fn_txt) >= 1200
                 no_thin = THIN_BOILERPLATE_MARKER not in fn_txt
+                no_stub = not any(m in fn_txt for m in STUB_GAS_MARKERS)
                 no_forbidden = not any(term in fn_txt for term in FORBIDDEN_CUSTOMER_TERMS)
-                free_note_ok = has_gas and is_rich and no_thin and no_forbidden
+                free_note_ok = has_gas and is_rich and no_thin and no_stub and no_forbidden
                 if not free_note_ok:
                     # 再生成で自動修復
                     top_niche = niches[0] if niches else {"slug": "subsidy-business-plan", "title": "補助金・事業計画自動化", "avg_hours_saved_monthly": 45, "hourly_wage": 3500}
                     NoteAutoPublisherAgent().generate_daily_free_lead_article(day=day, niche=top_niche, render_thumbnail=False)
                     fn_txt = day_note_file.read_text(encoding="utf-8", errors="ignore")
-                    free_note_ok = ("function " in fn_txt and len(fn_txt) >= 1200 and not any(term in fn_txt for term in FORBIDDEN_CUSTOMER_TERMS))
+                    free_note_ok = (
+                        "function " in fn_txt
+                        and len(fn_txt) >= 1200
+                        and not any(m in fn_txt for m in STUB_GAS_MARKERS)
+                        and not any(term in fn_txt for term in FORBIDDEN_CUSTOMER_TERMS)
+                    )
                     if free_note_ok:
                         auto_fixed.append(f"Day{day}無料note原稿をGAS完成コード入りの本格実践記事へ再生成完了")
                     else:
-                        free_note_reason = f"len={len(fn_txt)},gas={'function ' in fn_txt}"
+                        free_note_reason = f"len={len(fn_txt)},gas={'function ' in fn_txt},no_stub={not any(m in fn_txt for m in STUB_GAS_MARKERS)}"
         except Exception as e:
             free_note_ok = False
             free_note_reason = f"exception:{e}"

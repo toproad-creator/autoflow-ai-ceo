@@ -23,7 +23,17 @@ try:
 except ImportError:
     NoteThumbnailGenerator = None
 
-from affiliate_manager import ACCOUNTING_KEYWORDS
+from affiliate_manager import ACCOUNTING_KEYWORDS, BOOKING_KEYWORDS, OUTSOURCING_KEYWORDS
+
+STUB_GAS_MARKERS = (
+    "今回は簡易的",
+    "ここにUrlFetchApp",
+    "ここにAPI",
+    "解析待機",
+    "プロンプトに貼り付けて確認",
+    "TODO:",
+    "処理を記述",
+)
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
@@ -151,6 +161,7 @@ note読者が無料で読んで「ここまで具体的で即動くなら、有�
 【禁止事項】
 - 「AI起業対決」「AI CEO」「実験」という語は一切使わないこと。
 - 中身の薄い汎用文ではなく、このテーマ固有の列名・チェック基準・エラー対策が入ったコードを書くこと。
+- 「今回は簡易的なステータス更新を実装」「ここにUrlFetchAppを記述」「解析待機」「プロンプトに貼り付けて確認」「TODO:」等の未実装コメント・スタブ処理は絶対禁止。正規表現・数値比較・差額計算など、実際にスプレッドシート上で判定が完結する完動GASコードを書くこと。また既に処理完了ステータス（例：[完全一致]/[対象外]/DONE）の行はスキップし、毎日トリガー実行しても人間の確認結果を上書きしないこと。
 
 【出力JSON仕様（これのみ出力）】
 {{
@@ -187,6 +198,7 @@ note読者が無料で読んで「ここまで具体的で即動くなら、有�
                     and isinstance(parsed.get("sheet_columns"), list) and len(parsed["sheet_columns"]) >= 4
                     and len(ep) >= 220 and THIN_BOILERPLATE_MARKER not in ep
                     and "function " in gc and "SpreadsheetApp" in gc and len(gc) >= 260
+                    and not any(stub in gc for stub in STUB_GAS_MARKERS)
                 ):
                     return parsed
             except Exception:
@@ -307,14 +319,14 @@ note読者が無料で読んで「ここまで具体的で即動くなら、有�
 
         specialist_note = self._load_specialist_match(niche.get("slug", ""))
         haystack = f"{niche.get('slug', '')} {n_title}".lower()
-        is_booking = any(kw in haystack for kw in ("予約", "サロン", "医院", "クリニック", "教室", "整体", "店舗", "来店", "来院", "通院", "再来", "booking", "salon", "clinic", "remind"))
+        is_booking = any(kw in haystack for kw in BOOKING_KEYWORDS)
+        is_outsourcing = any(kw in haystack for kw in OUTSOURCING_KEYWORDS)
         is_accounting = any(kw in haystack for kw in ACCOUNTING_KEYWORDS)
-        is_outsourcing = any(kw in haystack for kw in ("外注", "クリエイター", "デザイン", "バナー", "動画編集", "発注", "検収", "outsourcing"))
         is_ai_media = any(kw in haystack for kw in ("youtube", "sns", "ショート", "動画", "note", "ブログ", "x投稿", "オウンドメディア", "aiメディア", "動画メディア", "コメント"))
         angle_prefix = f"📌 導入判断のポイント：{note_angle}\n\n" if note_angle else ""
 
         # 無料記事の読者離脱（「7リンク選択肢過多による比較疲れ」）を防ぐため、出口は目的に合致した最大2つに絞る
-        # 単品¥500キットとテーマ一致する場合は必ず単品¥500＋完全版¥980を最優先、次いで単価最高の予約領域(freee予約)をACCOUNTINGより優先
+        # 優先順: 単品¥500一致 > 予約(¥3,000) > 外注(ココナラ) > 経理(¥1,500) > AIメディア > 汎用
         if specialist_note and specialist_note.get("url"):
             bridge_section = (
                 f"{angle_prefix}"
@@ -335,6 +347,16 @@ note読者が無料で読んで「ここまで具体的で即動くなら、有�
                 "② 予約フォローだけでなく集客・経理・採用・シフト管理まで全10業種50業務をGASで一括自動化したい方（先着10部限定 ¥980・通常¥1,980）👇\n"
                 f"{PAID_NOTE_URL}\n"
             )
+        elif is_outsourcing:
+            bridge_section = (
+                f"{angle_prefix}"
+                "※定型チェックや進行管理表の自動化は上のプロンプト＆GASコードで今日からそのまま効率化できます。一方で、LP・バナーデザイン・動画編集・専門システム開発そのものまで自作で抱えると何十時間も本業が止まります。\n\n"
+                "■ 5. この業務をさらに加速させる2つの選択肢（無料プロ相場比較 or 全50選パック）\n"
+                "① 制作・デザイン・専門作業を実績あるプロへ無料会員登録だけで相場比較・相談したい方👇\n"
+                f"{FREE_TOOLS_HUB_URL}?cat=outsourcing\n\n"
+                "② 外注管理だけでなく集客・経理・EC・採用まで全10業種50業務をGASで一括自動化したい方（先着10部限定 ¥980・通常¥1,980）👇\n"
+                f"{PAID_NOTE_URL}\n"
+            )
         elif is_accounting:
             bridge_section = (
                 f"{angle_prefix}"
@@ -344,16 +366,6 @@ note読者が無料で読んで「ここまで具体的で即動くなら、有�
                 "① 外部口座連携・確定申告まで負担ゼロで完結させたい方（初期費用¥0の公式クラウド確定申告を比較）👇\n"
                 f"{FREE_TOOLS_HUB_URL}?cat=accounting\n\n"
                 "② 経理だけでなく見積・請求・補助金・採用まで全10業種50業務をGASで一括自動化したい方（先着10部限定 ¥980・通常¥1,980）👇\n"
-                f"{PAID_NOTE_URL}\n"
-            )
-        elif is_outsourcing:
-            bridge_section = (
-                f"{angle_prefix}"
-                "※定型チェックや進行管理表の自動化は上のプロンプト＆GASコードで今日からそのまま効率化できます。一方で、LP・バナーデザイン・動画編集・専門システム開発そのものまで自作で抱えると何十時間も本業が止まります。\n\n"
-                "■ 5. この業務をさらに加速させる2つの選択肢（無料プロ相場比較 or 全50選パック）\n"
-                "① 制作・デザイン・専門作業を実績あるプロへ無料会員登録だけで相場比較・相談したい方👇\n"
-                f"{FREE_TOOLS_HUB_URL}?cat=outsourcing\n\n"
-                "② 外注管理だけでなく集客・経理・EC・採用まで全10業種50業務をGASで一括自動化したい方（先着10部限定 ¥980・通常¥1,980）👇\n"
                 f"{PAID_NOTE_URL}\n"
             )
         elif is_ai_media:
