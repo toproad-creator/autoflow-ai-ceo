@@ -1,5 +1,5 @@
 {
-  "inspected_at": "2026-12-21T08:00:55.011041+09:00",
+  "inspected_at": "2026-12-21T01:45:59.663588+00:00",
   "total_urls_checked": 59,
   "urls_ok_count": 59,
   "broken_urls": [],
@@ -34,7 +34,7 @@
       "title": "新店舗のプレスリリース、毎回ゼロから書いて配信漏れしてませんか？下書き",
       "has_thumbnail": true,
       "clickable_links_count": 2,
-      "likes": 1,
+      "likes": 0,
       "price": 0,
       "is_paid": false,
       "is_thin_boilerplate": false,
@@ -58,7 +58,7 @@
       "title": "現場の日報が多すぎてトラブルの兆候を見逃していませんか？経営者が夜に確",
       "has_thumbnail": true,
       "clickable_links_count": 2,
-      "likes": 3,
+      "likes": 4,
       "price": 0,
       "is_paid": false,
       "is_thin_boilerplate": false,
@@ -630,54 +630,20 @@
     }
   ],
   "browser_e2e": {
-    "status": "passed",
-    "js_console_errors": [],
-    "tools_tested": {
-      "index_tool": {
-        "title": "AutoFlow AI | 30秒で業務削減額を算出＆自動化プロンプト/GASコード即時生成ツール",
-        "rendered_ok": true,
-        "note_cta_count": 5
-      },
-      "prompt_builder_tool": {
-        "title": "AutoPrompt Studio | 1行の指示を「深津式・構造化プロンプト」へ0秒変換する無料ジェネレーター",
-        "interactive_buttons": 1,
-        "note_cta_count": 5
-      },
-      "gas_debugger_tool": {
-        "title": "AutoFix AI | Google Apps Script(GAS)エラー＆AIプロンプト3秒診断・自動修正ツール",
-        "interactive_buttons": 1,
-        "note_cta_count": 5
-      },
-      "free_templates_page": {
-        "title": "無料サンプル5選 vs 完全版50選 | AutoFlow AI プロンプト＆GAS自動化レシピ",
-        "sample_copy_buttons": 5,
-        "note_cta_count": 4
-      },
-      "free_tools_hub": {
-        "title": "設定不要・無料登録で使えるおすすめ業務自動化サービス比較 | AutoFlow",
-        "a8_links_count": 4,
-        "note_cta_count": 1
-      },
-      "sales_lp": {
-        "title": "AutoFlow Pro Pack | 全職種対応50種AIプロンプト＆GAS自動化テンプレート完全版 (先着10部限定 ¥980)",
-        "note_cta_count": 3
-      }
-    }
+    "status": "skipped_no_playwright"
   },
   "windows_scheduler_check": {
-    "registered": true,
-    "raw_summary": "\nフォルダー\\\nホスト名:                                       DESKTOP-T8LTA9P\nタスク名:                                       \\Antigravity_AI_CEO_Daily\n次回の実行時刻:                                 2026/12/22 8:00:00\n状態:                                           実行中\nログオン モード:                                対話型のみ\n前回の実行時刻:                                 2026/12/21 8:00:01\n前回の結果:                                     267009\n作成者:                                         DESKTOP-T8LTA9P\\山内　裕加里\n実行するタスク:                                 C:\\Users\\yukar\\AppData\\Local\\Programs\\Python\\Python314\\python.exe C:\\Users\\yukar\\Deskt"
+    "status": "cloud_linux_env"
   },
   "github_actions_check": {
     "status": "checked",
-    "run_id": 50690741744,
+    "run_id": 50692241124,
     "latest_conclusion": "success",
-    "updated_at": "2026-12-20T22:53:33Z",
-    "html_url": "https://github.com/toproad-creator/autoflow-ai-ceo/actions/runs/50690741744",
+    "updated_at": "2026-12-20T23:08:25Z",
+    "html_url": "https://github.com/toproad-creator/autoflow-ai-ceo/actions/runs/50692241124",
     "healthy": true
   },
   "detected_issues": [
-    "【システム警告検知】直近の自動実行ログで警告が記録されています（例: [2026-12-19T16:44:03.744249+09:00] [8/9 CMO Short Pipeline] Warning: timed out）。",
     "【最重要課題：未収益】実ユーザー反響は note 52本（累計スキ129件 / 有料8本・スキ10件）・GitHubページ訪問1名（自動clone除く）に対し売上¥0。最上位反応テーマ『【無料コピペOK】Amazon・楽天の競合商』からの¥500単品決済および¥980完全版への納得導線強化が必要です。"
   ],
   "overall_healthy": true
