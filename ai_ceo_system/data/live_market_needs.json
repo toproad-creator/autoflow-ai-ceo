@@ -1,10 +1,10 @@
 {
-  "analyzed_at": "2026-12-21T01:45:32.792048+00:00",
+  "analyzed_at": "2026-12-22T07:50:01.746852+09:00",
   "api_status": {
     "own_api": "live",
-    "trend_api": "fallback"
+    "trend_api": "live"
   },
-  "market_summary": "実測スキ反響（52記事）と外部市場トレンド（3件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「EC・物販の在庫管理＆価格改定自動化」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」。",
+  "market_summary": "実測スキ反響（52記事）と外部市場トレンド（15件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」「EC・物販の在庫管理＆価格改定自動化」。",
   "top_winner_niches": [
     {
       "slug": "subsidy-business-plan",
@@ -19,18 +19,6 @@
       "status": "winner"
     },
     {
-      "slug": "ec-inventory",
-      "title": "EC・物販の在庫管理＆価格改定自動化",
-      "avg_hours_saved_monthly": 42,
-      "hourly_wage": 2500,
-      "actual_likes": 16,
-      "matched_own_articles": 4,
-      "trend_matches": 1,
-      "affiliate_synergy": false,
-      "demand_score": 189.1,
-      "status": "winner"
-    },
-    {
       "slug": "hr-resume-screening",
       "title": "採用・人事の職務経歴書スクリーニング＆面接質問自動生成",
       "avg_hours_saved_monthly": 32,
@@ -41,27 +29,53 @@
       "affiliate_synergy": false,
       "demand_score": 179.0,
       "status": "winner"
+    },
+    {
+      "slug": "ec-inventory",
+      "title": "EC・物販の在庫管理＆価格改定自動化",
+      "avg_hours_saved_monthly": 42,
+      "hourly_wage": 2500,
+      "actual_likes": 16,
+      "matched_own_articles": 4,
+      "trend_matches": 0,
+      "affiliate_synergy": false,
+      "demand_score": 176.0,
+      "status": "winner"
     }
   ],
   "external_trends_top5": [
     {
       "query": "GAS 自動化",
-      "title": "スプレッドシート×GASで請求書・集計作業を完全自動化する実務テンプレート",
-      "likes": 45,
-      "price": 980,
-      "is_paid": true
-    },
-    {
-      "query": "AI 業務効率化 プロンプト",
-      "title": "コピペで使えるAI構造化プロンプト＆SNS・営業メール半自動化ガイド",
-      "likes": 38,
-      "price": 980,
-      "is_paid": true
+      "title": "Excel・スプレッドシートの手作業を自動化する方法｜AI・GAS・Pythonで実現する業務効率化とコスト削減",
+      "likes": 0,
+      "price": 0,
+      "is_paid": false
     },
     {
       "query": "GAS 自動化",
-      "title": "Googleドライブ請求書整理・LINEステップ・EC在庫通知の時短スクリプト",
-      "likes": 29,
+      "title": "kintone×GASで自動化｜毎月の「印刷して手渡し」をメールにした話",
+      "likes": 0,
+      "price": 0,
+      "is_paid": false
+    },
+    {
+      "query": "GAS 自動化",
+      "title": "コピペで動いた、で終わってない？ Gemini×GAS・HTMLで「長く使える仕組み」を作るコツ",
+      "likes": 0,
+      "price": 0,
+      "is_paid": false
+    },
+    {
+      "query": "GAS 自動化",
+      "title": "業務自動化ツールはどれを選ぶ？GAS・Zapier・Make・n8nを初心者向けに比較【詳細プロンプト付き】",
+      "likes": 0,
+      "price": 0,
+      "is_paid": false
+    },
+    {
+      "query": "GAS 自動化",
+      "title": "業務のAI化は3つの段階で進める。全自動を急がず、まず1人の手元の自動化を増やす",
+      "likes": 0,
       "price": 0,
       "is_paid": false
     }

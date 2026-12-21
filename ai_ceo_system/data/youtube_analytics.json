@@ -1,17 +1,24 @@
 {
-  "synced_at": "2026-12-20T23:00:17.851Z",
+  "synced_at": "2026-12-21T22:45:49.366Z",
   "videos_count": 47,
-  "total_views": 28682,
+  "total_views": 29374,
   "total_likes": 80,
   "total_comments": 2,
-  "avg_views_per_video": 610,
-  "winning_concept": "放置AIの行動ログ・実績ドキュメント",
+  "avg_views_per_video": 625,
+  "winning_concept": "AIの失敗と自己修復ドキュメント",
   "concept_performance": [
+    {
+      "concept": "AIの失敗と自己修復ドキュメント",
+      "videos_count": 1,
+      "total_views": 1074,
+      "avg_views": 1074,
+      "total_likes": 0
+    },
     {
       "concept": "放置AIの行動ログ・実績ドキュメント",
       "videos_count": 1,
-      "total_views": 992,
-      "avg_views": 992,
+      "total_views": 996,
+      "avg_views": 996,
       "total_likes": 4
     },
     {
@@ -24,8 +31,8 @@
     {
       "concept": "AI役員会議の対立・軌道修正ドキュメント",
       "videos_count": 1,
-      "total_views": 505,
-      "avg_views": 505,
+      "total_views": 506,
+      "avg_views": 506,
       "total_likes": 1
     },
     {
@@ -36,17 +43,10 @@
       "total_likes": 7
     },
     {
-      "concept": "AIの失敗と自己修復ドキュメント",
-      "videos_count": 1,
-      "total_views": 388,
-      "avg_views": 388,
-      "total_likes": 0
-    },
-    {
       "concept": "手作業損失ビフォーアフター比較回",
       "videos_count": 9,
-      "total_views": 1300,
-      "avg_views": 144,
+      "total_views": 1301,
+      "avg_views": 145,
       "total_likes": 4
     }
   ],

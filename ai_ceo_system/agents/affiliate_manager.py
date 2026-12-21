@@ -265,6 +265,8 @@ def render_single_topic_affiliate_card_html(
     if not ordered:
         return ""
     offer = ordered[0]
+    cat = offer.get("category", "")
+    cat_suffix = f"?cat={cat}" if cat in ("accounting", "booking", "outsourcing", "ai_learning") and "?" not in free_tools_href else ""
     diy_reason = offer.get("diy_limit_reason", "")
     diy_note = (
         f'<p class="text-[11px] text-amber-200/90 bg-slate-950/80 border border-slate-800 rounded-lg p-3 mb-4 leading-relaxed">'
@@ -287,6 +289,6 @@ def render_single_topic_affiliate_card_html(
       </div>
     </div>
     <div class="pt-2 border-t border-slate-800/80">
-      <a href="{free_tools_href}" class="text-xs font-bold text-sky-400 hover:underline">→ 無料登録で使える他のおすすめサービスも比較してみる</a>
+      <a href="{free_tools_href}{cat_suffix}" class="text-xs font-bold text-sky-400 hover:underline">→ 無料登録で使える他のおすすめサービスも比較してみる</a>
     </div>
   </div>"""

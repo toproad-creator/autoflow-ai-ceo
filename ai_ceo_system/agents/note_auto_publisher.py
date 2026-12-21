@@ -307,13 +307,14 @@ note読者が無料で読んで「ここまで具体的で即動くなら、有�
 
         specialist_note = self._load_specialist_match(niche.get("slug", ""))
         haystack = f"{niche.get('slug', '')} {n_title}".lower()
+        is_booking = any(kw in haystack for kw in ("予約", "サロン", "医院", "クリニック", "教室", "整体", "店舗", "来店", "来院", "通院", "再来", "booking", "salon", "clinic", "remind"))
         is_accounting = any(kw in haystack for kw in ACCOUNTING_KEYWORDS)
-        is_booking = any(kw in haystack for kw in ("予約", "サロン", "医院", "クリニック", "教室", "整体", "店舗", "来店", "来院", "booking", "salon", "clinic", "remind"))
+        is_outsourcing = any(kw in haystack for kw in ("外注", "クリエイター", "デザイン", "バナー", "動画編集", "発注", "検収", "outsourcing"))
         is_ai_media = any(kw in haystack for kw in ("youtube", "sns", "ショート", "動画", "note", "ブログ", "x投稿", "オウンドメディア", "aiメディア", "動画メディア", "コメント"))
         angle_prefix = f"📌 導入判断のポイント：{note_angle}\n\n" if note_angle else ""
 
         # 無料記事の読者離脱（「7リンク選択肢過多による比較疲れ」）を防ぐため、出口は目的に合致した最大2つに絞る
-        # 単品¥500キットとテーマ一致する場合は必ず単品¥500＋完全版¥980を最優先（ACCOUNTING_KEYWORDSに含まれるec/物販より優先）
+        # 単品¥500キットとテーマ一致する場合は必ず単品¥500＋完全版¥980を最優先、次いで単価最高の予約領域(freee予約)をACCOUNTINGより優先
         if specialist_note and specialist_note.get("url"):
             bridge_section = (
                 f"{angle_prefix}"
@@ -321,6 +322,17 @@ note読者が無料で読んで「ここまで具体的で即動くなら、有�
                 f"① まずは今回の領域だけを専用プロンプト5本＋エラー通知付きGAS3本で即導入したい方（単品ワンコイン ¥{int(specialist_note.get('price', 500)):,}）👇\n"
                 f"{specialist_note['url']}\n\n"
                 "② 補助金・採用・EC・経理まで全10業種50選すべてを1本あたり約19円でまとめて手に入れたい方（先着10部限定 ¥980・通常¥1,980）👇\n"
+                f"{PAID_NOTE_URL}\n"
+            )
+        elif is_booking:
+            bridge_section = (
+                f"{angle_prefix}"
+                "※正直にお伝えすると、上のGASは「既存台帳からのリマインドやお礼連絡の自動化」には非常に有効ですが、"
+                "新規お客様向けのネット予約受付、空き枠のリアルタイム更新、二重予約防止やキャンセル変更までを自前コードで保守し続けるのはリスクが高くなります。\n\n"
+                "■ 5. 次に取るべき2つの選択肢（¥0公式予約システム or 全50選パック）\n"
+                "① ネット予約受付・空き枠管理・自動リマインドまで初期費用・月額¥0プランから安全に始めたい方（公式の無料予約システムを見る）👇\n"
+                f"{FREE_TOOLS_HUB_URL}?cat=booking\n\n"
+                "② 予約フォローだけでなく集客・経理・採用・シフト管理まで全10業種50業務をGASで一括自動化したい方（先着10部限定 ¥980・通常¥1,980）👇\n"
                 f"{PAID_NOTE_URL}\n"
             )
         elif is_accounting:
@@ -334,15 +346,14 @@ note読者が無料で読んで「ここまで具体的で即動くなら、有�
                 "② 経理だけでなく見積・請求・補助金・採用まで全10業種50業務をGASで一括自動化したい方（先着10部限定 ¥980・通常¥1,980）👇\n"
                 f"{PAID_NOTE_URL}\n"
             )
-        elif is_booking:
+        elif is_outsourcing:
             bridge_section = (
                 f"{angle_prefix}"
-                "※正直にお伝えすると、上のGASは「既存台帳からのリマインドやお礼連絡の自動化」には非常に有効ですが、"
-                "新規お客様向けのネット予約受付、空き枠のリアルタイム更新、二重予約防止やキャンセル変更までを自前コードで保守し続けるのはリスクが高くなります。\n\n"
-                "■ 5. 次に取るべき2つの選択肢（¥0公式予約システム or 全50選パック）\n"
-                "① ネット予約受付・空き枠管理・自動リマインドまで初期費用・月額¥0プランから安全に始めたい方（公式の無料予約システムを見る）👇\n"
-                f"{FREE_TOOLS_HUB_URL}?cat=booking\n\n"
-                "② 予約フォローだけでなく集客・経理・採用・シフト管理まで全10業種50業務をGASで一括自動化したい方（先着10部限定 ¥980・通常¥1,980）👇\n"
+                "※定型チェックや進行管理表の自動化は上のプロンプト＆GASコードで今日からそのまま効率化できます。一方で、LP・バナーデザイン・動画編集・専門システム開発そのものまで自作で抱えると何十時間も本業が止まります。\n\n"
+                "■ 5. この業務をさらに加速させる2つの選択肢（無料プロ相場比較 or 全50選パック）\n"
+                "① 制作・デザイン・専門作業を実績あるプロへ無料会員登録だけで相場比較・相談したい方👇\n"
+                f"{FREE_TOOLS_HUB_URL}?cat=outsourcing\n\n"
+                "② 外注管理だけでなく集客・経理・EC・採用まで全10業種50業務をGASで一括自動化したい方（先着10部限定 ¥980・通常¥1,980）👇\n"
                 f"{PAID_NOTE_URL}\n"
             )
         elif is_ai_media:
