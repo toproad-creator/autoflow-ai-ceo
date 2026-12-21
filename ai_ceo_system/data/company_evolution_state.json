@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T07:49:59.133172+09:00",
+  "generated_at": "2026-12-22T08:01:11.139566+09:00",
   "day": 48,
   "market_needs_insight": {
     "api_status": {
@@ -17,14 +17,14 @@
       },
       {
         "query": "GAS 自動化",
-        "title": "コピペで動いた、で終わってない？ Gemini×GAS・HTMLで「長く使える仕組み」を作るコツ",
+        "title": "kintone×GASで自動化｜毎月の「印刷して手渡し」をメールにした話",
         "likes": 0,
         "price": 0,
         "is_paid": false
       },
       {
         "query": "GAS 自動化",
-        "title": "kintone×GASで自動化｜毎月の「印刷して手渡し」をメールにした話",
+        "title": "コピペで動いた、で終わってない？ Gemini×GAS・HTMLで「長く使える仕組み」を作るコツ",
         "likes": 0,
         "price": 0,
         "is_paid": false
@@ -48,9 +48,9 @@
   "selection_and_focus": {
     "winners_top3": [
       {
-        "slug": "clinic-salon-remind",
-        "title": "サロン・医院・教室の予約前日リマインド＆再来院お礼メッセージ自動生成",
-        "demand_score": 82.8,
+        "slug": "banking-receipt-discrepancy-dete",
+        "title": "銀行振込明細と領収書の突合による経費計上漏れAI自動検知システム",
+        "demand_score": 88.7,
         "actual_likes": 0,
         "action": "トップページ＆セールスLPの最上位枠へ自動昇格・集中訴求"
       },
@@ -88,9 +88,9 @@
     ]
   },
   "dynamic_offer_config": {
-    "updated_at": "2026-12-22T07:49:59.133172+09:00",
+    "updated_at": "2026-12-22T08:01:11.137589+09:00",
     "board_sync_note": "Day 48 経営会議＆市場ニーズ調査をサイト・LPへ自動反映済",
-    "internal_goal_ref": "08:00自動実行による banking-receipt-discrepancy-dete（Note #53）公開と Day 48実験ショート公開により初収益を狙う",
+    "internal_goal_ref": "08:00自動実行による banking-receipt-discrepancy-dete（Note #53）公開と Day 48検証ショート公開、および?ca",
     "board_directives": {
       "priority_niche_slug": "banking-receipt-discrepancy-dete",
       "web_hero_hook": "年末の銀行明細×領収書突き合わせから予約リマインド・EC在庫・補助金まで、無料GASと¥0公式連携で月22〜45時間削減",
@@ -99,17 +99,17 @@
       "short_opening_hook": "宣伝をやめてAIの失敗と自己修復をそのまま公開したDay47ショートが一晩で1074再生へ急伸し、累計2万9374再生に到達。それでも売上0円の壁を破るため反対役AIが年末需要に合わせて仕掛けたDay48の一手を記録する"
     },
     "hero_badge": "注目レシピTOP3反映中｜先着10部限定 50%OFF（¥1,980 ➔ ¥980）",
-    "spotlight_headline": "今もっとも選ばれている自動化テーマ：サロン・医院・教室の予約前日リマインド＆再来院お礼メッセージ自動生成",
-    "spotlight_subcopy": "実務ユーザーの要望が多い「サロン・医院・教室の予約前日リマインド＆再来院お礼メッセージ自動生成」「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」をはじめ、全10業種・50種類のコピペ完結テンプレートを収録。無料エリアで実物完成コード2本をそのままお試しいただけます。",
+    "spotlight_headline": "今もっとも選ばれている自動化テーマ：銀行振込明細と領収書の突合による経費計上漏れAI自動検知システム",
+    "spotlight_subcopy": "実務ユーザーの要望が多い「銀行振込明細と領収書の突合による経費計上漏れAI自動検知システム」「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」をはじめ、全10業種・50種類のコピペ完結テンプレートを収録。無料エリアで実物完成コード2本をそのままお試しいただけます。",
     "winner_highlights": [
       {
         "rank": 1,
-        "slug": "clinic-salon-remind",
-        "title": "サロン・医院・教室の予約前日リマインド＆再来院お礼メッセージ自動生成",
-        "avg_hours_saved_monthly": 19,
-        "hourly_wage": 2500,
-        "yearly_yen": 570000,
-        "demand_score": 82.8,
+        "slug": "banking-receipt-discrepancy-dete",
+        "title": "銀行振込明細と領収書の突合による経費計上漏れAI自動検知システム",
+        "avg_hours_saved_monthly": 22,
+        "hourly_wage": 3500,
+        "yearly_yen": 924000,
+        "demand_score": 88.7,
         "actual_likes": 0
       },
       {
@@ -155,7 +155,7 @@
       "price_label": "限定 ¥980（定価 ¥1,980 / 先着10部）",
       "target": "エラー対策済みの実用コード50本を今すぐ現場導入したい方",
       "features": [
-        "需要TOP3（サロン・医院等）含む全50本収録",
+        "需要TOP3（銀行振込明細と領収書等）含む全50本収録",
         "エラーリトライ・通知連携付きの完成GASコード",
         "購入前に無料部分で実物2本＆全50一覧を確認可能"
       ],
@@ -220,7 +220,7 @@
         "role": "市場ニーズ調査AI",
         "hired_reason": "「何が求められているか」を外の市場データから毎日特定し、企画の空回りを防ぐため",
         "status": "active",
-        "today_task": "noteトレンドと実測スキを分析し「サロン・医院・教室の予約前日リマインド＆再来院お礼メッセージ自動生成」など上位3需要を特定"
+        "today_task": "noteトレンドと実測スキを分析し「銀行振込明細と領収書の突合による経費計上漏れAI自動検知システム」など上位3需要を特定"
       },
       {
         "id": "copy_optimizer_ai",
@@ -263,7 +263,7 @@
       "name": "AutoFlow Suite（GAS×AI 業務自動化ツール＆50選テンプレート販売）",
       "stage": "初期収益化（0→1突破最優先）",
       "allocation_pct": 65,
-      "kpis": "累計売上 ¥0 / ツール利用 328回 / noteスキ 129件",
+      "kpis": "累計売上 ¥0 / ツール利用 337回 / noteスキ 129件",
       "next_milestone": "先着10部 ¥980 パック・単品¥500初成約と導線確立"
     },
     {
