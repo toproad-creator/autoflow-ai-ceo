@@ -410,7 +410,7 @@ class ExecutiveBoardAgent:
     "priority_niche_slug": "次の候補slugから本日最優先で攻める1つをそのまま選択: {candidate_slugs_str}",
     "web_hero_hook": "トップページ(index.html)とLPに即座に表示する顧客向けキャッチコピー（30〜52文字・『実験』『対決』『AI CEO』等の内部語句は絶対禁止）",
     "free_tools_lead_copy": "比較ページ(free-tools.html)冒頭に表示する、読者が納得して無料公式ツール（確定申告・外注）を試したくなるリード文（55〜105文字・内部語句禁止）",
-    "note_persuasion_angle": "note無料記事の解説パートに盛り込む、本日の会議で決めた具体的な納得切り口（55〜105文字・内部語句禁止）",
+    "note_persuasion_angle": "note無料記事の解説パートに盛り込む、本日の会議で決めた具体的な納得切り口（55〜105文字・内部語句禁止。※記事末尾には必ず2つの選択肢が表示されるため、「一つだけ」「単一出口」等の矛盾表現や架空のパッケージ名は絶対禁止）",
     "short_opening_hook": "本日のYouTubeショート（AI起業実験ドキュメンタリー）冒頭で伝える『今日のリアルな実験実績・失敗・AI役員の対立ポイント』（※視聴者への『まだ手作業？』等の宣伝煽りや価格売り込みは禁止）"
   }}
 }}"""
@@ -425,9 +425,11 @@ class ExecutiveBoardAgent:
             return None
 
         default_slug = ranked_cand[0].get("slug", "subsidy-business-plan") if ranked_cand else "subsidy-business-plan"
+        unposted_slug_set = {n.get("slug") for n in unposted_cand if n.get("slug")}
+        allowed_slug_set = unposted_slug_set or valid_slug_set
         raw_dir = s3_data.get("execution_directives") if isinstance(s3_data.get("execution_directives"), dict) else {}
         chosen_slug = str(raw_dir.get("priority_niche_slug") or "").strip().split("（")[0].strip()
-        if valid_slug_set and chosen_slug not in valid_slug_set:
+        if allowed_slug_set and chosen_slug not in allowed_slug_set:
             chosen_slug = default_slug
         exec_directives = {
             "priority_niche_slug": chosen_slug or default_slug,
