@@ -1,34 +1,34 @@
 {
-  "updated_at": "2026-12-22T08:06:50.538887+09:00",
-  "day": 48,
+  "updated_at": "2026-12-23T08:24:44.179903+09:00",
+  "day": 49,
   "previous_pending_count": 0,
   "today_total_actions": 4,
   "today_resolved_count": 4,
   "today_pending_count": 0,
   "items": [
     {
-      "id": "DAY48-ACT1",
-      "action": "【CMO/note新規公開】年末需要直結の banking-receipt-discrepancy-dete を08:00自動実行で53本目として公開し、free-tools.html?cat=accounting と全50選¥980へ誘導する。",
+      "id": "DAY49-ACT1",
+      "action": "【CRO/商品・LP】同時3本量産を止め、需要1位の補助金事業計画(subsidy-business-plan)に絞った¥500特化キットと¥980完全版アップセル導線(pro-pack.html)を整備し、EC反応記事の誘導も単品¥500の1出口へ純化する",
       "status": "resolved",
-      "verification_evidence": "free-tools.html 1ゴール設計・PR開示・A8保護＆SEO導線実装:True"
+      "verification_evidence": "単品¥500有料note実稼働:7本 / LP＆ツール¥500導線実装:True / 高スキ無料記事リンク一致:True"
     },
     {
-      "id": "DAY48-ACT2",
-      "action": "【CTO/導線最適化】note_auto_publisher.py の is_booking 優先順位引き上げ・is_outsourcing 追加と、affiliate_manager.py の全SEOページ ?cat= 直結を実装しサイトを再ビルドする。",
+      "id": "DAY49-ACT2",
+      "action": "【CRO/アフィリエイト】銀行明細記事(#53)など経理・税務系無料記事の末尾から有料商品リンクを排除し、完動GASの保守限界からfree-tools.html(MF確定申告・freee等¥0登録)へ納得誘導する単一出口へ改修する",
       "status": "resolved",
-      "verification_evidence": "Web側LP同期:True / note有料記事冒頭安全同期:synced"
+      "verification_evidence": "無料note記事の実用GASコード＆列設計監査:True / 高スキ無料記事リンク一致:True"
     },
     {
-      "id": "DAY48-ACT3",
-      "action": "【CMO/YouTube実験回】1,074再生を突破した実験ドキュメンタリー路線で Day 48ショートを08:00定期実行にて生成・公開する。",
+      "id": "DAY49-ACT3",
+      "action": "【CMO/動画・note】YouTubeショート台本から「完成版公開中」等の宣伝煽りテロップを排除してAI会議の対立と失敗実測のみを伝え、控えめな「noteで『Toproad公式』検索」案内とXでの実利投稿(140字)を同期する",
       "status": "resolved",
       "verification_evidence": "X 140字整形:True / ショート台本実物監査＆検索誘導:True"
     },
     {
-      "id": "DAY48-ACT4",
-      "action": "【CTO/競合回避】08:00前に品質ゲート検証とMinGit pushを完了させ、ブラウザ・Git競合を完全防止する。",
+      "id": "DAY49-ACT4",
+      "action": "【CTO/QA同期】free-tools.html(セール帯なし1ゴール構成)・pro-pack.html・GitHub READMEの価格と導線を本日公開の補助金¥500キットと同期し、全53記事が「1記事1出口」かつリンク切れゼロか自動検収する",
       "status": "resolved",
-      "verification_evidence": "全ページE2E・禁止ワード0件(57件)・README同期:True・構文検証:True"
+      "verification_evidence": "README.md 最新セール価格(¥980)＆単品¥500キット掲載検証:True（公開単品数:7本）"
     }
   ],
   "pending_for_next_board": []

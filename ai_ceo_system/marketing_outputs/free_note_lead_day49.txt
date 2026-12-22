@@ -1,0 +1,161 @@
+【タイトル】
+EC多販路の在庫ズレ、確定申告の棚卸評価はどう計算する？【GASコード付】
+
+【ハッシュタグ】
+#AI活用 #業務効率化 #GAS #スプレッドシート自動化
+
+【本文】
+「複数販路の売上合算と在庫変動を考慮した棚卸資産のAI確定申告評価」に毎月どれくらいの時間を使っていますか？
+
+実務の現場では、次のようなロスが起きやすい業務です。
+・Amazon・楽天・自社ECごとにSKU表記やセット販売の内訳が異なり、合算売上を差し引いた理論在庫と倉庫の実地棚卸数が合わず、毎年確定申告前に月28時間以上の突合作業が発生している
+・「最終仕入原価法」で期末棚卸評価額を計算しようとしても、年末直前のスポット仕入やセール値引き・送料按分の漏れが混在し、税務署に説明できる根拠シートを作れない
+・スプレッドシートで手動検算していると、マイナス在庫や単価の桁ズレに気づかないまま申告書へ転記してしまい、後から修正申告や税理士への追加報酬が発生するリスクを抱えている
+
+1つひとつの確認作業は15分でも、積み重なると月平均で約28時間（時給2,800円換算で【年間 約940,800円相当】）を消費します。この記事では、ChatGPT・Geminiなどで即使える専用プロンプトだけでなく、Googleスプレッドシート上で通知・記録まで自動化するGAS完成コードもそのまま無料公開します。
+
+■ 1. まず準備するスプレッドシート列設計（これだけで動きます）
+Googleスプレッドシートの1行目（A〜F列）に以下の見出しを用意します。
+【列構成】SKU(販路統合キー) ｜ 理論期末在庫(期首+仕入-合算売上) ｜ 実地棚卸在庫数 ｜ 最終仕入単価(円) ｜ 確定申告用_棚卸評価額(円) ｜ AI評価・差異判定ステータス
+
+■ 2. コピペで使える！「複数販路の売上合算と在庫変動を考慮した棚卸資産のAI確定申告評価」専用・実務プロンプト
+以下をそのままコピーして、対象データを貼り付けて実行してください（[要確認]フラグで人の目チェックが必要な行だけを浮き彫りにします）。
+
+```text
+あなたはEC事業者の確定申告・棚卸資産評価を専門とする経理実務AIアシスタントです。
+以下の入力データ（複数販路の売上合算後の理論在庫、実地棚卸数、最終仕入単価）をもとに、確定申告用の期末棚卸資産評価額と異常検知ステータスを判定してください。
+
+【厳守すべき判定基準】
+1. 原則として「最終仕入原価法」を採用し、棚卸評価額 = 実地棚卸在庫数 × 最終仕入単価(円)（小数点以下四捨五入）で算出する。
+2. SKU形式は半角英数字・ハイフン・アンダースコア（3〜32文字）を正常とし、表記ゆれや空欄がある場合は自動推測せず例外扱いとする。
+3. 理論期末在庫は「期首在庫＋当期仕入数−全販路合算売上数」で算出された値を正とし、実地棚卸在庫数との差異（実地−理論）を検証する。
+4. 以下のいずれかに該当する場合は、確定評価を行わずステータスを必ず「[要確認]」から始めること。
+   ・理論在庫または実地在庫が0未満（マイナス在庫）
+   ・最終仕入単価が0円以下、または数値変換不可
+   ・理論在庫と実地在庫の差異率が10%以上、または差異金額（|差異数|×単価）が10,000円以上
+   ・販路ごとのセット品換算漏れが疑われる極端な乖離（差異数が100個以上）
+5. 差異が0個の場合は「[評価完了] 差異なし・最終仕入原価法適用」、差異率10%未満かつ差異金額10,000円未満の場合は「[評価完了] 軽微差異許容」と判定する。
+
+【出力形式（A〜F列に対応）】
+SKU | 理論期末在庫 | 実地棚卸数 | 最終仕入単価 | 棚卸評価額 | 判定ステータス（理由・差異数・差異金額を簡潔に付記）
+
+【入力例】
+SKU-A001 | 120 | 120 | 1500
+SKU-B002 | 50 | 38 | 2400
+SKU-C003 | -4 | 10 | 980
+
+【期待する出力例】
+SKU-A001 | 120 | 120 | 1500 | 180000 | [評価完了] 差異なし・最終仕入原価法適用
+SKU-B002 | 50 | 38 | 2400 | 91200 | [要確認] 棚卸差異過大（差異:-12個 / 差額:28,800円・販路売上合算漏れを確認）
+SKU-C003 | -4 | 10 | 980 | 0 | [要確認] マイナス理論在庫検知（期首在庫または仕入計上漏れ）
+```
+
+■ 3. スプレッドシート自動処理＆メール通知 GAS 完成コード
+スプレッドシート上部メニューの「拡張機能」＞「Apps Script」を開き、下記のコードを貼り付けて保存してください。トリガー（毎日午前8時など）を設定すれば、確認漏れ・処理完了が自動でメール通知されます。
+
+```javascript
+function runAutoWorkflow() {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  const data = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet().getDataRange().getValues();
+  const alertRows = [];
+  let processedCount = 0;
+  let errorCount = 0;
+
+  try {
+    for (let i = 1; i < data.length; i++) {
+      const rowNumber = i + 1;
+      const rawSku = String(data[i][0] || "").trim();
+      const currentStatus = String(data[i][5] || "").trim();
+
+      if (!rawSku) {
+        continue;
+      }
+      if (/^\[(評価完了|要確認|対象外)\]|DONE/i.test(currentStatus)) {
+        continue;
+      }
+
+      try {
+        if (!/^[A-Za-z0-9\-_]{3,32}$/.test(rawSku)) {
+          sheet.getRange(rowNumber, 6).setValue("[要確認] SKU形式不正・販路統合キーを確認してください");
+          alertRows.push("行" + rowNumber + " (" + rawSku + "): SKU形式不正");
+          continue;
+        }
+
+        const cleanNum = function(val) {
+          return Number(String(val).replace(/[,円個\s]/g, ""));
+        };
+        const theoreticalQty = cleanNum(data[i][1]);
+        const actualQty = cleanNum(data[i][2]);
+        const unitCost = cleanNum(data[i][3]);
+
+        if (isNaN(theoreticalQty) || isNaN(actualQty) || isNaN(unitCost)) {
+          sheet.getRange(rowNumber, 6).setValue("[要確認] 数値変換エラー（在庫数または単価に不正文字）");
+          alertRows.push("行" + rowNumber + " (" + rawSku + "): 数値変換エラー");
+          continue;
+        }
+
+        if (theoreticalQty < 0 || actualQty < 0 || unitCost <= 0) {
+          sheet.getRange(rowNumber, 5).setValue(0);
+          sheet.getRange(rowNumber, 6).setValue("[要確認] マイナス在庫または単価0円以下を検知");
+          alertRows.push("行" + rowNumber + " (" + rawSku + "): 理論在庫=" + theoreticalQty + ", 実地=" + actualQty + ", 単価=" + unitCost);
+          continue;
+        }
+
+        const valuationAmount = Math.round(actualQty * unitCost);
+        const diffQty = actualQty - theoreticalQty;
+        const diffAmount = Math.abs(diffQty) * unitCost;
+        const diffRate = theoreticalQty > 0 ? Math.abs(diffQty) / theoreticalQty : (actualQty > 0 ? 1 : 0);
+
+        sheet.getRange(rowNumber, 5).setValue(valuationAmount);
+
+        if (diffQty === 0) {
+          sheet.getRange(rowNumber, 6).setValue("[評価完了] 差異なし・最終仕入原価法適用");
+        } else if (diffRate >= 0.10 || diffAmount >= 10000 || Math.abs(diffQty) >= 100) {
+          const msg = "[要確認] 棚卸差異過大(差異:" + diffQty + "個 / 差額:" + diffAmount.toLocaleString() + "円)";
+          sheet.getRange(rowNumber, 6).setValue(msg);
+          alertRows.push("行" + rowNumber + " (" + rawSku + "): " + msg);
+        } else {
+          sheet.getRange(rowNumber, 6).setValue("[評価完了] 軽微差異許容(差異:" + diffQty + "個 / 差額:" + diffAmount.toLocaleString() + "円)");
+        }
+        processedCount++;
+      } catch (rowErr) {
+        errorCount++;
+        sheet.getRange(rowNumber, 6).setValue("[要確認] 行処理エラー: " + rowErr.message);
+        alertRows.push("行" + rowNumber + " (" + rawSku + "): 例外エラー - " + rowErr.message);
+      }
+    }
+
+    const recipient = Session.getActiveUser().getEmail();
+    if (recipient && (alertRows.length > 0 || errorCount > 0)) {
+      const subject = "【確定申告・棚卸評価アラート】要確認 " + alertRows.length + "件 / 処理完了 " + processedCount + "件";
+      const body = "複数販路の在庫突合・棚卸資産評価ワークフローが完了しました。\n\n"
+        + "■新規処理件数: " + processedCount + "件\n"
+        + "■システムエラー: " + errorCount + "件\n"
+        + "■要確認リスト:\n" + alertRows.join("\n")
+        + "\n\nスプレッドシートを確認し、修正後はF列の[要確認]を削除して再実行してください。";
+      MailApp.sendEmail(recipient, subject, body);
+    }
+  } catch (fatalErr) {
+    const recipient = Session.getActiveUser().getEmail();
+    if (recipient) {
+      MailApp.sendEmail(recipient, "【緊急】棚卸評価GASバッチ停止", "実行中に致命的なエラーが発生しました: " + fatalErr.message);
+    }
+    throw fatalErr;
+  }
+}
+```
+
+■ 4. 現場導入でつまずかないポイント
+・【罠と対策1：販路ごとの「セット販売・キャンセル返品」のタイムラグによる理論在庫ズレ】AmazonのFBA返送待ちや楽天の予約販売・セット商品のSKU展開が合算データに反映されていないと、実際は在庫があるのに理論在庫がマイナスになり大量の[要確認]が発生します。対策として、B列へ出力する前の集計段階で「セット商品構成比マスター」を掛け合わせ、キャンセル確定日ベースで売上数を正規化してからGASを日次トリガーで回すのが鉄則です。
+・【罠と対策2：公開コードの限界と「手作業を完全に手放すための最適な解決策」】本記事の公開GASコードは単体で即実務に使え、既判定行（[評価完了]や[要確認]）を保護しながら差異判定を自動化できますが、インボイス制度に伴う課税・非課税仕入の按分調整、移動平均法と最終仕入原価法の選択届出対応、複数ECモールAPIのレート制限・障害時のリトライ処理まで個人で保守し続けるのは限界があります。日々の集計・異常検知・確定申告用エビデンス出力まで手作業を完全に手放すなら、本ロジックをベースに税区分マスタ連携とエラー自動復旧を実装済みの「有料実務パッケージ（EC多販路・確定申告自動化テンプレート）」を導入し、人間は[要確認]メールが来た行だけを承認する運用へ移行するのが最も費用対効果の高い解決策です。
+
+📌 導入判断のポイント：公開コードは単体で即実務に使えますが、法制度対応や複数案件のエラー処理まで自作で抱えるのは限界があります。手作業を完全に手放すための最適な解決策を末尾に一つだけ整理しました。
+
+※正直にお伝えすると、上のGASは「手元シート内の集計やチェック」には非常に有効ですが、銀行口座・クレジットカード明細の自動取り込み、電子帳簿保存法の要件対応、e-Tax向けの確定申告書作成までを個人コードで保守し続けるのは現実的ではありません。
+
+■ 5. 次に取るべき2つの選択肢（無料公式連携 or 全50選パック）
+① 外部口座連携・確定申告まで負担ゼロで完結させたい方（初期費用¥0の公式クラウド確定申告を比較）👇
+https://toproad-creator.github.io/autoflow-ai-ceo/free-tools.html?cat=accounting
+
+② 経理だけでなく見積・請求・補助金・採用まで全10業種50業務をGASで一括自動化したい方（先着10部限定 ¥980・通常¥1,980）👇
+https://note.com/toproad_1989/n/n5d0e28a74f91

@@ -1,5 +1,5 @@
 {
-  "analyzed_at": "2026-12-22T08:37:35.651791+09:00",
+  "analyzed_at": "2026-12-23T08:13:28.741632+09:00",
   "winner_model": {
     "id": "BM-01",
     "name": "AI業務自動化ROIシミュレーター＆職種別プロンプト・GAS自動生成Webスイート（Programmatic SEO型ツール＋テンプレート販売）",
@@ -116,11 +116,11 @@
       "title": "請求書・領収書PDFのAI読取＆スプレッドシート記帳",
       "avg_hours_saved_monthly": 24,
       "hourly_wage": 2500,
-      "actual_likes": 6,
+      "actual_likes": 7,
       "matched_own_articles": 3,
       "trend_matches": 0,
       "affiliate_synergy": true,
-      "demand_score": 119.0,
+      "demand_score": 125.0,
       "status": "growing"
     },
     {
@@ -512,11 +512,11 @@
       "title": "事業用クレカ・銀行明細の月次自動消込＆確定申告データ作成",
       "avg_hours_saved_monthly": 28,
       "hourly_wage": 2900,
-      "actual_likes": 12,
+      "actual_likes": 13,
       "matched_own_articles": 5,
       "trend_matches": 0,
       "affiliate_synergy": true,
-      "demand_score": 162.1,
+      "demand_score": 168.1,
       "status": "growing"
     },
     {
@@ -727,7 +727,7 @@
     }
   ],
   "live_needs_radar": {
-    "analyzed_at": "2026-12-22T08:37:35.649830+09:00",
+    "analyzed_at": "2026-12-23T08:13:28.739388+09:00",
     "api_status": {
       "own_api": "live",
       "trend_api": "live"
@@ -795,14 +795,14 @@
       },
       {
         "query": "GAS 自動化",
-        "title": "業務自動化ツールはどれを選ぶ？GAS・Zapier・Make・n8nを初心者向けに比較【詳細プロンプト付き】",
+        "title": "小規模飲食店をやっているおれがAIでほぼ自動化させたコト",
         "likes": 0,
         "price": 0,
         "is_paid": false
       },
       {
         "query": "GAS 自動化",
-        "title": "業務のAI化は3つの段階で進める。全自動を急がず、まず1人の手元の自動化を増やす",
+        "title": "業務自動化ツールはどれを選ぶ？GAS・Zapier・Make・n8nを初心者向けに比較【詳細プロンプト付き】",
         "likes": 0,
         "price": 0,
         "is_paid": false
@@ -818,13 +818,13 @@
       {
         "key": "n12efa8b33f5c",
         "title": "銀行明細と領収書が1円合わない…月末の地獄の突き合わせをAIで一瞬で終わらせるには？【GASコード付】",
-        "likes": 0,
+        "likes": 1,
         "price": 0
       },
       {
         "key": "n7dcf6d044d1a",
         "title": "「明日の予約、忘れてませんか？」の連絡を1件ずつ手動で送る限界。既存名簿から自動でリマインドとお礼を送る仕組み【GASコード付】",
-        "likes": 1,
+        "likes": 2,
         "price": 0
       },
       {
