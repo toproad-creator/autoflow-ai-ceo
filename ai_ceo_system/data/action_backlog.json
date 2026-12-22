@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T08:06:50.538887+09:00",
+  "updated_at": "2026-12-22T12:40:21.178386+09:00",
   "day": 48,
   "previous_pending_count": 0,
   "today_total_actions": 4,
@@ -16,7 +16,7 @@
       "id": "DAY48-ACT2",
       "action": "【CTO/導線最適化】note_auto_publisher.py の is_booking 優先順位引き上げ・is_outsourcing 追加と、affiliate_manager.py の全SEOページ ?cat= 直結を実装しサイトを再ビルドする。",
       "status": "resolved",
-      "verification_evidence": "Web側LP同期:True / note有料記事冒頭安全同期:synced"
+      "verification_evidence": "Web側LP同期:True / note有料記事冒頭安全同期:skipped_github_actions"
     },
     {
       "id": "DAY48-ACT3",
