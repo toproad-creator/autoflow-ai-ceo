@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T08:24:44.179903+09:00",
+  "updated_at": "2026-12-23T12:03:17.039625+09:00",
   "day": 49,
   "previous_pending_count": 0,
   "today_total_actions": 4,
@@ -8,27 +8,27 @@
   "items": [
     {
       "id": "DAY49-ACT1",
-      "action": "【CRO/商品・LP】同時3本量産を止め、需要1位の補助金事業計画(subsidy-business-plan)に絞った¥500特化キットと¥980完全版アップセル導線(pro-pack.html)を整備し、EC反応記事の誘導も単品¥500の1出口へ純化する",
+      "action": "【CTO/会議ガード強化】executive_board_agent.py で未投稿slug限定および「一つだけ／架空名」矛盾禁止を恒久化する。",
       "status": "resolved",
-      "verification_evidence": "単品¥500有料note実稼働:7本 / LP＆ツール¥500導線実装:True / 高スキ無料記事リンク一致:True"
+      "verification_evidence": "X 140字整形:True / ショート台本実物監査＆検索誘導:True"
     },
     {
       "id": "DAY49-ACT2",
-      "action": "【CRO/アフィリエイト】銀行明細記事(#53)など経理・税務系無料記事の末尾から有料商品リンクを排除し、完動GASの保守限界からfree-tools.html(MF確定申告・freee等¥0登録)へ納得誘導する単一出口へ改修する",
+      "action": "【CRO/Note #54修復】n198f592503f9 の完動GASを活かし、終盤の矛盾文言と架空パッケージ名を2出口整合表現へ更新する。",
       "status": "resolved",
       "verification_evidence": "無料note記事の実用GASコード＆列設計監査:True / 高スキ無料記事リンク一致:True"
     },
     {
       "id": "DAY49-ACT3",
-      "action": "【CMO/動画・note】YouTubeショート台本から「完成版公開中」等の宣伝煽りテロップを排除してAI会議の対立と失敗実測のみを伝え、控えめな「noteで『Toproad公式』検索」案内とXでの実利投稿(140字)を同期する",
+      "action": "【CRO/経理系100%直結】残る経理・確定申告系6記事を free-tools.html?cat=accounting ＋ 全50選¥980 の2出口へ一括更新する。",
       "status": "resolved",
-      "verification_evidence": "X 140字整形:True / ショート台本実物監査＆検索誘導:True"
+      "verification_evidence": "free-tools.html 1ゴール設計・PR開示・A8保護＆SEO導線実装:True"
     },
     {
       "id": "DAY49-ACT4",
-      "action": "【CTO/QA同期】free-tools.html(セール帯なし1ゴール構成)・pro-pack.html・GitHub READMEの価格と導線を本日公開の補助金¥500キットと同期し、全53記事が「1記事1出口」かつリンク切れゼロか自動検収する",
+      "action": "【CMO/次期戦略】次期優先テーマを reservation-cancellation-filling に設定し、サイト・LPを再ビルド＆GitHub反映する。",
       "status": "resolved",
-      "verification_evidence": "README.md 最新セール価格(¥980)＆単品¥500キット掲載検証:True（公開単品数:7本）"
+      "verification_evidence": "Web側LP同期:True / note有料記事冒頭安全同期:skipped_github_actions"
     }
   ],
   "pending_for_next_board": []
