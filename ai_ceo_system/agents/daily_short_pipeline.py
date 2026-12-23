@@ -59,7 +59,45 @@ SALESY_BANNED_PHRASES = (
     "今すぐ購入",
     "980円で公開",
     "先着10部限定パック",
+    "ワンコイン",
+    "特化キット",
+    "特化戦略",
+    "有料パック",
+    "有料キット",
+    "有料テンプレート",
+    "有料マガジン",
+    "限定パック",
+    "半額",
+    "割引",
+    "購入はこちら",
+    "販売中",
 )
+
+# 初期資金（1万5000円/15,000円）や売上（0円/¥0）は許可しつつ、単体の商品価格ピッチを確実に遮断
+SALESY_PRICE_PITCH_RE = re.compile(
+    r"(?<![0-9,万千])(?:[¥￥]\s*(?:500|980|1,980|1980|2,980|2980)(?![0-9])|(?:500|980|1,980|1980|2,980|2980)\s*円)"
+)
+
+
+def _sanitize_short_doc_context(text: str) -> str:
+    """会議JSONやメモに紛れた商品価格・商材表現を動画台本へ渡す前に無害化する。"""
+    s = str(text or "")
+    s = SALESY_PRICE_PITCH_RE.sub("有料導線", s)
+    for term, repl in (
+        ("特化キット", "専用構成"),
+        ("特化戦略", "集中方針"),
+        ("有料パック", "有料導線"),
+        ("有料キット", "有料導線"),
+        ("有料テンプレート", "実務テンプレート"),
+        ("有料マガジン", "まとめ記事"),
+        ("限定パック", "まとめ構成"),
+        ("ワンコイン", "低価格帯"),
+        ("販売中", "公開中"),
+        ("購入はこちら", "詳細案内"),
+        ("今すぐ購入", "詳細確認"),
+    ):
+        s = s.replace(term, repl)
+    return s
 
 CONCEPT_ROTATION = (
     {
@@ -272,8 +310,8 @@ class DailyShortPipelineAgent:
         top1_title = top_winners[0].get("title", "補助金申請・事業計画") if top_winners else "補助金申請・事業計画"
         top1_short = top1_title.split("・")[0].split("の")[0][:14]
         staff_count = evo.get("ai_team_roster", {}).get("total_headcount", 11)
-        agenda = (meeting.get("agenda") or f"実測データ監査とDay{day}の軌道修正").strip()
-        goal = (meeting.get("ceo_final_decision", {}).get("primary_goal") or "実験データの改善と初売上検証").strip()
+        agenda = _sanitize_short_doc_context((meeting.get("agenda") or f"実測データ監査とDay{day}の軌道修正").strip())
+        goal = _sanitize_short_doc_context((meeting.get("ceo_final_decision", {}).get("primary_goal") or "実験データの改善と初売上検証").strip())
         exec_dir = meeting.get("ceo_final_decision", {}).get("execution_directives") or {}
         prio_slug = str(exec_dir.get("priority_niche_slug") or "").strip()
 
@@ -293,20 +331,20 @@ class DailyShortPipelineAgent:
             hours_saved = int(matched_niche["avg_hours_saved_monthly"])
 
         dissent = meeting.get("dissent_audit") or {}
-        cco_opposition = str(dissent.get("opposed_point") or "数字の根拠なく導線や宣伝を増やす案への反対").strip()
-        cco_evidence = str(dissent.get("evidence_grounds") or "公開記事数・閲覧数の伸びに対し売上がまだ0円である実態").strip()
+        cco_opposition = _sanitize_short_doc_context(str(dissent.get("opposed_point") or "数字の根拠なく導線や宣伝を増やす案への反対").strip())
+        cco_evidence = _sanitize_short_doc_context(str(dissent.get("evidence_grounds") or "公開記事数・閲覧数の伸びに対し売上がまだ0円である実態").strip())
         approved_acts = meeting.get("ceo_final_decision", {}).get("approved_actions") or []
-        today_action = str(approved_acts[0] if approved_acts else goal).strip()
+        today_action = _sanitize_short_doc_context(str(approved_acts[0] if approved_acts else goal).strip())
 
         p_kpis = metrics_json.get("product_kpis", {})
         nd = p_kpis.get("note_dashboard_metrics", {})
         nl = p_kpis.get("note_live_metrics", {})
         fin = metrics_json.get("financials", {})
 
-        short_opening_hook = (
+        short_opening_hook = _sanitize_short_doc_context((
             exec_dir.get("short_opening_hook")
             or "AIに1.5万円を渡した実験の最新数値（閲覧・スキ・売上0円の壁）と、本日AI役員会議が反対役の批判を受けて実行した軌道修正をありのまま報告する"
-        ).strip()
+        ).strip())
         return {
             "top1_short": top1_short,
             "top1_title": top1_title,
@@ -358,6 +396,14 @@ class DailyShortPipelineAgent:
         if len(scenes) != 5:
             reasons.append(f"invalid_scene_count:{len(scenes)}")
 
+        pinned = (payload.get("pinned_comment") or "").strip()
+        if pinned:
+            for sales_bad in SALESY_BANNED_PHRASES:
+                if sales_bad in pinned:
+                    reasons.append(f"pinned_comment_salesy_cliche:{sales_bad}")
+            if SALESY_PRICE_PITCH_RE.search(pinned):
+                reasons.append("pinned_comment_price_pitch_leak")
+
         seen_day_narr: set[str] = set()
         for idx, sc in enumerate(scenes, start=1):
             nr = (sc.get("narration") or "").strip()
@@ -377,13 +423,16 @@ class DailyShortPipelineAgent:
             if require_cards and not (isinstance(card, dict) and card.get("headline") and card.get("bullets")):
                 reasons.append(f"scene_{idx}_missing_card")
             if isinstance(card, dict):
-                combined += f"\n{card.get('headline', '')}\n{card.get('highlight_body', '')}"
+                bullets_joined = "\n".join(str(b) for b in (card.get("bullets") or []))
+                combined += f"\n{card.get('card_title', '')}\n{card.get('headline', '')}\n{bullets_joined}\n{card.get('highlight_body', '')}"
             for bad in LEGACY_SHORT_CLICHES:
                 if bad in combined:
                     reasons.append(f"scene_{idx}_legacy_cliche:{bad[:14]}")
             for sales_bad in SALESY_BANNED_PHRASES:
                 if sales_bad in combined:
                     reasons.append(f"scene_{idx}_salesy_cliche:{sales_bad}")
+            if SALESY_PRICE_PITCH_RE.search(combined):
+                reasons.append(f"scene_{idx}_price_pitch_leak")
 
         return len(reasons) == 0, reasons
 
@@ -426,6 +475,7 @@ class DailyShortPipelineAgent:
 【絶対厳守ルール（宣伝動画化を完全禁止）】
 1. **視聴者への売り込み・煽りを禁止する**:
    - 「まだ手作業？」「損していませんか？」「時間を奪われていませんか？」「禁断の〜」「980円で公開！」「今すぐ手に入れてください」などの広告・商材セールス表現は**一切禁止**。
+   - **特に「500円」「980円」「1,980円」「ワンコイン」「特化キット」「有料パック」などの商品価格や商材名は、タイトル・字幕・カード（見出し・箇条書き・補足）・固定コメント・2択選択肢のどこにも絶対に出さないこと**（Day49でタイトルに500円を出した瞬間に再生数が1,044回→54回へ95%急落したため。出してよい金額は初期資金の「1万5000円」と現在の累計売上額のみ）。
    - 動画を「本日公開した無料記事の宣伝番組」にせず、主役はあくまで **「AI社長が今日どう動き、データや失敗から何を学び、AI役員会議で何が揉めて、何を直したか」という実験実績ドキュメント** にすること。
 2. `video_title` は82文字以内・括弧バランス完璧・末尾に ` #Shorts` を付け、Day3/Day6/Day7のように「実験でAIが勝手にやった事実・変化」が伝わる興味深いタイトルにすること。
 3. YouTubeショートの仕様上リンクは押せないため、「コメント欄のリンク」「概要欄のリンク」は禁止。最後に実験記録の保管場所を伝える場合も、**「AIが作った記録や実物はnoteで『Toproad公式』と検索すると見られます」** の1文だけ控えめに添える程度にとどめる（価格の売り込み禁止）。

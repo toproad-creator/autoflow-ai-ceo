@@ -1,6 +1,6 @@
 {
-  "day": 49,
-  "timestamp": "2026-12-23T12:01:33.646034+09:00",
+  "day": 50,
+  "timestamp": "2026-12-24T07:45:53.529973+09:00",
   "financials": {
     "initial_balance": 15000,
     "current_balance": 15000,
@@ -20,7 +20,7 @@
       "price_jpy": 980,
       "paid_article_likes": 8,
       "total_published_notes": 54,
-      "total_account_likes": 131,
+      "total_account_likes": 132,
       "paywall_active": true,
       "paid_notes_count": 8,
       "paid_notes_list": [
@@ -120,22 +120,23 @@
           "url": "https://note.com/toproad_1989/n/n83246a4e932d"
         }
       ],
-      "likes_delta": 0,
+      "likes_delta": 1,
       "notes_delta": 1
     },
     "note_dashboard_metrics": {
-      "impressions_28d": 3190,
-      "pageviews_28d": 160,
-      "dashboard_likes_28d": 81,
+      "impressions_28d": 3074,
+      "pageviews_28d": 155,
+      "dashboard_likes_28d": 73,
       "sales_28d_jpy": 0,
       "all_time_sales_jpy": 0,
-      "source": "cached"
+      "synced_at": "2026-12-24T07:45:38.145349+09:00",
+      "source": "live_dashboard"
     },
     "youtube_live_metrics": {
-      "videos_count": 48,
-      "total_views": 30450,
+      "videos_count": 49,
+      "total_views": 30507,
       "total_likes": 83,
-      "avg_views_per_video": 634,
+      "avg_views_per_video": 623,
       "winning_concept": "AIの失敗と自己修復ドキュメント",
       "top_videos": [
         {
@@ -188,14 +189,14 @@
     "github_traffic_metrics": {
       "repo_views_14d": 6,
       "repo_uniques_14d": 1,
-      "clones_14d": 348,
-      "unique_cloners_14d": 120,
+      "clones_14d": 370,
+      "unique_cloners_14d": 124,
       "human_web_visitors_14d": 1,
       "note_automated_clones_included": true
     }
   },
   "traffic_diagnosis": {
-    "bottleneck": "YouTube累計30,450再生に対しnote閲覧は28日間160PV（表示3,190回・スキ131件・Web訪問1名）。動画視聴者が『Toproad / AutoFlow』でnoteへ迷わず到達できる検索指名導線と、人気テーマ『【無料コピペOK】Amazon・楽天の競合商品レ』の¥500/¥980即決訴求が最重要。",
+    "bottleneck": "YouTube累計30,507再生に対しnote閲覧は28日間155PV（表示3,074回・スキ132件・Web訪問1名）。動画視聴者が『Toproad / AutoFlow』でnoteへ迷わず到達できる検索指名導線と、人気テーマ『【無料コピペOK】Amazon・楽天の競合商品レ』の¥500/¥980即決訴求が最重要。",
     "countermeasure": "①YouTube再生上位パターン（AIの失敗と自己修復ドキュメント）×『Toproad / AutoFlow』検索導線でnote流入を倍増、②高スキ領域の有料商品8本（¥500単品＋¥980完全版）を全無料記事・README・ツールへ直結"
   },
   "system_health": {

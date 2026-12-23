@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-23T12:01:56.603321+09:00",
-  "day": 49,
+  "generated_at": "2026-12-24T07:50:00+09:00",
+  "day": 50,
   "market_needs_insight": {
     "api_status": {
       "own_api": "live",
       "trend_api": "fallback"
     },
-    "summary": "実測スキ反響（54記事）と外部市場トレンド（3件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「EC・物販の在庫管理＆価格改定自動化」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」。",
+    "summary": "実測スキ反響（53記事）と外部市場トレンド（15件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」「EC・物販の在庫管理＆価格改定自動化」。",
     "external_trends_top5": [
       {
         "query": "GAS 自動化",
@@ -24,8 +24,29 @@
       },
       {
         "query": "GAS 自動化",
-        "title": "Googleドライブ請求書整理・LINEステップ・EC在庫通知の時短スクリプト",
-        "likes": 29,
+        "title": "kintone×GASで自動化｜毎月の「印刷して手渡し」をメールにした話",
+        "likes": 0,
+        "price": 0,
+        "is_paid": false
+      },
+      {
+        "query": "GAS 自動化",
+        "title": "コピペで動いた、で終わってない？ Gemini×GAS・HTMLで「長く使える仕組み」を作るコツ",
+        "likes": 0,
+        "price": 0,
+        "is_paid": false
+      },
+      {
+        "query": "GAS 自動化",
+        "title": "小規模飲食店をやっているおれがAIでほぼ自動化させたコト",
+        "likes": 0,
+        "price": 0,
+        "is_paid": false
+      },
+      {
+        "query": "GAS 自動化",
+        "title": "業務自動化ツールはどれを選ぶ？GAS・Zapier・Make・n8nを初心者向けに比較【詳細プロンプト付き】",
+        "likes": 0,
         "price": 0,
         "is_paid": false
       }
@@ -33,13 +54,6 @@
   },
   "selection_and_focus": {
     "winners_top3": [
-      {
-        "slug": "reservation-cancellation-filling",
-        "title": "予約キャンセル空き枠のLINE公式アカウント一斉告知＆自動先着受付",
-        "demand_score": 86.2,
-        "actual_likes": 0,
-        "action": "トップページ＆セールスLPの最上位枠へ自動昇格・集中訴求"
-      },
       {
         "slug": "subsidy-business-plan",
         "title": "補助金申請・融資用の事業計画書ドラフト＆収支表自動作成",
@@ -51,6 +65,13 @@
         "slug": "ec-inventory",
         "title": "EC・物販の在庫管理＆価格改定自動化",
         "demand_score": 189.1,
+        "actual_likes": 16,
+        "action": "トップページ＆セールスLPの最上位枠へ自動昇格・集中訴求"
+      },
+      {
+        "slug": "ec-inventory",
+        "title": "EC・物販の在庫管理＆価格改定自動化",
+        "demand_score": 176.0,
         "actual_likes": 16,
         "action": "トップページ＆セールスLPの最上位枠へ自動昇格・集中訴求"
       }
@@ -74,32 +95,22 @@
     ]
   },
   "dynamic_offer_config": {
-    "updated_at": "2026-12-23T12:01:56.603112+09:00",
-    "board_sync_note": "Day 49 経営会議＆市場ニーズ調査をサイト・LPへ自動反映済",
-    "internal_goal_ref": "経理系全11記事の?cat=accounting統一とNote #54の矛盾解消、さらに次期最高単価予約テーマ(freee予約 ¥3,000直結)の準備により、",
+    "updated_at": "2026-12-24T07:50:00+09:00",
+    "board_sync_note": "Day 50 経営会議＆市場ニーズ調査をサイト・LPへ自動反映済",
+    "internal_goal_ref": "ショート動画の宣伝・価格混入をコードで永久遮断しつつ、Note #55（予約キャンセル枠×?cat=booking）で初売上または無料登録アフィリエイト初成果1件以上を突破する",
     "board_directives": {
       "priority_niche_slug": "reservation-cancellation-filling",
-      "web_hero_hook": "確定申告の棚卸・銀行突合から予約キャンセル枠の募集・EC在庫まで、無料GASと¥0公式連携で月18〜45時間削減",
-      "free_tools_lead_copy": "手元シートの集計・突合は無料GASで自動化し、銀行明細の自動取得・確定申告やWeb予約の二重防止は初期費用¥0の公式サービスに任せるのが最短です。",
-      "note_persuasion_angle": "日々の棚卸ズレ検知やリマインドはこの無料GASで自動化し、口座・明細の自動取り込みや確定申告・Web予約管理など保守が重い領域は初期費用¥0の公式クラウドサービスと併用するのが最も確実です。",
-      "short_opening_hook": "YouTube累計が3万再生を突破し、Day48動画も1044再生で2日連続1000回超え。それでも売上0円の壁を破るため、本日反対役AIが暴いた『54本目末尾の文章矛盾』と経理全記事の修復記録を報告する"
+      "web_hero_hook": "予約キャンセル空き枠の即時募集から確定申告の明細突合・EC棚卸まで、無料GASと¥0公式連携で月18〜45時間削減",
+      "free_tools_lead_copy": "手元シートの集計・告知文作成は無料GASで自動化し、24時間Web予約の先着受付や銀行明細の自動取得は初期費用¥0の公式サービスに任せるのが最短です。",
+      "note_persuasion_angle": "キャンセル発生時の告知リスト抽出とメッセージ生成はこの無料GASで自動化し、24時間の空き枠公開・先着予約確定（二重予約防止）は初期費用¥0の公式Web予約システムと併用するのが最も確実です。",
+      "short_opening_hook": "2日連続1000再生超えだった実験ショートが昨日たった54再生へ95%急落。反対役AIがログから『無意識に混ざった価格アピール』が視聴者離脱を招いた事実を暴き、宣伝遮断プログラムへ自己修復した50日目の記録"
     },
     "hero_badge": "注目レシピTOP3反映中｜先着10部限定 50%OFF（¥1,980 ➔ ¥980）",
-    "spotlight_headline": "今もっとも選ばれている自動化テーマ：予約キャンセル空き枠のLINE公式アカウント一斉告知＆自動先着受付",
-    "spotlight_subcopy": "実務ユーザーの要望が多い「予約キャンセル空き枠のLINE公式アカウント一斉告知＆自動先着受付」「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「EC・物販の在庫管理＆価格改定自動化」をはじめ、全10業種・50種類のコピペ完結テンプレートを収録。無料エリアで実物3本をそのままお試しいただけます。",
+    "spotlight_headline": "今もっとも選ばれている自動化テーマ：補助金申請・融資用の事業計画書ドラフト＆収支表自動作成",
+    "spotlight_subcopy": "実務ユーザーの要望が多い「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」「EC・物販の在庫管理＆価格改定自動化」をはじめ、全10業種・50種類のコピペ完結テンプレートを収録。無料エリアで実物3本をそのままお試しいただけます。",
     "winner_highlights": [
       {
         "rank": 1,
-        "slug": "reservation-cancellation-filling",
-        "title": "予約キャンセル空き枠のLINE公式アカウント一斉告知＆自動先着受付",
-        "avg_hours_saved_monthly": 18,
-        "hourly_wage": 3200,
-        "yearly_yen": 691200,
-        "demand_score": 86.2,
-        "actual_likes": 0
-      },
-      {
-        "rank": 2,
         "slug": "subsidy-business-plan",
         "title": "補助金申請・融資用の事業計画書ドラフト＆収支表自動作成",
         "avg_hours_saved_monthly": 45,
@@ -109,13 +120,23 @@
         "actual_likes": 17
       },
       {
+        "rank": 2,
+        "slug": "hr-resume-screening",
+        "title": "採用・人事の職務経歴書スクリーニング＆面接質問自動生成",
+        "avg_hours_saved_monthly": 32,
+        "hourly_wage": 3000,
+        "yearly_yen": 1152000,
+        "demand_score": 179.0,
+        "actual_likes": 17
+      },
+      {
         "rank": 3,
         "slug": "ec-inventory",
         "title": "EC・物販の在庫管理＆価格改定自動化",
         "avg_hours_saved_monthly": 42,
         "hourly_wage": 2500,
         "yearly_yen": 1260000,
-        "demand_score": 189.1,
+        "demand_score": 176.0,
         "actual_likes": 16
       }
     ]
@@ -141,7 +162,7 @@
       "price_label": "限定 ¥980（定価 ¥1,980 / 先着10部）",
       "target": "エラー対策済みの実用コード50本を今すぐ現場導入したい方",
       "features": [
-        "需要TOP3（予約キャンセル空き枠等）含む全50本収録",
+        "需要TOP3（補助金申請・融資用等）含む全50本収録",
         "エラーリトライ・通知連携付きの完成GASコード",
         "購入前に無料部分で実物3本＆全50一覧を確認可能"
       ],
@@ -206,7 +227,7 @@
         "role": "市場ニーズ調査AI",
         "hired_reason": "「何が求められているか」を外の市場データから毎日特定し、企画の空回りを防ぐため",
         "status": "active",
-        "today_task": "noteトレンドと実測スキを分析し「予約キャンセル空き枠のLINE公式アカウント一斉告知＆自動先着受付」など上位3需要を特定"
+        "today_task": "noteトレンドと実測スキを分析し「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」など上位3需要を特定"
       },
       {
         "id": "copy_optimizer_ai",
