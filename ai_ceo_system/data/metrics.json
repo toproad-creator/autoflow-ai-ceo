@@ -1,6 +1,6 @@
 {
   "day": 50,
-  "timestamp": "2026-12-24T07:45:53.529973+09:00",
+  "timestamp": "2026-12-24T08:00:24.407272+09:00",
   "financials": {
     "initial_balance": 15000,
     "current_balance": 15000,
@@ -120,8 +120,8 @@
           "url": "https://note.com/toproad_1989/n/n83246a4e932d"
         }
       ],
-      "likes_delta": 1,
-      "notes_delta": 1
+      "likes_delta": 0,
+      "notes_delta": 0
     },
     "note_dashboard_metrics": {
       "impressions_28d": 3074,
@@ -129,7 +129,7 @@
       "dashboard_likes_28d": 73,
       "sales_28d_jpy": 0,
       "all_time_sales_jpy": 0,
-      "synced_at": "2026-12-24T07:45:38.145349+09:00",
+      "synced_at": "2026-12-24T08:00:16.376709+09:00",
       "source": "live_dashboard"
     },
     "youtube_live_metrics": {

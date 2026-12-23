@@ -1,5 +1,5 @@
 {
-  "inspected_at": "2026-12-24T07:46:29.688062+09:00",
+  "inspected_at": "2026-12-24T08:01:02.931731+09:00",
   "total_urls_checked": 59,
   "urls_ok_count": 59,
   "broken_urls": [],
@@ -690,14 +690,14 @@
   },
   "windows_scheduler_check": {
     "registered": true,
-    "raw_summary": "\nFolder: \\\nHostName:                             DESKTOP-T8LTA9P\nTaskName:                             \\Antigravity_AI_CEO_Daily\nNext Run Time:                        2026/12/24 8:00:00\nStatus:                               Ready\nLogon Mode:                           Interactive only\nLast Run Time:                        2026/12/23 8:11:17\nLast Result:                          0\nAuthor:                               DESKTOP-T8LTA9P\\山内　裕加里\nTask To Run:                          C:\\Users\\yukar\\AppData\\Local\\Programs\\Python\\Python314\\python.exe C:\\Users\\yukar\\Desktop\\Frontier_clone\\ai_ceo_system\\a"
+    "raw_summary": "\nフォルダー\\\nホスト名:                                       DESKTOP-T8LTA9P\nタスク名:                                       \\Antigravity_AI_CEO_Daily\n次回の実行時刻:                                 2026/12/25 8:00:00\n状態:                                           実行中\nログオン モード:                                対話型のみ\n前回の実行時刻:                                 2026/12/24 8:00:01\n前回の結果:                                     267009\n作成者:                                         DESKTOP-T8LTA9P\\山内　裕加里\n実行するタスク:                                 C:\\Users\\yukar\\AppData\\Local\\Programs\\Python\\Python314\\python.exe C:\\Users\\yukar\\Deskt"
   },
   "github_actions_check": {
     "status": "checked",
-    "run_id": 51233450958,
+    "run_id": 51457759566,
     "latest_conclusion": "success",
-    "updated_at": "2026-12-23T03:03:36Z",
-    "html_url": "https://github.com/toproad-creator/autoflow-ai-ceo/actions/runs/51233450958",
+    "updated_at": "2026-12-23T22:54:19Z",
+    "html_url": "https://github.com/toproad-creator/autoflow-ai-ceo/actions/runs/51457759566",
     "healthy": true
   },
   "detected_issues": [

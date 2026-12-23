@@ -1,34 +1,34 @@
 {
-  "updated_at": "2026-12-23T12:03:17.039625+09:00",
-  "day": 49,
+  "updated_at": "2026-12-24T08:05:20.027284+09:00",
+  "day": 50,
   "previous_pending_count": 0,
   "today_total_actions": 4,
   "today_resolved_count": 4,
   "today_pending_count": 0,
   "items": [
     {
-      "id": "DAY49-ACT1",
-      "action": "【CTO/会議ガード強化】executive_board_agent.py で未投稿slug限定および「一つだけ／架空名」矛盾禁止を恒久化する。",
+      "id": "DAY50-ACT1",
+      "action": "【CTO/動画ガード恒久化】daily_short_pipeline.py に商品価格ピッチ正規表現・販売ワード禁止拡張・会議JSONサニタイズ・card.bullets／pinned_comment 全方位検査を実装する。",
       "status": "resolved",
       "verification_evidence": "X 140字整形:True / ショート台本実物監査＆検索誘導:True"
     },
     {
-      "id": "DAY49-ACT2",
-      "action": "【CRO/Note #54修復】n198f592503f9 の完動GASを活かし、終盤の矛盾文言と架空パッケージ名を2出口整合表現へ更新する。",
+      "id": "DAY50-ACT2",
+      "action": "【CMO/役割分離徹底】ショート動画プロンプトへ商品価格・商材名の全面禁止を明記し、純粋な実験観察記録へ戻す。",
       "status": "resolved",
-      "verification_evidence": "無料note記事の実用GASコード＆列設計監査:True / 高スキ無料記事リンク一致:True"
+      "verification_evidence": "X 140字整形:True / ショート台本実物監査＆検索誘導:True"
     },
     {
-      "id": "DAY49-ACT3",
-      "action": "【CRO/経理系100%直結】残る経理・確定申告系6記事を free-tools.html?cat=accounting ＋ 全50選¥980 の2出口へ一括更新する。",
+      "id": "DAY50-ACT3",
+      "action": "【CRO/予約導線集中】最優先未投稿テーマを reservation-cancellation-filling（free-tools.html?cat=booking → freee予約 無料登録導線）に固定し、次回控えとして customer-churn-prevention-person を確保する。",
       "status": "resolved",
       "verification_evidence": "free-tools.html 1ゴール設計・PR開示・A8保護＆SEO導線実装:True"
     },
     {
-      "id": "DAY49-ACT4",
-      "action": "【CMO/次期戦略】次期優先テーマを reservation-cancellation-filling に設定し、サイト・LPを再ビルド＆GitHub反映する。",
+      "id": "DAY50-ACT4",
+      "action": "【CTO/サイト同期・検証】進化ステートとWebサイト・LPを再ビルドし、禁止ワードゼロ・構文チェック・CI互換ゲート通過の上で GitHub へ反映する。",
       "status": "resolved",
-      "verification_evidence": "Web側LP同期:True / note有料記事冒頭安全同期:skipped_github_actions"
+      "verification_evidence": "Web側LP同期:True / note有料記事冒頭安全同期:synced"
     }
   ],
   "pending_for_next_board": []
