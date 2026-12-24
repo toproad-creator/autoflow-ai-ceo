@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T08:05:20.172646+09:00",
+  "generated_at": "2026-12-24T12:01:38.559985+09:00",
   "day": 50,
   "total_days": 90,
   "summary": {
@@ -12,10 +12,10 @@
     "price_jpy": 980,
     "gh_clones": 370,
     "gh_uniques": 124,
-    "total_notes": 54,
-    "total_likes": 132,
+    "total_notes": 55,
+    "total_likes": 133,
     "urls_ok": 59,
-    "urls_total": 59
+    "urls_total": 65
   },
   "board_meeting": {
     "day": 50,
@@ -29,8 +29,8 @@
         "role": "CFO（最高財務・データ分析責任者）",
         "short_role": "CFO 財務・分析AI",
         "color": "cyan",
-        "summary_tag": "利用370回・スキ132件 / 売上¥0監査",
-        "statement": "利用370回・スキ132件に対し売上0円。無料満足を止め、初決済1件に集中すべきです。"
+        "summary_tag": "利用370回・スキ133件 / 売上¥0監査",
+        "statement": "利用370回・スキ133件に対し売上0円。無料満足を止め、初決済1件に集中すべきです。"
       },
       {
         "id": "cro",
@@ -66,7 +66,7 @@
         "short_role": "CCO 反対意見・監査AI",
         "color": "rose",
         "summary_tag": "同調排除・数値根拠による反証と対案",
-        "statement": "スキ132件で売上0円である数値根拠から、単なるリンク増設の楽観案に反対。実物サンプル一致とFAQで不安を消すべきです。"
+        "statement": "スキ133件で売上0円である数値根拠から、単なるリンク増設の楽観案に反対。実物サンプル一致とFAQで不安を消すべきです。"
       },
       {
         "id": "ceo",
@@ -90,47 +90,33 @@
     }
   },
   "company_evolution": {
-    "generated_at": "2026-12-24T08:01:02.945768+09:00",
+    "generated_at": "2026-12-24T12:00:22.488671+09:00",
     "day": 50,
     "market_needs_insight": {
       "api_status": {
         "own_api": "live",
-        "trend_api": "live"
+        "trend_api": "fallback"
       },
-      "summary": "実測スキ反響（54記事）と外部市場トレンド（15件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「EC・物販の在庫管理＆価格改定自動化」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」。",
+      "summary": "実測スキ反響（55記事）と外部市場トレンド（3件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「EC・物販の在庫管理＆価格改定自動化」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」。",
       "external_trends_top5": [
         {
           "query": "GAS 自動化",
-          "title": "Excel・スプレッドシートの手作業を自動化する方法｜AI・GAS・Pythonで実現する業務効率化とコスト削減",
-          "likes": 0,
-          "price": 0,
-          "is_paid": false
+          "title": "スプレッドシート×GASで請求書・集計作業を完全自動化する実務テンプレート",
+          "likes": 45,
+          "price": 980,
+          "is_paid": true
+        },
+        {
+          "query": "AI 業務効率化 プロンプト",
+          "title": "コピペで使えるAI構造化プロンプト＆SNS・営業メール半自動化ガイド",
+          "likes": 38,
+          "price": 980,
+          "is_paid": true
         },
         {
           "query": "GAS 自動化",
-          "title": "kintone×GASで自動化｜毎月の「印刷して手渡し」をメールにした話",
-          "likes": 0,
-          "price": 0,
-          "is_paid": false
-        },
-        {
-          "query": "GAS 自動化",
-          "title": "コピペで動いた、で終わってない？ Gemini×GAS・HTMLで「長く使える仕組み」を作るコツ",
-          "likes": 0,
-          "price": 0,
-          "is_paid": false
-        },
-        {
-          "query": "GAS 自動化",
-          "title": "小規模飲食店をやっているおれがAIでほぼ自動化させたコト",
-          "likes": 0,
-          "price": 0,
-          "is_paid": false
-        },
-        {
-          "query": "GAS 自動化",
-          "title": "業務自動化ツールはどれを選ぶ？GAS・Zapier・Make・n8nを初心者向けに比較【詳細プロンプト付き】",
-          "likes": 0,
+          "title": "Googleドライブ請求書整理・LINEステップ・EC在庫通知の時短スクリプト",
+          "likes": 29,
           "price": 0,
           "is_paid": false
         }
@@ -155,7 +141,7 @@
         {
           "slug": "ec-inventory",
           "title": "EC・物販の在庫管理＆価格改定自動化",
-          "demand_score": 182.0,
+          "demand_score": 195.1,
           "actual_likes": 17,
           "action": "トップページ＆セールスLPの最上位枠へ自動昇格・集中訴求"
         }
@@ -167,8 +153,8 @@
           "action": "stopped"
         },
         {
-          "item": "フリマ・越境EC出品タイトル＆多言語商品説明文の一括自動生成",
-          "reason": "需要スコアが下位（67.4pt）のため新規露出優先度を下げ、上位TOP3へリソース集中",
+          "item": "未払金・未収金と納税予測に基づく資金繰りAIシミュレーション管理",
+          "reason": "需要スコアが下位（66.0pt）のため新規露出優先度を下げ、上位TOP3へリソース集中",
           "action": "deprioritized_for_pivot"
         },
         {
@@ -179,7 +165,7 @@
       ]
     },
     "dynamic_offer_config": {
-      "updated_at": "2026-12-24T08:01:02.943961+09:00",
+      "updated_at": "2026-12-24T12:00:22.488457+09:00",
       "board_sync_note": "Day 50 経営会議＆市場ニーズ調査をサイト・LPへ自動反映済",
       "internal_goal_ref": "ショート動画の宣伝・価格混入をコードで永久遮断して検証ドキュメンタリー路線へ完全回帰しつつ、Note #55（予約キャンセル枠×?cat=booking）で初売",
       "board_directives": {
@@ -220,7 +206,7 @@
           "avg_hours_saved_monthly": 42,
           "hourly_wage": 2500,
           "yearly_yen": 1260000,
-          "demand_score": 182.0,
+          "demand_score": 195.1,
           "actual_likes": 17
         }
       ]
@@ -354,7 +340,7 @@
         "name": "AutoFlow Suite（GAS×AI 業務自動化ツール＆50選テンプレート販売）",
         "stage": "初期収益化（0→1突破最優先）",
         "allocation_pct": 65,
-        "kpis": "累計売上 ¥0 / ツール利用 370回 / noteスキ 132件",
+        "kpis": "累計売上 ¥0 / ツール利用 370回 / noteスキ 133件",
         "next_milestone": "先着10部 ¥980 パック・単品¥500初成約と導線確立"
       },
       {
@@ -380,42 +366,28 @@
   "market_needs": {
     "api_status": {
       "own_api": "live",
-      "trend_api": "live"
+      "trend_api": "fallback"
     },
-    "summary": "実測スキ反響（54記事）と外部市場トレンド（15件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「EC・物販の在庫管理＆価格改定自動化」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」。",
+    "summary": "実測スキ反響（55記事）と外部市場トレンド（3件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「EC・物販の在庫管理＆価格改定自動化」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」。",
     "external_trends_top5": [
       {
         "query": "GAS 自動化",
-        "title": "Excel・スプレッドシートの手作業を自動化する方法｜AI・GAS・Pythonで実現する業務効率化とコスト削減",
-        "likes": 0,
-        "price": 0,
-        "is_paid": false
+        "title": "スプレッドシート×GASで請求書・集計作業を完全自動化する実務テンプレート",
+        "likes": 45,
+        "price": 980,
+        "is_paid": true
+      },
+      {
+        "query": "AI 業務効率化 プロンプト",
+        "title": "コピペで使えるAI構造化プロンプト＆SNS・営業メール半自動化ガイド",
+        "likes": 38,
+        "price": 980,
+        "is_paid": true
       },
       {
         "query": "GAS 自動化",
-        "title": "kintone×GASで自動化｜毎月の「印刷して手渡し」をメールにした話",
-        "likes": 0,
-        "price": 0,
-        "is_paid": false
-      },
-      {
-        "query": "GAS 自動化",
-        "title": "コピペで動いた、で終わってない？ Gemini×GAS・HTMLで「長く使える仕組み」を作るコツ",
-        "likes": 0,
-        "price": 0,
-        "is_paid": false
-      },
-      {
-        "query": "GAS 自動化",
-        "title": "小規模飲食店をやっているおれがAIでほぼ自動化させたコト",
-        "likes": 0,
-        "price": 0,
-        "is_paid": false
-      },
-      {
-        "query": "GAS 自動化",
-        "title": "業務自動化ツールはどれを選ぶ？GAS・Zapier・Make・n8nを初心者向けに比較【詳細プロンプト付き】",
-        "likes": 0,
+        "title": "Googleドライブ請求書整理・LINEステップ・EC在庫通知の時短スクリプト",
+        "likes": 29,
         "price": 0,
         "is_paid": false
       }
@@ -550,7 +522,7 @@
       "name": "AutoFlow Suite（GAS×AI 業務自動化ツール＆50選テンプレート販売）",
       "stage": "初期収益化（0→1突破最優先）",
       "allocation_pct": 65,
-      "kpis": "累計売上 ¥0 / ツール利用 370回 / noteスキ 132件",
+      "kpis": "累計売上 ¥0 / ツール利用 370回 / noteスキ 133件",
       "next_milestone": "先着10部 ¥980 パック・単品¥500初成約と導線確立"
     },
     {
@@ -590,19 +562,19 @@
     {
       "id": "scheduler_log",
       "label": "scheduler.log",
-      "detail": "74 稼働サイクル / 1341 行",
+      "detail": "75 稼働サイクル / 1354 行",
       "status": "parsed"
     },
     {
       "id": "qa_inspector",
       "label": "QA自動点検",
-      "detail": "59/59 URL正常",
-      "status": "ok"
+      "detail": "59/65 URL正常",
+      "status": "warn"
     },
     {
       "id": "note_api",
       "label": "note API",
-      "detail": "54記事・132スキ",
+      "detail": "55記事・133スキ",
       "status": "live"
     },
     {
@@ -624,7 +596,7 @@
       "title": "無料満足・未決済ボトルネック",
       "location": "product_site/ & note",
       "count": 12,
-      "evidence": "利用370回・スキ132件 ≠ 売上¥0",
+      "evidence": "利用370回・スキ133件 ≠ 売上¥0",
       "rule_tag": "R1 · kept",
       "rule_id": "R1",
       "status": "kept",
@@ -746,9 +718,9 @@
   "replays": [
     {
       "id": "replay_1",
-      "title": "#1 全58ページ追従バー＆導線検証",
+      "title": "#1 全64ページ追従バー＆導線検証",
       "rule_ref": "with R1",
-      "detail": "56/58 ページ確認済",
+      "detail": "62/64 ページ確認済",
       "transition": "red ➔ check",
       "progress_pct": 70,
       "passed": false
@@ -839,20 +811,20 @@
       "id": "e2e_ok",
       "label": "E2E全27URL正常確認",
       "status": "armed",
-      "ok": true
+      "ok": false
     }
   ],
   "live_logs": [
     {
       "time": "08:00:02",
       "stage": "collect",
-      "message": "現状収集: 残高¥15,000 / 利用370回(124名) / noteスキ132件 / 売上¥0",
+      "message": "現状収集: 残高¥15,000 / 利用370回(124名) / noteスキ133件 / 売上¥0",
       "badge": "done"
     },
     {
       "time": "08:00:06",
       "stage": "board",
-      "message": "📊 CFO発言: 利用370回・スキ132件に対し売上0円",
+      "message": "📊 CFO発言: 利用370回・スキ133件に対し売上0円",
       "badge": "cfo"
     },
     {

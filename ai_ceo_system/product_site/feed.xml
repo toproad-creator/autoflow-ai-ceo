@@ -311,5 +311,41 @@
       <guid>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/invoice-registration-number-bulk.html</guid>
       <description>支払通知書と請求書のインボイス登録番号AI照合＆適格性一括確認を構造化プロンプトとGoogle Apps Scriptで自動化する手順と無料テンプレート。</description>
     </item>
+    <item>
+      <title>施術・レッスン中の音声メモから顧客カルテ自動更新＆次回プラン作成のAIプロンプト＆GAS自動化レシピ（年間792,000円削減）</title>
+      <link>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/voice-memo-customer-chart-update.html</link>
+      <guid>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/voice-memo-customer-chart-update.html</guid>
+      <description>施術・レッスン中の音声メモから顧客カルテ自動更新＆次回プラン作成を構造化プロンプトとGoogle Apps Scriptで自動化する手順と無料テンプレート。</description>
+    </item>
+    <item>
+      <title>未払金・未収金と納税予測に基づく資金繰りAIシミュレーション管理のAIプロンプト＆GAS自動化レシピ（年間756,000円削減）</title>
+      <link>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/cashflow-tax-payment-simulation.html</link>
+      <guid>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/cashflow-tax-payment-simulation.html</guid>
+      <description>未払金・未収金と納税予測に基づく資金繰りAIシミュレーション管理を構造化プロンプトとGoogle Apps Scriptで自動化する手順と無料テンプレート。</description>
+    </item>
+    <item>
+      <title>外注SNS投稿案のブランドトーンAI校正＆NGワード自動検知システムのAIプロンプト＆GAS自動化レシピ（年間504,000円削減）</title>
+      <link>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/sns-brand-tone-ai-checker.html</link>
+      <guid>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/sns-brand-tone-ai-checker.html</guid>
+      <description>外注SNS投稿案のブランドトーンAI校正＆NGワード自動検知システムを構造化プロンプトとGoogle Apps Scriptで自動化する手順と無料テンプレート。</description>
+    </item>
+    <item>
+      <title>予約者の過去行動から無断キャンセル確率をAI予測＆個別対策アラートのAIプロンプト＆GAS自動化レシピ（年間1,080,000円削減）</title>
+      <link>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/noshow-risk-ai-prediction.html</link>
+      <guid>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/noshow-risk-ai-prediction.html</guid>
+      <description>予約者の過去行動から無断キャンセル確率をAI予測＆個別対策アラートを構造化プロンプトとGoogle Apps Scriptで自動化する手順と無料テンプレート。</description>
+    </item>
+    <item>
+      <title>クラウド会計データから受給可能な助成金・補助金をAI自動抽出＆判定のAIプロンプト＆GAS自動化レシピ（年間720,000円削減）</title>
+      <link>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/subsidy-eligibility-ai-matching.html</link>
+      <guid>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/subsidy-eligibility-ai-matching.html</guid>
+      <description>クラウド会計データから受給可能な助成金・補助金をAI自動抽出＆判定を構造化プロンプトとGoogle Apps Scriptで自動化する手順と無料テンプレート。</description>
+    </item>
+    <item>
+      <title>断片的な着想メモから外注用クリエイティブ制作指示書＆構成案の生成のAIプロンプト＆GAS自動化レシピ（年間614,400円削減）</title>
+      <link>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/rough-idea-creative-brief-gen.html</link>
+      <guid>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/rough-idea-creative-brief-gen.html</guid>
+      <description>断片的な着想メモから外注用クリエイティブ制作指示書＆構成案の生成を構造化プロンプトとGoogle Apps Scriptで自動化する手順と無料テンプレート。</description>
+    </item>
   </channel>
 </rss>

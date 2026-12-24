@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T07:48:10.665866+09:00",
+  "updated_at": "2026-12-24T11:59:55.973945+09:00",
   "niches": [
     {
       "slug": "mixed-receipt-ai-allocation",
@@ -72,6 +72,42 @@
       "title": "支払通知書と請求書のインボイス登録番号AI照合＆適格性一括確認",
       "avg_hours_saved_monthly": 12,
       "hourly_wage": 4500
+    },
+    {
+      "slug": "voice-memo-customer-chart-update",
+      "title": "施術・レッスン中の音声メモから顧客カルテ自動更新＆次回プラン作成",
+      "avg_hours_saved_monthly": 22,
+      "hourly_wage": 3000
+    },
+    {
+      "slug": "cashflow-tax-payment-simulation",
+      "title": "未払金・未収金と納税予測に基づく資金繰りAIシミュレーション管理",
+      "avg_hours_saved_monthly": 18,
+      "hourly_wage": 3500
+    },
+    {
+      "slug": "sns-brand-tone-ai-checker",
+      "title": "外注SNS投稿案のブランドトーンAI校正＆NGワード自動検知システム",
+      "avg_hours_saved_monthly": 15,
+      "hourly_wage": 2800
+    },
+    {
+      "slug": "noshow-risk-ai-prediction",
+      "title": "予約者の過去行動から無断キャンセル確率をAI予測＆個別対策アラート",
+      "avg_hours_saved_monthly": 20,
+      "hourly_wage": 4500
+    },
+    {
+      "slug": "subsidy-eligibility-ai-matching",
+      "title": "クラウド会計データから受給可能な助成金・補助金をAI自動抽出＆判定",
+      "avg_hours_saved_monthly": 12,
+      "hourly_wage": 5000
+    },
+    {
+      "slug": "rough-idea-creative-brief-gen",
+      "title": "断片的な着想メモから外注用クリエイティブ制作指示書＆構成案の生成",
+      "avg_hours_saved_monthly": 16,
+      "hourly_wage": 3200
     }
   ]
 }
