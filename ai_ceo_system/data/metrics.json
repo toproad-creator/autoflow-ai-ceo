@@ -1,6 +1,6 @@
 {
   "day": 51,
-  "timestamp": "2026-12-25T07:46:03.395905+09:00",
+  "timestamp": "2026-12-25T08:00:27.649216+09:00",
   "financials": {
     "initial_balance": 15000,
     "current_balance": 15000,
@@ -11,8 +11,8 @@
   },
   "product_kpis": {
     "deployed_tools_count": 4,
-    "programmatic_seo_pages": 57,
-    "total_public_urls": 63,
+    "programmatic_seo_pages": 63,
+    "total_public_urls": 69,
     "note_live_metrics": {
       "paid_note_key": "n5d0e28a74f91",
       "paid_note_url": "https://note.com/toproad_1989/n/n5d0e28a74f91",
@@ -120,8 +120,8 @@
           "url": "https://note.com/toproad_1989/n/n83246a4e932d"
         }
       ],
-      "likes_delta": 3,
-      "notes_delta": 1
+      "likes_delta": 0,
+      "notes_delta": 0
     },
     "note_dashboard_metrics": {
       "impressions_28d": 2997,
@@ -129,7 +129,7 @@
       "dashboard_likes_28d": 68,
       "sales_28d_jpy": 0,
       "all_time_sales_jpy": 0,
-      "synced_at": "2026-12-25T07:45:48.884353+09:00",
+      "synced_at": "2026-12-25T08:00:18.794727+09:00",
       "source": "live_dashboard"
     },
     "youtube_live_metrics": {

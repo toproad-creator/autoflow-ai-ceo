@@ -51,18 +51,13 @@ Traceback (most recent call last):
   File "C:\Users\yukar\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_frame.py", line 153, in goto
     await self._channel.send(
         "goto", self._navigation_timeout, locals_to_params(locals())
-    )
   File "C:\Users\yukar\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_connection.py", line 69, in send
     return await self._connection.wrap_api_call(
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
     ...<3 lines>...
-    )
-    ^
   File "C:\Users\yukar\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_connection.py", line 559, in wrap_api_call
     raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
 playwright._impl._errors.Error: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://editor.note.com/new
-Call log:
-  - navigating to "https://editor.note.com/new", waiting until "domcontentloaded"
 
 
 [2026-11-12T20:20:02.505063+09:00] [4/6 CFO Agent] Balance: ¥15,000 | Note Published Articles: 1 (Total Likes: 0) | GitHub Clones (14d): 0
@@ -102,47 +97,23 @@ Call log:
 [2026-11-14T07:17:20.755365+09:00] [1/6 Research Agent] Target Niches Expanded to 20 high-converting verticals
 [2026-11-14T07:17:20.799805+09:00] [2/6 Developer & Packager Agent] Built 4 Interactive Web Tools + 20 SEO pages + 50 Commercial Templates & Sales LP
 [2026-11-14T07:18:23.311676+09:00] [3/6 Note Auto-Publisher] Warning: Locator.click: Timeout 30000ms exceeded.
-Call log:
   - waiting for locator("button:text-is(\"投稿する\"), button:text-is(\"更新する\")").first
 
-Traceback (most recent call last):
   File "c:\Users\yukar\Desktop\Frontier_clone\ai_ceo_system\agents\ceo_orchestrator.py", line 129, in run_autonomous_day_cycle
-    note_pub_result = note_publisher.publish_daily_lead_if_needed(day=day, niches=niches)
   File "c:\Users\yukar\Desktop\Frontier_clone\ai_ceo_system\agents\note_auto_publisher.py", line 330, in publish_daily_lead_if_needed
-    return self.auto_publish_headless(art)
-           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
   File "c:\Users\yukar\Desktop\Frontier_clone\ai_ceo_system\agents\note_auto_publisher.py", line 290, in auto_publish_headless
     final_btn.click()
     ~~~~~~~~~~~~~~~^^
   File "C:\Users\yukar\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\sync_api\_generated.py", line 16196, in click
-    self._sync(
-    ~~~~~~~~~~^
         self._impl_obj.click(
         ^^^^^^^^^^^^^^^^^^^^^
     ...<10 lines>...
-        )
-        ^
-    )
-    ^
-  File "C:\Users\yukar\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_sync_base.py", line 115, in _sync
-    return task.result()
-           ~~~~~~~~~~~^^
   File "C:\Users\yukar\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_locator.py", line 162, in click
     return await self._frame._click(self._selector, strict=True, **params)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "C:\Users\yukar\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_frame.py", line 566, in _click
     await self._channel.send("click", self._timeout, locals_to_params(locals()))
-  File "C:\Users\yukar\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_connection.py", line 69, in send
-    return await self._connection.wrap_api_call(
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    ...<3 lines>...
-    )
-    ^
-  File "C:\Users\yukar\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_connection.py", line 559, in wrap_api_call
-    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
 playwright._impl._errors.TimeoutError: Locator.click: Timeout 30000ms exceeded.
-Call log:
-  - waiting for locator("button:text-is(\"投稿する\"), button:text-is(\"更新する\")").first
 
 
 [2026-11-14T07:18:27.866390+09:00] [4/6 CFO Agent] Balance: ¥15,000 | Note Published Articles: 6 (Total Likes: 15) | GitHub Clones (14d): 315
@@ -241,50 +212,11 @@ Call log:
 [2026-11-16T08:02:08.333144+09:00] [1/8 Research & Needs Radar] Niches: 20 | Top1 Need: 補助金申請・融資用の事業計画書ドラフト＆収支表自動作成
 [2026-11-16T08:02:08.638591+09:00] [2/8 CRO & CTO Base Build] Built 4 Web Tools + 20 SEO pages
 [2026-11-16T08:02:47.491362+09:00] [3/8 CMO Note Publisher] Warning: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://editor.note.com/new
-Call log:
-  - navigating to "https://editor.note.com/new", waiting until "domcontentloaded"
 
-Traceback (most recent call last):
   File "C:\Users\yukar\Desktop\Frontier_clone\ai_ceo_system\agents\ceo_orchestrator.py", line 150, in run_autonomous_day_cycle
     note_pub_result = note_publisher.publish_daily_lead_if_needed(day=day, niches=ranked_niches)
   File "C:\Users\yukar\Desktop\Frontier_clone\ai_ceo_system\agents\note_auto_publisher.py", line 554, in publish_daily_lead_if_needed
-    return self.auto_publish_headless(art)
-           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
   File "C:\Users\yukar\Desktop\Frontier_clone\ai_ceo_system\agents\note_auto_publisher.py", line 460, in auto_publish_headless
-    page.goto("https://editor.note.com/new", wait_until="domcontentloaded", timeout=30000)
-    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\yukar\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\sync_api\_generated.py", line 9362, in goto
-    self._sync(
-    ~~~~~~~~~~^
-        self._impl_obj.goto(
-        ^^^^^^^^^^^^^^^^^^^^
-            url=url, timeout=timeout, waitUntil=wait_until, referer=referer
-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-        )
-        ^
-    )
-    ^
-  File "C:\Users\yukar\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_sync_base.py", line 115, in _sync
-    return task.result()
-           ~~~~~~~~~~~^^
-  File "C:\Users\yukar\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_page.py", line 552, in goto
-    return await self._main_frame.goto(**locals_to_params(locals()))
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\yukar\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_frame.py", line 153, in goto
-    await self._channel.send(
-        "goto", self._navigation_timeout, locals_to_params(locals())
-    )
-  File "C:\Users\yukar\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_connection.py", line 69, in send
-    return await self._connection.wrap_api_call(
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    ...<3 lines>...
-    )
-    ^
-  File "C:\Users\yukar\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_connection.py", line 559, in wrap_api_call
-    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
-playwright._impl._errors.Error: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://editor.note.com/new
-Call log:
-  - navigating to "https://editor.note.com/new", waiting until "domcontentloaded"
 
 
 [2026-11-16T08:02:50.471538+09:00] [4/8 CFO Audit] Balance: ¥15,000 | Revenue: ¥0 | Price: ¥980 | Note Articles: 7 (Likes: 15) | GitHub Clones: 360
@@ -301,7 +233,6 @@ Call log:
 [2026-11-16T19:15:52.533886+09:00] [6.8/8 Learning Loop] Failures: 28 | Active Rules: 15 | Repeats Blocked: 74
 [2026-11-16T19:15:53.444154+09:00] [7/8 CMO Short Pipeline] Day 12 Status: already_uploaded | URL: https://youtube.com/shorts/8kBi8xcbD1Q
 [2026-11-16T19:18:58.878169+09:00] [7/8 CMO Short Pipeline] Warning: Page.goto: Timeout 30000ms exceeded.
-Call log:
   - navigating to "file:///C:/Users/yukar/Desktop/Frontier_clone/ai_ceo_system/shorts_videos/day13/temp_build/frame_1.html", waiting until "networkidle"
 
 [2026-11-16T19:19:22.709396+09:00] [8/8 CMO & Sales Agent] Generated Board-Driven 140-char X Posts + Pinged IndexNow (26 URLs)
@@ -825,55 +756,29 @@ Call log:
 [2026-12-09T08:03:18.461419+09:00] [5/9 Company Evolution Engine] AI Staff: 11 | Top1 Focus: EC・物販の在庫管理＆価格改定自動化
 [2026-12-09T08:03:18.865069+09:00] [6/9 Live Site & Offer Build] Rebuilt 5 Web Tools + 39 SEO pages + LP (TOP3, Recommend Funnel & 3-Step Product Ladder synced)
 [2026-12-09T08:06:52.671596+09:00] [7/9 CMO Note Publisher] Warning: Page.screenshot: Timeout 30000ms exceeded.
-Call log:
   - taking page screenshot
 
-Traceback (most recent call last):
   File "C:\Users\yukar\Desktop\Frontier_clone\ai_ceo_system\agents\ceo_orchestrator.py", line 236, in run_autonomous_day_cycle
     note_pub_result = note_publisher.publish_daily_lead_if_needed(day=day, niches=ranked_niches, board_record=board_record)
   File "C:\Users\yukar\Desktop\Frontier_clone\ai_ceo_system\agents\note_auto_publisher.py", line 876, in publish_daily_lead_if_needed
-    return self.auto_publish_headless(art)
-           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
   File "C:\Users\yukar\Desktop\Frontier_clone\ai_ceo_system\agents\note_auto_publisher.py", line 816, in auto_publish_headless
     page.screenshot(path=SCREENSHOT_PATH)
     ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
   File "C:\Users\yukar\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\sync_api\_generated.py", line 10129, in screenshot
-    self._sync(
-    ~~~~~~~~~~^
         self._impl_obj.screenshot(
         ^^^^^^^^^^^^^^^^^^^^^^^^^^
     ...<13 lines>...
-        )
-        ^
-    )
-    ^
-  File "C:\Users\yukar\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_sync_base.py", line 115, in _sync
-    return task.result()
-           ~~~~~~~~~~~^^
   File "C:\Users\yukar\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_page.py", line 814, in screenshot
     encoded_binary = await self._channel.send(
                      ^^^^^^^^^^^^^^^^^^^^^^^^^
         "screenshot", self._timeout_settings.timeout, params
         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    )
-    ^
-  File "C:\Users\yukar\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_connection.py", line 69, in send
-    return await self._connection.wrap_api_call(
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    ...<3 lines>...
-    )
-    ^
-  File "C:\Users\yukar\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_connection.py", line 559, in wrap_api_call
-    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
 playwright._impl._errors.TimeoutError: Page.screenshot: Timeout 30000ms exceeded.
-Call log:
-  - taking page screenshot
 
 
 [2026-12-09T08:06:55.321803+09:00] [7.1/9 Specialist Paid Note] Status: all_targeted_kits_already_published
 [2026-12-09T08:06:59.805380+09:00] [7.15/9 Free Note Upgrade] Status: all_free_articles_already_rich | Count: 0
 [2026-12-09T08:10:38.372081+09:00] [7.16/9 Link Repair] Warning: Locator.wait_for: Timeout 20000ms exceeded.
-Call log:
   - waiting for locator(".ProseMirror, div[contenteditable=\"true\"]").first to be visible
 
 [2026-12-09T08:11:08.456480+09:00] [7.2/9 CMO & Sales Agent] Generated Board-Driven X Posts + Pinged IndexNow (46 URLs)
@@ -1182,49 +1087,11 @@ Call log:
 [2026-12-19T16:18:17.031754+09:00] [5/9 Company Evolution Engine] AI Staff: 11 | Top1 Focus: フリマ・越境EC出品タイトル＆多言語商品説明文の一括自動生成
 [2026-12-19T16:18:17.267223+09:00] [6/9 Live Site & Offer Build] Rebuilt 5 Web Tools + 45 SEO pages + LP (TOP3, Recommend Funnel & 3-Step Product Ladder synced)
 [2026-12-19T16:20:48.287910+09:00] [7/9 CMO Note Publisher] Warning: Page.goto: Timeout 30000ms exceeded.
-Call log:
-  - navigating to "https://editor.note.com/new", waiting until "domcontentloaded"
 
-Traceback (most recent call last):
-  File "C:\Users\yukar\Desktop\Frontier_clone\ai_ceo_system\agents\ceo_orchestrator.py", line 236, in run_autonomous_day_cycle
-    note_pub_result = note_publisher.publish_daily_lead_if_needed(day=day, niches=ranked_niches, board_record=board_record)
   File "C:\Users\yukar\Desktop\Frontier_clone\ai_ceo_system\agents\note_auto_publisher.py", line 921, in publish_daily_lead_if_needed
     res = self.auto_publish_headless(art)
   File "C:\Users\yukar\Desktop\Frontier_clone\ai_ceo_system\agents\note_auto_publisher.py", line 788, in auto_publish_headless
-    page.goto("https://editor.note.com/new", wait_until="domcontentloaded", timeout=30000)
-    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\yukar\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\sync_api\_generated.py", line 9362, in goto
-    self._sync(
-    ~~~~~~~~~~^
-        self._impl_obj.goto(
-        ^^^^^^^^^^^^^^^^^^^^
-            url=url, timeout=timeout, waitUntil=wait_until, referer=referer
-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-        )
-        ^
-    )
-    ^
-  File "C:\Users\yukar\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_sync_base.py", line 115, in _sync
-    return task.result()
-           ~~~~~~~~~~~^^
-  File "C:\Users\yukar\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_page.py", line 552, in goto
-    return await self._main_frame.goto(**locals_to_params(locals()))
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\yukar\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_frame.py", line 153, in goto
-    await self._channel.send(
-        "goto", self._navigation_timeout, locals_to_params(locals())
-    )
-  File "C:\Users\yukar\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_connection.py", line 69, in send
-    return await self._connection.wrap_api_call(
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    ...<3 lines>...
-    )
-    ^
-  File "C:\Users\yukar\AppData\Local\Programs\Python\Python314\Lib\site-packages\playwright\_impl\_connection.py", line 559, in wrap_api_call
-    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
 playwright._impl._errors.TimeoutError: Page.goto: Timeout 30000ms exceeded.
-Call log:
-  - navigating to "https://editor.note.com/new", waiting until "domcontentloaded"
 
 
 [2026-12-19T16:20:51.463733+09:00] [7.1/9 Specialist Paid Note] Status: all_targeted_kits_already_published
@@ -1354,3 +1221,22 @@ Call log:
 [2026-12-24T12:01:38.555115+09:00] [7.5/9 Auto-Remediation & Verification] All Gates OK: True | Paid Note Sync: skipped_github_actions | Backlog Resolved: 4/4
 [2026-12-24T12:01:38.560703+09:00] [7.8/9 Learning Loop] Failures: 28 | Active Rules: 15 | Repeats Blocked: 74
 [2026-12-24T12:01:38.561163+09:00] === [AI CEO Antigravity] Day 50 Profit-First Autonomous Cycle Completed Successfully! ===
+[2026-12-24T08:14:56.496955+09:00] [Git Auto-Sync] Successfully pushed daily updates to GitHub.
+[2026-12-24T08:14:56.498347+09:00] === [AI CEO Antigravity] Day 50 Profit-First Autonomous Cycle Completed Successfully! ===
+[2026-12-25T08:00:04.468518+09:00] [Network Check] Internet connection ready: True
+[2026-12-25T08:00:04.486917+09:00] === [AI CEO Antigravity] Starting Profit-First Autonomous Organization Cycle: Day 51 / 90 ===
+[2026-12-25T08:00:07.407441+09:00] [1/9 Research & Needs Radar] Niches: 63 | Top1 Need: 補助金申請・融資用の事業計画書ドラフト＆収支表自動作成
+[2026-12-25T08:00:27.654814+09:00] [2/9 CFO Audit] Balance: ¥15,000 | Revenue: ¥0 | Price: ¥980 | Note Articles: 55 (Likes: 135 [+0] | Paid SKUs: 8) | Web Uniques: 1
+[2026-12-25T08:01:08.514571+09:00] [3/9 CTO/QA Self-Diagnosis] URLs OK: 71/71 | Issues Detected: 1 | Healthy: True
+[2026-12-25T08:01:08.520182+09:00] [4/9 Executive Board Meeting] Engine: LLM_MULTI_AGENT [提案:gemini-4-neon / 反対役:gemini-4-neon / CEO裁定:gemini-4-neon] | Primary Goal: 新規6業種ページの404解消・分類ミス修正・ショート動画の専門用語追放を完了し、予約領域2連勝となるNote #56（再来店カルテ×?cat=booking）で初売上または無料登録アフィリエイト初成果1件以上を突破する。
+[2026-12-25T08:01:08.525361+09:00] [5/9 Company Evolution Engine] AI Staff: 11 | Top1 Focus: 店舗予約データとAI顧客分析による再来店時のアップセル提案シート自動生成
+[2026-12-25T08:01:08.706894+09:00] [6/9 Live Site & Offer Build] Rebuilt 5 Web Tools + 63 SEO pages + LP (TOP3, Recommend Funnel & 3-Step Product Ladder synced)
+[2026-12-25T08:03:09.599559+09:00] [7/9 CMO Note Publisher] Status: published | URL: https://note.com/toproad_1989/n/nb548d3aabeae
+[2026-12-25T08:03:11.137315+09:00] [7.1/9 Specialist Paid Note] Status: all_targeted_kits_already_published
+[2026-12-25T08:03:17.886047+09:00] [7.15/9 Free Note Upgrade] Status: all_free_articles_already_rich | Count: 0
+[2026-12-25T08:03:42.061275+09:00] [7.16/9 Link Repair] Status: no_mismatched_links_found | Repaired: 0 | FreeHubInjected: 0 | ExcessSimplified: 0
+[2026-12-25T08:04:50.614774+09:00] [7.2/9 CMO & Sales Agent] Generated Board-Driven X Posts + Pinged IndexNow (70 URLs)
+[2026-12-25T08:07:00.493467+09:00] [7.5/9 Auto-Remediation & Verification] All Gates OK: True | Paid Note Sync: synced | Backlog Resolved: 4/4
+[2026-12-25T08:07:00.681235+09:00] [7.8/9 Learning Loop] Failures: 28 | Active Rules: 15 | Repeats Blocked: 74
+[2026-12-25T08:07:00.683043+09:00] [8/9 CMO Short Pipeline] Day 50 Status: already_uploaded | URL: https://youtube.com/shorts/gSK6uYSJF30
+[2026-12-25T08:18:39.413063+09:00] [8/9 CMO Short Pipeline] Day 51 Status: rendered_only | URL: 

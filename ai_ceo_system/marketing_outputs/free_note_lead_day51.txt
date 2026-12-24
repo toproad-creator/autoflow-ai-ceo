@@ -1,0 +1,116 @@
+【タイトル】
+「前回の注文、何だっけ？」を卒業。来店履歴からAIが次回の高単価メニューを自動提案する接客シートの作り方【GASコード付】
+
+【ハッシュタグ】
+#AI活用 #業務効率化 #GAS #スプレッドシート自動化
+
+【本文】
+「店舗予約データとAI顧客分析による再来店時のアップセル提案シート自動生成」に毎月どれくらいの時間を使っていますか？
+
+実務の現場では、次のようなロスが起きやすい業務です。
+・予約が入るたびに過去のカルテを遡り、何を提案すべきか考える準備時間が接客を圧迫している
+・スタッフによって提案の質にバラつきがあり、客単価アップのチャンスを逃している
+・予約管理はシステムで完結していても、その後の「おもてなし準備」がアナログな手作業のまま
+
+1つひとつの確認作業は15分でも、積み重なると月平均で約22時間（時給3,500円換算で【年間 約924,000円相当】）を消費します。この記事では、ChatGPT・Geminiなどで即使える専用プロンプトだけでなく、Googleスプレッドシート上で通知・記録まで自動化するGAS完成コードもそのまま無料公開します。
+
+■ 1. まず準備するスプレッドシート列設計（これだけで動きます）
+Googleスプレッドシートの1行目（A〜F列）に以下の見出しを用意します。
+【列構成】予約日時 ｜ 顧客名 ｜ 前回利用メニュー ｜ 前回支払額 ｜ 顧客メモ（悩み・好み） ｜ AI提案メニュー
+
+■ 2. コピペで使える！「店舗予約データとAI顧客分析による再来店時のアップセル提案シート自動生成」専用・実務プロンプト
+以下をそのままコピーして、対象データを貼り付けて実行してください（[要確認]フラグで人の目チェックが必要な行だけを浮き彫りにします）。
+
+```text
+あなたは美容サロンの売上最大化を支援するプロの接客コンサルタントです。以下の【顧客データ】を分析し、再来店時に顧客満足度を高めつつ客単価を20%以上向上させる「アップセル提案」を生成してください。
+
+【厳守判定基準】
+1. 前回支払額が10,000円未満の場合：プラス2,000円以内のオプションメニュー（トリートメント等）を提案すること。
+2. 前回支払額が10,000円以上の場合：上位ランクのコースへのアップグレード、または5,000円以上のホームケア商品購入を提案すること。
+3. 顧客メモに「悩み」の記載がある場合：その悩みを解決する具体的理由を「提案の根拠」に含めること。
+4. 顧客メモに「静かに過ごしたい」等の要望がある場合：過度な会話を避けつつ、カード提示等で提案する手法を推奨すること。
+
+【出力形式】
+・提案メニュー：[メニュー名のみ出力]
+・提案の根拠：[なぜその顧客に最適なのか、期待できる効果を100文字以内で記述]
+
+【例外ルール】
+・前回メニューが「初回体験」かつ「顧客メモ」が空欄の場合は、[要確認]と出力し、標準的な人気継続コースを提案してください。
+
+【入力データ例】
+顧客名：{{顧客名}}
+前回メニュー：{{前回利用メニュー}}
+前回支払額：{{前回支払額}}
+顧客メモ：{{顧客メモ}}
+```
+
+■ 3. スプレッドシート自動処理＆メール通知 GAS 完成コード
+スプレッドシート上部メニューの「拡張機能」＞「Apps Script」を開き、下記のコードを貼り付けて保存してください。トリガー（毎日午前8時など）を設定すれば、確認漏れ・処理完了が自動でメール通知されます。
+
+```javascript
+function runAutoWorkflow() {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  const data = sheet.getDataRange().getValues();
+  const apiKey = PropertiesService.getScriptProperties().getProperty('GEMINI_API_KEY');
+  const apiUrl = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=' + apiKey;
+
+  let processedCount = 0;
+
+  for (let i = 1; i < data.length; i++) {
+    const [date, name, prevMenu, prevPrice, memo, aiMenu, aiReason, status] = data[i];
+
+    // すでに完了している行、または必須情報が不足している行はスキップ
+    if (status === '完了' || status === '対象外' || !name || !prevMenu) continue;
+
+    try {
+      const prompt = `あなたは美容サロンのコンサルタントです。以下の顧客に最適なアップセル提案をしてください。\n顧客名:${name}\n前回メニュー:${prevMenu}\n前回支払額:${prevPrice}\n顧客メモ:${memo}\n\n回答はJSON形式で、{"menu": "提案メニュー", "reason": "根拠"} としてください。`;
+
+      const payload = {
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: { responseMimeType: "application/json" }
+      };
+
+      const response = UrlFetchApp.fetch(apiUrl, {
+        method: 'post',
+        contentType: 'application/json',
+        payload: JSON.stringify(payload)
+      });
+
+      const result = JSON.parse(JSON.parse(response.getContentText()).candidates[0].content.parts[0].text);
+
+      // シートへの書き込み（F列:提案, G列:根拠, H列:ステータス）
+      sheet.getRange(i + 1, 6).setValue(result.menu);
+      sheet.getRange(i + 1, 7).setValue(result.reason);
+      sheet.getRange(i + 1, 8).setValue('完了');
+      processedCount++;
+
+    } catch (e) {
+      console.error(e.toString());
+      sheet.getRange(i + 1, 8).setValue('エラー');
+    }
+  }
+
+  if (processedCount > 0) {
+    MailApp.sendEmail({
+      to: Session.getActiveUser().getEmail(),
+      subject: '【自動通知】AI接客提案の生成が完了しました',
+      body: `${processedCount}件の顧客に対して、次回のアップセル提案を生成しました。スプレッドシートを確認してください。`
+    });
+  }
+}
+```
+
+■ 4. 現場導入でつまずかないポイント
+・APIキーをコード内に直書きすると、共有設定によっては他者に漏洩するリスクがあります。必ず『プロジェクトの設定』のスクリプトプロパティに保存して呼び出してください。
+・顧客メモが空欄の場合、AIが一般的な回答に終始してしまいます。予約受付時のアンケート項目（悩み・目的）をスプレッドシートに自動連携させる仕組みをセットで構築するのが成功の鍵です。
+
+📌 導入判断のポイント：来店履歴からの次回提案メモ作成はこの無料GASで自動化し、日々のネット予約受付・空き枠更新・二重予約防止は初期費用¥0の公式Web予約システムと併用するのが最も確実です。
+
+※正直にお伝えすると、上のGASは「既存台帳からの顧客抽出・提案メモ作成や個別連絡の自動化」には非常に有効ですが、新規お客様向けのネット予約受付、空き枠のリアルタイム更新、二重予約防止やキャンセル変更までを自前コードで保守し続けるのはリスクが高くなります。
+
+■ 5. 次に取るべき2つの選択肢（¥0公式予約システム or 全50選パック）
+① ネット予約受付・空き枠管理・自動リマインドまで初期費用・月額¥0プランから安全に始めたい方（公式の無料予約システムを見る）👇
+https://toproad-creator.github.io/autoflow-ai-ceo/free-tools.html?cat=booking
+
+② 予約フォローだけでなく集客・経理・採用・シフト管理まで全10業種50業務をGASで一括自動化したい方（先着10部限定 ¥980・通常¥1,980）👇
+https://note.com/toproad_1989/n/n5d0e28a74f91
