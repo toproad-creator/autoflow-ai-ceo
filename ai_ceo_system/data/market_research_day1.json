@@ -1,5 +1,5 @@
 {
-  "analyzed_at": "2026-12-24T11:59:55.976298+09:00",
+  "analyzed_at": "2026-12-25T07:45:33.028229+09:00",
   "winner_model": {
     "id": "BM-01",
     "name": "AI業務自動化ROIシミュレーター＆職種別プロンプト・GAS自動生成Webスイート（Programmatic SEO型ツール＋テンプレート販売）",
@@ -82,9 +82,9 @@
       "hourly_wage": 2500,
       "actual_likes": 17,
       "matched_own_articles": 5,
-      "trend_matches": 1,
+      "trend_matches": 0,
       "affiliate_synergy": false,
-      "demand_score": 195.1,
+      "demand_score": 182.0,
       "status": "winner"
     },
     {
@@ -94,9 +94,9 @@
       "hourly_wage": 2200,
       "actual_likes": 6,
       "matched_own_articles": 2,
-      "trend_matches": 1,
+      "trend_matches": 0,
       "affiliate_synergy": false,
-      "demand_score": 118.1,
+      "demand_score": 103.0,
       "status": "growing"
     },
     {
@@ -106,9 +106,9 @@
       "hourly_wage": 2800,
       "actual_likes": 2,
       "matched_own_articles": 1,
-      "trend_matches": 1,
+      "trend_matches": 0,
       "affiliate_synergy": false,
-      "demand_score": 104.8,
+      "demand_score": 89.7,
       "status": "growing"
     },
     {
@@ -118,9 +118,9 @@
       "hourly_wage": 2500,
       "actual_likes": 7,
       "matched_own_articles": 3,
-      "trend_matches": 2,
+      "trend_matches": 0,
       "affiliate_synergy": true,
-      "demand_score": 154.4,
+      "demand_score": 125.0,
       "status": "growing"
     },
     {
@@ -688,6 +688,78 @@
       "status": "growing"
     },
     {
+      "slug": "calendar-transit-expense-ai",
+      "title": "Googleカレンダー訪問履歴からのAI交通費精算書作成＆クラウド会計連携",
+      "avg_hours_saved_monthly": 18,
+      "hourly_wage": 2500,
+      "actual_likes": 5,
+      "matched_own_articles": 2,
+      "trend_matches": 1,
+      "affiliate_synergy": true,
+      "demand_score": 115.5,
+      "status": "growing"
+    },
+    {
+      "slug": "video-subtitle-brief-ai",
+      "title": "外注動画素材のAI自動文字起こし＆テロップ挿入指示書スプレッドシート化",
+      "avg_hours_saved_monthly": 35,
+      "hourly_wage": 3000,
+      "actual_likes": 0,
+      "matched_own_articles": 0,
+      "trend_matches": 0,
+      "affiliate_synergy": true,
+      "demand_score": 90.0,
+      "status": "growing"
+    },
+    {
+      "slug": "salon-upsell-karte-ai",
+      "title": "店舗予約データとAI顧客分析による再来店時のアップセル提案シート自動生成",
+      "avg_hours_saved_monthly": 22,
+      "hourly_wage": 3500,
+      "actual_likes": 0,
+      "matched_own_articles": 0,
+      "trend_matches": 0,
+      "affiliate_synergy": true,
+      "demand_score": 92.7,
+      "status": "growing"
+    },
+    {
+      "slug": "subsidy-eligibility-draft-ai",
+      "title": "自治体助成金要件と社内経費データのAI自動照合＆申請書類下書き自動作成",
+      "avg_hours_saved_monthly": 40,
+      "hourly_wage": 4500,
+      "actual_likes": 0,
+      "matched_own_articles": 0,
+      "trend_matches": 0,
+      "affiliate_synergy": true,
+      "demand_score": 123.0,
+      "status": "growing"
+    },
+    {
+      "slug": "freelancer-selection-scoring-ai",
+      "title": "クラウドソーシング応募者の過去実績AIスコアリング＆採用候補者名簿作成",
+      "avg_hours_saved_monthly": 20,
+      "hourly_wage": 3200,
+      "actual_likes": 0,
+      "matched_own_articles": 0,
+      "trend_matches": 0,
+      "affiliate_synergy": false,
+      "demand_score": 66.3,
+      "status": "pivot_candidate"
+    },
+    {
+      "slug": "resale-tax-inventory-ai",
+      "title": "副業フリマ販売履歴のAI売上原価計算と確定申告用在庫棚卸シート自動作成",
+      "avg_hours_saved_monthly": 15,
+      "hourly_wage": 2800,
+      "actual_likes": 0,
+      "matched_own_articles": 0,
+      "trend_matches": 0,
+      "affiliate_synergy": true,
+      "demand_score": 77.0,
+      "status": "growing"
+    },
+    {
       "slug": "voice-memo-customer-chart-update",
       "title": "施術・レッスン中の音声メモから顧客カルテ自動更新＆次回プラン作成",
       "avg_hours_saved_monthly": 22,
@@ -780,9 +852,9 @@
       "hourly_wage": 2500,
       "actual_likes": 17,
       "matched_own_articles": 5,
-      "trend_matches": 1,
+      "trend_matches": 0,
       "affiliate_synergy": false,
-      "demand_score": 195.1,
+      "demand_score": 182.0,
       "status": "winner"
     },
     {
@@ -799,12 +871,12 @@
     }
   ],
   "live_needs_radar": {
-    "analyzed_at": "2026-12-24T11:59:55.975932+09:00",
+    "analyzed_at": "2026-12-25T07:45:33.024063+09:00",
     "api_status": {
       "own_api": "live",
-      "trend_api": "fallback"
+      "trend_api": "live"
     },
-    "market_summary": "実測スキ反響（55記事）と外部市場トレンド（3件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「EC・物販の在庫管理＆価格改定自動化」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」。",
+    "market_summary": "実測スキ反響（55記事）と外部市場トレンド（15件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「EC・物販の在庫管理＆価格改定自動化」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」。",
     "top_winner_niches": [
       {
         "slug": "subsidy-business-plan",
@@ -825,9 +897,9 @@
         "hourly_wage": 2500,
         "actual_likes": 17,
         "matched_own_articles": 5,
-        "trend_matches": 1,
+        "trend_matches": 0,
         "affiliate_synergy": false,
-        "demand_score": 195.1,
+        "demand_score": 182.0,
         "status": "winner"
       },
       {
@@ -846,24 +918,38 @@
     "external_trends_top5": [
       {
         "query": "GAS 自動化",
-        "title": "スプレッドシート×GASで請求書・集計作業を完全自動化する実務テンプレート",
-        "likes": 45,
-        "price": 980,
-        "is_paid": true
-      },
-      {
-        "query": "AI 業務効率化 プロンプト",
-        "title": "コピペで使えるAI構造化プロンプト＆SNS・営業メール半自動化ガイド",
-        "likes": 38,
-        "price": 980,
-        "is_paid": true
+        "title": "Excel・スプレッドシートの手作業を自動化する方法｜AI・GAS・Pythonで実現する業務効率化とコスト削減",
+        "likes": 0,
+        "price": 0,
+        "is_paid": false
       },
       {
         "query": "GAS 自動化",
-        "title": "Googleドライブ請求書整理・LINEステップ・EC在庫通知の時短スクリプト",
-        "likes": 29,
+        "title": "小規模飲食店をやっているおれがAIでほぼ自動化させたコト",
+        "likes": 0,
         "price": 0,
         "is_paid": false
+      },
+      {
+        "query": "GAS 自動化",
+        "title": "kintone×GASで自動化｜毎月の「印刷して手渡し」をメールにした話",
+        "likes": 0,
+        "price": 0,
+        "is_paid": false
+      },
+      {
+        "query": "GAS 自動化",
+        "title": "コピペで動いた、で終わってない？ Gemini×GAS・HTMLで「長く使える仕組み」を作るコツ",
+        "likes": 0,
+        "price": 0,
+        "is_paid": false
+      },
+      {
+        "query": "GAS 自動化",
+        "title": "ITが苦手でも、事務は自動化できる。うつ病で1日3時間しか働けない私が、GASとAIで月40時間の作業を2時間にした手順(初心者向け)",
+        "likes": 0,
+        "price": 2700,
+        "is_paid": true
       }
     ],
     "own_articles_performance": [
@@ -876,7 +962,7 @@
       {
         "key": "n9a9de59becb1",
         "title": "急なキャンセル枠をLINEで即座に埋めるには？二重予約を防ぐ自動告知術【GASコード付】",
-        "likes": 1,
+        "likes": 3,
         "price": 0
       },
       {

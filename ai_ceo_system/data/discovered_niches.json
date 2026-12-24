@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T11:59:55.973945+09:00",
+  "updated_at": "2026-12-25T07:45:33.013641+09:00",
   "niches": [
     {
       "slug": "mixed-receipt-ai-allocation",
@@ -72,6 +72,42 @@
       "title": "支払通知書と請求書のインボイス登録番号AI照合＆適格性一括確認",
       "avg_hours_saved_monthly": 12,
       "hourly_wage": 4500
+    },
+    {
+      "slug": "calendar-transit-expense-ai",
+      "title": "Googleカレンダー訪問履歴からのAI交通費精算書作成＆クラウド会計連携",
+      "avg_hours_saved_monthly": 18,
+      "hourly_wage": 2500
+    },
+    {
+      "slug": "video-subtitle-brief-ai",
+      "title": "外注動画素材のAI自動文字起こし＆テロップ挿入指示書スプレッドシート化",
+      "avg_hours_saved_monthly": 35,
+      "hourly_wage": 3000
+    },
+    {
+      "slug": "salon-upsell-karte-ai",
+      "title": "店舗予約データとAI顧客分析による再来店時のアップセル提案シート自動生成",
+      "avg_hours_saved_monthly": 22,
+      "hourly_wage": 3500
+    },
+    {
+      "slug": "subsidy-eligibility-draft-ai",
+      "title": "自治体助成金要件と社内経費データのAI自動照合＆申請書類下書き自動作成",
+      "avg_hours_saved_monthly": 40,
+      "hourly_wage": 4500
+    },
+    {
+      "slug": "freelancer-selection-scoring-ai",
+      "title": "クラウドソーシング応募者の過去実績AIスコアリング＆採用候補者名簿作成",
+      "avg_hours_saved_monthly": 20,
+      "hourly_wage": 3200
+    },
+    {
+      "slug": "resale-tax-inventory-ai",
+      "title": "副業フリマ販売履歴のAI売上原価計算と確定申告用在庫棚卸シート自動作成",
+      "avg_hours_saved_monthly": 15,
+      "hourly_wage": 2800
     },
     {
       "slug": "voice-memo-customer-chart-update",

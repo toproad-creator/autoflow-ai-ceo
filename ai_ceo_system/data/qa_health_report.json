@@ -1,40 +1,40 @@
 {
-  "inspected_at": "2026-12-24T12:00:22.487406+09:00",
+  "inspected_at": "2026-12-25T07:46:43.924043+09:00",
   "total_urls_checked": 65,
   "urls_ok_count": 59,
   "broken_urls": [
     {
-      "url": "https://toproad-creator.github.io/autoflow-ai-ceo/usecases/voice-memo-customer-chart-update.html",
+      "url": "https://toproad-creator.github.io/autoflow-ai-ceo/usecases/calendar-transit-expense-ai.html",
       "status": 0,
       "ok": false,
       "error": "HTTP Error 404: Not Found"
     },
     {
-      "url": "https://toproad-creator.github.io/autoflow-ai-ceo/usecases/cashflow-tax-payment-simulation.html",
+      "url": "https://toproad-creator.github.io/autoflow-ai-ceo/usecases/video-subtitle-brief-ai.html",
       "status": 0,
       "ok": false,
       "error": "HTTP Error 404: Not Found"
     },
     {
-      "url": "https://toproad-creator.github.io/autoflow-ai-ceo/usecases/sns-brand-tone-ai-checker.html",
+      "url": "https://toproad-creator.github.io/autoflow-ai-ceo/usecases/salon-upsell-karte-ai.html",
       "status": 0,
       "ok": false,
       "error": "HTTP Error 404: Not Found"
     },
     {
-      "url": "https://toproad-creator.github.io/autoflow-ai-ceo/usecases/noshow-risk-ai-prediction.html",
+      "url": "https://toproad-creator.github.io/autoflow-ai-ceo/usecases/subsidy-eligibility-draft-ai.html",
       "status": 0,
       "ok": false,
       "error": "HTTP Error 404: Not Found"
     },
     {
-      "url": "https://toproad-creator.github.io/autoflow-ai-ceo/usecases/subsidy-eligibility-ai-matching.html",
+      "url": "https://toproad-creator.github.io/autoflow-ai-ceo/usecases/freelancer-selection-scoring-ai.html",
       "status": 0,
       "ok": false,
       "error": "HTTP Error 404: Not Found"
     },
     {
-      "url": "https://toproad-creator.github.io/autoflow-ai-ceo/usecases/rough-idea-creative-brief-gen.html",
+      "url": "https://toproad-creator.github.io/autoflow-ai-ceo/usecases/resale-tax-inventory-ai.html",
       "status": 0,
       "ok": false,
       "error": "HTTP Error 404: Not Found"
@@ -59,7 +59,7 @@
       "title": "急なキャンセル枠をLINEで即座に埋めるには？二重予約を防ぐ自動告知術",
       "has_thumbnail": true,
       "clickable_links_count": 2,
-      "likes": 1,
+      "likes": 3,
       "price": 0,
       "is_paid": false,
       "is_thin_boilerplate": false,
@@ -703,20 +703,55 @@
     }
   ],
   "browser_e2e": {
-    "status": "skipped_no_playwright"
+    "status": "passed",
+    "js_console_errors": [],
+    "tools_tested": {
+      "index_tool": {
+        "title": "AutoFlow AI | 30秒で業務削減額を算出＆自動化プロンプト/GASコード即時生成ツール",
+        "rendered_ok": true,
+        "note_cta_count": 5
+      },
+      "prompt_builder_tool": {
+        "title": "AutoPrompt Studio | 1行の指示を「深津式・構造化プロンプト」へ0秒変換する無料ジェネレーター",
+        "interactive_buttons": 1,
+        "note_cta_count": 5
+      },
+      "gas_debugger_tool": {
+        "title": "AutoFix AI | Google Apps Script(GAS)エラー＆AIプロンプト3秒診断・自動修正ツール",
+        "interactive_buttons": 1,
+        "note_cta_count": 5
+      },
+      "free_templates_page": {
+        "title": "無料サンプル5選 vs 完全版50選 | AutoFlow AI プロンプト＆GAS自動化レシピ",
+        "sample_copy_buttons": 5,
+        "note_cta_count": 4
+      },
+      "free_tools_hub": {
+        "title": "設定不要・無料登録で使えるおすすめ業務自動化サービス比較 | AutoFlow",
+        "a8_links_count": 4,
+        "note_cta_count": 1
+      },
+      "sales_lp": {
+        "title": "AutoFlow Pro Pack | 全職種対応50種AIプロンプト＆GAS自動化テンプレート完全版 (先着10部限定 ¥980)",
+        "note_cta_count": 4
+      }
+    }
   },
   "windows_scheduler_check": {
-    "status": "cloud_linux_env"
+    "registered": true,
+    "raw_summary": "\nFolder: \\\nHostName:                             DESKTOP-T8LTA9P\nTaskName:                             \\Antigravity_AI_CEO_Daily\nNext Run Time:                        2026/12/25 8:00:00\nStatus:                               Ready\nLogon Mode:                           Interactive only\nLast Run Time:                        2026/12/24 8:00:01\nLast Result:                          0\nAuthor:                               DESKTOP-T8LTA9P\\山内　裕加里\nTask To Run:                          C:\\Users\\yukar\\AppData\\Local\\Programs\\Python\\Python314\\python.exe C:\\Users\\yukar\\Desktop\\Frontier_clone\\ai_ceo_system\\a"
   },
   "github_actions_check": {
-    "status": "api_unavailable",
-    "healthy": true,
-    "latest_conclusion": "unknown",
-    "error": "HTTP Error 403: rate limit exceeded"
+    "status": "checked",
+    "run_id": 51496189724,
+    "latest_conclusion": "success",
+    "updated_at": "2026-12-24T03:01:57Z",
+    "html_url": "https://github.com/toproad-creator/autoflow-ai-ceo/actions/runs/51496189724",
+    "healthy": true
   },
   "detected_issues": [
     "【Web障害】公開URLのうち 6 件でアクセス異常が発生しています。",
-    "【最重要課題：未収益】実ユーザー反響は note 55本（累計スキ133件 / 有料8本・スキ10件）・GitHubページ訪問1名（自動clone除く）に対し売上¥0。最上位反応テーマ『【無料コピペOK】Amazon・楽天の競合商』からの¥500単品決済および¥980完全版への納得導線強化が必要です。"
+    "【最重要課題：未収益】実ユーザー反響は note 55本（累計スキ135件 / 有料8本・スキ10件）・GitHubページ訪問1名（自動clone除く）に対し売上¥0。最上位反応テーマ『【無料コピペOK】Amazon・楽天の競合商』からの¥500単品決済および¥980完全版への納得導線強化が必要です。"
   ],
   "overall_healthy": false
 }

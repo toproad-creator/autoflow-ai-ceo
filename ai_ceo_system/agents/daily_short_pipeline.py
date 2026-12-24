@@ -79,10 +79,23 @@ SALESY_PRICE_PITCH_RE = re.compile(
 )
 
 
+TECH_JARGON_BANNED_PHRASES = (
+    ".py",
+    "JSON",
+    "サニタイズ",
+    "正規表現",
+    "リファクタ",
+    "デプロイ",
+    "コミット",
+    "スクリプトファイル",
+)
+
+
 def _sanitize_short_doc_context(text: str) -> str:
-    """会議JSONやメモに紛れた商品価格・商材表現を動画台本へ渡す前に無害化する。"""
+    """会議JSONやメモに紛れた商品価格・商材表現・開発専門用語を動画台本へ渡す前に無害化する。"""
     s = str(text or "")
     s = SALESY_PRICE_PITCH_RE.sub("有料導線", s)
+    s = re.sub(r"[A-Za-z0-9_]+\.py", "自動プログラム", s)
     for term, repl in (
         ("特化キット", "専用構成"),
         ("特化戦略", "集中方針"),
@@ -95,6 +108,14 @@ def _sanitize_short_doc_context(text: str) -> str:
         ("販売中", "公開中"),
         ("購入はこちら", "詳細案内"),
         ("今すぐ購入", "詳細確認"),
+        ("会議JSON", "会議データ"),
+        ("JSON", "会議データ"),
+        ("サニタイズ", "自動チェック"),
+        ("正規表現", "検知ルール"),
+        ("リファクタ", "設計見直し"),
+        ("デプロイ", "公開反映"),
+        ("コミット", "保存反映"),
+        ("スクリプトファイル", "自動プログラム"),
     ):
         s = s.replace(term, repl)
     return s
@@ -403,6 +424,9 @@ class DailyShortPipelineAgent:
                     reasons.append(f"pinned_comment_salesy_cliche:{sales_bad}")
             if SALESY_PRICE_PITCH_RE.search(pinned):
                 reasons.append("pinned_comment_price_pitch_leak")
+            for jargon in TECH_JARGON_BANNED_PHRASES:
+                if jargon in pinned:
+                    reasons.append(f"pinned_comment_tech_jargon:{jargon}")
 
         seen_day_narr: set[str] = set()
         for idx, sc in enumerate(scenes, start=1):
@@ -433,6 +457,9 @@ class DailyShortPipelineAgent:
                     reasons.append(f"scene_{idx}_salesy_cliche:{sales_bad}")
             if SALESY_PRICE_PITCH_RE.search(combined):
                 reasons.append(f"scene_{idx}_price_pitch_leak")
+            for jargon in TECH_JARGON_BANNED_PHRASES:
+                if jargon in combined:
+                    reasons.append(f"scene_{idx}_tech_jargon:{jargon}")
 
         return len(reasons) == 0, reasons
 
@@ -476,6 +503,7 @@ class DailyShortPipelineAgent:
 1. **視聴者への売り込み・煽りを禁止する**:
    - 「まだ手作業？」「損していませんか？」「時間を奪われていませんか？」「禁断の〜」「980円で公開！」「今すぐ手に入れてください」などの広告・商材セールス表現は**一切禁止**。
    - **特に「500円」「980円」「1,980円」「ワンコイン」「特化キット」「有料パック」などの商品価格や商材名は、タイトル・字幕・カード（見出し・箇条書き・補足）・固定コメント・2択選択肢のどこにも絶対に出さないこと**（Day49でタイトルに500円を出した瞬間に再生数が1,044回→54回へ95%急落したため。出してよい金額は初期資金の「1万5000円」と現在の累計売上額のみ）。
+   - **また、一般の視聴者が直感的に楽しめるよう、`.py`・`JSON`・`正規表現`・`サニタイズ`・`デプロイ` などのプログラミング専門用語はタイトル・字幕・カードのどこにも絶対に出さず、中学生でもわかる平易な言葉でAIの行動と数字の変化（例：55本目の記事が一晩で3スキ増・累計135スキなのに売上0円など）を伝えること**。
    - 動画を「本日公開した無料記事の宣伝番組」にせず、主役はあくまで **「AI社長が今日どう動き、データや失敗から何を学び、AI役員会議で何が揉めて、何を直したか」という実験実績ドキュメント** にすること。
 2. `video_title` は82文字以内・括弧バランス完璧・末尾に ` #Shorts` を付け、Day3/Day6/Day7のように「実験でAIが勝手にやった事実・変化」が伝わる興味深いタイトルにすること。
 3. YouTubeショートの仕様上リンクは押せないため、「コメント欄のリンク」「概要欄のリンク」は禁止。最後に実験記録の保管場所を伝える場合も、**「AIが作った記録や実物はnoteで『Toproad公式』と検索すると見られます」** の1文だけ控えめに添える程度にとどめる（価格の売り込み禁止）。

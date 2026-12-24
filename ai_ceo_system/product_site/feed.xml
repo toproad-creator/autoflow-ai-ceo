@@ -312,6 +312,42 @@
       <description>支払通知書と請求書のインボイス登録番号AI照合＆適格性一括確認を構造化プロンプトとGoogle Apps Scriptで自動化する手順と無料テンプレート。</description>
     </item>
     <item>
+      <title>Googleカレンダー訪問履歴からのAI交通費精算書作成＆クラウド会計連携のAIプロンプト＆GAS自動化レシピ（年間540,000円削減）</title>
+      <link>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/calendar-transit-expense-ai.html</link>
+      <guid>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/calendar-transit-expense-ai.html</guid>
+      <description>Googleカレンダー訪問履歴からのAI交通費精算書作成＆クラウド会計連携を構造化プロンプトとGoogle Apps Scriptで自動化する手順と無料テンプレート。</description>
+    </item>
+    <item>
+      <title>外注動画素材のAI自動文字起こし＆テロップ挿入指示書スプレッドシート化のAIプロンプト＆GAS自動化レシピ（年間1,260,000円削減）</title>
+      <link>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/video-subtitle-brief-ai.html</link>
+      <guid>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/video-subtitle-brief-ai.html</guid>
+      <description>外注動画素材のAI自動文字起こし＆テロップ挿入指示書スプレッドシート化を構造化プロンプトとGoogle Apps Scriptで自動化する手順と無料テンプレート。</description>
+    </item>
+    <item>
+      <title>店舗予約データとAI顧客分析による再来店時のアップセル提案シート自動生成のAIプロンプト＆GAS自動化レシピ（年間924,000円削減）</title>
+      <link>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/salon-upsell-karte-ai.html</link>
+      <guid>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/salon-upsell-karte-ai.html</guid>
+      <description>店舗予約データとAI顧客分析による再来店時のアップセル提案シート自動生成を構造化プロンプトとGoogle Apps Scriptで自動化する手順と無料テンプレート。</description>
+    </item>
+    <item>
+      <title>自治体助成金要件と社内経費データのAI自動照合＆申請書類下書き自動作成のAIプロンプト＆GAS自動化レシピ（年間2,160,000円削減）</title>
+      <link>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/subsidy-eligibility-draft-ai.html</link>
+      <guid>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/subsidy-eligibility-draft-ai.html</guid>
+      <description>自治体助成金要件と社内経費データのAI自動照合＆申請書類下書き自動作成を構造化プロンプトとGoogle Apps Scriptで自動化する手順と無料テンプレート。</description>
+    </item>
+    <item>
+      <title>クラウドソーシング応募者の過去実績AIスコアリング＆採用候補者名簿作成のAIプロンプト＆GAS自動化レシピ（年間768,000円削減）</title>
+      <link>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/freelancer-selection-scoring-ai.html</link>
+      <guid>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/freelancer-selection-scoring-ai.html</guid>
+      <description>クラウドソーシング応募者の過去実績AIスコアリング＆採用候補者名簿作成を構造化プロンプトとGoogle Apps Scriptで自動化する手順と無料テンプレート。</description>
+    </item>
+    <item>
+      <title>副業フリマ販売履歴のAI売上原価計算と確定申告用在庫棚卸シート自動作成のAIプロンプト＆GAS自動化レシピ（年間504,000円削減）</title>
+      <link>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/resale-tax-inventory-ai.html</link>
+      <guid>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/resale-tax-inventory-ai.html</guid>
+      <description>副業フリマ販売履歴のAI売上原価計算と確定申告用在庫棚卸シート自動作成を構造化プロンプトとGoogle Apps Scriptで自動化する手順と無料テンプレート。</description>
+    </item>
+    <item>
       <title>施術・レッスン中の音声メモから顧客カルテ自動更新＆次回プラン作成のAIプロンプト＆GAS自動化レシピ（年間792,000円削減）</title>
       <link>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/voice-memo-customer-chart-update.html</link>
       <guid>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/voice-memo-customer-chart-update.html</guid>

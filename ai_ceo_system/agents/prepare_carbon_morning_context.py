@@ -38,6 +38,15 @@ def prepare_morning_context(advance_day: bool = True) -> dict:
     niches = research_report.get("high_demand_niches", [])
     ranked_niches = sorted(niches, key=lambda x: x.get("demand_score", 0), reverse=True)
 
+    usecases_dir = os.path.join(ROOT_DIR, "ai_ceo_system", "product_site", "usecases")
+    missing_pages = [
+        n for n in niches
+        if n.get("slug") and not os.path.exists(os.path.join(usecases_dir, f"{n['slug']}.html"))
+    ]
+    if missing_pages:
+        from developer_agent import DeveloperAgent
+        DeveloperAgent().build_all(niches)
+
     metrics = cfo.audit_and_update_metrics(
         day=day,
         built_pages_count=len(niches),
