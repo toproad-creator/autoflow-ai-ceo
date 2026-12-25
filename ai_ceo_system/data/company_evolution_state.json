@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T07:47:00+09:00",
+  "generated_at": "2026-12-26T08:01:12.523206+09:00",
   "day": 52,
   "market_needs_insight": {
     "api_status": {
@@ -17,6 +17,20 @@
       },
       {
         "query": "GAS 自動化",
+        "title": "本業ではGASを使わないのに、自動化が好きすぎて「ひとりDX推進室」を勝手に開室しました",
+        "likes": 0,
+        "price": 0,
+        "is_paid": false
+      },
+      {
+        "query": "GAS 自動化",
+        "title": "AIとGASで8件自動化した私が、『自動化しない』と決めている仕事",
+        "likes": 0,
+        "price": 0,
+        "is_paid": false
+      },
+      {
+        "query": "GAS 自動化",
         "title": "小規模飲食店をやっているおれがAIでほぼ自動化させたコト",
         "likes": 0,
         "price": 0,
@@ -28,30 +42,16 @@
         "likes": 0,
         "price": 0,
         "is_paid": false
-      },
-      {
-        "query": "GAS 自動化",
-        "title": "コピペで動いた、で終わってない？ Gemini×GAS・HTMLで「長く使える仕組み」を作るコツ",
-        "likes": 0,
-        "price": 0,
-        "is_paid": false
-      },
-      {
-        "query": "GAS 自動化",
-        "title": "ITが苦手でも、事務は自動化できる。うつ病で1日3時間しか働けない私が、GASとAIで月40時間の作業を2時間にした手順(初心者向け)",
-        "likes": 0,
-        "price": 2700,
-        "is_paid": true
       }
     ]
   },
   "selection_and_focus": {
     "winners_top3": [
       {
-        "slug": "salon-upsell-karte-ai",
-        "title": "店舗予約データとAI顧客分析による再来店時のアップセル提案シート自動生成",
-        "demand_score": 94.7,
-        "actual_likes": 0,
+        "slug": "calendar-transit-expense-ai",
+        "title": "Googleカレンダー訪問履歴からのAI交通費精算書作成＆クラウド会計連携",
+        "demand_score": 115.5,
+        "actual_likes": 5,
         "action": "トップページ＆セールスLPの最上位枠へ自動昇格・集中訴求"
       },
       {
@@ -88,9 +88,9 @@
     ]
   },
   "dynamic_offer_config": {
-    "updated_at": "2026-12-26T07:47:00+09:00",
+    "updated_at": "2026-12-26T08:01:12.520989+09:00",
     "board_sync_note": "Day 52 経営会議＆市場ニーズ調査をサイト・LPへ自動反映済",
-    "internal_goal_ref": "ツール利用409回突破の勢いを活かし、年末の確定申告・交通費精算記事（Note #57 → ?cat=accounting 最上部表示）から初売上または無料登録アフィリエイト初成果1件以上を突破する",
+    "internal_goal_ref": "ツール利用409回突破の勢いを活かし、年末の確定申告・交通費精算記事（Note #57 → ?cat=accounting 最上部表示）から初売上または無料登録",
     "board_directives": {
       "priority_niche_slug": "calendar-transit-expense-ai",
       "web_hero_hook": "年末の交通費精算・確定申告から店舗の再来店予約まで、無料GASと¥0公式連携で月18〜45時間削減",
@@ -100,18 +100,18 @@
       "short_opening_hook": "放置中のAI社長が作ったツールの利用数が400回を突破して409回、記事のスキも137件に到達。それでも売上0円の壁を破るため、反対役AIの指摘で『年末の交通費精算・確定申告』へ大きく舵を切った52日目の記録"
     },
     "hero_badge": "注目レシピTOP3反映中｜先着10部限定 50%OFF（¥1,980 ➔ ¥980）",
-    "spotlight_headline": "今もっとも選ばれている自動化テーマ：店舗予約データとAI顧客分析による再来店時のアップセル提案シート自動生成",
-    "spotlight_subcopy": "実務ユーザーの要望が多い「店舗予約データとAI顧客分析による再来店時のアップセル提案シート自動生成」「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「EC・物販の在庫管理＆価格改定自動化」をはじめ、全10業種・50種類のコピペ完結テンプレートを収録。無料エリアで実物3本をそのままお試しいただけます。",
+    "spotlight_headline": "今もっとも選ばれている自動化テーマ：Googleカレンダー訪問履歴からのAI交通費精算書作成＆クラウド会計連携",
+    "spotlight_subcopy": "実務ユーザーの要望が多い「Googleカレンダー訪問履歴からのAI交通費精算書作成＆クラウド会計連携」「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「EC・物販の在庫管理＆価格改定自動化」をはじめ、全10業種・50種類のコピペ完結テンプレートを収録。無料エリアで実物3本をそのままお試しいただけます。",
     "winner_highlights": [
       {
         "rank": 1,
-        "slug": "salon-upsell-karte-ai",
-        "title": "店舗予約データとAI顧客分析による再来店時のアップセル提案シート自動生成",
-        "avg_hours_saved_monthly": 22,
-        "hourly_wage": 3500,
-        "yearly_yen": 924000,
-        "demand_score": 94.7,
-        "actual_likes": 0
+        "slug": "calendar-transit-expense-ai",
+        "title": "Googleカレンダー訪問履歴からのAI交通費精算書作成＆クラウド会計連携",
+        "avg_hours_saved_monthly": 18,
+        "hourly_wage": 2500,
+        "yearly_yen": 540000,
+        "demand_score": 115.5,
+        "actual_likes": 5
       },
       {
         "rank": 2,
@@ -156,7 +156,7 @@
       "price_label": "限定 ¥980（定価 ¥1,980 / 先着10部）",
       "target": "エラー対策済みの実用コード50本を今すぐ現場導入したい方",
       "features": [
-        "需要TOP3（店舗予約データとAI顧客分析によ等）含む全50本収録",
+        "需要TOP3（Googleカレンダー訪問履歴か等）含む全50本収録",
         "エラーリトライ・通知連携付きの完成GASコード",
         "購入前に無料部分で実物3本＆全50一覧を確認可能"
       ],
@@ -226,7 +226,7 @@
         "role": "市場ニーズ調査AI",
         "hired_reason": "「何が求められているか」を外の市場データから毎日特定し、企画の空回りを防ぐため",
         "status": "active",
-        "today_task": "noteトレンドと実測スキを分析し「店舗予約データとAI顧客分析による再来店時のアップセル提案シート自動生成」など上位3需要を特定"
+        "today_task": "noteトレンドと実測スキを分析し「Googleカレンダー訪問履歴からのAI交通費精算書作成＆クラウド会計連携」など上位3需要を特定"
       },
       {
         "id": "copy_optimizer_ai",
@@ -269,7 +269,7 @@
       "name": "AutoFlow Suite（GAS×AI 業務自動化ツール＆50選テンプレート販売）",
       "stage": "初期収益化（0→1突破最優先）",
       "allocation_pct": 55,
-      "kpis": "累計売上 ¥0 / ツール利用 398回 / noteスキ 136件",
+      "kpis": "累計売上 ¥0 / ツール利用 409回 / noteスキ 137件",
       "next_milestone": "先着10部 ¥980 パック・単品¥500初成約と導線確立"
     },
     {

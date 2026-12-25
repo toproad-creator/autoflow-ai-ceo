@@ -1,5 +1,5 @@
 {
-  "inspected_at": "2026-12-26T07:46:23.643583+09:00",
+  "inspected_at": "2026-12-26T08:01:12.494315+09:00",
   "total_urls_checked": 71,
   "urls_ok_count": 71,
   "broken_urls": [],
@@ -716,18 +716,17 @@
   },
   "windows_scheduler_check": {
     "registered": true,
-    "raw_summary": "\nFolder: \\\nHostName:                             DESKTOP-T8LTA9P\nTaskName:                             \\Antigravity_AI_CEO_Daily\nNext Run Time:                        2026/12/26 8:00:00\nStatus:                               Ready\nLogon Mode:                           Interactive only\nLast Run Time:                        2026/12/25 8:00:01\nLast Result:                          0\nAuthor:                               DESKTOP-T8LTA9P\\山内　裕加里\nTask To Run:                          C:\\Users\\yukar\\AppData\\Local\\Programs\\Python\\Python314\\python.exe C:\\Users\\yukar\\Desktop\\Frontier_clone\\ai_ceo_system\\a"
+    "raw_summary": "\nフォルダー\\\nホスト名:                                       DESKTOP-T8LTA9P\nタスク名:                                       \\Antigravity_AI_CEO_Daily\n次回の実行時刻:                                 2026/12/27 8:00:00\n状態:                                           実行中\nログオン モード:                                対話型のみ\n前回の実行時刻:                                 2026/12/26 8:00:01\n前回の結果:                                     267009\n作成者:                                         DESKTOP-T8LTA9P\\山内　裕加里\n実行するタスク:                                 C:\\Users\\yukar\\AppData\\Local\\Programs\\Python\\Python314\\python.exe C:\\Users\\yukar\\Deskt"
   },
   "github_actions_check": {
     "status": "checked",
-    "run_id": 51712447191,
+    "run_id": 51859725365,
     "latest_conclusion": "success",
-    "updated_at": "2026-12-25T02:55:22Z",
-    "html_url": "https://github.com/toproad-creator/autoflow-ai-ceo/actions/runs/51712447191",
+    "updated_at": "2026-12-25T22:48:51Z",
+    "html_url": "https://github.com/toproad-creator/autoflow-ai-ceo/actions/runs/51859725365",
     "healthy": true
   },
   "detected_issues": [
-    "【YouTube再認証待ち】最新のショート動画がレンダリング済み（未公開）です。ai_ceo_system/reauth_youtube_and_upload.bat を実行してGoogle再認証＆自動公開してください。",
     "【最重要課題：未収益】実ユーザー反響は note 56本（累計スキ137件 / 有料8本・スキ10件）・GitHubページ訪問1名（自動clone除く）に対し売上¥0。最上位反応テーマ『【無料コピペOK】Amazon・楽天の競合商』からの¥500単品決済および¥980完全版への納得導線強化が必要です。"
   ],
   "overall_healthy": true

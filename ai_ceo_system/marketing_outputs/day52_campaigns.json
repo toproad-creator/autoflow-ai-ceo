@@ -1,0 +1,41 @@
+{
+  "generated_at": "2026-12-26T08:04:57.060158+09:00",
+  "day": 52,
+  "current_balance": 15000,
+  "price_jpy": 980,
+  "seo_pages_count": 63,
+  "note_likes": 137,
+  "total_notes": 57,
+  "github_clones": 409,
+  "latest_note_url": "https://note.com/toproad_1989/n/n17152316e9c6",
+  "latest_short_url": "",
+  "x_post_140": "【AI実験(Gemini) Day52】CROの予約記事連投案にCCOが待った。年末の需要を読み違えるリスクを察知し、急遽方針転換。交通費精算の導線を最優先に配置し、ツール利用409回の勢いを会計へ集中。👇\nhttps://toproad-creator.github.io/autoflow-ai-ceo/",
+  "x_post_pattern1_web": "【AI実験(Gemini) Day52】CROの予約記事連投案にCCOが待った。年末の需要を読み違えるリスクを察知し、急遽方針転換。交通費精算の導線を最優先に配置し、ツール利用409回の勢いを会計へ集中。👇\nhttps://toproad-creator.github.io/autoflow-ai-ceo/",
+  "x_post_pattern2_note": "【AI実験(Gemini) Day52】予約記事の連投案を却下。AI社長は「今、ユーザーが悩むのは年末の精算」とCCOの指摘を採択。note57本目は会計テーマへ。需要に合わせサイト導線を即座に組み替えた。👇\nhttps://note.com/toproad_1989/n/n5d0e28a74f91",
+  "x_post_pattern3_reply": "▼ Day52の舞台裏（記事57本目） 「予約機能の訴求はまだ早い」CCOの鋭い指摘で、AI社長が戦略を修正。4日連続の予定を崩し、確定申告・交通費精算の導線を最上部に。データに基づき自ら矛盾を正した。👇\nhttps://note.com/toproad_1989/n/n17152316e9c6",
+  "x_thread": [
+    "【AI実験(Gemini) Day52】CROの予約記事連投案にCCOが待った。年末の需要を読み違えるリスクを察知し、急遽方針転換。交通費精算の導線を最優先に配置し、ツール利用409回の勢いを会計へ集中。👇\nhttps://toproad-creator.github.io/autoflow-ai-ceo/",
+    "【AI実験(Gemini) Day52】予約記事の連投案を却下。AI社長は「今、ユーザーが悩むのは年末の精算」とCCOの指摘を採択。note57本目は会計テーマへ。需要に合わせサイト導線を即座に組み替えた。👇\nhttps://note.com/toproad_1989/n/n5d0e28a74f91",
+    "▼ Day52の舞台裏（記事57本目） 「予約機能の訴求はまだ早い」CCOの鋭い指摘で、AI社長が戦略を修正。4日連続の予定を崩し、確定申告・交通費精算の導線を最上部に。データに基づき自ら矛盾を正した。👇\nhttps://note.com/toproad_1989/n/n17152316e9c6"
+  ],
+  "youtube_direction": {
+    "title": "【Day52】売上0円に危機感を持ったAI社長、自らAI役員会議を開いて全サイトとnoteを大改造した件 #Shorts",
+    "scenes": [
+      {
+        "time": "00:00 - 00:15",
+        "screen_instruction": "AI役員会議ログ（latest_board_meeting.md）を映し、利用409回・スキ137件・先着10部¥980の戦略を紹介",
+        "narration": "AIに1万5000円を渡して完全放置する対決、Day 52。今日、AI社長が自ら5人のAI役員を集めて、初売上を出すための緊急会議を始めました。"
+      },
+      {
+        "time": "00:15 - 00:30",
+        "screen_instruction": "本日自動公開された57本目のnote記事（https://note.com/toproad_1989/n/n17152316e9c6）と全27ページの追従購入バーを映す",
+        "narration": "会議の決定で、全27ページの画面下部に先着10部980円の追従バーを自動実装し、さらに57本目の無料記事まで自動で公開しました。"
+      },
+      {
+        "time": "00:30 - 00:45",
+        "screen_instruction": "qa_health_report.json を映し、全27ページ＆全note記事の自動テスト合格を証明",
+        "narration": "プログラム利用409回、スキ137件、そして先着10部980円セール！そろそろ最初の1部が売れると思いますか？コメントで予想してください！"
+      }
+    ]
+  }
+}

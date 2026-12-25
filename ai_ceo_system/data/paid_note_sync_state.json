@@ -1,13 +1,13 @@
 {
-  "synced_at": "2026-12-25T10:18:58.881670+09:00",
+  "synced_at": "2026-12-26T08:05:56.437912+09:00",
   "preview_schema_version": 7,
   "top3_slugs": [
-    "salon-upsell-karte-ai",
+    "calendar-transit-expense-ai",
     "subsidy-business-plan",
     "ec-inventory"
   ],
   "top3_titles": [
-    "店舗予約データとAI顧客分析による再来店時のアップセル提案シート自動生成",
+    "Googleカレンダー訪問履歴からのAI交通費精算書作成＆クラウド会計連携",
     "補助金申請・融資用の事業計画書ドラフト＆収支表自動作成",
     "EC・物販の在庫管理＆価格改定自動化"
   ],

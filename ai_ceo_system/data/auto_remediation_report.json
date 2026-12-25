@@ -1,8 +1,8 @@
 {
-  "executed_at": "2026-12-25T11:55:04.980356+09:00",
-  "day": 51,
+  "executed_at": "2026-12-26T08:07:34.411674+09:00",
+  "day": 52,
   "all_gates_passed": true,
-  "detected_issues_input_count": 2,
+  "detected_issues_input_count": 1,
   "checks": {
     "web_funnel": {
       "task": "Webツール利用後レコメンド導線・TOP3・3段階商品階段の自動実装＆検証",
@@ -25,15 +25,32 @@
     },
     "paid_note_sync": {
       "task": "有料note（¥980）タイトル・無料冒頭の需要TOP3安全同期（有料エリア保護付）",
-      "status": "skipped_github_actions",
-      "ok": true
+      "status": "synced",
+      "ok": true,
+      "detail": {
+        "synced_at": "2026-12-26T08:05:56.437912+09:00",
+        "preview_schema_version": 7,
+        "top3_slugs": [
+          "calendar-transit-expense-ai",
+          "subsidy-business-plan",
+          "ec-inventory"
+        ],
+        "top3_titles": [
+          "Googleカレンダー訪問履歴からのAI交通費精算書作成＆クラウド会計連携",
+          "補助金申請・融資用の事業計画書ドラフト＆収支表自動作成",
+          "EC・物販の在庫管理＆価格改定自動化"
+        ],
+        "title_applied": "【Toproad公式・先着10部¥980】AutoFlow完全版｜補助金・採用・ECほか全50業務を5分で自動化するAI×GASパック",
+        "paid_area_chars_preserved": 73629,
+        "status": "synced"
+      }
     },
     "cloud_ci_gate": {
       "task": "クラウド（GitHub Actions）互換コード・YAML設定・直近稼働検証ゲート",
       "workflow_repaired": false,
       "workflow_ok": true,
       "bare_cloud_imports": [],
-      "latest_ci_run_id": 51702950894,
+      "latest_ci_run_id": 51859725365,
       "latest_ci_conclusion": "success",
       "ok": true
     },
@@ -48,7 +65,7 @@
       "simulator_has_top3": true,
       "short_script_valid": true,
       "short_script_regenerated": true,
-      "short_script_concept": "AI役員会議の対立・軌道修正ドキュメント",
+      "short_script_concept": "放置AIの行動ログ・実績ドキュメント",
       "short_script_reasons": [],
       "board_agenda_unique": true,
       "board_agenda_reason": "ok",
@@ -57,7 +74,7 @@
       "specialist_links_matched": true,
       "specialist_link_mismatches": [],
       "auto_fixed": [
-        "Day51 YouTubeショート台本の不具合・重複を検出し、ユニーク台本へ即座に自動再生成完了"
+        "Day52 YouTubeショート台本の不具合・重複を検出し、ユニーク台本へ即座に自動再生成完了"
       ],
       "ok": true
     }
@@ -66,12 +83,12 @@
     {
       "category": "無料ツール×需要TOP3連動",
       "status": "auto_applied",
-      "detail": "需要1位『店舗予約データとAI顧客分析によ』と2位『採用』を無料シミュレーターに自動統合し、体験直後に¥980完全版への導線を直結。"
+      "detail": "需要1位『Googleカレンダー訪問履歴か』と2位『採用』を無料シミュレーターに自動統合し、体験直後に¥980完全版への導線を直結。"
     },
     {
       "category": "X文面品質＆YouTubeショート実物監査",
       "status": "repaired",
-      "detail": "Day51動画は『AI役員会議の対立・軌道修正ドキュメント』テーマで有料切れ端0・クリック不可誘導0・前日重複0を実物検査で合格済み（タイトル: 【Day51】55本目の記事で反響を得るも売上0円。AI役員会議で「専門用語の壁」を論破…）。"
+      "detail": "Day52動画は『放置AIの行動ログ・実績ドキュメント』テーマで有料切れ端0・クリック不可誘導0・前日重複0を実物検査で合格済み（タイトル: 【Day52】ツール利用409回・累計137スキ。実績は積み上がるのに売上0円の壁に直面…）。"
     },
     {
       "category": "会議議題マンネリ排除＆無料note実物コード監査",

@@ -1,34 +1,34 @@
 {
-  "updated_at": "2026-12-25T11:55:04.979630+09:00",
-  "day": 51,
+  "updated_at": "2026-12-26T08:07:34.410293+09:00",
+  "day": 52,
   "previous_pending_count": 0,
   "today_total_actions": 4,
   "today_resolved_count": 4,
   "today_pending_count": 0,
   "items": [
     {
-      "id": "DAY51-ACT1",
-      "action": "【CTO/404解消＆自動ビルド】全57業種ページを再作成してGitHubへ反映し、朝の準備処理でも未作成ページがあれば自動生成するよう改修する。",
-      "status": "resolved",
-      "verification_evidence": "全ページE2E・禁止ワード0件(69件)・README同期:True・構文検証:True"
-    },
-    {
-      "id": "DAY51-ACT2",
-      "action": "【CRO/分類バグ修正】案内先のキーワード誤一致を解消し、交通費精算・確定申告・予約・外注の誘導先を全57業種で正確に一致させる。",
-      "status": "resolved",
-      "verification_evidence": "全ページE2E・禁止ワード0件(69件)・README同期:True・構文検証:True"
-    },
-    {
-      "id": "DAY51-ACT3",
-      "action": "【CMO/動画の平易化】ショート動画から開発専門用語を禁止・自動言い換えし、視聴者に伝わる平易な実績ギャップへ戻す。",
+      "id": "DAY52-ACT1",
+      "action": "【CRO/年末経理直撃】最優先テーマを calendar-transit-expense-ai（115.5pt → ?cat=accounting）へ固定し、次回控えを noshow-risk-ai-prediction とする。",
       "status": "resolved",
       "verification_evidence": "X 140字整形:True / ショート台本実物監査＆検索誘導:True"
     },
     {
-      "id": "DAY51-ACT4",
-      "action": "【CRO/予約記事追撃】予約記事の末尾案内を汎用表現へ改善し、本日のNote #56を salon-upsell-karte-ai（?cat=booking）へ固定する。",
+      "id": "DAY52-ACT2",
+      "action": "【CTO/サイト同期】進化ステートとWebサイト・LP（全63業種）をDay52方針で再作成し、禁止ワードゼロ・構文チェック・クラウド互換性ゲートを確認する。",
       "status": "resolved",
-      "verification_evidence": "Web側LP同期:True / note有料記事冒頭安全同期:skipped_github_actions"
+      "verification_evidence": "Web側LP同期:True / note有料記事冒頭安全同期:synced"
+    },
+    {
+      "id": "DAY52-ACT3",
+      "action": "【CMO/動画ギャップ維持】Day52ショート動画を『ツール利用409回突破・note137スキ到達、なのに売上0円』の平易な事実ギャップで生成する。",
+      "status": "resolved",
+      "verification_evidence": "X 140字整形:True / ショート台本実物監査＆検索誘導:True"
+    },
+    {
+      "id": "DAY52-ACT4",
+      "action": "【QA/再認証案内維持】YouTube再認証待ち状態を正確に維持し、再ログイン完了時に未公開分を自動一括公開する。",
+      "status": "resolved",
+      "verification_evidence": "X 140字整形:True / ショート台本実物監査＆検索誘導:True"
     }
   ],
   "pending_for_next_board": []
