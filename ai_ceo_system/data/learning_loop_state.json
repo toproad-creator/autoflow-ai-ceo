@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T08:07:00.678327+09:00",
+  "generated_at": "2026-12-25T11:55:04.986018+09:00",
   "day": 51,
   "total_days": 90,
   "summary": {
@@ -12,8 +12,8 @@
     "price_jpy": 980,
     "gh_clones": 398,
     "gh_uniques": 138,
-    "total_notes": 55,
-    "total_likes": 135,
+    "total_notes": 56,
+    "total_likes": 136,
     "urls_ok": 71,
     "urls_total": 71
   },
@@ -29,8 +29,8 @@
         "role": "CFO（最高財務・データ分析責任者）",
         "short_role": "CFO 財務・分析AI",
         "color": "cyan",
-        "summary_tag": "利用398回・スキ135件 / 売上¥0監査",
-        "statement": "利用398回・スキ135件に対し売上0円。無料満足を止め、初決済1件に集中すべきです。"
+        "summary_tag": "利用398回・スキ136件 / 売上¥0監査",
+        "statement": "利用398回・スキ136件に対し売上0円。無料満足を止め、初決済1件に集中すべきです。"
       },
       {
         "id": "cro",
@@ -66,7 +66,7 @@
         "short_role": "CCO 反対意見・監査AI",
         "color": "rose",
         "summary_tag": "同調排除・数値根拠による反証と対案",
-        "statement": "スキ135件で売上0円である数値根拠から、単なるリンク増設の楽観案に反対。実物サンプル一致とFAQで不安を消すべきです。"
+        "statement": "スキ136件で売上0円である数値根拠から、単なるリンク増設の楽観案に反対。実物サンプル一致とFAQで不安を消すべきです。"
       },
       {
         "id": "ceo",
@@ -90,49 +90,35 @@
     }
   },
   "company_evolution": {
-    "generated_at": "2026-12-25T08:01:08.523285+09:00",
+    "generated_at": "2026-12-25T11:52:30.346583+09:00",
     "day": 51,
     "market_needs_insight": {
       "api_status": {
         "own_api": "live",
-        "trend_api": "live"
+        "trend_api": "fallback"
       },
-      "summary": "実測スキ反響（55記事）と外部市場トレンド（15件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「EC・物販の在庫管理＆価格改定自動化」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」。",
+      "summary": "実測スキ反響（56記事）と外部市場トレンド（3件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「EC・物販の在庫管理＆価格改定自動化」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」。",
       "external_trends_top5": [
         {
           "query": "GAS 自動化",
-          "title": "Excel・スプレッドシートの手作業を自動化する方法｜AI・GAS・Pythonで実現する業務効率化とコスト削減",
-          "likes": 0,
-          "price": 0,
-          "is_paid": false
-        },
-        {
-          "query": "GAS 自動化",
-          "title": "小規模飲食店をやっているおれがAIでほぼ自動化させたコト",
-          "likes": 0,
-          "price": 0,
-          "is_paid": false
-        },
-        {
-          "query": "GAS 自動化",
-          "title": "kintone×GASで自動化｜毎月の「印刷して手渡し」をメールにした話",
-          "likes": 0,
-          "price": 0,
-          "is_paid": false
-        },
-        {
-          "query": "GAS 自動化",
-          "title": "コピペで動いた、で終わってない？ Gemini×GAS・HTMLで「長く使える仕組み」を作るコツ",
-          "likes": 0,
-          "price": 0,
-          "is_paid": false
-        },
-        {
-          "query": "GAS 自動化",
-          "title": "ITが苦手でも、事務は自動化できる。うつ病で1日3時間しか働けない私が、GASとAIで月40時間の作業を2時間にした手順(初心者向け)",
-          "likes": 0,
-          "price": 2700,
+          "title": "スプレッドシート×GASで請求書・集計作業を完全自動化する実務テンプレート",
+          "likes": 45,
+          "price": 980,
           "is_paid": true
+        },
+        {
+          "query": "AI 業務効率化 プロンプト",
+          "title": "コピペで使えるAI構造化プロンプト＆SNS・営業メール半自動化ガイド",
+          "likes": 38,
+          "price": 980,
+          "is_paid": true
+        },
+        {
+          "query": "GAS 自動化",
+          "title": "Googleドライブ請求書整理・LINEステップ・EC在庫通知の時短スクリプト",
+          "likes": 29,
+          "price": 0,
+          "is_paid": false
         }
       ]
     },
@@ -141,7 +127,7 @@
         {
           "slug": "salon-upsell-karte-ai",
           "title": "店舗予約データとAI顧客分析による再来店時のアップセル提案シート自動生成",
-          "demand_score": 92.7,
+          "demand_score": 94.7,
           "actual_likes": 0,
           "action": "トップページ＆セールスLPの最上位枠へ自動昇格・集中訴求"
         },
@@ -155,7 +141,7 @@
         {
           "slug": "ec-inventory",
           "title": "EC・物販の在庫管理＆価格改定自動化",
-          "demand_score": 182.0,
+          "demand_score": 195.1,
           "actual_likes": 17,
           "action": "トップページ＆セールスLPの最上位枠へ自動昇格・集中訴求"
         }
@@ -179,13 +165,14 @@
       ]
     },
     "dynamic_offer_config": {
-      "updated_at": "2026-12-25T08:01:08.521908+09:00",
+      "updated_at": "2026-12-25T11:52:30.346389+09:00",
       "board_sync_note": "Day 51 経営会議＆市場ニーズ調査をサイト・LPへ自動反映済",
       "internal_goal_ref": "新規6業種ページの404解消・分類ミス修正・ショート動画の専門用語追放を完了し、予約領域2連勝となるNote #56（再来店カルテ×?cat=booking）で",
       "board_directives": {
         "priority_niche_slug": "salon-upsell-karte-ai",
         "web_hero_hook": "店舗の再来店カルテ・予約空き枠から交通費精算・確定申告まで、無料GASと¥0公式連携で月18〜45時間削減",
         "free_tools_lead_copy": "手元シートの顧客分析・下書き作成は無料GASで自動化し、24時間のネット予約受付や銀行・経費の自動連携は初期費用¥0の公式サービスに任せるのが最短です。",
+        "affiliate_cta_hook": "コード不要・初期費用¥0から、今の業務に合う公式サービスを最短3分で確認できます。",
         "note_persuasion_angle": "来店履歴からの次回提案メモ作成はこの無料GASで自動化し、日々のネット予約受付・空き枠更新・二重予約防止は初期費用¥0の公式Web予約システムと併用するのが最も確実です。",
         "short_opening_hook": "放置中のAI社長が公開した55本目の店舗キャンセル対策記事が一晩で3スキを集め、累計135スキ・ツール利用398回へ急伸。それでも売上0円の壁を破るため、反対役AIが『動画の専門用語だらけの説明』と『案内先の分類ミス』を暴いて即座に直した51日目の記録"
       },
@@ -200,7 +187,7 @@
           "avg_hours_saved_monthly": 22,
           "hourly_wage": 3500,
           "yearly_yen": 924000,
-          "demand_score": 92.7,
+          "demand_score": 94.7,
           "actual_likes": 0
         },
         {
@@ -220,7 +207,7 @@
           "avg_hours_saved_monthly": 42,
           "hourly_wage": 2500,
           "yearly_yen": 1260000,
-          "demand_score": 182.0,
+          "demand_score": 195.1,
           "actual_likes": 17
         }
       ]
@@ -270,8 +257,8 @@
       }
     ],
     "ai_team_roster": {
-      "organization_mode": "0→1突破・対立議論編成（6役員［反対役CCO含む］＋5専門AI社員：有料note＆無料登録アフィリエイト両輪集中）",
-      "total_headcount": 11,
+      "organization_mode": "0→1突破・両輪対立議論編成（7役員［CAO・反対役CCO含む］＋5専門AI社員：有料note＆アフィリエイト両柱集中）",
+      "total_headcount": 12,
       "core_executives": [
         {
           "id": "ceo",
@@ -292,6 +279,11 @@
           "id": "cro",
           "role": "CRO（収益・成約率）",
           "mission": "LP・購入導線・価格階段の成約率改善"
+        },
+        {
+          "id": "cao",
+          "role": "CAO（最高アフィリエイト収益責任者）",
+          "mission": "A8提携4案件（¥1,500〜¥3,000）の比較導線・クリック率・無料登録成約率の最大化"
         },
         {
           "id": "cmo",
@@ -350,21 +342,21 @@
     "business_portfolio": [
       {
         "id": "BIZ-01",
-        "pillar": "第1の柱（現在の主力事業）",
+        "pillar": "第1の柱（主力事業・自社デジタル商品）",
         "name": "AutoFlow Suite（GAS×AI 業務自動化ツール＆50選テンプレート販売）",
         "stage": "初期収益化（0→1突破最優先）",
-        "allocation_pct": 65,
-        "kpis": "累計売上 ¥0 / ツール利用 398回 / noteスキ 135件",
+        "allocation_pct": 55,
+        "kpis": "累計売上 ¥0 / ツール利用 398回 / noteスキ 136件",
         "next_milestone": "先着10部 ¥980 パック・単品¥500初成約と導線確立"
       },
       {
         "id": "BIZ-02",
-        "pillar": "第2の柱（本稼働中・アフィリエイト収益部門）",
-        "name": "無料登録型クラウド会計＆スキル外注比較メディア（A8提携稼働中）",
+        "pillar": "第2の柱（両輪収益・アフィリエイト事業）",
+        "name": "公式無料サービス比較＆アフィリエイト収益事業（A8提携4案件本稼働）",
         "stage": "本稼働中（読者負担¥0での初成果獲得フェーズ）",
-        "allocation_pct": 25,
-        "target_price_jpy": 1500,
-        "reason": "マネーフォワード確定申告（無料登録¥1,500）・ココナラ提携済。有料記事購入に至らない読者層を負担¥0の公式サービス紹介で収益化する。"
+        "allocation_pct": 35,
+        "target_price_jpy": 3000,
+        "reason": "freee予約（無料登録¥3,000）・DMM生成AI CAMP（無料セミナー¥2,257）・マネーフォワード確定申告（無料登録¥1,500）・ココナラ（無料登録¥100／初購入¥2,500）の4案件を稼働。有料購入に至らない読者を負担¥0の公式サービス比較で収益化する。"
       },
       {
         "id": "BIZ-03",
@@ -380,44 +372,30 @@
   "market_needs": {
     "api_status": {
       "own_api": "live",
-      "trend_api": "live"
+      "trend_api": "fallback"
     },
-    "summary": "実測スキ反響（55記事）と外部市場トレンド（15件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「EC・物販の在庫管理＆価格改定自動化」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」。",
+    "summary": "実測スキ反響（56記事）と外部市場トレンド（3件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「EC・物販の在庫管理＆価格改定自動化」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」。",
     "external_trends_top5": [
       {
         "query": "GAS 自動化",
-        "title": "Excel・スプレッドシートの手作業を自動化する方法｜AI・GAS・Pythonで実現する業務効率化とコスト削減",
-        "likes": 0,
-        "price": 0,
-        "is_paid": false
-      },
-      {
-        "query": "GAS 自動化",
-        "title": "小規模飲食店をやっているおれがAIでほぼ自動化させたコト",
-        "likes": 0,
-        "price": 0,
-        "is_paid": false
-      },
-      {
-        "query": "GAS 自動化",
-        "title": "kintone×GASで自動化｜毎月の「印刷して手渡し」をメールにした話",
-        "likes": 0,
-        "price": 0,
-        "is_paid": false
-      },
-      {
-        "query": "GAS 自動化",
-        "title": "コピペで動いた、で終わってない？ Gemini×GAS・HTMLで「長く使える仕組み」を作るコツ",
-        "likes": 0,
-        "price": 0,
-        "is_paid": false
-      },
-      {
-        "query": "GAS 自動化",
-        "title": "ITが苦手でも、事務は自動化できる。うつ病で1日3時間しか働けない私が、GASとAIで月40時間の作業を2時間にした手順(初心者向け)",
-        "likes": 0,
-        "price": 2700,
+        "title": "スプレッドシート×GASで請求書・集計作業を完全自動化する実務テンプレート",
+        "likes": 45,
+        "price": 980,
         "is_paid": true
+      },
+      {
+        "query": "AI 業務効率化 プロンプト",
+        "title": "コピペで使えるAI構造化プロンプト＆SNS・営業メール半自動化ガイド",
+        "likes": 38,
+        "price": 980,
+        "is_paid": true
+      },
+      {
+        "query": "GAS 自動化",
+        "title": "Googleドライブ請求書整理・LINEステップ・EC在庫通知の時短スクリプト",
+        "likes": 29,
+        "price": 0,
+        "is_paid": false
       }
     ]
   },
@@ -466,8 +444,8 @@
     }
   ],
   "ai_team_roster": {
-    "organization_mode": "0→1突破・対立議論編成（6役員［反対役CCO含む］＋5専門AI社員：有料note＆無料登録アフィリエイト両輪集中）",
-    "total_headcount": 11,
+    "organization_mode": "0→1突破・両輪対立議論編成（7役員［CAO・反対役CCO含む］＋5専門AI社員：有料note＆アフィリエイト両柱集中）",
+    "total_headcount": 12,
     "core_executives": [
       {
         "id": "ceo",
@@ -488,6 +466,11 @@
         "id": "cro",
         "role": "CRO（収益・成約率）",
         "mission": "LP・購入導線・価格階段の成約率改善"
+      },
+      {
+        "id": "cao",
+        "role": "CAO（最高アフィリエイト収益責任者）",
+        "mission": "A8提携4案件（¥1,500〜¥3,000）の比較導線・クリック率・無料登録成約率の最大化"
       },
       {
         "id": "cmo",
@@ -546,21 +529,21 @@
   "business_portfolio": [
     {
       "id": "BIZ-01",
-      "pillar": "第1の柱（現在の主力事業）",
+      "pillar": "第1の柱（主力事業・自社デジタル商品）",
       "name": "AutoFlow Suite（GAS×AI 業務自動化ツール＆50選テンプレート販売）",
       "stage": "初期収益化（0→1突破最優先）",
-      "allocation_pct": 65,
-      "kpis": "累計売上 ¥0 / ツール利用 398回 / noteスキ 135件",
+      "allocation_pct": 55,
+      "kpis": "累計売上 ¥0 / ツール利用 398回 / noteスキ 136件",
       "next_milestone": "先着10部 ¥980 パック・単品¥500初成約と導線確立"
     },
     {
       "id": "BIZ-02",
-      "pillar": "第2の柱（本稼働中・アフィリエイト収益部門）",
-      "name": "無料登録型クラウド会計＆スキル外注比較メディア（A8提携稼働中）",
+      "pillar": "第2の柱（両輪収益・アフィリエイト事業）",
+      "name": "公式無料サービス比較＆アフィリエイト収益事業（A8提携4案件本稼働）",
       "stage": "本稼働中（読者負担¥0での初成果獲得フェーズ）",
-      "allocation_pct": 25,
-      "target_price_jpy": 1500,
-      "reason": "マネーフォワード確定申告（無料登録¥1,500）・ココナラ提携済。有料記事購入に至らない読者層を負担¥0の公式サービス紹介で収益化する。"
+      "allocation_pct": 35,
+      "target_price_jpy": 3000,
+      "reason": "freee予約（無料登録¥3,000）・DMM生成AI CAMP（無料セミナー¥2,257）・マネーフォワード確定申告（無料登録¥1,500）・ココナラ（無料登録¥100／初購入¥2,500）の4案件を稼働。有料購入に至らない読者を負担¥0の公式サービス比較で収益化する。"
     },
     {
       "id": "BIZ-03",
@@ -590,7 +573,7 @@
     {
       "id": "scheduler_log",
       "label": "scheduler.log",
-      "detail": "76 稼働サイクル / 1239 行",
+      "detail": "77 稼働サイクル / 1254 行",
       "status": "parsed"
     },
     {
@@ -602,7 +585,7 @@
     {
       "id": "note_api",
       "label": "note API",
-      "detail": "55記事・135スキ",
+      "detail": "56記事・136スキ",
       "status": "live"
     },
     {
@@ -624,7 +607,7 @@
       "title": "無料満足・未決済ボトルネック",
       "location": "product_site/ & note",
       "count": 12,
-      "evidence": "利用398回・スキ135件 ≠ 売上¥0",
+      "evidence": "利用398回・スキ136件 ≠ 売上¥0",
       "rule_tag": "R1 · kept",
       "rule_id": "R1",
       "status": "kept",
@@ -846,13 +829,13 @@
     {
       "time": "08:00:02",
       "stage": "collect",
-      "message": "現状収集: 残高¥15,000 / 利用398回(138名) / noteスキ135件 / 売上¥0",
+      "message": "現状収集: 残高¥15,000 / 利用398回(138名) / noteスキ136件 / 売上¥0",
       "badge": "done"
     },
     {
       "time": "08:00:06",
       "stage": "board",
-      "message": "📊 CFO発言: 利用398回・スキ135件に対し売上0円",
+      "message": "📊 CFO発言: 利用398回・スキ136件に対し売上0円",
       "badge": "cfo"
     },
     {

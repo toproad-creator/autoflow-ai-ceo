@@ -1,10 +1,10 @@
 {
-  "analyzed_at": "2026-12-25T10:34:27.670921+09:00",
+  "analyzed_at": "2026-12-25T11:52:00.743514+09:00",
   "api_status": {
     "own_api": "live",
-    "trend_api": "live"
+    "trend_api": "fallback"
   },
-  "market_summary": "実測スキ反響（56記事）と外部市場トレンド（15件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「EC・物販の在庫管理＆価格改定自動化」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」。",
+  "market_summary": "実測スキ反響（56記事）と外部市場トレンド（3件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「EC・物販の在庫管理＆価格改定自動化」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」。",
   "top_winner_niches": [
     {
       "slug": "subsidy-business-plan",
@@ -25,9 +25,9 @@
       "hourly_wage": 2500,
       "actual_likes": 17,
       "matched_own_articles": 5,
-      "trend_matches": 0,
+      "trend_matches": 1,
       "affiliate_synergy": false,
-      "demand_score": 182.0,
+      "demand_score": 195.1,
       "status": "winner"
     },
     {
@@ -46,38 +46,24 @@
   "external_trends_top5": [
     {
       "query": "GAS 自動化",
-      "title": "Excel・スプレッドシートの手作業を自動化する方法｜AI・GAS・Pythonで実現する業務効率化とコスト削減",
-      "likes": 0,
-      "price": 0,
-      "is_paid": false
-    },
-    {
-      "query": "GAS 自動化",
-      "title": "小規模飲食店をやっているおれがAIでほぼ自動化させたコト",
-      "likes": 0,
-      "price": 0,
-      "is_paid": false
-    },
-    {
-      "query": "GAS 自動化",
-      "title": "kintone×GASで自動化｜毎月の「印刷して手渡し」をメールにした話",
-      "likes": 0,
-      "price": 0,
-      "is_paid": false
-    },
-    {
-      "query": "GAS 自動化",
-      "title": "コピペで動いた、で終わってない？ Gemini×GAS・HTMLで「長く使える仕組み」を作るコツ",
-      "likes": 0,
-      "price": 0,
-      "is_paid": false
-    },
-    {
-      "query": "GAS 自動化",
-      "title": "ITが苦手でも、事務は自動化できる。うつ病で1日3時間しか働けない私が、GASとAIで月40時間の作業を2時間にした手順(初心者向け)",
-      "likes": 0,
-      "price": 2700,
+      "title": "スプレッドシート×GASで請求書・集計作業を完全自動化する実務テンプレート",
+      "likes": 45,
+      "price": 980,
       "is_paid": true
+    },
+    {
+      "query": "AI 業務効率化 プロンプト",
+      "title": "コピペで使えるAI構造化プロンプト＆SNS・営業メール半自動化ガイド",
+      "likes": 38,
+      "price": 980,
+      "is_paid": true
+    },
+    {
+      "query": "GAS 自動化",
+      "title": "Googleドライブ請求書整理・LINEステップ・EC在庫通知の時短スクリプト",
+      "likes": 29,
+      "price": 0,
+      "is_paid": false
     }
   ],
   "own_articles_performance": [
