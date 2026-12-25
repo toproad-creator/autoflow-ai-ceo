@@ -1,5 +1,5 @@
 {
-  "inspected_at": "2026-12-25T11:52:30.344099+09:00",
+  "inspected_at": "2026-12-26T07:46:23.643583+09:00",
   "total_urls_checked": 71,
   "urls_ok_count": 71,
   "broken_urls": [],
@@ -22,7 +22,7 @@
       "title": "「前回の注文、何だっけ？」を卒業。来店履歴からAIが次回の高単価メニュ",
       "has_thumbnail": true,
       "clickable_links_count": 2,
-      "likes": 1,
+      "likes": 2,
       "price": 0,
       "is_paid": false,
       "is_thin_boilerplate": false,
@@ -678,22 +678,57 @@
     }
   ],
   "browser_e2e": {
-    "status": "skipped_no_playwright"
+    "status": "passed",
+    "js_console_errors": [],
+    "tools_tested": {
+      "index_tool": {
+        "title": "AutoFlow AI | 30秒で業務削減額を算出＆自動化プロンプト/GASコード即時生成ツール",
+        "rendered_ok": true,
+        "note_cta_count": 5
+      },
+      "prompt_builder_tool": {
+        "title": "AutoPrompt Studio | 1行の指示を「深津式・構造化プロンプト」へ0秒変換する無料ジェネレーター",
+        "interactive_buttons": 1,
+        "note_cta_count": 5
+      },
+      "gas_debugger_tool": {
+        "title": "AutoFix AI | Google Apps Script(GAS)エラー＆AIプロンプト3秒診断・自動修正ツール",
+        "interactive_buttons": 1,
+        "note_cta_count": 5
+      },
+      "free_templates_page": {
+        "title": "無料サンプル5選 vs 完全版50選 | AutoFlow AI プロンプト＆GAS自動化レシピ",
+        "sample_copy_buttons": 5,
+        "note_cta_count": 4
+      },
+      "free_tools_hub": {
+        "title": "設定不要・無料登録で使えるおすすめ業務自動化サービス比較 | AutoFlow",
+        "a8_links_count": 4,
+        "note_cta_count": 1,
+        "visible_filtered_cards": 1,
+        "a8_pixels_blocked_in_qa": true
+      },
+      "sales_lp": {
+        "title": "AutoFlow Pro Pack | 全職種対応50種AIプロンプト＆GAS自動化テンプレート完全版 (先着10部限定 ¥980)",
+        "note_cta_count": 4
+      }
+    }
   },
   "windows_scheduler_check": {
-    "status": "cloud_linux_env"
+    "registered": true,
+    "raw_summary": "\nFolder: \\\nHostName:                             DESKTOP-T8LTA9P\nTaskName:                             \\Antigravity_AI_CEO_Daily\nNext Run Time:                        2026/12/26 8:00:00\nStatus:                               Ready\nLogon Mode:                           Interactive only\nLast Run Time:                        2026/12/25 8:00:01\nLast Result:                          0\nAuthor:                               DESKTOP-T8LTA9P\\山内　裕加里\nTask To Run:                          C:\\Users\\yukar\\AppData\\Local\\Programs\\Python\\Python314\\python.exe C:\\Users\\yukar\\Desktop\\Frontier_clone\\ai_ceo_system\\a"
   },
   "github_actions_check": {
     "status": "checked",
-    "run_id": 51702950894,
+    "run_id": 51712447191,
     "latest_conclusion": "success",
-    "updated_at": "2026-12-25T01:37:35Z",
-    "html_url": "https://github.com/toproad-creator/autoflow-ai-ceo/actions/runs/51702950894",
+    "updated_at": "2026-12-25T02:55:22Z",
+    "html_url": "https://github.com/toproad-creator/autoflow-ai-ceo/actions/runs/51712447191",
     "healthy": true
   },
   "detected_issues": [
     "【YouTube再認証待ち】最新のショート動画がレンダリング済み（未公開）です。ai_ceo_system/reauth_youtube_and_upload.bat を実行してGoogle再認証＆自動公開してください。",
-    "【最重要課題：未収益】実ユーザー反響は note 56本（累計スキ136件 / 有料8本・スキ10件）・GitHubページ訪問1名（自動clone除く）に対し売上¥0。最上位反応テーマ『【無料コピペOK】Amazon・楽天の競合商』からの¥500単品決済および¥980完全版への納得導線強化が必要です。"
+    "【最重要課題：未収益】実ユーザー反響は note 56本（累計スキ137件 / 有料8本・スキ10件）・GitHubページ訪問1名（自動clone除く）に対し売上¥0。最上位反応テーマ『【無料コピペOK】Amazon・楽天の競合商』からの¥500単品決済および¥980完全版への納得導線強化が必要です。"
   ],
   "overall_healthy": true
 }
