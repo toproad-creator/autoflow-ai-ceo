@@ -142,19 +142,19 @@ class DeveloperAgent:
         top3_label = self._get_top3_short_label()
         if clean_affiliate_mode:
             return """
-  <header class="border-b border-slate-800 py-4 px-6 flex flex-wrap justify-between items-center max-w-6xl mx-auto w-full gap-4">
-    <div class="flex items-center gap-3">
+  <header class="border-b border-slate-800 py-2.5 md:py-4 px-4 md:px-6 flex justify-between items-center max-w-6xl mx-auto w-full gap-3">
+    <div class="flex items-center gap-2 shrink-0">
       <a href="index.html" class="flex items-center gap-2">
-        <span class="bg-sky-500 text-slate-950 font-black px-2.5 py-1 rounded text-sm">GAS × AI</span>
-        <span class="text-xl font-bold tracking-tight text-white">AutoFlow <span class="text-sky-400">Suite</span></span>
+        <span class="bg-sky-500 text-slate-950 font-black px-2 py-0.5 rounded text-xs md:text-sm">GAS × AI</span>
+        <span class="text-base md:text-xl font-bold tracking-tight text-white">AutoFlow <span class="text-sky-400">Suite</span></span>
       </a>
     </div>
-    <nav class="flex flex-wrap items-center gap-3 text-xs font-bold">
-      <a href="free-tools.html" class="text-emerald-300 hover:underline">🆓 無料おすすめツール比較</a>
-      <a href="index.html" class="text-sky-400 hover:underline">📊 削減額シミュレーター</a>
-      <a href="prompt-builder.html" class="text-purple-400 hover:underline">✨ プロンプト自動設計</a>
-      <a href="gas-debugger.html" class="text-emerald-400 hover:underline">🛠️ GASエラー3秒診断</a>
-      <a href="free-templates.html" class="text-slate-200 hover:underline">🎁 無料サンプル5選</a>
+    <nav class="flex items-center gap-2.5 md:gap-3 text-[11px] md:text-xs font-bold overflow-x-auto whitespace-nowrap">
+      <a href="free-tools.html" class="text-emerald-300 hover:underline">🆓 無料ツール比較</a>
+      <a href="index.html" class="text-sky-400 hover:underline">📊 診断</a>
+      <a href="prompt-builder.html" class="hidden sm:inline text-purple-400 hover:underline">✨ プロンプト自動設計</a>
+      <a href="gas-debugger.html" class="hidden sm:inline text-emerald-400 hover:underline">🛠️ GASエラー3秒診断</a>
+      <a href="free-templates.html" class="hidden md:inline text-slate-200 hover:underline">🎁 無料サンプル5選</a>
     </nav>
   </header>"""
         return f"""
@@ -825,6 +825,9 @@ function checkEcPriceMargin() {{
             "当サイトでは無料のAIプロンプト＆GASレシピも公開していますが、すべてを自作するより"
             "「銀行・確定申告連携」や「専門作業」は公式の無料サービスに任せた方が圧倒的に早くて確実です。"
         )
+        cta_hook = _sanitize_customer_text(b_dir.get("affiliate_cta_hook", "")) or (
+            "コード不要・初期費用¥0から、公式サイトで最短3分から確認できます。"
+        )
         offers = load_active_offers()
         offer_cards_html = ""
         for offer in offers:
@@ -832,29 +835,34 @@ function checkEcPriceMargin() {{
             diy_reason = offer.get("diy_limit_reason", "")
             diy_block = (
                 f"""
-          <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3.5 mb-5">
-            <div class="text-xs font-bold text-amber-300 mb-1">💡 なぜ自作ではなく公式の無料登録がおすすめ？</div>
-            <p class="text-xs text-slate-300 leading-relaxed">{diy_reason}</p>
-          </div>"""
+        <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3 mt-4">
+          <div class="text-[11px] font-bold text-amber-300 mb-1">💡 なぜ自作GASではなく公式サービスがおすすめ？</div>
+          <p class="text-[11px] md:text-xs text-slate-300 leading-relaxed">{diy_reason}</p>
+        </div>"""
                 if diy_reason else ""
             )
             offer_cards_html += f"""
-      <div class="offer-card bg-slate-900 border border-emerald-500/40 rounded-2xl p-6 flex flex-col justify-between shadow-xl" data-cat="{cat}">
+      <div class="offer-card bg-slate-900 border-2 border-emerald-500/45 rounded-2xl p-4 md:p-6 flex flex-col justify-between shadow-xl" data-cat="{cat}">
         <div>
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold px-3 py-1 rounded-full">{offer.get('badge', '')}</span>
-            <span class="text-[11px] font-bold text-slate-400 border border-slate-700 px-2 py-0.5 rounded">PR</span>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[11px] font-bold px-2.5 py-0.5 rounded-full">{offer.get('badge', '')}</span>
+            <span class="text-[10px] font-bold text-slate-400 border border-slate-700 px-2 py-0.5 rounded">PR</span>
           </div>
-          <h2 class="text-xl font-extrabold text-white mb-2">{offer.get('name', '')}</h2>
-          <p class="text-xs font-bold text-sky-300 mb-3">🎯 向いている方：{offer.get('target_persona', '')}</p>
-          <p class="text-sm text-slate-300 leading-relaxed mb-4">{offer.get('summary', '')}</p>{diy_block}
-        </div>
-        <div>
-          <div class="text-xs font-bold text-emerald-300 mb-1">{offer.get('button_caption', '▼ 無料で試す')}</div>
-          <div class="text-[11px] text-slate-400 mb-2">✅ 公式サイトで無料アカウント作成・詳細確認（初期費用¥0）</div>
-          <div class="a8-cta-wrap">
-            {offer['raw_a8_html']}
+          <h2 class="text-lg md:text-xl font-extrabold text-white mb-1.5 leading-snug">{offer.get('name', '')}</h2>
+          <p class="text-xs text-slate-300 leading-relaxed mb-2">{offer.get('target_persona', '')}向けの公式定番サービスです。</p>
+          <div class="flex flex-wrap gap-1.5 mb-3 text-[10px] md:text-[11px] font-bold">
+            <span class="bg-emerald-950/90 text-emerald-200 border border-emerald-500/30 px-2 py-0.5 rounded">✔ 初期費用¥0</span>
+            <span class="bg-sky-950/90 text-sky-200 border border-sky-500/30 px-2 py-0.5 rounded">✔ コード知識不要</span>
+            <span class="bg-slate-800 text-slate-200 border border-slate-700 px-2 py-0.5 rounded">✔ 公式サイトで3分開始</span>
           </div>
+          <div class="bg-emerald-950/35 border border-emerald-500/30 rounded-xl p-3">
+            <div class="text-[11px] font-bold text-emerald-300 mb-1.5">{offer.get('button_caption', '▼ 無料で試す')}</div>
+            <div class="a8-cta-wrap">
+              {offer['raw_a8_html']}
+            </div>
+            <div class="text-[10px] text-slate-300 mt-1.5 text-center">{cta_hook}</div>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed mt-3">{offer.get('summary', '')}</p>{diy_block}
         </div>
       </div>"""
 
@@ -864,7 +872,7 @@ function checkEcPriceMargin() {{
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>設定不要・無料登録で使えるおすすめ業務自動化サービス比較 | AutoFlow</title>
-  <meta name="description" content="コード不要で今すぐ無料登録から試せる定番クラウド確定申告ツール・スキル外注サービスを目的別に比較できます。" />
+  <meta name="description" content="コード不要で今すぐ無料登録から試せる定番クラウド確定申告ツール・予約システム・AI学習・スキル外注サービスを目的別に比較できます。" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     {a8_button_styles_css()}
@@ -872,31 +880,37 @@ function checkEcPriceMargin() {{
 </head>
 <body class="bg-slate-950 text-slate-100 font-sans min-h-screen flex flex-col">
   {self._nav_header(clean_affiliate_mode=True)}
-  <main class="max-w-5xl mx-auto w-full px-6 py-10 flex-1">
-    <div class="text-center mb-6">
-      <span class="inline-block bg-slate-800 text-slate-200 border border-slate-600 text-xs font-bold px-3 py-1 rounded-full mb-3">【PR】本ページは提携サービスのプロモーション（広告）を含みます</span>
-      <h1 class="text-2xl md:text-4xl font-extrabold mb-3">🆓 設定いらず・無料会員登録からすぐ使える<br class="hidden sm:inline" />定番業務効率化サービス診断</h1>
-      <p id="boardFreeToolsLead" class="text-slate-300 text-sm max-w-2xl mx-auto leading-relaxed">
+  <main class="max-w-5xl mx-auto w-full px-4 md:px-6 py-3 md:py-8 flex-1">
+    <div id="heroBlock" class="text-center mb-3 md:mb-5">
+      <span class="inline-block bg-slate-800 text-slate-200 border border-slate-600 text-[10px] md:text-xs font-bold px-2.5 py-0.5 rounded-full mb-1.5">【PR】提携サービスのプロモーション（広告）を含みます</span>
+      <h1 id="heroHeadline" class="text-lg md:text-3xl font-extrabold mb-1.5 leading-snug">🆓 設定いらず・無料会員登録からすぐ使える定番業務効率化サービス診断</h1>
+      <p id="boardFreeToolsLead" class="text-slate-300 text-xs md:text-sm max-w-2xl mx-auto leading-snug">
         {lead_copy}
       </p>
     </div>
 
-    <div class="flex flex-wrap justify-center gap-2 mb-5">
-      <button type="button" onclick="filterOffers('all')" id="btn-all" class="filter-btn bg-emerald-400 text-slate-950 font-black text-xs px-4 py-2.5 rounded-xl transition">✨ すべて表示</button>
-      <button type="button" onclick="filterOffers('ai_learning')" id="btn-ai_learning" class="filter-btn bg-slate-800 text-slate-200 hover:bg-slate-700 font-bold text-xs px-4 py-2.5 rounded-xl border border-slate-700 transition">🤖 生成AIを仕事に活かしたい</button>
-      <button type="button" onclick="filterOffers('accounting')" id="btn-accounting" class="filter-btn bg-slate-800 text-slate-200 hover:bg-slate-700 font-bold text-xs px-4 py-2.5 rounded-xl border border-slate-700 transition">🧾 経理・確定申告を自動化したい</button>
-      <button type="button" onclick="filterOffers('booking')" id="btn-booking" class="filter-btn bg-slate-800 text-slate-200 hover:bg-slate-700 font-bold text-xs px-4 py-2.5 rounded-xl border border-slate-700 transition">📅 予約受付を自動化したい</button>
-      <button type="button" onclick="filterOffers('outsourcing')" id="btn-outsourcing" class="filter-btn bg-slate-800 text-slate-200 hover:bg-slate-700 font-bold text-xs px-4 py-2.5 rounded-xl border border-slate-700 transition">🤝 制作・開発をプロに任せたい</button>
+    <div id="catFocusBanner" class="hidden bg-emerald-950/80 border border-emerald-400/50 text-emerald-200 text-[11px] md:text-sm font-bold rounded-xl px-3 py-2 mb-3 text-center"></div>
+
+    <div id="categoryFilterBar" class="flex flex-wrap justify-center gap-2 mb-5">
+      <button type="button" onclick="filterOffers('all')" id="btn-all" class="filter-btn bg-emerald-400 text-slate-950 font-black text-xs px-3.5 py-2 rounded-xl transition">✨ すべて表示</button>
+      <button type="button" onclick="filterOffers('booking')" id="btn-booking" class="filter-btn bg-slate-800 text-slate-200 hover:bg-slate-700 font-bold text-xs px-3.5 py-2 rounded-xl border border-slate-700 transition">📅 予約受付を自動化</button>
+      <button type="button" onclick="filterOffers('ai_learning')" id="btn-ai_learning" class="filter-btn bg-slate-800 text-slate-200 hover:bg-slate-700 font-bold text-xs px-3.5 py-2 rounded-xl border border-slate-700 transition">🤖 生成AIを仕事で活用</button>
+      <button type="button" onclick="filterOffers('accounting')" id="btn-accounting" class="filter-btn bg-slate-800 text-slate-200 hover:bg-slate-700 font-bold text-xs px-3.5 py-2 rounded-xl border border-slate-700 transition">🧾 経理・確定申告を自動化</button>
+      <button type="button" onclick="filterOffers('outsourcing')" id="btn-outsourcing" class="filter-btn bg-slate-800 text-slate-200 hover:bg-slate-700 font-bold text-xs px-3.5 py-2 rounded-xl border border-slate-700 transition">🤝 制作・開発を外注</button>
     </div>
 
-    <div id="catFocusBanner" class="hidden bg-emerald-950/80 border border-emerald-400/50 text-emerald-200 text-xs md:text-sm font-bold rounded-xl px-4 py-3 mb-5 text-center"></div>
-
-    <div id="offerCardsGrid" class="grid md:grid-cols-2 gap-6 mb-10">
+    <div id="offerCardsGrid" class="grid md:grid-cols-2 gap-5 mb-6">
       {offer_cards_html}
     </div>
 
+    <div id="showAllCategoriesWrap" class="hidden text-center mb-8">
+      <button type="button" onclick="expandAllCategories()" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-bold text-xs px-4 py-2.5 rounded-xl transition">
+        📂 他の業務カテゴリの無料ツールも見る（全4分野）
+      </button>
+    </div>
+
     <!-- 失敗しない使い分け基準 -->
-    <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 mb-8 overflow-x-auto">
+    <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 md:p-6 mb-8 overflow-x-auto">
       <h2 class="text-base md:text-lg font-extrabold text-white mb-3">📊 失敗しない使い分け基準（自作スクリプト vs 公式無料サービス）</h2>
       <table class="w-full text-left text-xs md:text-sm border-collapse">
         <thead>
@@ -908,6 +922,16 @@ function checkEcPriceMargin() {{
         </thead>
         <tbody class="divide-y divide-slate-800/70">
           <tr>
+            <td class="py-2.5 px-3 font-bold text-slate-100">店舗・サロン・教室の予約受付</td>
+            <td class="py-2.5 px-3 text-slate-300">簡易アンケートフォームの集計</td>
+            <td class="py-2.5 px-3 text-emerald-300 font-bold">二重予約防止・時間枠管理・自動リマインド付きの公式予約システム（freee予約等）</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 px-3 font-bold text-slate-100">生成AIの仕事活用・スキル習得</td>
+            <td class="py-2.5 px-3 text-slate-300">単発プロンプトのコピペ利用</td>
+            <td class="py-2.5 px-3 text-emerald-300 font-bold">最新AI活用の体系的習得・業務導入事例の確認（DMM 生成AI CAMP 無料セミナー等）</td>
+          </tr>
+          <tr>
             <td class="py-2.5 px-3 font-bold text-slate-100">経理・請求書・確定申告</td>
             <td class="py-2.5 px-3 text-slate-300">社内メモの仕分け・簡易集計</td>
             <td class="py-2.5 px-3 text-emerald-300 font-bold">銀行・クレカ明細の自動取得、インボイス・電子帳簿対応、e-Tax確定申告（マネーフォワード等）</td>
@@ -916,16 +940,6 @@ function checkEcPriceMargin() {{
             <td class="py-2.5 px-3 font-bold text-slate-100">制作・動画・開発の自動化</td>
             <td class="py-2.5 px-3 text-slate-300">定型メール・文章下書きの作成</td>
             <td class="py-2.5 px-3 text-emerald-300 font-bold">LP・画像デザイン・動画編集・複雑なシステム構築のスポット外注（ココナラ等）</td>
-          </tr>
-          <tr>
-            <td class="py-2.5 px-3 font-bold text-slate-100">生成AIの仕事活用・スキル習得</td>
-            <td class="py-2.5 px-3 text-slate-300">単発プロンプトのコピペ利用</td>
-            <td class="py-2.5 px-3 text-emerald-300 font-bold">最新AI活用の体系的習得・業務導入事例の確認（DMM 生成AI CAMP 無料セミナー等）</td>
-          </tr>
-          <tr>
-            <td class="py-2.5 px-3 font-bold text-slate-100">店舗・サロン・教室の予約受付</td>
-            <td class="py-2.5 px-3 text-slate-300">簡易アンケートフォームの集計</td>
-            <td class="py-2.5 px-3 text-emerald-300 font-bold">二重予約防止・時間枠管理・自動リマインド付きの公式予約システム（freee予約等）</td>
           </tr>
         </tbody>
       </table>
@@ -944,11 +958,18 @@ function checkEcPriceMargin() {{
     </div>
   </main>
   <script>
+    const DEFAULT_HEADLINE = '🆓 設定いらず・無料会員登録からすぐ使える定番業務効率化サービス診断';
+    const CAT_HEADLINES = {{
+      booking: '📅 店舗・サロンのネット予約＆空き枠管理を初期費用¥0で自動化',
+      accounting: '🧾 銀行・クレカ連携から確定申告まで初期費用¥0で自動化',
+      ai_learning: '🤖 生成AIの実務活用法を無料オンラインセミナーで体系的に習得',
+      outsourcing: '🤝 苦手な制作・デザイン・開発だけ無料登録でプロ相場を比較'
+    }};
     const CAT_MESSAGES = {{
-      accounting: '🎯 経理・確定申告に最適な公式無料サービス（1選）を表示しています（初期費用¥0で開始可能）',
-      booking: '🎯 店舗・サロンの予約管理に最適な公式無料サービス（1選）を表示しています（初期費用¥0で開始可能）',
-      outsourcing: '🎯 制作・デザイン・開発の外注に最適な公式無料サービス（1選）を表示しています（無料登録だけで相場比較OK）',
-      ai_learning: '🎯 生成AIの実務活用に最適な公式無料セミナー（1選）を表示しています（無料参加OK）'
+      booking: '🎯 お読みいただいた業務に最適な公式無料予約システムを表示しています（初期費用¥0）',
+      accounting: '🎯 お読みいただいた業務に最適な公式無料クラウド会計を表示しています（初期費用¥0）',
+      ai_learning: '🎯 お読みいただいた業務に最適な公式無料AIセミナーを表示しています（参加無料）',
+      outsourcing: '🎯 お読みいただいた業務に最適な公式無料外注窓口を表示しています（登録無料）'
     }};
     function filterOffers(cat) {{
       const cards = document.querySelectorAll('.offer-card');
@@ -958,23 +979,40 @@ function checkEcPriceMargin() {{
       }});
       const grid = document.getElementById('offerCardsGrid');
       const banner = document.getElementById('catFocusBanner');
+      const headline = document.getElementById('heroHeadline');
+      const lead = document.getElementById('boardFreeToolsLead');
+      const filterBar = document.getElementById('categoryFilterBar');
+      const toggleWrap = document.getElementById('showAllCategoriesWrap');
       if (cat === 'all') {{
-        if (grid) grid.className = 'grid md:grid-cols-2 gap-6 mb-10';
+        if (grid) grid.className = 'grid md:grid-cols-2 gap-5 mb-6';
         if (banner) banner.classList.add('hidden');
+        if (headline) headline.textContent = DEFAULT_HEADLINE;
+        if (lead) lead.classList.remove('hidden');
+        if (filterBar) filterBar.classList.remove('hidden');
+        if (toggleWrap) toggleWrap.classList.add('hidden');
       }} else {{
-        if (grid) grid.className = 'max-w-2xl mx-auto mb-10';
+        if (grid) grid.className = 'max-w-2xl mx-auto mb-4';
+        if (headline) headline.textContent = CAT_HEADLINES[cat] || DEFAULT_HEADLINE;
+        if (lead) lead.classList.add('hidden');
         if (banner) {{
           banner.textContent = CAT_MESSAGES[cat] || '🎯 お読みいただいた業務に最適な公式無料サービスを表示しています（初期費用¥0）';
           banner.classList.remove('hidden');
         }}
+        if (filterBar) filterBar.classList.add('hidden');
+        if (toggleWrap) toggleWrap.classList.remove('hidden');
       }}
-      ['all', 'ai_learning', 'accounting', 'booking', 'outsourcing'].forEach(id => {{
+      ['all', 'booking', 'ai_learning', 'accounting', 'outsourcing'].forEach(id => {{
         const btn = document.getElementById('btn-' + id);
         if (!btn) return;
         btn.className = (id === cat)
-          ? 'filter-btn bg-emerald-400 text-slate-950 font-black text-xs px-4 py-2.5 rounded-xl transition'
-          : 'filter-btn bg-slate-800 text-slate-200 hover:bg-slate-700 font-bold text-xs px-4 py-2.5 rounded-xl border border-slate-700 transition';
+          ? 'filter-btn bg-emerald-400 text-slate-950 font-black text-xs px-3.5 py-2 rounded-xl transition'
+          : 'filter-btn bg-slate-800 text-slate-200 hover:bg-slate-700 font-bold text-xs px-3.5 py-2 rounded-xl border border-slate-700 transition';
       }});
+    }}
+    function expandAllCategories() {{
+      filterOffers('all');
+      const filterBar = document.getElementById('categoryFilterBar');
+      if (filterBar) filterBar.scrollIntoView({{ behavior: 'smooth', block: 'center' }});
     }}
     (function initCategoryFromUrl() {{
       const cat = new URLSearchParams(window.location.search).get('cat');

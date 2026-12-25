@@ -107,6 +107,8 @@ class QAInspectorAgent:
         with sync_playwright() as p:
             browser = p.chromium.launch(headless=True)
             page = browser.new_page()
+            # QAの自動点検アクセスがA8.netの表示回数(0.gif)を水増ししないよう遮断する
+            page.route("**/*.a8.net/**", lambda route: route.abort())
             page.on("pageerror", lambda err: console_errors.append(f"{page.url}: {err}"))
 
             page.goto(f"{BASE_URL}/", wait_until="networkidle", timeout=30000)
@@ -145,10 +147,16 @@ class QAInspectorAgent:
             }
 
             page.goto(f"{BASE_URL}/free-tools.html", wait_until="networkidle", timeout=30000)
+            a8_total = page.locator('a[href*="px.a8.net"]').count()
+            note_cta_ft = page.locator(f'a[href*="{PAID_NOTE_URL}"]').count()
+            page.goto(f"{BASE_URL}/free-tools.html?cat=booking", wait_until="networkidle", timeout=30000)
+            visible_filtered = page.locator(".offer-card:visible").count()
             e2e_results["free_tools_hub"] = {
                 "title": page.title(),
-                "a8_links_count": page.locator('a[href*="px.a8.net"]').count(),
-                "note_cta_count": page.locator(f'a[href*="{PAID_NOTE_URL}"]').count()
+                "a8_links_count": a8_total,
+                "note_cta_count": note_cta_ft,
+                "visible_filtered_cards": visible_filtered,
+                "a8_pixels_blocked_in_qa": True,
             }
 
             page.goto(f"{BASE_URL}/pro-pack.html", wait_until="networkidle", timeout=30000)

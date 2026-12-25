@@ -384,10 +384,10 @@ class AutoRemediationAgent:
                 sx_ok = checks["x_posts"]["ok"] and checks["business_quality_audit"].get("short_script_valid", False)
                 status = "resolved" if sx_ok else "pending"
                 evidence = f"X 140字整形:{checks['x_posts']['ok']} / ショート台本実物監査＆検索誘導:{checks['business_quality_audit'].get('short_script_valid')}"
-            elif "アフィリエイト" in act_lower or "free-tools" in act_lower or "無料登録" in act_lower or "マネーフォワード" in act_lower or "ココナラ" in act_lower:
+            elif any(k in act_lower for k in ("cao", "freee", "dmm", "アフィリエイト", "free-tools", "無料登録", "マネーフォワード", "ココナラ")):
                 web_ok = checks["web_funnel"]["ok"]
                 status = "resolved" if web_ok else "pending"
-                evidence = f"free-tools.html 1ゴール設計・PR開示・A8保護＆SEO導線実装:{web_ok}"
+                evidence = f"free-tools.html モバイル初画面設計・PR開示・A8保護＆SEO導線実装:{web_ok}"
             elif "note" in act_lower or "有料" in act_lower or "冒頭" in act_lower or "トップ" in act_lower or "lp" in act_lower:
                 note_ok = checks["paid_note_sync"]["ok"]
                 web_ok = checks["web_funnel"]["ok"]

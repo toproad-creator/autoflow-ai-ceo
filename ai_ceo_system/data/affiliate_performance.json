@@ -1,0 +1,60 @@
+{
+  "synced_at": "2026-12-25T10:09:00+09:00",
+  "source": "a8_media_console_verified",
+  "period_mtd": "2026-12-01..2026-12-24",
+  "impressions_mtd": 519,
+  "clicks_mtd": 30,
+  "ctr_pct": 5.78,
+  "unconfirmed_count_mtd": 0,
+  "unconfirmed_revenue_jpy": 0,
+  "confirmed_count_total": 0,
+  "confirmed_revenue_jpy": 0,
+  "qa_bot_filter_active_since": "2026-12-25",
+  "diagnostic_note": "12/24までの表示519回・クリック30回は4案件ほぼ均等(106〜154imp)で自動点検アクセス混在。12/25よりQAのA8通信を遮断し純粋な実読者計測へ移行。",
+  "programs": [
+    {
+      "id": "freee_yoyaku",
+      "name": "freee予約",
+      "program_id": "s00000027339001",
+      "category": "booking",
+      "reward_jpy": 3000,
+      "reward_condition": "無料会員登録・アプリ導入",
+      "impressions_mtd": 106,
+      "clicks_mtd": 6,
+      "conversions_mtd": 0
+    },
+    {
+      "id": "dmm_ai_camp",
+      "name": "DMM 生成AI CAMP",
+      "program_id": "s00000027398001",
+      "category": "ai_learning",
+      "reward_jpy": 2257,
+      "reward_condition": "無料オンラインセミナー予約・参加",
+      "impressions_mtd": 108,
+      "clicks_mtd": 7,
+      "conversions_mtd": 0
+    },
+    {
+      "id": "mf_tax",
+      "name": "マネーフォワード クラウド確定申告",
+      "program_id": "s00000021185002",
+      "category": "accounting",
+      "reward_jpy": 1500,
+      "reward_condition": "新規無料会員登録",
+      "impressions_mtd": 151,
+      "clicks_mtd": 8,
+      "conversions_mtd": 0
+    },
+    {
+      "id": "coconala_order",
+      "name": "ココナラ",
+      "program_id": "s00000012624009",
+      "category": "outsourcing",
+      "reward_jpy": 2500,
+      "reward_condition": "無料会員登録(¥100)／初回購入(¥2,500)",
+      "impressions_mtd": 154,
+      "clicks_mtd": 9,
+      "conversions_mtd": 0
+    }
+  ]
+}

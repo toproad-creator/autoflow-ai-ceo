@@ -1,5 +1,5 @@
 {
-  "analyzed_at": "2026-12-25T08:00:07.401490+09:00",
+  "analyzed_at": "2026-12-25T10:34:27.674651+09:00",
   "winner_model": {
     "id": "BM-01",
     "name": "AI業務自動化ROIシミュレーター＆職種別プロンプト・GAS自動生成Webスイート（Programmatic SEO型ツール＋テンプレート販売）",
@@ -168,7 +168,7 @@
       "matched_own_articles": 1,
       "trend_matches": 0,
       "affiliate_synergy": true,
-      "demand_score": 99.4,
+      "demand_score": 101.4,
       "status": "growing"
     },
     {
@@ -179,8 +179,8 @@
       "actual_likes": 5,
       "matched_own_articles": 2,
       "trend_matches": 0,
-      "affiliate_synergy": false,
-      "demand_score": 99.3,
+      "affiliate_synergy": true,
+      "demand_score": 118.3,
       "status": "growing"
     },
     {
@@ -191,8 +191,8 @@
       "actual_likes": 6,
       "matched_own_articles": 2,
       "trend_matches": 0,
-      "affiliate_synergy": false,
-      "demand_score": 114.3,
+      "affiliate_synergy": true,
+      "demand_score": 133.3,
       "status": "growing"
     },
     {
@@ -263,8 +263,8 @@
       "actual_likes": 2,
       "matched_own_articles": 1,
       "trend_matches": 0,
-      "affiliate_synergy": false,
-      "demand_score": 78.3,
+      "affiliate_synergy": true,
+      "demand_score": 97.3,
       "status": "growing"
     },
     {
@@ -288,7 +288,7 @@
       "matched_own_articles": 1,
       "trend_matches": 0,
       "affiliate_synergy": true,
-      "demand_score": 100.0,
+      "demand_score": 102.0,
       "status": "growing"
     },
     {
@@ -384,7 +384,7 @@
       "matched_own_articles": 1,
       "trend_matches": 0,
       "affiliate_synergy": true,
-      "demand_score": 93.1,
+      "demand_score": 102.1,
       "status": "growing"
     },
     {
@@ -396,7 +396,7 @@
       "matched_own_articles": 0,
       "trend_matches": 0,
       "affiliate_synergy": true,
-      "demand_score": 87.0,
+      "demand_score": 89.0,
       "status": "growing"
     },
     {
@@ -432,7 +432,7 @@
       "matched_own_articles": 1,
       "trend_matches": 0,
       "affiliate_synergy": true,
-      "demand_score": 82.7,
+      "demand_score": 84.7,
       "status": "growing"
     },
     {
@@ -444,7 +444,7 @@
       "matched_own_articles": 0,
       "trend_matches": 0,
       "affiliate_synergy": true,
-      "demand_score": 82.8,
+      "demand_score": 84.8,
       "status": "growing"
     },
     {
@@ -455,8 +455,8 @@
       "actual_likes": 0,
       "matched_own_articles": 0,
       "trend_matches": 0,
-      "affiliate_synergy": false,
-      "demand_score": 69.2,
+      "affiliate_synergy": true,
+      "demand_score": 88.2,
       "status": "growing"
     },
     {
@@ -540,7 +540,7 @@
       "matched_own_articles": 4,
       "trend_matches": 0,
       "affiliate_synergy": true,
-      "demand_score": 140.0,
+      "demand_score": 142.0,
       "status": "growing"
     },
     {
@@ -564,7 +564,7 @@
       "matched_own_articles": 0,
       "trend_matches": 0,
       "affiliate_synergy": true,
-      "demand_score": 80.7,
+      "demand_score": 82.7,
       "status": "growing"
     },
     {
@@ -624,7 +624,7 @@
       "matched_own_articles": 0,
       "trend_matches": 0,
       "affiliate_synergy": true,
-      "demand_score": 86.2,
+      "demand_score": 88.2,
       "status": "growing"
     },
     {
@@ -648,7 +648,7 @@
       "matched_own_articles": 0,
       "trend_matches": 0,
       "affiliate_synergy": true,
-      "demand_score": 75.0,
+      "demand_score": 77.0,
       "status": "growing"
     },
     {
@@ -660,7 +660,7 @@
       "matched_own_articles": 0,
       "trend_matches": 0,
       "affiliate_synergy": true,
-      "demand_score": 87.0,
+      "demand_score": 89.0,
       "status": "growing"
     },
     {
@@ -708,7 +708,7 @@
       "matched_own_articles": 0,
       "trend_matches": 0,
       "affiliate_synergy": true,
-      "demand_score": 90.0,
+      "demand_score": 99.0,
       "status": "growing"
     },
     {
@@ -720,7 +720,7 @@
       "matched_own_articles": 0,
       "trend_matches": 0,
       "affiliate_synergy": true,
-      "demand_score": 92.7,
+      "demand_score": 94.7,
       "status": "growing"
     },
     {
@@ -792,7 +792,7 @@
       "matched_own_articles": 0,
       "trend_matches": 0,
       "affiliate_synergy": true,
-      "demand_score": 69.0,
+      "demand_score": 71.0,
       "status": "growing"
     },
     {
@@ -804,7 +804,7 @@
       "matched_own_articles": 0,
       "trend_matches": 0,
       "affiliate_synergy": true,
-      "demand_score": 97.0,
+      "demand_score": 99.0,
       "status": "growing"
     },
     {
@@ -828,7 +828,7 @@
       "matched_own_articles": 0,
       "trend_matches": 0,
       "affiliate_synergy": true,
-      "demand_score": 72.1,
+      "demand_score": 74.1,
       "status": "growing"
     }
   ],
@@ -871,12 +871,12 @@
     }
   ],
   "live_needs_radar": {
-    "analyzed_at": "2026-12-25T08:00:07.399124+09:00",
+    "analyzed_at": "2026-12-25T10:34:27.670921+09:00",
     "api_status": {
       "own_api": "live",
       "trend_api": "live"
     },
-    "market_summary": "実測スキ反響（55記事）と外部市場トレンド（15件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「EC・物販の在庫管理＆価格改定自動化」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」。",
+    "market_summary": "実測スキ反響（56記事）と外部市場トレンド（15件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「EC・物販の在庫管理＆価格改定自動化」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」。",
     "top_winner_niches": [
       {
         "slug": "subsidy-business-plan",
@@ -958,6 +958,12 @@
         "title": "【Toproad公式・先着10部¥980】AutoFlow完全版｜補助金・採用・ECほか全50業務を5分で自動化するAI×GASパック",
         "likes": 8,
         "price": 980
+      },
+      {
+        "key": "nb548d3aabeae",
+        "title": "「前回の注文、何だっけ？」を卒業。来店履歴からAIが次回の高単価メニューを自動提案する接客シートの作り方【GASコード付】",
+        "likes": 1,
+        "price": 0
       },
       {
         "key": "n9a9de59becb1",

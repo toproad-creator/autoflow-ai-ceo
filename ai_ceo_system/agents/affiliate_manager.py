@@ -3,6 +3,30 @@ from pathlib import Path
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 AFFILIATE_OFFERS_PATH = DATA_DIR / "affiliate_offers.json"
+AFFILIATE_PERF_PATH = DATA_DIR / "affiliate_performance.json"
+
+FALLBACK_AFFILIATE_PERF = {
+    "synced_at": "",
+    "source": "fallback",
+    "period_mtd": "",
+    "impressions_mtd": 0,
+    "clicks_mtd": 0,
+    "ctr_pct": 0.0,
+    "unconfirmed_count_mtd": 0,
+    "unconfirmed_revenue_jpy": 0,
+    "confirmed_count_total": 0,
+    "confirmed_revenue_jpy": 0,
+    "qa_bot_filter_active_since": "2026-12-25",
+    "diagnostic_note": "A8.net実績データが未同期のため0ベースで初期化中",
+    "programs": [],
+}
+
+AFFILIATE_NOTE_CTA_LABELS = {
+    "booking": "▶ 【初期費用・月額¥0〜】ネット予約受付・空き枠自動化のおすすめ公式サービスを見る（設定3分）",
+    "accounting": "▶ 【無料お試し登録OK】銀行・クレカ自動連携＆確定申告の定番クラウド会計を見る",
+    "ai_learning": "▶ 【参加無料】生成AIを仕事で使いこなす公式オンラインセミナー詳細を見る",
+    "outsourcing": "▶ 【無料会員登録OK】実績あるプロのデザイン・動画・開発相場を比較する",
+}
 
 FALLBACK_OFFERS = [
     {
@@ -118,7 +142,10 @@ OUTSOURCING_KEYWORDS = (
     "テロップ",
     "文字起こし",
     "ランディングページ",
-    "lp",
+    "lp制作",
+    "lpデザイン",
+    "競合lp",
+    "-lp-",
     "広告",
     "提案書",
     "業務委託",
@@ -196,6 +223,63 @@ def classify_affiliate_category(slug: str = "", title: str = "") -> str:
     return "outsourcing"
 
 
+def load_affiliate_performance() -> dict:
+    """保存済みのA8.net実測レポート（affiliate_performance.json）を安全に読み込む。"""
+    if AFFILIATE_PERF_PATH.exists():
+        try:
+            data = json.loads(AFFILIATE_PERF_PATH.read_text(encoding="utf-8"))
+            if isinstance(data, dict):
+                merged = dict(FALLBACK_AFFILIATE_PERF)
+                merged.update(data)
+                return merged
+        except Exception:
+            pass
+    return dict(FALLBACK_AFFILIATE_PERF)
+
+
+def update_affiliate_performance(
+    impressions_mtd: int,
+    clicks_mtd: int,
+    unconfirmed_count_mtd: int,
+    unconfirmed_revenue_jpy: int,
+    confirmed_count_total: int,
+    confirmed_revenue_jpy: int,
+    programs: list[dict] | None = None,
+    period_mtd: str = "",
+    diagnostic_note: str = "",
+    source: str = "a8_media_console_verified",
+) -> dict:
+    """A8.net管理画面から取得した最新の実測レポートを保存して返す。"""
+    from datetime import datetime
+
+    cur = load_affiliate_performance()
+    ctr_pct = round((clicks_mtd / impressions_mtd) * 100, 2) if impressions_mtd > 0 else 0.0
+    updated = dict(cur)
+    updated.update({
+        "synced_at": datetime.now().astimezone().isoformat(),
+        "source": source,
+        "period_mtd": period_mtd or cur.get("period_mtd", ""),
+        "impressions_mtd": int(impressions_mtd),
+        "clicks_mtd": int(clicks_mtd),
+        "ctr_pct": ctr_pct,
+        "unconfirmed_count_mtd": int(unconfirmed_count_mtd),
+        "unconfirmed_revenue_jpy": int(unconfirmed_revenue_jpy),
+        "confirmed_count_total": int(confirmed_count_total),
+        "confirmed_revenue_jpy": int(confirmed_revenue_jpy),
+        "diagnostic_note": diagnostic_note or cur.get("diagnostic_note", ""),
+    })
+    if programs is not None:
+        updated["programs"] = programs
+    AFFILIATE_PERF_PATH.parent.mkdir(parents=True, exist_ok=True)
+    AFFILIATE_PERF_PATH.write_text(json.dumps(updated, ensure_ascii=False, indent=2), encoding="utf-8")
+    return updated
+
+
+def get_affiliate_note_cta_label(cat: str = "outsourcing") -> str:
+    """note記事末尾で使用する、信頼感のある日本語CTAリンク文言を返す。"""
+    return AFFILIATE_NOTE_CTA_LABELS.get(cat, AFFILIATE_NOTE_CTA_LABELS["outsourcing"])
+
+
 def load_active_offers() -> list[dict]:
     """有効かつ広告HTMLコードが登録済みのA8.net提携案件一覧を返す。"""
     offers = []
@@ -225,14 +309,19 @@ def a8_button_styles_css() -> str:
       background: linear-gradient(90deg, #10b981, #34d399);
       color: #020617;
       font-weight: 900;
-      font-size: 0.85rem;
-      padding: 0.8rem 1.25rem;
+      font-size: 0.95rem;
+      padding: 0.95rem 1.25rem;
+      min-height: 3.1rem;
       border-radius: 0.75rem;
       text-decoration: none;
       text-align: center;
       line-height: 1.4;
       box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
       transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .a8-cta-wrap a::after {
+      content: " →";
+      font-weight: 900;
     }
     .a8-cta-wrap a:hover {
       filter: brightness(1.08);

@@ -6,6 +6,8 @@ import time
 import urllib.request
 from datetime import datetime
 
+from affiliate_manager import load_affiliate_performance
+
 try:
     from playwright.sync_api import sync_playwright
 except ImportError:
@@ -260,23 +262,39 @@ class CFOAnalyticsAgent:
             default_res["source"] = "cached_valid"
         return default_res
 
-    def sync_wallet_with_live_revenue(self, wallet: dict, live_total_sales_jpy: int, day: int) -> dict:
-        """noteダッシュボードの実売上が wallet.json の累計売上を上回っていれば自動で入金記帳する。"""
+    def sync_wallet_with_live_revenue(
+        self,
+        wallet: dict,
+        live_total_sales_jpy: int,
+        day: int,
+        note_sales_jpy: int = 0,
+        affiliate_confirmed_jpy: int = 0,
+    ) -> dict:
+        """note実売上＋A8確定報酬が wallet.json の累計売上を上回っていれば自動で入金記帳する。"""
         recorded_rev = int(wallet.get("total_revenue", 0) or 0)
         if live_total_sales_jpy > recorded_rev:
             delta = live_total_sales_jpy - recorded_rev
             wallet["total_revenue"] = live_total_sales_jpy
             wallet["current_balance"] = int(wallet.get("initial_balance", 15000)) - int(wallet.get("total_expenses", 0)) + live_total_sales_jpy
             txs = wallet.setdefault("transactions", [])
+            if affiliate_confirmed_jpy > 0 and note_sales_jpy > 0:
+                cat = "combined_note_and_affiliate"
+                desc = f"note売上＋A8確定報酬 自動検知・計上（+{delta:,}円 / note ¥{note_sales_jpy:,}・A8 ¥{affiliate_confirmed_jpy:,}）"
+            elif affiliate_confirmed_jpy > 0:
+                cat = "a8_affiliate_confirmed"
+                desc = f"A8.netアフィリエイト確定報酬 自動検知・計上（+{delta:,}円 / 累計¥{live_total_sales_jpy:,}）"
+            else:
+                cat = "note_product_sales"
+                desc = f"note有料記事 実売上自動検知・計上（+{delta:,}円 / 累計{live_total_sales_jpy:,}円）"
             txs.append({
                 "id": f"TX-REV-D{day}-{len(txs) + 1:03d}",
                 "day": day,
                 "timestamp": datetime.now().astimezone().isoformat(),
                 "type": "REVENUE",
-                "category": "note_product_sales",
+                "category": cat,
                 "amount": delta,
                 "balance_after": wallet["current_balance"],
-                "description": f"note有料記事 実売上自動検知・計上（+{delta:,}円 / 累計{live_total_sales_jpy:,}円）",
+                "description": desc,
                 "approved_by": "CFO_Analytics_AutoSync",
             })
             self.save_wallet(wallet)
@@ -328,10 +346,15 @@ class CFOAnalyticsAgent:
 
         wallet = self.load_wallet()
         dashboard_stats = self.fetch_note_dashboard_and_sales(prev_dashboard=prev_dashboard)
+        aff_perf = load_affiliate_performance()
+        note_sales_jpy = int(dashboard_stats.get("all_time_sales_jpy", 0) or 0)
+        aff_confirmed_jpy = int(aff_perf.get("confirmed_revenue_jpy", 0) or 0)
         wallet = self.sync_wallet_with_live_revenue(
             wallet=wallet,
-            live_total_sales_jpy=int(dashboard_stats.get("all_time_sales_jpy", 0) or 0),
+            live_total_sales_jpy=note_sales_jpy + aff_confirmed_jpy,
             day=day,
+            note_sales_jpy=note_sales_jpy,
+            affiliate_confirmed_jpy=aff_confirmed_jpy,
         )
         yt_stats = self.fetch_youtube_analytics()
         note_stats = self.fetch_live_note_metrics()
@@ -348,6 +371,9 @@ class CFOAnalyticsAgent:
         note_pv = dashboard_stats.get("pageviews_28d", 0)
         note_imp = dashboard_stats.get("impressions_28d", 0)
         yt_views = yt_stats.get("total_views", 0)
+        aff_imp = int(aff_perf.get("impressions_mtd", 0) or 0)
+        aff_clk = int(aff_perf.get("clicks_mtd", 0) or 0)
+        aff_cv = int(aff_perf.get("unconfirmed_count_mtd", 0) or 0) + int(aff_perf.get("confirmed_count_total", 0) or 0)
 
         metrics = {
             "day": day,
@@ -366,6 +392,7 @@ class CFOAnalyticsAgent:
                 "total_public_urls": deployed_tools_count + built_pages_count + 2,
                 "note_live_metrics": note_stats,
                 "note_dashboard_metrics": dashboard_stats,
+                "affiliate_live_metrics": aff_perf,
                 "youtube_live_metrics": {
                     "videos_count": yt_stats.get("videos_count", 0),
                     "total_views": yt_views,
@@ -379,11 +406,11 @@ class CFOAnalyticsAgent:
             "traffic_diagnosis": {
                 "bottleneck": (
                     f"YouTube累計{yt_views:,}再生に対しnote閲覧は28日間{note_pv}PV（表示{note_imp:,}回・スキ{cur_likes}件・Web訪問{human_uv}名）。"
-                    f"動画視聴者が『Toproad / AutoFlow』でnoteへ迷わず到達できる検索指名導線と、人気テーマ『{top_free_label}』の¥500/¥980即決訴求が最重要。"
+                    f"A8表示{aff_imp}回・クリック{aff_clk}回・成約{aff_cv}件 / note {note_pv}PV→比較ページ(free-tools.html)送客強化と、人気テーマ『{top_free_label}』の¥500/¥980即決訴求が最重要。"
                 ),
                 "countermeasure": (
-                    f"①YouTube再生上位パターン（{yt_stats.get('winning_concept', 'ドキュメンタリー')}）×『Toproad / AutoFlow』検索導線でnote流入を倍増、"
-                    f"②高スキ領域の有料商品{paid_cnt}本（¥500単品＋¥980完全版）を全無料記事・README・ツールへ直結"
+                    f"①note記事冒頭ガイド＆日本語CTAリンクでnote {note_pv}PV→free-tools.html?cat=送客率を改善しA8成約{aff_cv}件→初成果突破、"
+                    f"②YouTube再生上位パターン（{yt_stats.get('winning_concept', 'ドキュメンタリー')}）×有料商品{paid_cnt}本（¥500単品＋¥980完全版）を両輪強化"
                 ),
             },
             "system_health": {

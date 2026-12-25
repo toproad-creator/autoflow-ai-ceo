@@ -300,6 +300,7 @@ class ResearcherAgent:
         }
 
         booking_synergy_kws = ("予約", "サロン", "医院", "クリニック", "教室", "整体", "店舗", "来店", "来院", "キャンセル")
+        ai_learning_synergy_kws = ("生成AI", "ChatGPT", "プロンプト", "議事録", "文字起こし", "要約", "マニュアル", "FAQ", "日報")
         accounting_synergy_kws = ("確定申告", "青色申告", "請求書", "領収書", "電子帳簿", "経費", "クレカ", "銀行明細", "売掛", "会計", "仕訳")
         outsourcing_synergy_kws = ("外注", "相見積もり", "発注", "LP", "デザイン", "動画編集", "バナー")
 
@@ -330,11 +331,13 @@ class ResearcherAgent:
             title_str = copy_item.get("title", "")
             aff_boost = 0.0
             if any(bk in title_str for bk in booking_synergy_kws):
-                aff_boost = 22.0
+                aff_boost = 24.0
+            elif any(lk.lower() in title_str.lower() for lk in ai_learning_synergy_kws):
+                aff_boost = 19.0
             elif any(ak in title_str for ak in accounting_synergy_kws):
                 aff_boost = 18.0
             elif any(ok in title_str for ok in outsourcing_synergy_kws):
-                aff_boost = 10.0
+                aff_boost = 12.0
 
             monthly_value_score = round((copy_item["avg_hours_saved_monthly"] * copy_item["hourly_wage"]) / 3000, 1)
             demand_score = round(45.0 + monthly_value_score + (actual_likes * 6.0) + (trend_matches * 7.5) + trend_likes_boost * 0.4 + aff_boost, 1)

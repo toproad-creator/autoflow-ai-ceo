@@ -1,6 +1,6 @@
 {
   "day": 51,
-  "timestamp": "2026-12-25T08:00:27.649216+09:00",
+  "timestamp": "2026-12-25T10:34:43.764338+09:00",
   "financials": {
     "initial_balance": 15000,
     "current_balance": 15000,
@@ -19,8 +19,8 @@
       "status": "published",
       "price_jpy": 980,
       "paid_article_likes": 8,
-      "total_published_notes": 55,
-      "total_account_likes": 135,
+      "total_published_notes": 56,
+      "total_account_likes": 136,
       "paywall_active": true,
       "paid_notes_count": 8,
       "paid_notes_list": [
@@ -82,7 +82,7 @@
         }
       ],
       "total_paid_likes": 10,
-      "free_notes_count": 47,
+      "free_notes_count": 48,
       "top_liked_free_notes": [
         {
           "key": "n60a203f72855",
@@ -120,17 +120,77 @@
           "url": "https://note.com/toproad_1989/n/n83246a4e932d"
         }
       ],
-      "likes_delta": 0,
-      "notes_delta": 0
+      "likes_delta": 1,
+      "notes_delta": 1
     },
     "note_dashboard_metrics": {
       "impressions_28d": 2997,
       "pageviews_28d": 146,
-      "dashboard_likes_28d": 68,
+      "dashboard_likes_28d": 69,
       "sales_28d_jpy": 0,
       "all_time_sales_jpy": 0,
-      "synced_at": "2026-12-25T08:00:18.794727+09:00",
+      "synced_at": "2026-12-25T10:34:34.405797+09:00",
       "source": "live_dashboard"
+    },
+    "affiliate_live_metrics": {
+      "synced_at": "2026-12-25T10:09:00+09:00",
+      "source": "a8_media_console_verified",
+      "period_mtd": "2026-12-01..2026-12-24",
+      "impressions_mtd": 519,
+      "clicks_mtd": 30,
+      "ctr_pct": 5.78,
+      "unconfirmed_count_mtd": 0,
+      "unconfirmed_revenue_jpy": 0,
+      "confirmed_count_total": 0,
+      "confirmed_revenue_jpy": 0,
+      "qa_bot_filter_active_since": "2026-12-25",
+      "diagnostic_note": "12/24までの表示519回・クリック30回は4案件ほぼ均等(106〜154imp)で自動点検アクセス混在。12/25よりQAのA8通信を遮断し純粋な実読者計測へ移行。",
+      "programs": [
+        {
+          "id": "freee_yoyaku",
+          "name": "freee予約",
+          "program_id": "s00000027339001",
+          "category": "booking",
+          "reward_jpy": 3000,
+          "reward_condition": "無料会員登録・アプリ導入",
+          "impressions_mtd": 106,
+          "clicks_mtd": 6,
+          "conversions_mtd": 0
+        },
+        {
+          "id": "dmm_ai_camp",
+          "name": "DMM 生成AI CAMP",
+          "program_id": "s00000027398001",
+          "category": "ai_learning",
+          "reward_jpy": 2257,
+          "reward_condition": "無料オンラインセミナー予約・参加",
+          "impressions_mtd": 108,
+          "clicks_mtd": 7,
+          "conversions_mtd": 0
+        },
+        {
+          "id": "mf_tax",
+          "name": "マネーフォワード クラウド確定申告",
+          "program_id": "s00000021185002",
+          "category": "accounting",
+          "reward_jpy": 1500,
+          "reward_condition": "新規無料会員登録",
+          "impressions_mtd": 151,
+          "clicks_mtd": 8,
+          "conversions_mtd": 0
+        },
+        {
+          "id": "coconala_order",
+          "name": "ココナラ",
+          "program_id": "s00000012624009",
+          "category": "outsourcing",
+          "reward_jpy": 2500,
+          "reward_condition": "無料会員登録(¥100)／初回購入(¥2,500)",
+          "impressions_mtd": 154,
+          "clicks_mtd": 9,
+          "conversions_mtd": 0
+        }
+      ]
     },
     "youtube_live_metrics": {
       "videos_count": 49,
@@ -196,8 +256,8 @@
     }
   },
   "traffic_diagnosis": {
-    "bottleneck": "YouTube累計30,507再生に対しnote閲覧は28日間146PV（表示2,997回・スキ135件・Web訪問1名）。動画視聴者が『Toproad / AutoFlow』でnoteへ迷わず到達できる検索指名導線と、人気テーマ『【無料コピペOK】Amazon・楽天の競合商品レ』の¥500/¥980即決訴求が最重要。",
-    "countermeasure": "①YouTube再生上位パターン（AIの失敗と自己修復ドキュメント）×『Toproad / AutoFlow』検索導線でnote流入を倍増、②高スキ領域の有料商品8本（¥500単品＋¥980完全版）を全無料記事・README・ツールへ直結"
+    "bottleneck": "YouTube累計30,507再生に対しnote閲覧は28日間146PV（表示2,997回・スキ136件・Web訪問1名）。A8表示519回・クリック30回・成約0件 / note 146PV→比較ページ(free-tools.html)送客強化と、人気テーマ『【無料コピペOK】Amazon・楽天の競合商品レ』の¥500/¥980即決訴求が最重要。",
+    "countermeasure": "①note記事冒頭ガイド＆日本語CTAリンクでnote 146PV→free-tools.html?cat=送客率を改善しA8成約0件→初成果突破、②YouTube再生上位パターン（AIの失敗と自己修復ドキュメント）×有料商品8本（¥500単品＋¥980完全版）を両輪強化"
   },
   "system_health": {
     "wallet_status": "HEALTHY",

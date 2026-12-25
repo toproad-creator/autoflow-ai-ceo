@@ -84,6 +84,7 @@ class CompanyEvolutionAgent:
             {"id": "cco", "role": "CCO（最高監査・反対意見役）", "mission": "同調バイアスを排し、実測データの根拠に基づき推進案の盲点を反証・対案提示"},
             {"id": "cfo", "role": "CFO（財務・分析）", "mission": "売上・残高・アクセス転換率の数値監査"},
             {"id": "cro", "role": "CRO（収益・成約率）", "mission": "LP・購入導線・価格階段の成約率改善"},
+            {"id": "cao", "role": "CAO（最高アフィリエイト収益責任者）", "mission": "A8提携4案件（¥1,500〜¥3,000）の比較導線・クリック率・無料登録成約率の最大化"},
             {"id": "cmo", "role": "CMO（集客・発信）", "mission": "note・X・ショート動画からの集客拡大"},
             {"id": "cto", "role": "CTO/QA（技術・品質）", "mission": "全Webページの自動改修とE2E品質保証"},
         ]
@@ -138,9 +139,9 @@ class CompanyEvolutionAgent:
 
         # 未収益フェーズや技術警告がある場合はさらに緊急サポート担当の診断ステータスを付与
         if any("未収益" in iss for iss in detected_issues) and total_revenue == 0:
-            focus_mode = "0→1突破・対立議論編成（6役員［反対役CCO含む］＋5専門AI社員：有料note＆無料登録アフィリエイト両輪集中）"
+            focus_mode = "0→1突破・両輪対立議論編成（7役員［CAO・反対役CCO含む］＋5専門AI社員：有料note＆アフィリエイト両柱集中）"
         else:
-            focus_mode = f"拡大・多角化編成（Day {day}：収益拡大＋アフィリエイト＆新規事業育成へリソース再配分）"
+            focus_mode = f"拡大・多角化編成（Day {day}：有料note＋アフィリエイト両輪収益拡大＆新規事業育成）"
 
         return {
             "organization_mode": focus_mode,
@@ -161,21 +162,21 @@ class CompanyEvolutionAgent:
         portfolio = [
             {
                 "id": "BIZ-01",
-                "pillar": "第1の柱（現在の主力事業）",
+                "pillar": "第1の柱（主力事業・自社デジタル商品）",
                 "name": "AutoFlow Suite（GAS×AI 業務自動化ツール＆50選テンプレート販売）",
                 "stage": pillar1_stage,
-                "allocation_pct": 65 if total_revenue == 0 else 50,
+                "allocation_pct": 55 if total_revenue == 0 else 45,
                 "kpis": f"累計売上 ¥{total_revenue:,} / ツール利用 {gh_clones}回 / noteスキ {total_likes}件",
                 "next_milestone": "先着10部 ¥980 パック・単品¥500初成約と導線確立" if total_revenue == 0 else "月次安定黒字化＆上位¥4,980プラン成約",
             },
             {
                 "id": "BIZ-02",
-                "pillar": "第2の柱（本稼働中・アフィリエイト収益部門）",
-                "name": "無料登録型クラウド会計＆スキル外注比較メディア（A8提携稼働中）",
+                "pillar": "第2の柱（両輪収益・アフィリエイト事業）",
+                "name": "公式無料サービス比較＆アフィリエイト収益事業（A8提携4案件本稼働）",
                 "stage": "本稼働中（読者負担¥0での初成果獲得フェーズ）",
-                "allocation_pct": 25 if total_revenue == 0 else 30,
-                "target_price_jpy": 1500,
-                "reason": "マネーフォワード確定申告（無料登録¥1,500）・ココナラ提携済。有料記事購入に至らない読者層を負担¥0の公式サービス紹介で収益化する。",
+                "allocation_pct": 35 if total_revenue == 0 else 35,
+                "target_price_jpy": 3000,
+                "reason": "freee予約（無料登録¥3,000）・DMM生成AI CAMP（無料セミナー¥2,257）・マネーフォワード確定申告（無料登録¥1,500）・ココナラ（無料登録¥100／初購入¥2,500）の4案件を稼働。有料購入に至らない読者を負担¥0の公式サービス比較で収益化する。",
             },
         ]
 
@@ -234,6 +235,7 @@ class CompanyEvolutionAgent:
             "priority_niche_slug": prio_slug or (top_winners[0].get("slug", "subsidy-business-plan") if top_winners else "subsidy-business-plan"),
             "web_hero_hook": self.sanitize_customer_copy(raw_dir.get("web_hero_hook", "")) or "手元集計は無料GAS、口座連携・確定申告や専門制作は公式無料サービスで最短自動化",
             "free_tools_lead_copy": self.sanitize_customer_copy(raw_dir.get("free_tools_lead_copy", "")) or "手作業の集計はスプレッドシートで試しつつ、銀行連携・確定申告や専門デザインは無料の公式ツールで完結させるのが最も確実です。",
+            "affiliate_cta_hook": self.sanitize_customer_copy(raw_dir.get("affiliate_cta_hook", "")) or "コード不要・初期費用¥0から、今の業務に合う公式サービスを最短3分で確認できます。",
             "note_persuasion_angle": self.sanitize_customer_copy(raw_dir.get("note_persuasion_angle", "")) or "まず無料コードで手元集計を体験し、口座自動連携やe-Tax申告など保守が重い領域だけ負担ゼロの公式ツールを併用すると失敗しません。",
             "short_opening_hook": str(raw_dir.get("short_opening_hook") or "").strip() or "AIに1.5万円を渡した実験の最新数値（閲覧・スキ・売上0円の壁）と、本日AI役員会議が反対役の批判を受けて実行した軌道修正をありのまま報告する",
         }

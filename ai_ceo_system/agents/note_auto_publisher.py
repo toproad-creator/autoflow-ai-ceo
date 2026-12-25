@@ -23,7 +23,14 @@ try:
 except ImportError:
     NoteThumbnailGenerator = None
 
-from affiliate_manager import ACCOUNTING_KEYWORDS, BOOKING_KEYWORDS, OUTSOURCING_KEYWORDS
+from affiliate_manager import (
+    ACCOUNTING_KEYWORDS,
+    AI_LEARNING_KEYWORDS,
+    BOOKING_KEYWORDS,
+    OUTSOURCING_KEYWORDS,
+    classify_affiliate_category,
+    get_affiliate_note_cta_label,
+)
 
 STUB_GAS_MARKERS = (
     "今回は簡易的",
@@ -322,51 +329,67 @@ note読者が無料で読んで「ここまで具体的で即動くなら、有�
         is_booking = any(kw in haystack for kw in BOOKING_KEYWORDS)
         is_outsourcing = any(kw in haystack for kw in OUTSOURCING_KEYWORDS)
         is_accounting = any(kw in haystack for kw in ACCOUNTING_KEYWORDS)
-        is_ai_media = any(kw in haystack for kw in ("youtube", "sns", "ショート", "動画", "note", "ブログ", "x投稿", "オウンドメディア", "aiメディア", "動画メディア", "コメント"))
+        is_ai_media = any(kw in haystack for kw in ("ショート動画", "youtube", "自動投稿", "チャンネル", "tiktok", "リール"))
+        is_ai_learning = any(kw in haystack for kw in AI_LEARNING_KEYWORDS)
         angle_prefix = f"📌 導入判断のポイント：{note_angle}\n\n" if note_angle else ""
 
+        paid_50_label = "▶ 【先着10部限定 ¥980】全10業種50業務の完成GAS＆プロンプト完全版を見る"
+        top_guide_block = ""
+
         # 無料記事の読者離脱（「7リンク選択肢過多による比較疲れ」）を防ぐため、出口は目的に合致した最大2つに絞る
-        # 優先順: 単品¥500一致 > 予約(¥3,000) > 外注(ココナラ) > 経理(¥1,500) > AIメディア > 汎用
+        # 優先順: 単品¥500一致 > 予約(¥3,000) > 外注(ココナラ) > 経理(¥1,500) > AI自動化メディア(設計図) > 生成AI学習(¥2,257) > 汎用(?cat=付与)
         if specialist_note and specialist_note.get("url"):
             bridge_section = (
                 f"{angle_prefix}"
                 "■ 5. この業務を今日から完全自動化する2つの選択肢\n"
                 f"① まずは今回の領域だけを専用プロンプト5本＋エラー通知付きGAS3本で即導入したい方（単品ワンコイン ¥{int(specialist_note.get('price', 500)):,}）👇\n"
-                f"{specialist_note['url']}\n\n"
+                f"[▶ 今回のテーマ特化キット（単品 ¥{int(specialist_note.get('price', 500)):,}）を見る]({specialist_note['url']})\n\n"
                 "② 補助金・採用・EC・経理まで全10業種50選すべてを1本あたり約19円でまとめて手に入れたい方（先着10部限定 ¥980・通常¥1,980）👇\n"
-                f"{PAID_NOTE_URL}\n"
+                f"[{paid_50_label}]({PAID_NOTE_URL})\n"
             )
         elif is_booking:
+            top_guide_block = (
+                "💡 読む前の30秒ガイド：既存台帳からの連絡作成は下の無料GASで完結します。"
+                "「コード不要で24時間のネット予約受付・空き枠更新を初期費用¥0から始めたい方」は記事末尾「■ 5」に公式サービス比較をまとめています。\n\n"
+            )
             bridge_section = (
                 f"{angle_prefix}"
                 "※正直にお伝えすると、上のGASは「既存台帳からの顧客抽出・提案メモ作成や個別連絡の自動化」には非常に有効ですが、"
                 "新規お客様向けのネット予約受付、空き枠のリアルタイム更新、二重予約防止やキャンセル変更までを自前コードで保守し続けるのはリスクが高くなります。\n\n"
                 "■ 5. 次に取るべき2つの選択肢（¥0公式予約システム or 全50選パック）\n"
-                "① ネット予約受付・空き枠管理・自動リマインドまで初期費用・月額¥0プランから安全に始めたい方（公式の無料予約システムを見る）👇\n"
-                f"{FREE_TOOLS_HUB_URL}?cat=booking\n\n"
+                "① ネット予約受付・空き枠管理・自動リマインドまで初期費用・月額¥0プランから安全に始めたい方👇\n"
+                f"[{get_affiliate_note_cta_label('booking')}]({FREE_TOOLS_HUB_URL}?cat=booking)\n\n"
                 "② 予約フォローだけでなく集客・経理・採用・シフト管理まで全10業種50業務をGASで一括自動化したい方（先着10部限定 ¥980・通常¥1,980）👇\n"
-                f"{PAID_NOTE_URL}\n"
+                f"[{paid_50_label}]({PAID_NOTE_URL})\n"
             )
         elif is_outsourcing:
+            top_guide_block = (
+                "💡 読む前の30秒ガイド：進行管理や依頼シート作成は下の無料GASで完結します。"
+                "「デザイン・動画編集・専門開発をプロへ無料会員登録だけで相場比較したい方」は記事末尾「■ 5」に公式窓口をまとめています。\n\n"
+            )
             bridge_section = (
                 f"{angle_prefix}"
                 "※定型チェックや進行管理表の自動化は上のプロンプト＆GASコードで今日からそのまま効率化できます。一方で、LP・バナーデザイン・動画編集・専門システム開発そのものまで自作で抱えると何十時間も本業が止まります。\n\n"
                 "■ 5. この業務をさらに加速させる2つの選択肢（無料プロ相場比較 or 全50選パック）\n"
                 "① 制作・デザイン・専門作業を実績あるプロへ無料会員登録だけで相場比較・相談したい方👇\n"
-                f"{FREE_TOOLS_HUB_URL}?cat=outsourcing\n\n"
+                f"[{get_affiliate_note_cta_label('outsourcing')}]({FREE_TOOLS_HUB_URL}?cat=outsourcing)\n\n"
                 "② 外注管理だけでなく集客・経理・EC・採用まで全10業種50業務をGASで一括自動化したい方（先着10部限定 ¥980・通常¥1,980）👇\n"
-                f"{PAID_NOTE_URL}\n"
+                f"[{paid_50_label}]({PAID_NOTE_URL})\n"
             )
         elif is_accounting:
+            top_guide_block = (
+                "💡 読む前の30秒ガイド：手元シートの集計・突合は下の無料GASで完結します。"
+                "「銀行口座・クレカ明細の自動取得やe-Tax確定申告まで初期費用¥0で試したい方」は記事末尾「■ 5」に公式クラウド会計比較をまとめています。\n\n"
+            )
             bridge_section = (
                 f"{angle_prefix}"
                 "※正直にお伝えすると、上のGASは「手元シート内の集計やチェック」には非常に有効ですが、"
                 "銀行口座・クレジットカード明細の自動取り込み、電子帳簿保存法の要件対応、e-Tax向けの確定申告書作成までを個人コードで保守し続けるのは現実的ではありません。\n\n"
                 "■ 5. 次に取るべき2つの選択肢（無料公式連携 or 全50選パック）\n"
                 "① 外部口座連携・確定申告まで負担ゼロで完結させたい方（初期費用¥0の公式クラウド確定申告を比較）👇\n"
-                f"{FREE_TOOLS_HUB_URL}?cat=accounting\n\n"
+                f"[{get_affiliate_note_cta_label('accounting')}]({FREE_TOOLS_HUB_URL}?cat=accounting)\n\n"
                 "② 経理だけでなく見積・請求・補助金・採用まで全10業種50業務をGASで一括自動化したい方（先着10部限定 ¥980・通常¥1,980）👇\n"
-                f"{PAID_NOTE_URL}\n"
+                f"[{paid_50_label}]({PAID_NOTE_URL})\n"
             )
         elif is_ai_media:
             bridge_section = (
@@ -374,19 +397,36 @@ note読者が無料で読んで「ここまで具体的で即動くなら、有�
                 "※定型データの収集・整理は上のプロンプト＆GASコードで即自動化できます。\n\n"
                 "■ 5. さらに記事執筆〜ショート動画公開まで自動化する2つの選択肢\n"
                 "① 毎朝8時に市場調査・note記事・VOICEVOXショート動画を固定費0円で自動生成・公開している実働設計図一式（¥980）👇\n"
-                f"{BLUEPRINT_NOTE_URL}\n\n"
+                f"[▶ 毎朝全自動投稿する実働設計図一式（¥980）を見る]({BLUEPRINT_NOTE_URL})\n\n"
                 "② YouTube/SNSだけでなく確定申告・EC・採用・営業まで全10業種50選をまとめて手に入れたい方（先着10部限定 ¥980）👇\n"
-                f"{PAID_NOTE_URL}\n"
+                f"[{paid_50_label}]({PAID_NOTE_URL})\n"
+            )
+        elif is_ai_learning:
+            top_guide_block = (
+                "💡 読む前の30秒ガイド：定型プロンプトとGASコードは下でそのまま無料公開しています。"
+                "「我流のコピペではなく生成AIの仕事活用を無料セミナーで体系的に学びたい方」は記事末尾「■ 5」に公式案内をまとめています。\n\n"
+            )
+            bridge_section = (
+                f"{angle_prefix}"
+                "※定型データの整理・下書きは上のプロンプト＆GASコードで今日からそのまま自動化できます。一方で、我流のコピペだけでは応用が効きにくいため、体系的な実務活用法もあわせて押さえておくと時短効果が一気に高まります。\n\n"
+                "■ 5. この自動化をさらに広げる2つの選択肢（無料AIセミナー or 全50選パック）\n"
+                "① 生成AIの実務活用・最新事例を無料オンラインセミナーから体系的に学びたい方👇\n"
+                f"[{get_affiliate_note_cta_label('ai_learning')}]({FREE_TOOLS_HUB_URL}?cat=ai_learning)\n\n"
+                "② 集客・経理・予約・採用・営業まで全10業種50業務をGASで一括自動化したい方（先着10部限定 ¥980・通常¥1,980）👇\n"
+                f"[{paid_50_label}]({PAID_NOTE_URL})\n"
             )
         else:
+            fallback_cat = classify_affiliate_category(niche.get("slug", ""), n_title)
+            if fallback_cat not in ("booking", "accounting", "ai_learning", "outsourcing"):
+                fallback_cat = "outsourcing"
             bridge_section = (
                 f"{angle_prefix}"
                 "※定型データの整理・下書きは上のプロンプト＆GASコードで今日からそのまま自動化できます。\n\n"
                 "■ 5. この自動化をさらに広げる2つの選択肢（全50選¥980 or ¥0公式サービス比較）\n"
                 "① 全10業種50業務の完成GAS＆プロンプトを1本あたり約19円でまとめて導入したい方（先着10部限定 ¥980・通常¥1,980）👇\n"
-                f"{PAID_NOTE_URL}\n\n"
-                "② 制作・開発や経理申告など、プロや公式ツールに負担¥0で頼める無料サービスを比較したい方👇\n"
-                f"{FREE_TOOLS_HUB_URL}\n"
+                f"[{paid_50_label}]({PAID_NOTE_URL})\n\n"
+                "② 制作・開発や経理申告・予約など、プロや公式ツールに負担¥0で頼める無料サービスを比較したい方👇\n"
+                f"[{get_affiliate_note_cta_label(fallback_cat)}]({FREE_TOOLS_HUB_URL}?cat={fallback_cat})\n"
             )
 
         body = f"""「{n_title}」に毎月どれくらいの時間を使っていますか？
@@ -396,7 +436,7 @@ note読者が無料で読んで「ここまで具体的で即動くなら、有�
 
 1つひとつの確認作業は15分でも、積み重なると月平均で約{hrs}時間（時給{wage:,}円換算で【年間 約{yearly_yen:,}円相当】）を消費します。この記事では、ChatGPT・Geminiなどで即使える専用プロンプトだけでなく、Googleスプレッドシート上で通知・記録まで自動化するGAS完成コードもそのまま無料公開します。
 
-■ 1. まず準備するスプレッドシート列設計（これだけで動きます）
+{top_guide_block}■ 1. まず準備するスプレッドシート列設計（これだけで動きます）
 Googleスプレッドシートの1行目（A〜F列）に以下の見出しを用意します。
 【列構成】{cols_str}
 
@@ -473,12 +513,22 @@ Googleスプレッドシートの1行目（A〜F列）に以下の見出しを�
             elif stripped.startswith("■ "):
                 blocks.append(f"<h2>{html_lib.escape(stripped)}</h2>")
             else:
-                escaped = html_lib.escape(stripped)
+                md_links = []
+                def _stash_md_link(m):
+                    label = html_lib.escape(m.group(1))
+                    url = html_lib.escape(m.group(2), quote=True)
+                    token = f"__MDLINK_{len(md_links)}__"
+                    md_links.append(f'<a href="{url}" target="_blank" rel="noopener">{label}</a>')
+                    return token
+                temp = re.sub(r"\[([^\]]+)\]\((https://[^\s)]+)\)", _stash_md_link, stripped)
+                escaped = html_lib.escape(temp)
                 linked = re.sub(
                     r"(https://[^\s<]+)",
                     r'<a href="\1" target="_blank" rel="noopener">\1</a>',
                     escaped,
                 )
+                for idx_ml, anchor_html in enumerate(md_links):
+                    linked = linked.replace(f"__MDLINK_{idx_ml}__", anchor_html)
                 blocks.append(f"<p>{linked}</p>")
 
         if in_code and code_buf:

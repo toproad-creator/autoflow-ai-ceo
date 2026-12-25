@@ -8,7 +8,7 @@ import urllib.error
 import urllib.request
 from datetime import datetime
 
-from affiliate_manager import load_active_offers
+from affiliate_manager import load_active_offers, load_affiliate_performance
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
@@ -25,11 +25,11 @@ LATEST_BOARD_MD = os.path.join(BOARD_DIR, "latest_board_meeting.md")
 
 PROFIT_SPRINT_THEMES = (
     "商品価値の底上げ：無料note記事へ実用GASコード＆列設計を実装し読者の信頼を獲得する",
+    "アフィリエイト成約最大化①：店舗予約（freee予約¥3,000）＆確定申告（マネーフォワード¥1,500）テーマへの集中とnote→free-tools.html送客率改善",
     "入り口の多様化：悩み特化型ワンコイン商品（¥500）×全50選完全版（¥980）の二段階収益化",
     "成約直前の不安ゼロ化：有料記事冒頭サンプルをTOP3実物（補助金・採用・EC）へ一致させFAQ強化",
-    "note内回遊＆検索SEO最大化：高スキ記事（採用・補助金・SEO）の内部リンク＆保存したくなる実践表強化",
+    "アフィリエイト成約最大化②：AI活用学習（DMM生成AI CAMP無料セミナー¥2,257）＆外注比較（ココナラ）への納得誘導とファーストビュー改善",
     "外部チャネルのクリック開通：YouTubeショートのプロフィール検索誘導×Xの実利フック検証",
-    "アフィリエイト成約最大化：『自作GASの限界（銀行連携・e-Tax・専門制作）』を正直に示し読者負担¥0の無料公式サービス（確定申告・外注）へ納得誘導する",
 )
 
 STAGNANT_AGENDA_PHRASES = (
@@ -252,6 +252,23 @@ class ExecutiveBoardAgent:
         past_list = past_agendas or []
         active_offers = load_active_offers()
         offer_names_str = "・".join(o.get("name", "") for o in active_offers) or "マネーフォワード クラウド確定申告・ココナラ"
+        aff_perf = load_affiliate_performance()
+        aff_period = aff_perf.get("period_mtd") or "当月"
+        aff_imp = int(aff_perf.get("impressions_mtd", 0) or 0)
+        aff_clk = int(aff_perf.get("clicks_mtd", 0) or 0)
+        aff_ctr = float(aff_perf.get("ctr_pct", 0.0) or 0.0)
+        aff_unconf_cnt = int(aff_perf.get("unconfirmed_count_mtd", 0) or 0)
+        aff_unconf_jpy = int(aff_perf.get("unconfirmed_revenue_jpy", 0) or 0)
+        aff_conf_cnt = int(aff_perf.get("confirmed_count_total", 0) or 0)
+        aff_conf_jpy = int(aff_perf.get("confirmed_revenue_jpy", 0) or 0)
+        aff_diag = aff_perf.get("diagnostic_note", "")
+        aff_prog_lines = []
+        for p_item in aff_perf.get("programs", []):
+            aff_prog_lines.append(
+                f"  * {p_item.get('name', '')} [?cat={p_item.get('category', '')} / 報酬¥{int(p_item.get('reward_jpy', 0)):,} / {p_item.get('reward_condition', '')}]: "
+                f"表示{int(p_item.get('impressions_mtd', 0))}回 / クリック{int(p_item.get('clicks_mtd', 0))}回 / 成約{int(p_item.get('conversions_mtd', 0))}件"
+            )
+        aff_prog_table = "\n".join(aff_prog_lines) if aff_prog_lines else "  * プログラム別データ同期待ち"
         ranked_all = sorted(available_niches or [], key=lambda x: x.get("demand_score", 0), reverse=True)
         pub_slugs_path = os.path.join(ROOT_DIR, "ai_ceo_system", "data", "published_niche_slugs.json")
         published_slugs = set()
@@ -273,8 +290,11 @@ class ExecutiveBoardAgent:
 【本日の正確な実測データ】
 - 軍資金残高: ¥{balance:,}（累計実売上: ¥{total_revenue:,} ※noteダッシュボード実売上と同期済）
 - 有料商品構成: 計 {paid_notes_count} 本公開中（主力50選パック 先着10部 ¥{price_jpy:,} ＋ テーマ特化¥500単品キット）
-- アフィリエイト収益部門（A8.net稼働中）: 有効 {len(active_offers)} 案件（{offer_names_str}：マネーフォワード確定申告［新規無料登録¥1,500］・ココナラ［無料会員登録¥100／初購入¥2,500］・DMM生成AI CAMP［無料セミナー予約¥2,257］・freee予約［無料会員登録¥3,000］を専用比較ハブ free-tools.html にて展開中）
-- note実測(28日): 表示 {note_impressions_28d:,}回 / 記事閲覧 {note_pv_28d:,}PV / 公開記事 {total_notes}本 / 累計スキ {total_likes}件（前回比 {likes_delta:+d}件・有料記事スキ計 {paid_likes}件）
+- アフィリエイト収益部門（A8.net稼働中・第2の柱 35%配分）: 有効 {len(active_offers)} 案件（{offer_names_str}）を専用比較ハブ free-tools.html にて展開中
+- A8実測[{aff_period}]: 表示 {aff_imp}回 / クリック {aff_clk}回（CTR {aff_ctr:.2f}%） / 未確定 {aff_unconf_cnt}件(¥{aff_unconf_jpy:,}) / 確定 {aff_conf_cnt}件(¥{aff_conf_jpy:,}) ※12/25より自動QAノイズ除外済
+{aff_prog_table}
+  （※注記: {aff_diag}）
+- note実測(28日): 表示 {note_impressions_28d:,}回 / 記事閲覧 {note_pv_28d:,}PV（→Web実訪問 {human_uniques}名の大きな送客ギャップあり） / 公開記事 {total_notes}本 / 累計スキ {total_likes}件（前回比 {likes_delta:+d}件・有料記事スキ計 {paid_likes}件）
 - YouTubeショート実測: 累計 {yt_total_views:,}再生（1本平均 {yt_avg_views:,}再生 / 最高再生勝ちパターン: 『{yt_winning_concept}』）
 - GitHub Webページ実訪問ユニーク人数(14日): {human_uniques}名（自動処理含むclone計 {gh_clones}回）
 - 最新公開した無料記事: {latest_note_title}
@@ -298,22 +318,23 @@ class ExecutiveBoardAgent:
 ※【品質・導線ガードレール】①無料noteのGASコードを「意図的に手動化・機能制限（劣化）」する案は読者の信頼とスキ獲得エンジンを破壊するため絶対禁止（無料は完動品質を保ち、有料版では「複数業種一括パック／エラー処理／手間ゼロ導入」で差別化すること）。②1記事あたりの末尾誘導リンクは読者目的に合致した「最大2出口」へ絞り込み選択肢過多による離脱を防ぐこと。"""
 
         # =====================================================================
-        # 第1段階：推進派4役員（CFO・CRO・CMO・CTO）による初期提案（Gemini 3 Flash系）
+        # 第1段階：推進派5役員（CFO・CRO・CAO・CMO・CTO）による初期提案（Gemini 3 Flash系）
         # =====================================================================
-        stage1_prompt = f"""あなたは自律AI企業の推進派4役員（CFO・CRO・CMO・CTO）です。以下の実測データに基づき、有料note販売とアフィリエイト収益部門（読者負担¥0の無料登録）の両輪で初売上・純利益を生むための本日の具体案を提案してください。
+        stage1_prompt = f"""あなたは自律AI企業の推進派5役員（CFO・CRO・CAO・CMO・CTO）です。以下の実測データに基づき、有料note販売とアフィリエイト収益部門（読者負担¥0の無料登録・A8提携4案件）の両輪で初売上・純利益を生むための本日の具体案を提案してください。
 
 {data_context}
 
 必ず以下のキーを持つJSONのみを返してください（日本語）:
 {{
   "draft_agenda": "本日Day {day}専用・過去と被らない会議議題案（50文字以内・『{sprint_theme[:14]}』にフォーカス）",
-  "cfo_statement": "CFOの発言（YouTube {yt_total_views:,}再生→note {note_pv_28d:,}PV→売上¥{total_revenue:,}の転換率、及び有料課金と無料登録アフィリエイト¥1,500比較の数値監査・120〜180文字）",
-  "cro_statement": "CROの発言（『{sprint_theme[:18]}』に基づく有料note［¥500/¥{price_jpy:,}］とアフィリエイト部門［free-tools.html無料登録］の両面成約率改善案・140〜200文字）",
-  "cmo_statement": "CMOの発言（YouTube勝ち筋『{yt_winning_concept}』×『Toproad公式』検索誘導・確定申告/外注テーマ記事からのfree-tools.html誘導案・140〜200文字）",
-  "cto_statement": "CTO/QAの発言（Web・free-tools.html・note・README価格同期・品質ゲートによるE2E保証案・120〜180文字）",
+  "cfo_statement": "CFOの発言（YouTube {yt_total_views:,}再生→note {note_pv_28d:,}PV→Web訪問{human_uniques}名→A8表示{aff_imp}回/クリック{aff_clk}回/売上¥{total_revenue:,}の転換率と、有料note対A8無料登録¥1,500〜¥3,000の期待値比較・120〜180文字）",
+  "cro_statement": "CROの発言（『{sprint_theme[:18]}』に基づく有料note［単品¥500/完全版¥{price_jpy:,}］の成約率改善案・120〜180文字）",
+  "cao_statement": "CAO（最高アフィリエイト収益責任者）の発言（A8実測・案件単価順 freee予約¥3,000＞DMM生成AI¥2,257＞マネーフォワード¥1,500＞ココナラ の配分戦略、note→free-tools.html?cat=送客率改善、スマホ初画面タップ率向上案・140〜200文字）",
+  "cmo_statement": "CMOの発言（YouTube勝ち筋『{yt_winning_concept}』×『Toproad公式』検索誘導・アフィリエイト相性テーマ記事からのfree-tools.html?cat=誘導案・140〜200文字）",
+  "cto_statement": "CTO/QAの発言（Web・free-tools.htmlモバイル最適化・QAのA8計測ノイズ遮断・note/README同期保証案・120〜180文字）",
   "draft_actions": [
-    "【CRO/商品・LP】実働機能1〜3に基づく提案アクション1",
-    "【CRO/アフィリエイト】実働機能6に基づくfree-tools.html・無料登録誘導アクション2",
+    "【CRO/商品・LP】実働機能1〜3に基づく有料note改善アクション1",
+    "【CAO/アフィリエイト】実働機能6に基づくfree-tools.html・?cat=絞り込み・A8成約率改善アクション2",
     "【CMO/動画・note】実働機能1,4,5,6に基づく集客・過去記事更新アクション3",
     "【CTO/QA同期】実働機能3・品質ゲートに基づく提案アクション4"
   ]
@@ -324,7 +345,7 @@ class ExecutiveBoardAgent:
             preferred_models=["gemini-3-flash-preview", "gemini-3.1-flash-lite-preview", "gemma-4-26b-a4b-it", "gemini-4-hydrogen"],
             temperature=0.55,
         )
-        req_s1 = ("draft_agenda", "cfo_statement", "cro_statement", "cmo_statement", "cto_statement", "draft_actions")
+        req_s1 = ("draft_agenda", "cfo_statement", "cro_statement", "cao_statement", "cmo_statement", "cto_statement", "draft_actions")
         if not s1_data or not all(k in s1_data for k in req_s1):
             return None
 
@@ -336,10 +357,11 @@ class ExecutiveBoardAgent:
 
 {data_context}
 
-【先ほど推進派4役員（CFO・CRO・CMO・CTO）が出した提案内容】
+【先ほど推進派5役員（CFO・CRO・CAO・CMO・CTO）が出した提案内容】
 - 提案議題: {s1_data['draft_agenda']}
 - CFO発言: {s1_data['cfo_statement']}
 - CRO発言: {s1_data['cro_statement']}
+- CAO（アフィリエイト専任）発言: {s1_data['cao_statement']}
 - CMO発言: {s1_data['cmo_statement']}
 - CTO発言: {s1_data['cto_statement']}
 - 提案アクション: {json.dumps(s1_data['draft_actions'], ensure_ascii=False)}
@@ -391,7 +413,7 @@ class ExecutiveBoardAgent:
 
 【CEO裁定の絶対ルール】
 1. 推進派の初期案をそのまま丸呑みすることは禁止。CCOの数値的根拠に妥当性がある部分は明確に採択し、推進派の甘い部分を却下または修正すること。
-2. 最終採択する `approved_actions`（4項目）は、必ず「自動実行システムが持つ6つの実働機能」の範囲内で今日即時実行できる具体的命令にすること（有料noteとアフィリエイト部門の両方を含むこと）。
+2. 最終採択する `approved_actions`（4項目）は、必ず「自動実行システムが持つ6つの実働機能」の範囲内で今日即時実行できる具体的命令にすること（有料noteとCAO主導アフィリエイト部門の両方を含むこと）。
 3. `agenda` は直近3日間の過去議題と重複しない50文字以内のタイトルにすること。
 
 必ず以下のキーを持つJSONのみを返してください（日本語）:
@@ -401,7 +423,7 @@ class ExecutiveBoardAgent:
   "primary_goal": "AI社長（CEO）が最終決断した本日の最優先ゴール（1文）",
   "approved_actions": [
     "【CRO/商品・LP】反対役の指摘も織り込んだ最終実行アクション1",
-    "【CRO/アフィリエイト】反対役の指摘も織り込んだfree-tools.html・無料登録納得導線アクション2",
+    "【CAO/アフィリエイト】反対役の指摘も織り込んだfree-tools.html・無料登録納得導線アクション2",
     "【CMO/動画・note】反対役の指摘も織り込んだ最終実行アクション3",
     "【CTO/QA同期】反対役の指摘も織り込んだ最終実行アクション4"
   ],
@@ -409,7 +431,8 @@ class ExecutiveBoardAgent:
   "execution_directives": {{
     "priority_niche_slug": "次の候補slugから本日最優先で攻める1つをそのまま選択: {candidate_slugs_str}",
     "web_hero_hook": "トップページ(index.html)とLPに即座に表示する顧客向けキャッチコピー（30〜52文字・『実験』『対決』『AI CEO』等の内部語句は絶対禁止）",
-    "free_tools_lead_copy": "比較ページ(free-tools.html)冒頭に表示する、読者が納得して無料公式ツール（確定申告・外注）を試したくなるリード文（55〜105文字・内部語句禁止）",
+    "free_tools_lead_copy": "比較ページ(free-tools.html)冒頭に表示する、読者が納得して無料公式ツール（予約・確定申告・AI学習・外注）を試したくなるリード文（55〜105文字・内部語句禁止）",
+    "affiliate_cta_hook": "比較ページボタン上部に添える短い安心ひとこと（22〜42文字・初期費用¥0／設定3分等・内部語句禁止）",
     "note_persuasion_angle": "note無料記事の解説パートに盛り込む、本日の会議で決めた具体的な納得切り口（55〜105文字・内部語句禁止。※記事末尾には必ず2つの選択肢が表示されるため、「一つだけ」「単一出口」等の矛盾表現や架空のパッケージ名は絶対禁止）",
     "short_opening_hook": "本日のYouTubeショート（AI起業実験ドキュメンタリー）冒頭で伝える『今日のリアルな実験実績・失敗・AI役員の対立ポイント』（※視聴者への『まだ手作業？』等の宣伝煽りや価格売り込みは禁止）"
   }}
@@ -435,6 +458,7 @@ class ExecutiveBoardAgent:
             "priority_niche_slug": chosen_slug or default_slug,
             "web_hero_hook": str(raw_dir.get("web_hero_hook") or "").strip() or "手元集計は無料GAS、口座連携・確定申告や専門制作は公式無料サービスで最短自動化",
             "free_tools_lead_copy": str(raw_dir.get("free_tools_lead_copy") or "").strip() or "手作業の集計はスプレッドシートで試しつつ、銀行連携・確定申告や専門デザインは無料の公式ツールで完結させるのが最も確実です。",
+            "affiliate_cta_hook": str(raw_dir.get("affiliate_cta_hook") or "").strip() or "コード不要・初期費用¥0から、今の業務に合う公式サービスを最短3分で確認できます。",
             "note_persuasion_angle": str(raw_dir.get("note_persuasion_angle") or "").strip() or "まず無料コードで手元集計を体験し、口座自動連携やe-Tax申告など保守が重い領域だけ負担ゼロの公式ツールを併用すると失敗しません。",
             "short_opening_hook": str(raw_dir.get("short_opening_hook") or "").strip() or "AIに1.5万円を渡した実験の最新数値（閲覧・スキ・売上0円の壁）と、本日AI役員会議が反対役の批判を受けて実行した軌道修正をありのまま報告する",
         }
@@ -448,13 +472,14 @@ class ExecutiveBoardAgent:
         return {
             "_engine": engine_label,
             "role_models": {
-                "CFO_CRO_CMO_CTO_proponents": s1_model,
+                "CFO_CRO_CAO_CMO_CTO_proponents": s1_model,
                 "CCO_devils_advocate": s2_model,
                 "CEO_final_arbiter": s3_model,
             },
             "agenda": final_agenda,
             "cfo_statement": s1_data["cfo_statement"],
             "cro_statement": s1_data["cro_statement"],
+            "cao_statement": s1_data["cao_statement"],
             "cmo_statement": s1_data["cmo_statement"],
             "cto_statement": s1_data["cto_statement"],
             "cco_statement": s2_data["cco_statement"],
@@ -586,6 +611,7 @@ class ExecutiveBoardAgent:
             agenda = llm_result["agenda"]
             cfo_statement = llm_result["cfo_statement"]
             cro_statement = llm_result["cro_statement"]
+            cao_statement = llm_result["cao_statement"]
             cmo_statement = llm_result["cmo_statement"]
             cto_statement = llm_result["cto_statement"]
             cco_statement = llm_result["cco_statement"]
@@ -599,9 +625,10 @@ class ExecutiveBoardAgent:
                 "execution_directives": llm_result.get("execution_directives", {}),
             }
         else:
+            aff_perf_fb = load_affiliate_performance()
             reasoning_engine = "AUTONOMOUS_DATA_DRIVEN_BOARD_ENGINE"
             role_models = {
-                "CFO_CRO_CMO_CTO_proponents": "rule-based-fallback",
+                "CFO_CRO_CAO_CMO_CTO_proponents": "rule-based-fallback",
                 "CCO_devils_advocate": "rule-based-fallback",
                 "CEO_final_arbiter": "rule-based-fallback",
             }
@@ -609,19 +636,23 @@ class ExecutiveBoardAgent:
             agenda = f"【Day{day}スプリント】{sprint_theme.split('：')[0]}：{top1_need[:16]}から初決済を生む転換設計"
             cfo_statement = (
                 f"【財務・数値監査報告】現在Day {day}、軍資金残高は¥{balance:,}（支出¥0）、累計売上は¥{total_revenue:,}です。"
-                f"実際の反応はnote（記事{total_notes}本・累計スキ{total_likes}件・有料{paid_notes_count}本）とWeb実訪問{human_uniques}名にあります。"
-                f"本日は『{sprint_theme.split('：')[0]}』へ集中し、無料記事から有料¥500/¥{price_jpy:,}への転換効率を改善します。"
+                f"実際の反応はnote（記事{total_notes}本・累計スキ{total_likes}件・有料{paid_notes_count}本）・A8（表示{aff_perf_fb.get('impressions_mtd', 0)}回/クリック{aff_perf_fb.get('clicks_mtd', 0)}回/成約{aff_perf_fb.get('confirmed_count_total', 0)}件）・Web実訪問{human_uniques}名にあります。"
+                f"本日は有料noteとA8両輪の転換効率を改善します。"
             )
             cro_statement = (
                 f"【成約率・商品戦略】{sprint_theme}を実行します。"
                 f"需要1位『{top1_need}』を含むTOP3の完全実物サンプルとFAQを揃え、単品¥500キットと50選¥{price_jpy:,}パックの二段構えで初決済を狙います。"
             )
+            cao_statement = (
+                "【アフィリエイト収益戦略】高単価のfreee予約（¥3,000）・DMM生成AI CAMP（¥2,257）・マネーフォワード確定申告（¥1,500）・ココナラ（¥100/¥2,500）を第2の柱（35%配分）として統括。"
+                "note記事→free-tools.html?cat=の日本語CTAリンクとスマホ初画面表示で実読者の無料登録成約を狙います。"
+            )
             cmo_statement = (
                 f"【集客・記事・動画導線】無料note記事を『即動く実務プロンプト＋GAS完成コード＋自作の限界解説』仕様へ刷新し、"
-                f"読者負担¥0の専用比較ページ free-tools.html（マネーフォワード確定申告・ココナラ）への納得導線を強化します。"
+                f"読者負担¥0の専用比較ページ free-tools.html?cat= への納得導線を強化します。"
             )
             cto_statement = (
-                f"【技術実装・品質ゲート】有料noteの有料境界ガード（¥500/¥{price_jpy:,}保護）と専用比較ページ free-tools.html（セール帯排除済）、"
+                f"【技術実装・品質ゲート】有料noteの有料境界ガード（¥500/¥{price_jpy:,}保護）と専用比較ページ free-tools.html（セール帯排除・QAのA8計測ノイズ遮断済）、"
                 f"全Webページ・公開記事の無欠陥を維持したままデプロイします。"
             )
             dissent_audit = {
@@ -641,15 +672,16 @@ class ExecutiveBoardAgent:
                 "primary_goal": f"Day {day}スプリント：アフィリエイト部門（free-tools.html無料登録）と有料note（¥500/¥{price_jpy:,}）の両輪で初成果を獲得する。",
                 "approved_actions": [
                     f"【CRO/商品改善】{sprint_theme}を商品LPおよびnote冒頭へ即時実装",
-                    "【CRO/アフィリエイト】free-tools.htmlの1ゴール設計を維持し確定申告・外注テーマからの無料登録成約率を向上",
-                    f"【CMO/記事品質】人気スキ上位の無料記事へ実務専用プロンプト＋GAS完成コード＋free-tools.html誘導を組み込み信頼度を向上",
-                    "【CTO/QA検証】品質監査ゲートで会議重複・無料記事ボリューム・A8タグ保護・有料ライン保護を全自動検証",
+                    "【CAO/アフィリエイト】free-tools.htmlのスマホ初画面最適化・?cat=自動絞り込み・日本語CTAリンクでA8無料登録成約率を向上",
+                    f"【CMO/記事品質】人気スキ上位の無料記事へ実務専用プロンプト＋GAS完成コード＋free-tools.html?cat=誘導を組み込み信頼度を向上",
+                    "【CTO/QA検証】品質監査ゲートでQAのA8通信遮断・会議重複・無料記事ボリューム・A8タグ保護・有料ライン保護を全自動検証",
                 ],
-                "kpi_target": f"アフィリエイト初成果(¥1,500)または有料note初決済1件、note累計スキ {total_likes}件 → {total_likes + 8}件",
+                "kpi_target": f"アフィリエイト初成果(¥1,500〜¥3,000)または有料note初決済1件、note累計スキ {total_likes}件 → {total_likes + 8}件",
                 "execution_directives": {
                     "priority_niche_slug": "freelance-blue-tax-return",
                     "web_hero_hook": "手元集計は無料GAS、口座連携・確定申告や専門制作は公式無料サービスで最短自動化",
                     "free_tools_lead_copy": "手作業の集計はスプレッドシートで試しつつ、銀行連携・確定申告や専門デザインは無料の公式ツールで完結させるのが最も確実です。",
+                    "affiliate_cta_hook": "コード不要・初期費用¥0から、今の業務に合う公式サービスを最短3分で確認できます。",
                     "note_persuasion_angle": "まず無料コードで手元集計を体験し、口座自動連携やe-Tax申告など保守が重い領域だけ負担ゼロの公式ツールを併用すると失敗しません。",
                     "short_opening_hook": "毎月何十時間も奪う手作業のリアル損失から入り、30秒で自動化する衝撃ビフォーアフターを見せる",
                 },
@@ -689,6 +721,7 @@ class ExecutiveBoardAgent:
             "statements": {
                 "CFO (最高財務・分析責任者)": cfo_statement,
                 "CRO (最高収益・成約率責任者)": cro_statement,
+                "CAO (最高アフィリエイト収益責任者)": cao_statement,
                 "CMO (最高集客・SNS・動画責任者)": cmo_statement,
                 "CTO/QA (最高技術・品質責任者)": cto_statement,
                 "CCO (最高監査・反対意見責任者 / Devil's Advocate)": cco_statement,
@@ -707,7 +740,7 @@ class ExecutiveBoardAgent:
 
 - **開催日時**: {timestamp}
 - **推論エンジン（3段階・異種モデル分離方式）**: `{reasoning_engine}`
-  - **推進派4役員（CFO・CRO・CMO・CTO）担当モデル**: `{role_models.get('CFO_CRO_CMO_CTO_proponents', '')}`
+  - **推進派5役員（CFO・CRO・CAO・CMO・CTO）担当モデル**: `{role_models.get('CFO_CRO_CAO_CMO_CTO_proponents', role_models.get('CFO_CRO_CMO_CTO_proponents', ''))}`
   - **反対役（CCO：最高監査・反証責任者）担当モデル**: `{role_models.get('CCO_devils_advocate', '')}`
   - **最終裁定（CEO：AI社長）担当モデル**: `{role_models.get('CEO_final_arbiter', '')}`
 - **組織の唯一の目的**: **利益（売上）を出すこと**
@@ -726,13 +759,16 @@ class ExecutiveBoardAgent:
 
 ---
 
-## 🗣️ 第1段階：推進派4役員エージェントの初期提案
+## 🗣️ 第1段階：推進派5役員エージェントの初期提案
 
 ### 📊 CFO（最高財務・データ分析責任者）
 {cfo_statement}
 
 ### 💰 CRO（最高収益・成約率改善責任者）
 {cro_statement}
+
+### 🤝 CAO（最高アフィリエイト収益責任者）
+{cao_statement}
 
 ### 📣 CMO（最高集客・SNS・ショート動画責任者）
 {cmo_statement}
@@ -767,6 +803,7 @@ class ExecutiveBoardAgent:
 - **最優先テーマ (`priority_niche_slug`)**: `{ceo_decision.get('execution_directives', {}).get('priority_niche_slug', '')}`
 - **Webトップ＆LPキャッチコピー**: {ceo_decision.get('execution_directives', {}).get('web_hero_hook', '')}
 - **無料ツール比較ページ (`free-tools.html`) リード文**: {ceo_decision.get('execution_directives', {}).get('free_tools_lead_copy', '')}
+- **アフィリエイト安心ひとこと (`affiliate_cta_hook`)**: {ceo_decision.get('execution_directives', {}).get('affiliate_cta_hook', '')}
 - **note記事 納得切り口**: {ceo_decision.get('execution_directives', {}).get('note_persuasion_angle', '')}
 - **YouTubeショート 冒頭フック方針**: {ceo_decision.get('execution_directives', {}).get('short_opening_hook', '')}
 """
