@@ -850,7 +850,8 @@ function checkEcPriceMargin() {{
           <p class="text-sm text-slate-300 leading-relaxed mb-4">{offer.get('summary', '')}</p>{diy_block}
         </div>
         <div>
-          <div class="text-xs font-bold text-emerald-300 mb-2">{offer.get('button_caption', '▼ 無料で試す')}</div>
+          <div class="text-xs font-bold text-emerald-300 mb-1">{offer.get('button_caption', '▼ 無料で試す')}</div>
+          <div class="text-[11px] text-slate-400 mb-2">✅ 公式サイトで無料アカウント作成・詳細確認（初期費用¥0）</div>
           <div class="a8-cta-wrap">
             {offer['raw_a8_html']}
           </div>
@@ -872,12 +873,26 @@ function checkEcPriceMargin() {{
 <body class="bg-slate-950 text-slate-100 font-sans min-h-screen flex flex-col">
   {self._nav_header(clean_affiliate_mode=True)}
   <main class="max-w-5xl mx-auto w-full px-6 py-10 flex-1">
-    <div class="text-center mb-8">
+    <div class="text-center mb-6">
       <span class="inline-block bg-slate-800 text-slate-200 border border-slate-600 text-xs font-bold px-3 py-1 rounded-full mb-3">【PR】本ページは提携サービスのプロモーション（広告）を含みます</span>
-      <h1 class="text-3xl md:text-4xl font-extrabold mb-3">🆓 設定いらず・無料会員登録からすぐ使える<br class="hidden sm:inline" />定番業務効率化サービス診断</h1>
+      <h1 class="text-2xl md:text-4xl font-extrabold mb-3">🆓 設定いらず・無料会員登録からすぐ使える<br class="hidden sm:inline" />定番業務効率化サービス診断</h1>
       <p id="boardFreeToolsLead" class="text-slate-300 text-sm max-w-2xl mx-auto leading-relaxed">
         {lead_copy}
       </p>
+    </div>
+
+    <div class="flex flex-wrap justify-center gap-2 mb-5">
+      <button type="button" onclick="filterOffers('all')" id="btn-all" class="filter-btn bg-emerald-400 text-slate-950 font-black text-xs px-4 py-2.5 rounded-xl transition">✨ すべて表示</button>
+      <button type="button" onclick="filterOffers('ai_learning')" id="btn-ai_learning" class="filter-btn bg-slate-800 text-slate-200 hover:bg-slate-700 font-bold text-xs px-4 py-2.5 rounded-xl border border-slate-700 transition">🤖 生成AIを仕事に活かしたい</button>
+      <button type="button" onclick="filterOffers('accounting')" id="btn-accounting" class="filter-btn bg-slate-800 text-slate-200 hover:bg-slate-700 font-bold text-xs px-4 py-2.5 rounded-xl border border-slate-700 transition">🧾 経理・確定申告を自動化したい</button>
+      <button type="button" onclick="filterOffers('booking')" id="btn-booking" class="filter-btn bg-slate-800 text-slate-200 hover:bg-slate-700 font-bold text-xs px-4 py-2.5 rounded-xl border border-slate-700 transition">📅 予約受付を自動化したい</button>
+      <button type="button" onclick="filterOffers('outsourcing')" id="btn-outsourcing" class="filter-btn bg-slate-800 text-slate-200 hover:bg-slate-700 font-bold text-xs px-4 py-2.5 rounded-xl border border-slate-700 transition">🤝 制作・開発をプロに任せたい</button>
+    </div>
+
+    <div id="catFocusBanner" class="hidden bg-emerald-950/80 border border-emerald-400/50 text-emerald-200 text-xs md:text-sm font-bold rounded-xl px-4 py-3 mb-5 text-center"></div>
+
+    <div id="offerCardsGrid" class="grid md:grid-cols-2 gap-6 mb-10">
+      {offer_cards_html}
     </div>
 
     <!-- 失敗しない使い分け基準 -->
@@ -916,18 +931,6 @@ function checkEcPriceMargin() {{
       </table>
     </div>
 
-    <div class="flex flex-wrap justify-center gap-2 mb-8">
-      <button type="button" onclick="filterOffers('all')" id="btn-all" class="filter-btn bg-emerald-400 text-slate-950 font-black text-xs px-4 py-2.5 rounded-xl transition">✨ すべて表示</button>
-      <button type="button" onclick="filterOffers('ai_learning')" id="btn-ai_learning" class="filter-btn bg-slate-800 text-slate-200 hover:bg-slate-700 font-bold text-xs px-4 py-2.5 rounded-xl border border-slate-700 transition">🤖 生成AIを仕事に活かしたい</button>
-      <button type="button" onclick="filterOffers('accounting')" id="btn-accounting" class="filter-btn bg-slate-800 text-slate-200 hover:bg-slate-700 font-bold text-xs px-4 py-2.5 rounded-xl border border-slate-700 transition">🧾 経理・確定申告を自動化したい</button>
-      <button type="button" onclick="filterOffers('booking')" id="btn-booking" class="filter-btn bg-slate-800 text-slate-200 hover:bg-slate-700 font-bold text-xs px-4 py-2.5 rounded-xl border border-slate-700 transition">📅 予約受付を自動化したい</button>
-      <button type="button" onclick="filterOffers('outsourcing')" id="btn-outsourcing" class="filter-btn bg-slate-800 text-slate-200 hover:bg-slate-700 font-bold text-xs px-4 py-2.5 rounded-xl border border-slate-700 transition">🤝 制作・開発をプロに任せたい</button>
-    </div>
-
-    <div class="grid md:grid-cols-2 gap-6 mb-12">
-      {offer_cards_html}
-    </div>
-
     <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div>
         <span class="text-xs font-bold text-sky-400">スプレッドシート(GAS)で社内業務を自前自動化したい方へ</span>
@@ -941,12 +944,30 @@ function checkEcPriceMargin() {{
     </div>
   </main>
   <script>
+    const CAT_MESSAGES = {{
+      accounting: '🎯 経理・確定申告に最適な公式無料サービス（1選）を表示しています（初期費用¥0で開始可能）',
+      booking: '🎯 店舗・サロンの予約管理に最適な公式無料サービス（1選）を表示しています（初期費用¥0で開始可能）',
+      outsourcing: '🎯 制作・デザイン・開発の外注に最適な公式無料サービス（1選）を表示しています（無料登録だけで相場比較OK）',
+      ai_learning: '🎯 生成AIの実務活用に最適な公式無料セミナー（1選）を表示しています（無料参加OK）'
+    }};
     function filterOffers(cat) {{
       const cards = document.querySelectorAll('.offer-card');
       cards.forEach(c => {{
         const cCat = c.getAttribute('data-cat');
         c.style.display = (cat === 'all' || cCat === cat) ? 'flex' : 'none';
       }});
+      const grid = document.getElementById('offerCardsGrid');
+      const banner = document.getElementById('catFocusBanner');
+      if (cat === 'all') {{
+        if (grid) grid.className = 'grid md:grid-cols-2 gap-6 mb-10';
+        if (banner) banner.classList.add('hidden');
+      }} else {{
+        if (grid) grid.className = 'max-w-2xl mx-auto mb-10';
+        if (banner) {{
+          banner.textContent = CAT_MESSAGES[cat] || '🎯 お読みいただいた業務に最適な公式無料サービスを表示しています（初期費用¥0）';
+          banner.classList.remove('hidden');
+        }}
+      }}
       ['all', 'ai_learning', 'accounting', 'booking', 'outsourcing'].forEach(id => {{
         const btn = document.getElementById('btn-' + id);
         if (!btn) return;

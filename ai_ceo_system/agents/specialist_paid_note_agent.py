@@ -553,7 +553,7 @@ SPECIALIST_KITS = [
         "hours_saved": 60,
         "custom_free_html": """
 <p><b>【はじめに・100%正直な前提公開】</b><br>このnoteは「簡単に月◯万円稼げます」というノウハウ集ではありません。</p>
-<p>現在進行形で、<b>サーバー代・API代 ¥0のまま毎朝8時にパソコンが自動起動し、市場調査・note記事執筆・1280×670サムネ生成・VOICEVOX音声合成・BGM自動ダッキング・1080×1920ショート動画編集・YouTube公開までを39日間無人で回し続け、実際に累計26,500再生超・note 43記事（累計112スキ）を生み出している「実働中の自動運転システム」そのものの設計図とPythonコード一式</b>です。</p>
+<p>現在進行形で、<b>サーバー代・API代 ¥0のまま毎朝8時にパソコンが自動起動し、市場調査・note記事執筆・1280×670サムネ生成・VOICEVOX音声合成・BGM自動ダッキング・1080×1920ショート動画編集・YouTube公開までを50日以上無人で稼働し、累計30,500再生超・note 56記事（累計136スキ）・自動生成Web 71ページを生み出している「実働中の自動運転システム」そのものの設計図とPythonコード一式</b>です。</p>
 <p>（※「稼ぎ方」の抽象論ではなく、<b>『あなたの代わりに毎朝note記事とYouTubeショート動画を休まず生産する自動エンジン』を手に入れたい方</b>だけ先に進んでください）</p>
 <h2>■ この仕組み（固定費¥0エンジン）が毎朝8時に自動実行している全9工程</h2>
 <ul>
@@ -893,7 +893,7 @@ class SpecialistPaidNoteAgent:
                 user_data_dir=PROFILE_DIR,
                 channel="chrome",
                 headless=False,
-                args=["--disable-blink-features=AutomationControlled", "--start-maximized"],
+                args=["--disable-blink-features=AutomationControlled", "--window-position=-2400,-2400"],
                 no_viewport=True,
             )
             page = context.pages[0] if context.pages else context.new_page()
@@ -1091,7 +1091,7 @@ class SpecialistPaidNoteAgent:
                 user_data_dir=PROFILE_DIR,
                 channel="chrome",
                 headless=False,
-                args=["--disable-blink-features=AutomationControlled", "--start-maximized"],
+                args=["--disable-blink-features=AutomationControlled", "--window-position=-2400,-2400"],
                 no_viewport=True,
             )
             page = context.pages[0] if context.pages else context.new_page()
@@ -1173,7 +1173,7 @@ class SpecialistPaidNoteAgent:
                 user_data_dir=PROFILE_DIR,
                 channel="chrome",
                 headless=False,
-                args=["--disable-blink-features=AutomationControlled", "--start-maximized"],
+                args=["--disable-blink-features=AutomationControlled", "--window-position=-2400,-2400"],
                 no_viewport=True,
             )
             try:

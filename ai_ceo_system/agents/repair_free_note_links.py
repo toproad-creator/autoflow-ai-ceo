@@ -139,7 +139,7 @@ def repair_mismatched_links(limit: int = 8) -> dict:
             user_data_dir=PROFILE_DIR,
             channel="chrome",
             headless=False,
-            args=["--disable-blink-features=AutomationControlled", "--start-maximized"],
+            args=["--disable-blink-features=AutomationControlled", "--window-position=-2400,-2400"],
             no_viewport=True,
         )
         page = context.pages[0] if context.pages else context.new_page()
@@ -324,7 +324,7 @@ def inject_free_tools_hub_into_existing_notes(limit: int = 5) -> dict:
             user_data_dir=PROFILE_DIR,
             channel="chrome",
             headless=False,
-            args=["--disable-blink-features=AutomationControlled", "--start-maximized"],
+            args=["--disable-blink-features=AutomationControlled", "--window-position=-2400,-2400"],
             no_viewport=True,
         )
         page = context.pages[0] if context.pages else context.new_page()
@@ -454,7 +454,7 @@ def apply_board_angle_to_note(note_key: str, angle_text: str = "") -> dict:
             user_data_dir=PROFILE_DIR,
             channel="chrome",
             headless=False,
-            args=["--disable-blink-features=AutomationControlled", "--start-maximized"],
+            args=["--disable-blink-features=AutomationControlled", "--window-position=-2400,-2400"],
             no_viewport=True,
         )
         page = context.pages[0] if context.pages else context.new_page()
@@ -598,7 +598,7 @@ def _build_clean_two_exit_footer_html(mode: str, note_angle: str = "", specialis
     if mode == "booking":
         return (
             f"{angle_block}"
-            "<p>※正直にお伝えすると、上のGASは「既存台帳からのリマインドやお礼連絡の自動化」には非常に有効ですが、"
+            "<p>※正直にお伝えすると、上のGASは「既存台帳からの顧客抽出・提案メモ作成や個別連絡の自動化」には非常に有効ですが、"
             "新規お客様向けのネット予約受付、空き枠のリアルタイム更新、二重予約防止やキャンセル変更までを自前コードで保守し続けるのはリスクが高くなります。</p>"
             "<p><br></p>"
             "<h2>■ 5. 次に取るべき2つの選択肢（¥0公式予約システム or 全50選パック）</h2>"
@@ -606,6 +606,18 @@ def _build_clean_two_exit_footer_html(mode: str, note_angle: str = "", specialis
             '<a href="https://toproad-creator.github.io/autoflow-ai-ceo/free-tools.html?cat=booking" target="_blank" rel="noopener">https://toproad-creator.github.io/autoflow-ai-ceo/free-tools.html?cat=booking</a></p>'
             "<p><br></p>"
             "<p><strong>② 予約フォローだけでなく集客・経理・採用・シフト管理まで全10業種50業務をGASで一括自動化したい方</strong>（先着10部限定 ¥980・通常¥1,980）👇<br>"
+            f'<a href="{FLAGSHIP_50_URL}" target="_blank" rel="noopener">{FLAGSHIP_50_URL}</a></p>'
+        )
+    if mode == "ai_learning":
+        return (
+            f"{angle_block}"
+            "<p>※定型データの整理・下書きは上のプロンプト＆GASコードで今日からそのまま自動化できます。一方で、我流のコピペだけでは応用が効きにくいため、体系的な実務活用法もあわせて押さえておくと時短効果が一気に高まります。</p>"
+            "<p><br></p>"
+            "<h2>■ 5. この自動化をさらに広げる2つの選択肢（無料AIセミナー or 全50選パック）</h2>"
+            "<p><strong>① 生成AIの実務活用・最新事例を無料オンラインセミナーから体系的に学びたい方</strong>👇<br>"
+            '<a href="https://toproad-creator.github.io/autoflow-ai-ceo/free-tools.html?cat=ai_learning" target="_blank" rel="noopener">https://toproad-creator.github.io/autoflow-ai-ceo/free-tools.html?cat=ai_learning</a></p>'
+            "<p><br></p>"
+            "<p><strong>② 集客・経理・予約・採用・営業まで全10業種50業務をGASで一括自動化したい方</strong>（先着10部限定 ¥980・通常¥1,980）👇<br>"
             f'<a href="{FLAGSHIP_50_URL}" target="_blank" rel="noopener">{FLAGSHIP_50_URL}</a></p>'
         )
     blueprint_url = get_autonomous_blueprint_url() or "https://note.com/toproad_1989/n/n4a80f91b6198"
@@ -643,7 +655,7 @@ def simplify_recent_free_note_exits(targets: list[tuple] | None = None) -> dict:
             user_data_dir=PROFILE_DIR,
             channel="chrome",
             headless=False,
-            args=["--disable-blink-features=AutomationControlled", "--start-maximized"],
+            args=["--disable-blink-features=AutomationControlled", "--window-position=-2400,-2400"],
             no_viewport=True,
         )
         try:
@@ -720,22 +732,30 @@ def simplify_recent_free_note_exits(targets: list[tuple] | None = None) -> dict:
                 cut_candidates = [m.start() for pat in cut_patterns for m in [re.search(pat, orig_html)] if m]
                 cut_pos = min(cut_candidates) if cut_candidates else -1
                 if cut_pos < 0 or len(orig_html) < 2000:
-                    print(f"[SimplifyExits] Skipped {key}: boundary not found or too short ({len(orig_html)})")
-                    continue
-
-                prefix_html = orig_html[:cut_pos]
-                prefix_html = re.sub(
-                    r"(■\s*4\.\s*現場導入でつまずかない)2つのポイント＆無料診断ツール",
-                    r"\1ポイント",
-                    prefix_html,
-                )
-                footer_html = _build_clean_two_exit_footer_html(
-                    mode=mode,
-                    note_angle=note_angle,
-                    specialist_url=sp_url,
-                    specialist_label=sp_label,
-                )
-                updated_html = prefix_html + footer_html
+                    if mode in ("booking", "accounting", "outsourcing", "ai_learning") and re.search(r'free-tools\.html(?!\?cat=)', orig_html):
+                        target_cat_url = f"https://toproad-creator.github.io/autoflow-ai-ceo/free-tools.html?cat={mode}"
+                        updated_html = re.sub(
+                            r'https://toproad-creator\.github\.io/autoflow-ai-ceo/free-tools\.html(?!\?cat=)',
+                            target_cat_url,
+                            orig_html,
+                        )
+                    else:
+                        print(f"[SimplifyExits] Skipped {key}: boundary not found or too short ({len(orig_html)})")
+                        continue
+                else:
+                    prefix_html = orig_html[:cut_pos]
+                    prefix_html = re.sub(
+                        r"(■\s*4\.\s*現場導入でつまずかない)2つのポイント＆無料診断ツール",
+                        r"\1ポイント",
+                        prefix_html,
+                    )
+                    footer_html = _build_clean_two_exit_footer_html(
+                        mode=mode,
+                        note_angle=note_angle,
+                        specialist_url=sp_url,
+                        specialist_label=sp_label,
+                    )
+                    updated_html = prefix_html + footer_html
 
                 body_box.click()
                 time.sleep(0.4)
@@ -838,6 +858,56 @@ def auto_simplify_excess_link_notes(limit: int = 3) -> dict:
     return res
 
 
+def auto_upgrade_bare_free_tools_notes(limit: int = 25) -> dict:
+    """絞り込みなし(bare)の free-tools.html を含む公開済み無料noteを自動検出し、?cat= 付き2出口へ昇格する。"""
+    if os.getenv("GITHUB_ACTIONS", "").lower() == "true" or sync_playwright is None:
+        return {"status": "skipped", "count": 0, "updated": []}
+
+    notes = []
+    try:
+        for p in range(1, 15):
+            req = urllib.request.Request(
+                f"https://note.com/api/v2/creators/toproad_1989/contents?kind=note&page={p}",
+                headers={"User-Agent": "Mozilla/5.0"},
+            )
+            with urllib.request.urlopen(req, timeout=8) as resp:
+                d = json.loads(resp.read().decode("utf-8")).get("data", {})
+            notes.extend(d.get("contents", []))
+            if d.get("isLastPage", True) or not d.get("contents"):
+                break
+    except Exception:
+        return {"status": "fetch_failed", "count": 0, "updated": []}
+
+    from affiliate_manager import classify_affiliate_category
+    candidates = []
+    for c in notes:
+        if (c.get("price") or 0) > 0:
+            continue
+        k = c.get("key")
+        if not k or k == "n5d0e28a74f91":
+            continue
+        name = c.get("name") or ""
+        try:
+            req = urllib.request.Request(f"https://note.com/api/v3/notes/{k}", headers={"User-Agent": "Mozilla/5.0"})
+            body = json.loads(urllib.request.urlopen(req, timeout=8).read().decode("utf-8")).get("data", {}).get("body", "") or ""
+        except Exception:
+            continue
+        if re.search(r'free-tools\.html(?!\?cat=)', body):
+            cat = classify_affiliate_category(slug="", title=name)
+            if cat not in ("booking", "accounting", "outsourcing", "ai_learning"):
+                cat = "outsourcing"
+            candidates.append((c.get("likeCount", 0) or 0, (k, cat, "", "")))
+
+    if not candidates:
+        return {"status": "no_bare_free_tools_found", "count": 0, "updated": []}
+
+    candidates.sort(key=lambda x: x[0], reverse=True)
+    selected = [t for _, t in candidates[:limit]]
+    res = simplify_recent_free_note_exits(targets=selected)
+    res["remaining_bare"] = max(0, len(candidates) - len(res.get("updated", [])))
+    return res
+
+
 if __name__ == "__main__":
     lim = 8
     target_key = ""
@@ -884,6 +954,8 @@ if __name__ == "__main__":
         res = simplify_recent_free_note_exits()
     elif target_key:
         res = apply_board_angle_to_note(target_key)
+    elif "--upgrade-bare-hub" in sys.argv:
+        res = auto_upgrade_bare_free_tools_notes(limit=lim if lim != 8 else 25)
     elif "--inject-hub" in sys.argv:
         res = inject_free_tools_hub_into_existing_notes(limit=lim if lim != 8 else 5)
     else:

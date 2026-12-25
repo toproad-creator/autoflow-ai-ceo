@@ -57,12 +57,118 @@
     </nav>
   </header>
   <main class="max-w-5xl mx-auto w-full px-6 py-10 flex-1">
-    <div class="text-center mb-8">
+    <div class="text-center mb-6">
       <span class="inline-block bg-slate-800 text-slate-200 border border-slate-600 text-xs font-bold px-3 py-1 rounded-full mb-3">【PR】本ページは提携サービスのプロモーション（広告）を含みます</span>
-      <h1 class="text-3xl md:text-4xl font-extrabold mb-3">🆓 設定いらず・無料会員登録からすぐ使える<br class="hidden sm:inline" />定番業務効率化サービス診断</h1>
+      <h1 class="text-2xl md:text-4xl font-extrabold mb-3">🆓 設定いらず・無料会員登録からすぐ使える<br class="hidden sm:inline" />定番業務効率化サービス診断</h1>
       <p id="boardFreeToolsLead" class="text-slate-300 text-sm max-w-2xl mx-auto leading-relaxed">
         手元シートの顧客分析・下書き作成は無料GASで自動化し、24時間のネット予約受付や銀行・経費の自動連携は初期費用¥0の公式サービスに任せるのが最短です。
       </p>
+    </div>
+
+    <div class="flex flex-wrap justify-center gap-2 mb-5">
+      <button type="button" onclick="filterOffers('all')" id="btn-all" class="filter-btn bg-emerald-400 text-slate-950 font-black text-xs px-4 py-2.5 rounded-xl transition">✨ すべて表示</button>
+      <button type="button" onclick="filterOffers('ai_learning')" id="btn-ai_learning" class="filter-btn bg-slate-800 text-slate-200 hover:bg-slate-700 font-bold text-xs px-4 py-2.5 rounded-xl border border-slate-700 transition">🤖 生成AIを仕事に活かしたい</button>
+      <button type="button" onclick="filterOffers('accounting')" id="btn-accounting" class="filter-btn bg-slate-800 text-slate-200 hover:bg-slate-700 font-bold text-xs px-4 py-2.5 rounded-xl border border-slate-700 transition">🧾 経理・確定申告を自動化したい</button>
+      <button type="button" onclick="filterOffers('booking')" id="btn-booking" class="filter-btn bg-slate-800 text-slate-200 hover:bg-slate-700 font-bold text-xs px-4 py-2.5 rounded-xl border border-slate-700 transition">📅 予約受付を自動化したい</button>
+      <button type="button" onclick="filterOffers('outsourcing')" id="btn-outsourcing" class="filter-btn bg-slate-800 text-slate-200 hover:bg-slate-700 font-bold text-xs px-4 py-2.5 rounded-xl border border-slate-700 transition">🤝 制作・開発をプロに任せたい</button>
+    </div>
+
+    <div id="catFocusBanner" class="hidden bg-emerald-950/80 border border-emerald-400/50 text-emerald-200 text-xs md:text-sm font-bold rounded-xl px-4 py-3 mb-5 text-center"></div>
+
+    <div id="offerCardsGrid" class="grid md:grid-cols-2 gap-6 mb-10">
+      
+      <div class="offer-card bg-slate-900 border border-emerald-500/40 rounded-2xl p-6 flex flex-col justify-between shadow-xl" data-cat="accounting">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold px-3 py-1 rounded-full">無料お試し登録OK｜確定申告・経理自動化の定番</span>
+            <span class="text-[11px] font-bold text-slate-400 border border-slate-700 px-2 py-0.5 rounded">PR</span>
+          </div>
+          <h2 class="text-xl font-extrabold text-white mb-2">マネーフォワード クラウド確定申告</h2>
+          <p class="text-xs font-bold text-sky-300 mb-3">🎯 向いている方：領収書整理・請求書発行・確定申告・収支管理の手作業をゼロにしたい個人事業主・副業の方</p>
+          <p class="text-sm text-slate-300 leading-relaxed mb-4">銀行口座やクレジットカードと自動連携し、日々の仕訳から確定申告書類の作成までクラウド上で自動化。自前でコードを保守する手間なく、まずは無料会員登録から使い勝手を試せます。</p>
+          <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3.5 mb-5">
+            <div class="text-xs font-bold text-amber-300 mb-1">💡 なぜ自作ではなく公式の無料登録がおすすめ？</div>
+            <p class="text-xs text-slate-300 leading-relaxed">スプレッドシート集計は自作できても、『銀行口座・クレカ明細の自動取得』『インボイス・電子帳簿保存法要件』『e-Tax確定申告書類の作成』を個人コードで保守し続けるのは困難です。そこだけは最初から無料お試しできる公式クラウド会計に任せるのが最も確実です。</p>
+          </div>
+        </div>
+        <div>
+          <div class="text-xs font-bold text-emerald-300 mb-1">▼ 公式サイトで無料会員登録して試す</div>
+          <div class="text-[11px] text-slate-400 mb-2">✅ 公式サイトで無料アカウント作成・詳細確認（初期費用¥0）</div>
+          <div class="a8-cta-wrap">
+            <a href="https://px.a8.net/svt/ejp?a8mat=4BIINW+52S49M+4JGQ+BX3J6" rel="nofollow">自動化でカンタンに書類作成 マネーフォワード クラウド確定申告</a>
+<img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BIINW+52S49M+4JGQ+BX3J6" alt="">
+          </div>
+        </div>
+      </div>
+      <div class="offer-card bg-slate-900 border border-emerald-500/40 rounded-2xl p-6 flex flex-col justify-between shadow-xl" data-cat="outsourcing">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold px-3 py-1 rounded-full">無料会員登録OK｜苦手作業をプロへスポット外注</span>
+            <span class="text-[11px] font-bold text-slate-400 border border-slate-700 px-2 py-0.5 rounded">PR</span>
+          </div>
+          <h2 class="text-xl font-extrabold text-white mb-2">ココナラ</h2>
+          <p class="text-xs font-bold text-sky-300 mb-3">🎯 向いている方：ツール構築・Web制作・動画編集・記事作成・デザインなどを専門家に任せて本業へ集中したい方</p>
+          <p class="text-sm text-slate-300 leading-relaxed mb-4">日本最大級のスキルマーケット。自分で何十時間もかけて作業する代わりに、実績あるプロを検索・比較して必要な分だけ依頼できます。会員登録・プロ検索は完全無料です。</p>
+          <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3.5 mb-5">
+            <div class="text-xs font-bold text-amber-300 mb-1">💡 なぜ自作ではなく公式の無料登録がおすすめ？</div>
+            <p class="text-xs text-slate-300 leading-relaxed">定型文作成はAIで自動化できても、『LPデザイン・バナー制作・動画編集・複雑なシステム構築』をゼロから自作すると何十時間も本業が止まります。無料会員登録だけでプロの実績・見積もりを比較し、苦手領域だけスポット依頼する方が圧倒的に早く回収できます。</p>
+          </div>
+        </div>
+        <div>
+          <div class="text-xs font-bold text-emerald-300 mb-1">▼ 無料で会員登録してプロの実績・相場を見る</div>
+          <div class="text-[11px] text-slate-400 mb-2">✅ 公式サイトで無料アカウント作成・詳細確認（初期費用¥0）</div>
+          <div class="a8-cta-wrap">
+            <a href="https://px.a8.net/svt/ejp?a8mat=4BIINW+5B46QI+2PEO+1HL85U" rel="nofollow">ココナラ</a>
+<img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BIINW+5B46QI+2PEO+1HL85U" alt="">
+          </div>
+        </div>
+      </div>
+      <div class="offer-card bg-slate-900 border border-emerald-500/40 rounded-2xl p-6 flex flex-col justify-between shadow-xl" data-cat="ai_learning">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold px-3 py-1 rounded-full">無料セミナー予約OK｜生成AIを仕事で使いこなす</span>
+            <span class="text-[11px] font-bold text-slate-400 border border-slate-700 px-2 py-0.5 rounded">PR</span>
+          </div>
+          <h2 class="text-xl font-extrabold text-white mb-2">DMM 生成AI CAMP</h2>
+          <p class="text-xs font-bold text-sky-300 mb-3">🎯 向いている方：ChatGPTや生成AIを我流ではなく体系的に学び、業務効率化や副業・キャリアに活かしたい方</p>
+          <p class="text-sm text-slate-300 leading-relaxed mb-4">生成AIの活用スキルを基礎から実務レベルまで学べる実践型プログラム。まずは無料のオンラインセミナーでカリキュラムや活用事例を確認できます。</p>
+          <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3.5 mb-5">
+            <div class="text-xs font-bold text-amber-300 mb-1">💡 なぜ自作ではなく公式の無料登録がおすすめ？</div>
+            <p class="text-xs text-slate-300 leading-relaxed">無料プロンプトをコピペするだけでは応用が効かず、AIの進化に合わせて挫折しがちです。まずは無料セミナーでプロの実務活用法と学習ロードマップを掴むのが最短です。</p>
+          </div>
+        </div>
+        <div>
+          <div class="text-xs font-bold text-emerald-300 mb-1">▼ 無料セミナー・詳細を確認する</div>
+          <div class="text-[11px] text-slate-400 mb-2">✅ 公式サイトで無料アカウント作成・詳細確認（初期費用¥0）</div>
+          <div class="a8-cta-wrap">
+            <a href="https://px.a8.net/svt/ejp?a8mat=4BIINW+4Y0NFE+5VEK+5ZMCI" rel="nofollow">DMM 生成AI CAMP 学び放題</a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4BIINW+4Y0NFE+5VEK+5ZMCI" alt="">
+          </div>
+        </div>
+      </div>
+      <div class="offer-card bg-slate-900 border border-emerald-500/40 rounded-2xl p-6 flex flex-col justify-between shadow-xl" data-cat="booking">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold px-3 py-1 rounded-full">無料プランあり｜最短3分で予約ページ完成</span>
+            <span class="text-[11px] font-bold text-slate-400 border border-slate-700 px-2 py-0.5 rounded">PR</span>
+          </div>
+          <h2 class="text-xl font-extrabold text-white mb-2">freee予約</h2>
+          <p class="text-xs font-bold text-sky-300 mb-3">🎯 向いている方：店舗・サロン・整体院・教室などの予約受付・リマインド・顧客台帳管理を自動化したい法人・個人事業主</p>
+          <p class="text-sm text-slate-300 leading-relaxed mb-4">難しい設定やコード作成なしで、最短3分でネット予約受付ページと予約管理システムを構築可能。まずは無料プランの会員登録（アプリ導入）から使い始められます。</p>
+          <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3.5 mb-5">
+            <div class="text-xs font-bold text-amber-300 mb-1">💡 なぜ自作ではなく公式の無料登録がおすすめ？</div>
+            <p class="text-xs text-slate-300 leading-relaxed">GoogleフォームとGASで予約システムを自作すると、二重予約防止・キャンセル変更・時間枠管理の保守が大変です。最初から無料の公式予約システムを使う方がトラブルゼロで安全です。</p>
+          </div>
+        </div>
+        <div>
+          <div class="text-xs font-bold text-emerald-300 mb-1">▼ 無料から使える公式ページを見る</div>
+          <div class="text-[11px] text-slate-400 mb-2">✅ 公式サイトで無料アカウント作成・詳細確認（初期費用¥0）</div>
+          <div class="a8-cta-wrap">
+            <a href="https://px.a8.net/svt/ejp?a8mat=4BIINW+4ZSY8Q+5UY6+5YJRM" rel="nofollow">無料から使える予約システム【freee予約】</a>
+<img border="0" width="1" height="1" src="https://www18.a8.net/0.gif?a8mat=4BIINW+4ZSY8Q+5UY6+5YJRM" alt="">
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- 失敗しない使い分け基準 -->
@@ -101,106 +207,6 @@
       </table>
     </div>
 
-    <div class="flex flex-wrap justify-center gap-2 mb-8">
-      <button type="button" onclick="filterOffers('all')" id="btn-all" class="filter-btn bg-emerald-400 text-slate-950 font-black text-xs px-4 py-2.5 rounded-xl transition">✨ すべて表示</button>
-      <button type="button" onclick="filterOffers('ai_learning')" id="btn-ai_learning" class="filter-btn bg-slate-800 text-slate-200 hover:bg-slate-700 font-bold text-xs px-4 py-2.5 rounded-xl border border-slate-700 transition">🤖 生成AIを仕事に活かしたい</button>
-      <button type="button" onclick="filterOffers('accounting')" id="btn-accounting" class="filter-btn bg-slate-800 text-slate-200 hover:bg-slate-700 font-bold text-xs px-4 py-2.5 rounded-xl border border-slate-700 transition">🧾 経理・確定申告を自動化したい</button>
-      <button type="button" onclick="filterOffers('booking')" id="btn-booking" class="filter-btn bg-slate-800 text-slate-200 hover:bg-slate-700 font-bold text-xs px-4 py-2.5 rounded-xl border border-slate-700 transition">📅 予約受付を自動化したい</button>
-      <button type="button" onclick="filterOffers('outsourcing')" id="btn-outsourcing" class="filter-btn bg-slate-800 text-slate-200 hover:bg-slate-700 font-bold text-xs px-4 py-2.5 rounded-xl border border-slate-700 transition">🤝 制作・開発をプロに任せたい</button>
-    </div>
-
-    <div class="grid md:grid-cols-2 gap-6 mb-12">
-      
-      <div class="offer-card bg-slate-900 border border-emerald-500/40 rounded-2xl p-6 flex flex-col justify-between shadow-xl" data-cat="accounting">
-        <div>
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold px-3 py-1 rounded-full">無料お試し登録OK｜確定申告・経理自動化の定番</span>
-            <span class="text-[11px] font-bold text-slate-400 border border-slate-700 px-2 py-0.5 rounded">PR</span>
-          </div>
-          <h2 class="text-xl font-extrabold text-white mb-2">マネーフォワード クラウド確定申告</h2>
-          <p class="text-xs font-bold text-sky-300 mb-3">🎯 向いている方：領収書整理・請求書発行・確定申告・収支管理の手作業をゼロにしたい個人事業主・副業の方</p>
-          <p class="text-sm text-slate-300 leading-relaxed mb-4">銀行口座やクレジットカードと自動連携し、日々の仕訳から確定申告書類の作成までクラウド上で自動化。自前でコードを保守する手間なく、まずは無料会員登録から使い勝手を試せます。</p>
-          <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3.5 mb-5">
-            <div class="text-xs font-bold text-amber-300 mb-1">💡 なぜ自作ではなく公式の無料登録がおすすめ？</div>
-            <p class="text-xs text-slate-300 leading-relaxed">スプレッドシート集計は自作できても、『銀行口座・クレカ明細の自動取得』『インボイス・電子帳簿保存法要件』『e-Tax確定申告書類の作成』を個人コードで保守し続けるのは困難です。そこだけは最初から無料お試しできる公式クラウド会計に任せるのが最も確実です。</p>
-          </div>
-        </div>
-        <div>
-          <div class="text-xs font-bold text-emerald-300 mb-2">▼ 公式サイトで無料会員登録して試す</div>
-          <div class="a8-cta-wrap">
-            <a href="https://px.a8.net/svt/ejp?a8mat=4BIINW+52S49M+4JGQ+BX3J6" rel="nofollow">自動化でカンタンに書類作成 マネーフォワード クラウド確定申告</a>
-<img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BIINW+52S49M+4JGQ+BX3J6" alt="">
-          </div>
-        </div>
-      </div>
-      <div class="offer-card bg-slate-900 border border-emerald-500/40 rounded-2xl p-6 flex flex-col justify-between shadow-xl" data-cat="outsourcing">
-        <div>
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold px-3 py-1 rounded-full">無料会員登録OK｜苦手作業をプロへスポット外注</span>
-            <span class="text-[11px] font-bold text-slate-400 border border-slate-700 px-2 py-0.5 rounded">PR</span>
-          </div>
-          <h2 class="text-xl font-extrabold text-white mb-2">ココナラ</h2>
-          <p class="text-xs font-bold text-sky-300 mb-3">🎯 向いている方：ツール構築・Web制作・動画編集・記事作成・デザインなどを専門家に任せて本業へ集中したい方</p>
-          <p class="text-sm text-slate-300 leading-relaxed mb-4">日本最大級のスキルマーケット。自分で何十時間もかけて作業する代わりに、実績あるプロを検索・比較して必要な分だけ依頼できます。会員登録・プロ検索は完全無料です。</p>
-          <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3.5 mb-5">
-            <div class="text-xs font-bold text-amber-300 mb-1">💡 なぜ自作ではなく公式の無料登録がおすすめ？</div>
-            <p class="text-xs text-slate-300 leading-relaxed">定型文作成はAIで自動化できても、『LPデザイン・バナー制作・動画編集・複雑なシステム構築』をゼロから自作すると何十時間も本業が止まります。無料会員登録だけでプロの実績・見積もりを比較し、苦手領域だけスポット依頼する方が圧倒的に早く回収できます。</p>
-          </div>
-        </div>
-        <div>
-          <div class="text-xs font-bold text-emerald-300 mb-2">▼ 無料で会員登録してプロの実績・相場を見る</div>
-          <div class="a8-cta-wrap">
-            <a href="https://px.a8.net/svt/ejp?a8mat=4BIINW+5B46QI+2PEO+1HL85U" rel="nofollow">ココナラ</a>
-<img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BIINW+5B46QI+2PEO+1HL85U" alt="">
-          </div>
-        </div>
-      </div>
-      <div class="offer-card bg-slate-900 border border-emerald-500/40 rounded-2xl p-6 flex flex-col justify-between shadow-xl" data-cat="ai_learning">
-        <div>
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold px-3 py-1 rounded-full">無料セミナー予約OK｜生成AIを仕事で使いこなす</span>
-            <span class="text-[11px] font-bold text-slate-400 border border-slate-700 px-2 py-0.5 rounded">PR</span>
-          </div>
-          <h2 class="text-xl font-extrabold text-white mb-2">DMM 生成AI CAMP</h2>
-          <p class="text-xs font-bold text-sky-300 mb-3">🎯 向いている方：ChatGPTや生成AIを我流ではなく体系的に学び、業務効率化や副業・キャリアに活かしたい方</p>
-          <p class="text-sm text-slate-300 leading-relaxed mb-4">生成AIの活用スキルを基礎から実務レベルまで学べる実践型プログラム。まずは無料のオンラインセミナーでカリキュラムや活用事例を確認できます。</p>
-          <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3.5 mb-5">
-            <div class="text-xs font-bold text-amber-300 mb-1">💡 なぜ自作ではなく公式の無料登録がおすすめ？</div>
-            <p class="text-xs text-slate-300 leading-relaxed">無料プロンプトをコピペするだけでは応用が効かず、AIの進化に合わせて挫折しがちです。まずは無料セミナーでプロの実務活用法と学習ロードマップを掴むのが最短です。</p>
-          </div>
-        </div>
-        <div>
-          <div class="text-xs font-bold text-emerald-300 mb-2">▼ 無料セミナー・詳細を確認する</div>
-          <div class="a8-cta-wrap">
-            <a href="https://px.a8.net/svt/ejp?a8mat=4BIINW+4Y0NFE+5VEK+5ZMCI" rel="nofollow">DMM 生成AI CAMP 学び放題</a>
-<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4BIINW+4Y0NFE+5VEK+5ZMCI" alt="">
-          </div>
-        </div>
-      </div>
-      <div class="offer-card bg-slate-900 border border-emerald-500/40 rounded-2xl p-6 flex flex-col justify-between shadow-xl" data-cat="booking">
-        <div>
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold px-3 py-1 rounded-full">無料プランあり｜最短3分で予約ページ完成</span>
-            <span class="text-[11px] font-bold text-slate-400 border border-slate-700 px-2 py-0.5 rounded">PR</span>
-          </div>
-          <h2 class="text-xl font-extrabold text-white mb-2">freee予約</h2>
-          <p class="text-xs font-bold text-sky-300 mb-3">🎯 向いている方：店舗・サロン・整体院・教室などの予約受付・リマインド・顧客台帳管理を自動化したい法人・個人事業主</p>
-          <p class="text-sm text-slate-300 leading-relaxed mb-4">難しい設定やコード作成なしで、最短3分でネット予約受付ページと予約管理システムを構築可能。まずは無料プランの会員登録（アプリ導入）から使い始められます。</p>
-          <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3.5 mb-5">
-            <div class="text-xs font-bold text-amber-300 mb-1">💡 なぜ自作ではなく公式の無料登録がおすすめ？</div>
-            <p class="text-xs text-slate-300 leading-relaxed">GoogleフォームとGASで予約システムを自作すると、二重予約防止・キャンセル変更・時間枠管理の保守が大変です。最初から無料の公式予約システムを使う方がトラブルゼロで安全です。</p>
-          </div>
-        </div>
-        <div>
-          <div class="text-xs font-bold text-emerald-300 mb-2">▼ 無料から使える公式ページを見る</div>
-          <div class="a8-cta-wrap">
-            <a href="https://px.a8.net/svt/ejp?a8mat=4BIINW+4ZSY8Q+5UY6+5YJRM" rel="nofollow">無料から使える予約システム【freee予約】</a>
-<img border="0" width="1" height="1" src="https://www18.a8.net/0.gif?a8mat=4BIINW+4ZSY8Q+5UY6+5YJRM" alt="">
-          </div>
-        </div>
-      </div>
-    </div>
-
     <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div>
         <span class="text-xs font-bold text-sky-400">スプレッドシート(GAS)で社内業務を自前自動化したい方へ</span>
@@ -214,12 +220,30 @@
     </div>
   </main>
   <script>
+    const CAT_MESSAGES = {
+      accounting: '🎯 経理・確定申告に最適な公式無料サービス（1選）を表示しています（初期費用¥0で開始可能）',
+      booking: '🎯 店舗・サロンの予約管理に最適な公式無料サービス（1選）を表示しています（初期費用¥0で開始可能）',
+      outsourcing: '🎯 制作・デザイン・開発の外注に最適な公式無料サービス（1選）を表示しています（無料登録だけで相場比較OK）',
+      ai_learning: '🎯 生成AIの実務活用に最適な公式無料セミナー（1選）を表示しています（無料参加OK）'
+    };
     function filterOffers(cat) {
       const cards = document.querySelectorAll('.offer-card');
       cards.forEach(c => {
         const cCat = c.getAttribute('data-cat');
         c.style.display = (cat === 'all' || cCat === cat) ? 'flex' : 'none';
       });
+      const grid = document.getElementById('offerCardsGrid');
+      const banner = document.getElementById('catFocusBanner');
+      if (cat === 'all') {
+        if (grid) grid.className = 'grid md:grid-cols-2 gap-6 mb-10';
+        if (banner) banner.classList.add('hidden');
+      } else {
+        if (grid) grid.className = 'max-w-2xl mx-auto mb-10';
+        if (banner) {
+          banner.textContent = CAT_MESSAGES[cat] || '🎯 お読みいただいた業務に最適な公式無料サービスを表示しています（初期費用¥0）';
+          banner.classList.remove('hidden');
+        }
+      }
       ['all', 'ai_learning', 'accounting', 'booking', 'outsourcing'].forEach(id => {
         const btn = document.getElementById('btn-' + id);
         if (!btn) return;

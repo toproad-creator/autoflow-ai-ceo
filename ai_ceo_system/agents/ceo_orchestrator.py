@@ -261,15 +261,18 @@ def run_autonomous_day_cycle(day: int | None = None, cloud_cron: bool = False, b
         try:
             from repair_free_note_links import (
                 auto_simplify_excess_link_notes,
+                auto_upgrade_bare_free_tools_notes,
                 inject_free_tools_hub_into_existing_notes,
                 repair_mismatched_links,
             )
             rep_res = repair_mismatched_links(limit=4)
             hub_res = inject_free_tools_hub_into_existing_notes(limit=3)
             exc_res = auto_simplify_excess_link_notes(limit=3)
+            bare_res = auto_upgrade_bare_free_tools_notes(limit=4)
             log_step(
                 f"[7.16/9 Link Repair] Status: {rep_res.get('status')} | Repaired: {rep_res.get('count', 0)} | "
-                f"FreeHubInjected: {hub_res.get('count', 0)} | ExcessSimplified: {exc_res.get('count', 0)}"
+                f"FreeHubInjected: {hub_res.get('count', 0)} | ExcessSimplified: {exc_res.get('count', 0)} | "
+                f"BareCatUpgraded: {bare_res.get('count', 0)}"
             )
         except Exception as e:
             log_step(f"[7.16/9 Link Repair] Warning: {e}")

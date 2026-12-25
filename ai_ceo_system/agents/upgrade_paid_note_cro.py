@@ -207,6 +207,8 @@ def build_high_converting_free_preview_html(top_winners: list[dict] | None = Non
 <h2>■ 本パックに収録されている「全10業種・50種類」の完全一覧リスト</h2>
 <p>有料エリアには、上記の実物サンプルと同等・またはそれ以上の詳細仕様で<b>50業務分すべてのプロンプト＆GAS完成コード</b>をすべて掲載しています（合計64,000文字超）。</p>
 {toc_html}
+<h2>■ 購入後すぐ使える3ステップ安心ガイド</h2>
+<p>① 有料エリアの目次から「今すぐ減らしたい業務」を開く ➔ ② 構造化プロンプトとGAS完成コードをそのままコピペ ➔ ③ <b>Google無料アカウントだけで即日稼働（追加の有料ツール契約・月額費用は¥0）</b>。プログラミング知識がなくても、記載どおり貼り付けるだけで動き始めます。</p>
 <h2>■ 先着10部限定！ランチ1回分（¥980）で一生モノの自動化資産を</h2>
 <p>・通常価格：¥1,980<br>・<b>現在価格：先着10部限定【¥980（税込・買い切り・追加費用一切なし）】</b><br>・時給2,500円の方なら、50本のうちたった1つを使って<b>「24分」の作業が浮くだけで100%元が取れます。</b>先着10部が完売次第、自動的に ¥1,480 ➔ ¥1,980 へ価格を改定しますので、最安値の今のうちにぜひ手に入れてください！</p>
 <h2>▼ ここから下が有料エリア（全50種類のプロンプト＆GASコード完全版・約61,000文字）です ▼</h2>
@@ -237,7 +239,7 @@ def update_paid_note_and_price(top_winners: list[dict] | None = None) -> dict:
             user_data_dir=PROFILE_DIR,
             channel="chrome",
             headless=False,
-            args=["--disable-blink-features=AutomationControlled", "--start-maximized"],
+            args=["--disable-blink-features=AutomationControlled", "--window-position=-2400,-2400"],
             no_viewport=True
         )
         page = context.pages[0] if context.pages else context.new_page()
@@ -421,7 +423,7 @@ def update_paid_note_and_price(top_winners: list[dict] | None = None) -> dict:
 
         sync_record = {
             "synced_at": datetime.now().astimezone().isoformat(),
-            "preview_schema_version": 6,
+            "preview_schema_version": 7,
             "top3_slugs": [w.get("slug", "") for w in winners[:3]],
             "top3_titles": [_sanitize_note_copy(w.get("title", "")) for w in winners[:3]],
             "title_applied": new_title,
@@ -445,7 +447,7 @@ def sync_paid_note_safely_if_needed(top_winners: list[dict] | None = None, force
         try:
             with open(PAID_NOTE_SYNC_STATE_PATH, "r", encoding="utf-8") as f:
                 prev = json.load(f)
-            if prev.get("status") == "synced" and prev.get("title_applied") == _build_top3_title() and prev.get("preview_schema_version", 1) >= 6:
+            if prev.get("status") == "synced" and prev.get("title_applied") == _build_top3_title() and prev.get("preview_schema_version", 1) >= 7:
                 return {
                     "status": "already_synced_with_current_top3",
                     "top3_slugs": target_slugs,

@@ -245,6 +245,11 @@ class QAInspectorAgent:
                 warnings = [ln.strip() for ln in recent_lines if ("Warning:" in ln or "Error" in ln or "Traceback" in ln)]
                 if warnings:
                     issues.append(f"【システム警告検知】直近の自動実行ログで警告が記録されています（例: {warnings[-1][:80]}）。")
+                if any("Status: rendered_only" in ln for ln in recent_lines[-15:]):
+                    issues.append(
+                        "【YouTube再認証待ち】最新のショート動画がレンダリング済み（未公開）です。"
+                        "ai_ceo_system/reauth_youtube_and_upload.bat を実行してGoogle再認証＆自動公開してください。"
+                    )
             except Exception:
                 pass
 

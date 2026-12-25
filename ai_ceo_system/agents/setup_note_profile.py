@@ -21,8 +21,8 @@ WEB_TOOL_URL = "https://toproad-creator.github.io/autoflow-ai-ceo/"
 PAID_FLAGSHIP_URL = "https://note.com/toproad_1989/n/n5d0e28a74f91"
 
 PROFILE_BIO_140 = (
-    "【Toproad / AutoFlow公式】固定費0円で毎朝動く自律AIメディア運用と、"
-    "コピペ5分で使えるGAS×AI自動化コードを発信中。限定¥980完全版＆固定記事はこちら👇 "
+    "【Toproad公式】コピペ5分で動くGAS×AI自動化レシピ56本公開中（経理・店舗予約・EC・補助金）。"
+    "実物3本無料お試し＆全50業務パック(先着¥980)はこちら👇 "
     f"{PAID_FLAGSHIP_URL}"
 )
 
@@ -84,7 +84,7 @@ def inspect_and_update_profile(inspect_only: bool = False, bio_only: bool = Fals
             user_data_dir=PROFILE_DIR,
             channel="chrome",
             headless=False,
-            args=["--disable-blink-features=AutomationControlled", "--start-maximized"],
+            args=["--disable-blink-features=AutomationControlled", "--window-position=-2400,-2400"],
             no_viewport=True,
         )
         page = context.pages[0] if context.pages else context.new_page()
@@ -95,17 +95,10 @@ def inspect_and_update_profile(inspect_only: bool = False, bio_only: bool = Fals
             context.close()
             return {"status": "login_blocked", "avatar_path": avatar_path, "header_path": header_path}
 
-        # クリエイターページの「設定」ボタンをクリックしてプロフィール設定を開く（見つからなければ settings/profile へ）
-        page.screenshot(path=os.path.join(DATA_DIR, "note_creator_home_inspect.png"))
-        edit_btn = page.locator('button:has-text("設定"), a:has-text("設定")').first
-        if edit_btn.is_visible(timeout=5000):
-            print("[SetupNoteProfile] Found 設定 button on creator page, clicking...")
-            edit_btn.click()
-            time.sleep(5)
-        else:
-            print("[SetupNoteProfile] Navigating to settings/profile...")
-            page.goto("https://note.com/settings/profile", wait_until="domcontentloaded", timeout=30000)
-            time.sleep(8)
+        # 直接プロフィール設定ページへ遷移（クリエイターページ上の通知モーダル干渉を回避）
+        print("[SetupNoteProfile] Navigating directly to settings/profile...")
+        page.goto("https://note.com/settings/profile", wait_until="domcontentloaded", timeout=30000)
+        time.sleep(6)
 
         page.screenshot(path=os.path.join(DATA_DIR, "note_profile_settings_inspect.png"))
         dom_info = page.evaluate(
