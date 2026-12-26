@@ -1,6 +1,6 @@
 {
   "day": 52,
-  "timestamp": "2026-12-26T08:00:24.568311+09:00",
+  "timestamp": "2026-12-26T11:43:25.895355+09:00",
   "financials": {
     "initial_balance": 15000,
     "current_balance": 15000,
@@ -19,7 +19,7 @@
       "status": "published",
       "price_jpy": 980,
       "paid_article_likes": 8,
-      "total_published_notes": 56,
+      "total_published_notes": 57,
       "total_account_likes": 137,
       "paywall_active": true,
       "paid_notes_count": 8,
@@ -82,7 +82,7 @@
         }
       ],
       "total_paid_likes": 10,
-      "free_notes_count": 48,
+      "free_notes_count": 49,
       "top_liked_free_notes": [
         {
           "key": "n60a203f72855",
@@ -121,7 +121,7 @@
         }
       ],
       "likes_delta": 0,
-      "notes_delta": 0
+      "notes_delta": 1
     },
     "note_dashboard_metrics": {
       "impressions_28d": 2945,
@@ -129,8 +129,7 @@
       "dashboard_likes_28d": 67,
       "sales_28d_jpy": 0,
       "all_time_sales_jpy": 0,
-      "synced_at": "2026-12-26T08:00:17.041107+09:00",
-      "source": "live_dashboard"
+      "source": "cached"
     },
     "affiliate_live_metrics": {
       "synced_at": "2026-12-25T10:09:00+09:00",
