@@ -1,32 +1,32 @@
 {
-  "updated_at": "2026-12-26T11:45:01.696924+09:00",
-  "day": 52,
+  "updated_at": "2026-12-27T08:06:37.026218+09:00",
+  "day": 53,
   "previous_pending_count": 0,
   "today_total_actions": 4,
   "today_resolved_count": 4,
   "today_pending_count": 0,
   "items": [
     {
-      "id": "DAY52-ACT1",
-      "action": "【CRO/年末経理直撃】最優先テーマを calendar-transit-expense-ai（115.5pt → ?cat=accounting）へ固定し、次回控えを noshow-risk-ai-prediction とする。",
+      "id": "DAY53-ACT1",
+      "action": "【CRO/予約高報酬追撃】最優先テーマを noshow-risk-ai-prediction（99.0pt → ?cat=booking）へ固定し、次回控えを subsidy-eligibility-draft-ai とする。",
+      "status": "resolved",
+      "verification_evidence": "全ページE2E・禁止ワード0件(69件)・README同期:True・構文検証:True"
+    },
+    {
+      "id": "DAY53-ACT2",
+      "action": "【CTO/サイト同期】進化ステートとWebサイト・LP（全63業種）をDay53方針で再作成し、禁止ワードゼロ・構文チェック・クラウド互換性ゲートを確認する。",
+      "status": "resolved",
+      "verification_evidence": "Web側LP同期:True / note有料記事冒頭安全同期:synced"
+    },
+    {
+      "id": "DAY53-ACT3",
+      "action": "【CMO/動画ギャップ維持】Day53ショート動画を『公開記事57本・スキ138件に到達、なのに売上0円』の平易な事実ギャップで生成する。",
       "status": "resolved",
       "verification_evidence": "X 140字整形:True / ショート台本実物監査＆検索誘導:True"
     },
     {
-      "id": "DAY52-ACT2",
-      "action": "【CTO/サイト同期】進化ステートとWebサイト・LP（全63業種）をDay52方針で再作成し、禁止ワードゼロ・構文チェック・クラウド互換性ゲートを確認する。",
-      "status": "resolved",
-      "verification_evidence": "Web側LP同期:True / note有料記事冒頭安全同期:skipped_github_actions"
-    },
-    {
-      "id": "DAY52-ACT3",
-      "action": "【CMO/動画ギャップ維持】Day52ショート動画を『ツール利用409回突破・note137スキ到達、なのに売上0円』の平易な事実ギャップで生成する。",
-      "status": "resolved",
-      "verification_evidence": "X 140字整形:True / ショート台本実物監査＆検索誘導:True"
-    },
-    {
-      "id": "DAY52-ACT4",
-      "action": "【QA/再認証案内維持】YouTube再認証待ち状態を正確に維持し、再ログイン完了時に未公開分を自動一括公開する。",
+      "id": "DAY53-ACT4",
+      "action": "【QA/再認証案内維持】YouTube未公開（Day51・52）の再認証待ち案内を維持する。",
       "status": "resolved",
       "verification_evidence": "X 140字整形:True / ショート台本実物監査＆検索誘導:True"
     }
