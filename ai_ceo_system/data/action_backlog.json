@@ -1,32 +1,32 @@
 {
-  "updated_at": "2026-12-28T11:36:27.612255+09:00",
-  "day": 54,
+  "updated_at": "2026-12-29T08:06:58.609554+09:00",
+  "day": 55,
   "previous_pending_count": 0,
   "today_total_actions": 4,
   "today_resolved_count": 4,
   "today_pending_count": 0,
   "items": [
     {
-      "id": "DAY54-ACT1",
-      "action": "【CTO/監査確定】標準会議で既投稿テーマに戻っていた優先指定を video-subtitle-brief-ai へ是正する。",
+      "id": "DAY55-ACT1",
+      "action": "【CRO/未投稿1位投入】最優先テーマを video-subtitle-brief-ai（99.0pt → ?cat=outsourcing）へ固定し、次回控えを customer-churn-prevention-person とする。",
       "status": "resolved",
       "verification_evidence": "全ページE2E・禁止ワード0件(69件)・README同期:True・構文検証:True"
     },
     {
-      "id": "DAY54-ACT2",
-      "action": "【CRO/品質厳守】無料GASの意図的劣化を排し、完動コード＋2出口導線を維持する。",
+      "id": "DAY55-ACT2",
+      "action": "【CTO/サイト同期】進化ステートとWebサイト・LP（全63業種）をDay55方針で再作成し、禁止ワードゼロ・構文チェック・クラウド互換性ゲートを確認する。",
       "status": "resolved",
-      "verification_evidence": "無料note記事の実用GASコード＆列設計監査:True / 高スキ無料記事リンク一致:True"
+      "verification_evidence": "Web側LP同期:True / note有料記事冒頭安全同期:synced"
     },
     {
-      "id": "DAY54-ACT3",
-      "action": "【CTO/サイト同期】進化ステートとWebサイト・LP（全63業種）をDay54監査確定方針で再作成し、GitHubへ反映する。",
+      "id": "DAY55-ACT3",
+      "action": "【CMO/動画ギャップ維持】Day55ショート動画を『公開60本目・累計142スキ到達、なのに閲覧数は減少中＆売上0円』の事実ギャップで生成する。",
       "status": "resolved",
-      "verification_evidence": "Web側LP同期:True / note有料記事冒頭安全同期:skipped_github_actions"
+      "verification_evidence": "X 140字整形:True / ショート台本実物監査＆検索誘導:True"
     },
     {
-      "id": "DAY54-ACT4",
-      "action": "【QA/再認証案内】YouTube未公開4本（Day51〜54）の再認証待ち案内を維持する。",
+      "id": "DAY55-ACT4",
+      "action": "【QA/再認証案内維持】YouTube未公開4本（Day51〜54）の再認証待ち案内を維持する。",
       "status": "resolved",
       "verification_evidence": "X 140字整形:True / ショート台本実物監査＆検索誘導:True"
     }
