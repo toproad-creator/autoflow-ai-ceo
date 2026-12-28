@@ -1,5 +1,5 @@
 {
-  "inspected_at": "2026-12-27T08:01:04.203147+09:00",
+  "inspected_at": "2026-12-28T09:58:13.096004+09:00",
   "total_urls_checked": 71,
   "urls_ok_count": 71,
   "broken_urls": [],
@@ -13,6 +13,18 @@
       "likes": 8,
       "price": 980,
       "is_paid": true,
+      "is_thin_boilerplate": false,
+      "healthy": true
+    },
+    {
+      "key": "n33cc41e9be8f",
+      "url": "https://note.com/toproad_1989/n/n33cc41e9be8f",
+      "title": "予約当日に来ない「無断キャンセル」をどう防ぐ？過去の履歴から要注意客を",
+      "has_thumbnail": true,
+      "clickable_links_count": 2,
+      "likes": 1,
+      "price": 0,
+      "is_paid": false,
       "is_thin_boilerplate": false,
       "healthy": true
     },
@@ -728,18 +740,19 @@
   },
   "windows_scheduler_check": {
     "registered": true,
-    "raw_summary": "\nフォルダー\\\nホスト名:                                       DESKTOP-T8LTA9P\nタスク名:                                       \\Antigravity_AI_CEO_Daily\n次回の実行時刻:                                 2026/12/28 8:00:00\n状態:                                           実行中\nログオン モード:                                対話型のみ\n前回の実行時刻:                                 2026/12/27 8:00:01\n前回の結果:                                     267009\n作成者:                                         DESKTOP-T8LTA9P\\山内　裕加里\n実行するタスク:                                 C:\\Users\\yukar\\AppData\\Local\\Programs\\Python\\Python314\\python.exe C:\\Users\\yukar\\Deskt"
+    "raw_summary": "\nフォルダー\\\nホスト名:                                       DESKTOP-T8LTA9P\nタスク名:                                       \\Antigravity_AI_CEO_Daily\n次回の実行時刻:                                 2026/12/29 8:00:00\n状態:                                           実行中\nログオン モード:                                対話型のみ\n前回の実行時刻:                                 2026/12/28 9:53:53\n前回の結果:                                     267009\n作成者:                                         DESKTOP-T8LTA9P\\山内　裕加里\n実行するタスク:                                 C:\\Users\\yukar\\AppData\\Local\\Programs\\Python\\Python314\\python.exe C:\\Users\\yukar\\Deskt"
   },
   "github_actions_check": {
     "status": "checked",
-    "run_id": 52020357317,
+    "run_id": 52042427681,
     "latest_conclusion": "success",
-    "updated_at": "2026-12-26T22:48:34Z",
-    "html_url": "https://github.com/toproad-creator/autoflow-ai-ceo/actions/runs/52020357317",
+    "updated_at": "2026-12-27T02:11:53Z",
+    "html_url": "https://github.com/toproad-creator/autoflow-ai-ceo/actions/runs/52042427681",
     "healthy": true
   },
   "detected_issues": [
-    "【最重要課題：未収益】実ユーザー反響は note 57本（累計スキ138件 / 有料8本・スキ10件）・GitHubページ訪問1名（自動clone除く）に対し売上¥0。最上位反応テーマ『【無料コピペOK】Amazon・楽天の競合商』からの¥500単品決済および¥980完全版への納得導線強化が必要です。"
+    "【YouTube再認証待ち】最新のショート動画がレンダリング済み（未公開）です。ai_ceo_system/reauth_youtube_and_upload.bat を実行してGoogle再認証＆自動公開してください。",
+    "【最重要課題：未収益】実ユーザー反響は note 58本（累計スキ139件 / 有料8本・スキ10件）・GitHubページ訪問1名（自動clone除く）に対し売上¥0。最上位反応テーマ『【無料コピペOK】Amazon・楽天の競合商』からの¥500単品決済および¥980完全版への納得導線強化が必要です。"
   ],
   "overall_healthy": true
 }

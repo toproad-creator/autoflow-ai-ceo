@@ -1,8 +1,8 @@
 {
-  "executed_at": "2026-12-27T08:05:04.557406+09:00",
+  "executed_at": "2026-12-28T10:07:21.664386+09:00",
   "actions_completed": [
     "IndexNow検索エンジン即時登録Ping送信（対象: 全70ページ / ステータス: queued_for_deploy）",
-    "GitHub Gist外部技術メディア記事の自動公開・被リンク獲得（URL: https://gist.github.com/toproad-creator/dfbddcac39a425f8f092689e17535d57）",
+    "GitHub Gist外部技術メディア記事の自動公開・被リンク獲得（URL: https://gist.github.com/toproad-creator/0d850d6041dab71c62e882246f18b245）",
     "GitHub Release公式スターターキット配布ページの自動公開（URL: https://github.com/toproad-creator/autoflow-ai-ceo/releases/tag/v1.4.0）",
     "GitHub検索＆Google上位表示用セールスREADME.mdの自動構築・更新"
   ],
@@ -11,7 +11,7 @@
     "status": "queued_for_deploy",
     "message": "HTTP Error 403: Forbidden"
   },
-  "public_gist_url": "https://gist.github.com/toproad-creator/dfbddcac39a425f8f092689e17535d57",
+  "public_gist_url": "https://gist.github.com/toproad-creator/0d850d6041dab71c62e882246f18b245",
   "github_release_url": "https://github.com/toproad-creator/autoflow-ai-ceo/releases/tag/v1.4.0",
   "readme_path": "C:\\Users\\yukar\\Desktop\\Frontier_clone\\README.md",
   "key_file": "C:\\Users\\yukar\\Desktop\\Frontier_clone\\ai_ceo_system\\product_site\\autoflowaiceo2026indexnowkey90days.txt"

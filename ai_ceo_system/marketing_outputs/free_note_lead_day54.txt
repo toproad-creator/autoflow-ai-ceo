@@ -1,0 +1,126 @@
+【タイトル】
+自治体助成金の要件チェックと経費データの突き合わせ、手作業の転記ミスをゼロにするには？【GASコード付】
+
+【ハッシュタグ】
+#AI活用 #業務効率化 #GAS #スプレッドシート自動化
+
+【本文】
+「自治体助成金要件と社内経費データのAI自動照合＆申請書類下書き自動作成」に毎月どれくらいの時間を使っていますか？
+
+実務の現場では、次のようなロスが起きやすい業務です。
+・数百件ある社内経費データから、助成金対象（IT導入・省エネ等）に該当するものを目視で抽出するのが苦痛
+・自治体独自の「税込・税抜判定」や「対象外経費（接待交際費混入など）」のチェック漏れで申請が却下される
+・申請理由書を一件ずつ作成する時間がなく、締切直前にクオリティの低い書類になってしまう
+
+1つひとつの確認作業は15分でも、積み重なると月平均で約40時間（時給4,500円換算で【年間 約2,160,000円相当】）を消費します。この記事では、ChatGPT・Geminiなどで即使える専用プロンプトだけでなく、Googleスプレッドシート上で通知・記録まで自動化するGAS完成コードもそのまま無料公開します。
+
+💡 読む前の30秒ガイド：手元シートの集計・突合は下の無料GASで完結します。「銀行口座・クレカ明細の自動取得やe-Tax確定申告まで初期費用¥0で試したい方」は記事末尾「■ 5」に公式クラウド会計比較をまとめています。
+
+■ 1. まず準備するスプレッドシート列設計（これだけで動きます）
+Googleスプレッドシートの1行目（A〜F列）に以下の見出しを用意します。
+【列構成】管理番号 ｜ 支出日 ｜ 支払先名称 ｜ 支出金額(税込) ｜ 支出内容詳細 ｜ 助成対象区分
+
+■ 2. コピペで使える！「自治体助成金要件と社内経費データのAI自動照合＆申請書類下書き自動作成」専用・実務プロンプト
+以下をそのままコピーして、対象データを貼り付けて実行してください（[要確認]フラグで人の目チェックが必要な行だけを浮き彫りにします）。
+
+```text
+あなたは自治体助成金（IT導入補助金・地域経済活性化支援事業）の申請事務局、および申請代行を行う行政書士の専門家です。以下の経費データ1行分を読み込み、指定された「助成対象区分」に合致するか厳密に判定し、申請書類の「導入目的・理由」のドラフトを作成してください。
+
+### 厳守判定基準
+1. 金額チェック：支出金額(税込)が50,000円未満の場合は、一律で判定ステータスを[対象外]、理由は「最低申請金額未満」としてください。
+2. 内容整合性：支出内容詳細が「助成対象区分（例：IT導入、省エネ、販路開拓）」の定義と矛盾していないか確認してください。例えば、区分がIT導入なのに内容が「文房具購入」であれば[不一致]です。
+3. リスク検知：支払先名称が個人名である、または支出内容が「飲食」「贈答」を想起させる場合は、判定ステータスを[要確認]とし、警告を出してください。
+
+### 出力フォーマット（JSON形式のみ出力すること）
+{
+  "status": "[適合]" | "[不一致]" | "[対象外]" | "[要確認]",
+  "reason": "判定の根拠を40文字以内で記述",
+  "draft": "申請書類にそのまま転記可能な、具体的かつ論理的な導入効果を含む200文字程度の文章"
+}
+
+### 入力データ
+- 支払先: {{支払先名称}}
+- 金額: {{支出金額(税込)}}
+- 内容詳細: {{支出内容詳細}}
+- 助成区分: {{助成対象区分}}
+```
+
+■ 3. スプレッドシート自動処理＆メール通知 GAS 完成コード
+スプレッドシート上部メニューの「拡張機能」＞「Apps Script」を開き、下記のコードを貼り付けて保存してください。トリガー（毎日午前8時など）を設定すれば、確認漏れ・処理完了が自動でメール通知されます。
+
+```javascript
+function runAutoWorkflow() {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  const data = sheet.getDataRange().getValues();
+  const apiKey = PropertiesService.getScriptProperties().getProperty('OPENAI_API_KEY');
+  const apiUrl = 'https://api.openai.com/v1/chat/completions';
+  
+  let processedCount = 0;
+  
+  for (let i = 1; i < data.length; i++) {
+    const [id, date, vendor, amount, detail, category, status] = data[i];
+    
+    // 既に処理済みの行（[適合][不一致][対象外]等）はスキップし、上書きを防ぐ
+    if (status && (status.includes('[適合]') || status.includes('[不一致]') || status.includes('[対象外]'))) {
+      continue;
+    }
+
+    const prompt = `あなたは自治体助成金申請の専門家です。以下のデータを判定しJSONで返してください。\n支払先:${vendor}\n金額:${amount}\n内容:${detail}\n区分:${category}`;
+    
+    const payload = {
+      model: 'gpt-4o-mini',
+      messages: [
+        { role: 'system', content: '必ずJSON形式 {"status":"...", "reason":"...", "draft":"..."} で回答してください。' },
+        { role: 'user', content: prompt }
+      ],
+      response_format: { type: 'json_object' }
+    };
+
+    try {
+      const response = UrlFetchApp.fetch(apiUrl, {
+        method: 'post',
+        contentType: 'application/json',
+        headers: { Authorization: `Bearer ${apiKey}` },
+        payload: JSON.stringify(payload),
+        muteHttpExceptions: true
+      });
+
+      const resJson = JSON.parse(response.getContentText());
+      const result = JSON.parse(resJson.choices[0].message.content);
+
+      // スプレッドシートへの書き込み（G列:ステータス, H列:理由・下書き, I列:更新日）
+      sheet.getRange(i + 1, 7).setValue(result.status);
+      sheet.getRange(i + 1, 8).setValue(`${result.reason}\n\n【申請書下書き】\n${result.draft}`);
+      sheet.getRange(i + 1, 9).setValue(new Date());
+      processedCount++;
+
+    } catch (e) {
+      console.error(`Row ${i + 1} error: ${e.message}`);
+      sheet.getRange(i + 1, 7).setValue('[エラー]再実行してください');
+    }
+  }
+
+  if (processedCount > 0) {
+    MailApp.sendEmail({
+      to: Session.getActiveUser().getEmail(),
+      subject: '【自動化完了】助成金判定ワークフロー',
+      body: `${processedCount}件の経費データのAI判定と下書き作成が完了しました。スプレッドシートを確認してください。`
+    });
+  }
+}
+```
+
+■ 4. 現場導入でつまずかないポイント
+・OpenAI APIのタイムアウト制限（GASは6分制限）：一度に500件以上処理しようとすると途中で停止します。回避策として、トリガー設定で10分おきに実行するか、有料版で提供している『分割実行・進捗管理機能』の実装が必要です。
+・助成金要件の年度更新：自治体の募集要項は毎年変わります。プロンプト内の「金額基準」や「対象外キーワード」を最新の募集要項に合わせて更新しないと、AIが古い基準で[適合]を出してしまうリスクがあります。
+
+📌 導入判断のポイント：本記事のコードは即利用可能ですが、実運用ではエラー監視や仕様変更への対応が不可欠です。保守の手間を省き、より高度な分析を求める方には、エラー処理完備の完全版または公式サービスが最適解となります。
+
+※正直にお伝えすると、上のGASは「手元シート内の集計やチェック」には非常に有効ですが、銀行口座・クレジットカード明細の自動取り込み、電子帳簿保存法の要件対応、e-Tax向けの確定申告書作成までを個人コードで保守し続けるのは現実的ではありません。
+
+■ 5. 次に取るべき2つの選択肢（無料公式連携 or 全50選パック）
+① 外部口座連携・確定申告まで負担ゼロで完結させたい方（初期費用¥0の公式クラウド確定申告を比較）👇
+[▶ 【無料お試し登録OK】銀行・クレカ自動連携＆確定申告の定番クラウド会計を見る](https://toproad-creator.github.io/autoflow-ai-ceo/free-tools.html?cat=accounting)
+
+② 経理だけでなく見積・請求・補助金・採用まで全10業種50業務をGASで一括自動化したい方（先着10部限定 ¥980・通常¥1,980）👇
+[▶ 【先着10部限定 ¥980】全10業種50業務の完成GAS＆プロンプト完全版を見る](https://note.com/toproad_1989/n/n5d0e28a74f91)
