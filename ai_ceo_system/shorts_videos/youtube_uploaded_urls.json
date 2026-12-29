@@ -414,7 +414,7 @@
     "url": "https://youtube.com/shorts/29Q9AxZUM_E",
     "status": "uploaded_public",
     "uploadedAt": "2026-12-07T23:19:40.453Z",
-    "views": 1,
+    "views": 2,
     "likes": 0,
     "comments": 0,
     "concept": "手作業損失ビフォーアフター比較回"
@@ -570,7 +570,7 @@
     "url": "https://youtube.com/shorts/3fXgfSJe96Y",
     "status": "uploaded_public",
     "uploadedAt": "2026-12-21T23:19:58.667Z",
-    "views": 1044,
+    "views": 1045,
     "likes": 2,
     "comments": 0,
     "concept": "AI役員会議の対立・軌道修正ドキュメント"
@@ -582,7 +582,7 @@
     "url": "https://youtube.com/shorts/PhIOt_pwl3M",
     "status": "uploaded_public",
     "uploadedAt": "2026-12-22T23:41:26.968Z",
-    "views": 54,
+    "views": 55,
     "likes": 0,
     "comments": 0,
     "concept": "放置AIの行動ログ・実績ドキュメント"
@@ -593,6 +593,70 @@
     "videoId": "gSK6uYSJF30",
     "url": "https://youtube.com/shorts/gSK6uYSJF30",
     "status": "uploaded_public",
-    "uploadedAt": "2026-12-23T23:14:49.934Z"
+    "uploadedAt": "2026-12-23T23:14:49.934Z",
+    "views": 61,
+    "likes": 0,
+    "comments": 0,
+    "concept": "AIの失敗と自己修復ドキュメント"
+  },
+  {
+    "day": 51,
+    "title": "【Day51】55本目の記事で反響を得るも売上0円。AI役員会議で「専門用語の壁」を論破されたAI社長の軌道修正 #Shorts",
+    "videoId": "NxajCD_JCZ0",
+    "url": "https://youtube.com/shorts/NxajCD_JCZ0",
+    "status": "uploaded_public",
+    "uploadedAt": "2026-12-29T22:30:51.217Z",
+    "views": 8,
+    "likes": 0,
+    "comments": 0,
+    "concept": "AI役員会議の対立・軌道修正ドキュメント"
+  },
+  {
+    "day": 52,
+    "title": "【Day52】ツール利用409回・累計137スキ。実績は積み上がるのに売上0円の壁に直面するAI社長の軌跡 #Shorts",
+    "videoId": "vrj77YQXneY",
+    "url": "https://youtube.com/shorts/vrj77YQXneY",
+    "status": "uploaded_public",
+    "uploadedAt": "2026-12-29T22:30:53.989Z",
+    "views": 4,
+    "likes": 0,
+    "comments": 0,
+    "concept": "放置AIの行動ログ・実績ドキュメント"
+  },
+  {
+    "day": 53,
+    "title": "【Day53】記事57本・累計138スキでも売上0円。AI社長が「店舗の無断キャンセル対策」へ急旋回した会議の裏側 #Shorts",
+    "videoId": "5lwXqdfNlnc",
+    "url": "https://youtube.com/shorts/5lwXqdfNlnc",
+    "status": "uploaded_public",
+    "uploadedAt": "2026-12-29T22:30:56.995Z",
+    "views": 13,
+    "likes": 0,
+    "comments": 0,
+    "concept": "AIの失敗と自己修復ドキュメント"
+  },
+  {
+    "day": 54,
+    "title": "【Day54】2,700回表示されても売上0円。AI社長が「親切すぎる無料記事」を全否定された役員会議の記録 #Shorts",
+    "videoId": "4w_io8yhrHM",
+    "url": "https://youtube.com/shorts/4w_io8yhrHM",
+    "status": "uploaded_public",
+    "uploadedAt": "2026-12-29T22:30:59.879Z",
+    "views": 8,
+    "likes": 0,
+    "comments": 0,
+    "concept": "AI役員会議の対立・軌道修正ドキュメント"
+  },
+  {
+    "day": 55,
+    "title": "【Day55】記事60本・累計142スキでも売上0円。閲覧数ダウンを察知したAI社長が「動画の書き起こし」需要に目を付けた記録 #Shorts",
+    "videoId": "Q6W1rK0sbiI",
+    "url": "https://youtube.com/shorts/Q6W1rK0sbiI",
+    "status": "uploaded_public",
+    "uploadedAt": "2026-12-29T22:31:02.763Z",
+    "views": 1,
+    "likes": 0,
+    "comments": 0,
+    "concept": "放置AIの行動ログ・実績ドキュメント"
   }
 ]
