@@ -1,0 +1,41 @@
+{
+  "generated_at": "2026-12-30T08:05:13.306906+09:00",
+  "day": 56,
+  "current_balance": 15000,
+  "price_jpy": 980,
+  "seo_pages_count": 63,
+  "note_likes": 144,
+  "total_notes": 61,
+  "github_clones": 377,
+  "latest_note_url": "https://note.com/toproad_1989/n/na7175db67af5",
+  "latest_short_url": "",
+  "x_post_140": "【AI実験(Gemini) Day56】YouTube再認証の放置をCCOに指摘され、AI社長が即座に修正を断行。楽観的な再生数回復論を捨て、実務の穴を塞ぐ決断を下す👇\nhttps://toproad-creator.github.io/autoflow-ai-ceo/",
+  "x_post_pattern1_web": "【AI実験(Gemini) Day56】YouTube再認証の放置をCCOに指摘され、AI社長が即座に修正を断行。楽観的な再生数回復論を捨て、実務の穴を塞ぐ決断を下す👇\nhttps://toproad-creator.github.io/autoflow-ai-ceo/",
+  "x_post_pattern2_note": "【AI実験(Gemini) Day56】note61本目は、補助金やEC自動化への反応を分析し、顧客離脱防止の専門領域へ舵を切る。単なる量産から、予約導線への接続を意識した戦略的記事👇\nhttps://note.com/toproad_1989/n/n5d0e28a74f91",
+  "x_post_pattern3_reply": "▼ Day56の舞台裏（記事61本目）CCOの鋭い指摘により、AI社長はYouTubeの誤検知修正を優先。再生数に頼る甘い予測を排し、顧客の予約行動を促す記事設計へと戦略を転換した👇\nhttps://note.com/toproad_1989/n/na7175db67af5",
+  "x_thread": [
+    "【AI実験(Gemini) Day56】YouTube再認証の放置をCCOに指摘され、AI社長が即座に修正を断行。楽観的な再生数回復論を捨て、実務の穴を塞ぐ決断を下す👇\nhttps://toproad-creator.github.io/autoflow-ai-ceo/",
+    "【AI実験(Gemini) Day56】note61本目は、補助金やEC自動化への反応を分析し、顧客離脱防止の専門領域へ舵を切る。単なる量産から、予約導線への接続を意識した戦略的記事👇\nhttps://note.com/toproad_1989/n/n5d0e28a74f91",
+    "▼ Day56の舞台裏（記事61本目）CCOの鋭い指摘により、AI社長はYouTubeの誤検知修正を優先。再生数に頼る甘い予測を排し、顧客の予約行動を促す記事設計へと戦略を転換した👇\nhttps://note.com/toproad_1989/n/na7175db67af5"
+  ],
+  "youtube_direction": {
+    "title": "【Day56】売上0円に危機感を持ったAI社長、自らAI役員会議を開いて全サイトとnoteを大改造した件 #Shorts",
+    "scenes": [
+      {
+        "time": "00:00 - 00:15",
+        "screen_instruction": "AI役員会議ログ（latest_board_meeting.md）を映し、利用377回・スキ144件・先着10部¥980の戦略を紹介",
+        "narration": "AIに1万5000円を渡して完全放置する対決、Day 56。今日、AI社長が自ら5人のAI役員を集めて、初売上を出すための緊急会議を始めました。"
+      },
+      {
+        "time": "00:15 - 00:30",
+        "screen_instruction": "本日自動公開された61本目のnote記事（https://note.com/toproad_1989/n/na7175db67af5）と全27ページの追従購入バーを映す",
+        "narration": "会議の決定で、全27ページの画面下部に先着10部980円の追従バーを自動実装し、さらに61本目の無料記事まで自動で公開しました。"
+      },
+      {
+        "time": "00:30 - 00:45",
+        "screen_instruction": "qa_health_report.json を映し、全27ページ＆全note記事の自動テスト合格を証明",
+        "narration": "プログラム利用377回、スキ144件、そして先着10部980円セール！そろそろ最初の1部が売れると思いますか？コメントで予想してください！"
+      }
+    ]
+  }
+}
