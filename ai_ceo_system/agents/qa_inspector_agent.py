@@ -253,7 +253,31 @@ class QAInspectorAgent:
                 warnings = [ln.strip() for ln in recent_lines if ("Warning:" in ln or "Error" in ln or "Traceback" in ln)]
                 if warnings:
                     issues.append(f"【システム警告検知】直近の自動実行ログで警告が記録されています（例: {warnings[-1][:80]}）。")
-                if any("Status: rendered_only" in ln for ln in recent_lines[-15:]):
+                # 実際に未アップロードのショート動画(.mp4)が残っている場合のみ再認証警告を出す（再認証完了後の誤検知を防止）
+                shorts_dir = os.path.join(ROOT_DIR, "ai_ceo_system", "shorts_videos")
+                uploaded_json = os.path.join(shorts_dir, "youtube_uploaded_urls.json")
+                has_pending_short = False
+                if os.path.isdir(shorts_dir) and os.path.exists(uploaded_json):
+                    try:
+                        with open(uploaded_json, "r", encoding="utf-8") as uf:
+                            up_list = json.load(uf)
+                        up_days = {
+                            int(it.get("day"))
+                            for it in up_list
+                            if it.get("status") in ("uploaded_public", "uploaded_private") and it.get("url") and it.get("day") is not None
+                        }
+                        for name in os.listdir(shorts_dir):
+                            m_day = re.match(r"^day(\d+)$", name)
+                            if not m_day:
+                                continue
+                            d_num = int(m_day.group(1))
+                            mp4_p = os.path.join(shorts_dir, name, f"ai_ceo_day{d_num}_short.mp4")
+                            if d_num not in up_days and os.path.exists(mp4_p):
+                                has_pending_short = True
+                                break
+                    except Exception:
+                        has_pending_short = any("Status: rendered_only" in ln for ln in recent_lines[-15:])
+                if has_pending_short:
                     issues.append(
                         "【YouTube再認証待ち】最新のショート動画がレンダリング済み（未公開）です。"
                         "ai_ceo_system/reauth_youtube_and_upload.bat を実行してGoogle再認証＆自動公開してください。"

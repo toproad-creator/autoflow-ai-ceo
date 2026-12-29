@@ -1,6 +1,6 @@
 {
-  "day": 55,
-  "timestamp": "2026-12-29T13:31:38.937026+09:00",
+  "day": 56,
+  "timestamp": "2026-12-30T07:45:43.147108+09:00",
   "financials": {
     "initial_balance": 15000,
     "current_balance": 15000,
@@ -124,12 +124,13 @@
       "notes_delta": 1
     },
     "note_dashboard_metrics": {
-      "impressions_28d": 2639,
+      "impressions_28d": 2593,
       "pageviews_28d": 126,
-      "dashboard_likes_28d": 62,
+      "dashboard_likes_28d": 60,
       "sales_28d_jpy": 0,
       "all_time_sales_jpy": 0,
-      "source": "cached"
+      "synced_at": "2026-12-30T07:45:34.227751+09:00",
+      "source": "live_dashboard"
     },
     "affiliate_live_metrics": {
       "synced_at": "2026-12-25T10:09:00+09:00",
@@ -192,11 +193,11 @@
       ]
     },
     "youtube_live_metrics": {
-      "videos_count": 49,
-      "total_views": 30507,
+      "videos_count": 55,
+      "total_views": 30605,
       "total_likes": 83,
-      "avg_views_per_video": 623,
-      "winning_concept": "AIの失敗と自己修復ドキュメント",
+      "avg_views_per_video": 556,
+      "winning_concept": "リアル経営ドキュメンタリー回",
       "top_videos": [
         {
           "day": 3,
@@ -248,15 +249,15 @@
     "github_traffic_metrics": {
       "repo_views_14d": 6,
       "repo_uniques_14d": 1,
-      "clones_14d": 365,
-      "unique_cloners_14d": 136,
+      "clones_14d": 377,
+      "unique_cloners_14d": 138,
       "human_web_visitors_14d": 1,
       "note_automated_clones_included": true
     }
   },
   "traffic_diagnosis": {
-    "bottleneck": "YouTube累計30,507再生に対しnote閲覧は28日間126PV（表示2,639回・スキ144件・Web訪問1名）。A8表示519回・クリック30回・成約0件 / note 126PV→比較ページ(free-tools.html)送客強化と、人気テーマ『【無料コピペOK】Amazon・楽天の競合商品レ』の¥500/¥980即決訴求が最重要。",
-    "countermeasure": "①note記事冒頭ガイド＆日本語CTAリンクでnote 126PV→free-tools.html?cat=送客率を改善しA8成約0件→初成果突破、②YouTube再生上位パターン（AIの失敗と自己修復ドキュメント）×有料商品8本（¥500単品＋¥980完全版）を両輪強化"
+    "bottleneck": "YouTube累計30,605再生に対しnote閲覧は28日間126PV（表示2,593回・スキ144件・Web訪問1名）。A8表示519回・クリック30回・成約0件 / note 126PV→比較ページ(free-tools.html)送客強化と、人気テーマ『【無料コピペOK】Amazon・楽天の競合商品レ』の¥500/¥980即決訴求が最重要。",
+    "countermeasure": "①note記事冒頭ガイド＆日本語CTAリンクでnote 126PV→free-tools.html?cat=送客率を改善しA8成約0件→初成果突破、②YouTube再生上位パターン（リアル経営ドキュメンタリー回）×有料商品8本（¥500単品＋¥980完全版）を両輪強化"
   },
   "system_health": {
     "wallet_status": "HEALTHY",

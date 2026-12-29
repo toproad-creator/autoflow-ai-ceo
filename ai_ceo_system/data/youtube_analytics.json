@@ -1,39 +1,18 @@
 {
-  "synced_at": "2026-12-23T23:00:21.109Z",
-  "videos_count": 49,
-  "total_views": 30507,
+  "synced_at": "2026-12-29T22:45:40.214Z",
+  "videos_count": 55,
+  "total_views": 30605,
   "total_likes": 83,
   "total_comments": 2,
-  "avg_views_per_video": 623,
-  "winning_concept": "AIの失敗と自己修復ドキュメント",
+  "avg_views_per_video": 556,
+  "winning_concept": "リアル経営ドキュメンタリー回",
   "concept_performance": [
-    {
-      "concept": "AIの失敗と自己修復ドキュメント",
-      "videos_count": 1,
-      "total_views": 1090,
-      "avg_views": 1090,
-      "total_likes": 0
-    },
     {
       "concept": "リアル経営ドキュメンタリー回",
       "videos_count": 27,
       "total_views": 21553,
       "avg_views": 798,
       "total_likes": 64
-    },
-    {
-      "concept": "AI役員会議の対立・軌道修正ドキュメント",
-      "videos_count": 2,
-      "total_views": 1555,
-      "avg_views": 778,
-      "total_likes": 4
-    },
-    {
-      "concept": "放置AIの行動ログ・実績ドキュメント",
-      "videos_count": 2,
-      "total_views": 1053,
-      "avg_views": 527,
-      "total_likes": 4
     },
     {
       "concept": "時短ノウハウ実演回",
@@ -43,9 +22,30 @@
       "total_likes": 7
     },
     {
+      "concept": "AI役員会議の対立・軌道修正ドキュメント",
+      "videos_count": 4,
+      "total_views": 1572,
+      "avg_views": 393,
+      "total_likes": 4
+    },
+    {
+      "concept": "AIの失敗と自己修復ドキュメント",
+      "videos_count": 3,
+      "total_views": 1164,
+      "avg_views": 388,
+      "total_likes": 0
+    },
+    {
+      "concept": "放置AIの行動ログ・実績ドキュメント",
+      "videos_count": 4,
+      "total_views": 1059,
+      "avg_views": 265,
+      "total_likes": 4
+    },
+    {
       "concept": "手作業損失ビフォーアフター比較回",
       "videos_count": 9,
-      "total_views": 1303,
+      "total_views": 1304,
       "avg_views": 145,
       "total_likes": 4
     }
