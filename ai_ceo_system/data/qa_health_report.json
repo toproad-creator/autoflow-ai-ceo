@@ -1,5 +1,5 @@
 {
-  "inspected_at": "2026-12-30T08:01:08.899223+09:00",
+  "inspected_at": "2026-12-31T08:15:57.979256+09:00",
   "total_urls_checked": 71,
   "urls_ok_count": 71,
   "broken_urls": [],
@@ -13,6 +13,18 @@
       "likes": 8,
       "price": 980,
       "is_paid": true,
+      "is_thin_boilerplate": false,
+      "healthy": true
+    },
+    {
+      "key": "na7175db67af5",
+      "url": "https://note.com/toproad_1989/n/na7175db67af5",
+      "title": "「最後に来たのはいつ？」通院が途絶えた患者様への声かけ、名簿から一人ず",
+      "has_thumbnail": true,
+      "clickable_links_count": 2,
+      "likes": 1,
+      "price": 0,
+      "is_paid": false,
       "is_thin_boilerplate": false,
       "healthy": true
     },
@@ -142,7 +154,7 @@
       "title": "メルカリやeBayの出品、多言語説明文の作成を1件ずつ手作業で繰り返し",
       "has_thumbnail": true,
       "clickable_links_count": 2,
-      "likes": 2,
+      "likes": 3,
       "price": 0,
       "is_paid": false,
       "is_thin_boilerplate": false,
@@ -764,18 +776,18 @@
   },
   "windows_scheduler_check": {
     "registered": true,
-    "raw_summary": "\nフォルダー\\\nホスト名:                                       DESKTOP-T8LTA9P\nタスク名:                                       \\Antigravity_AI_CEO_Daily\n次回の実行時刻:                                 2026/12/31 8:00:00\n状態:                                           実行中\nログオン モード:                                対話型のみ\n前回の実行時刻:                                 2026/12/30 8:00:01\n前回の結果:                                     267009\n作成者:                                         DESKTOP-T8LTA9P\\山内　裕加里\n実行するタスク:                                 C:\\Users\\yukar\\AppData\\Local\\Programs\\Python\\Python314\\python.exe C:\\Users\\yukar\\Deskt"
+    "raw_summary": "\nフォルダー\\\nホスト名:                                       DESKTOP-T8LTA9P\nタスク名:                                       \\Antigravity_AI_CEO_Daily\n次回の実行時刻:                                 2027/01/01 8:00:00\n状態:                                           実行中\nログオン モード:                                対話型のみ\n前回の実行時刻:                                 2026/12/31 8:12:51\n前回の結果:                                     267009\n作成者:                                         DESKTOP-T8LTA9P\\山内　裕加里\n実行するタスク:                                 C:\\Users\\yukar\\AppData\\Local\\Programs\\Python\\Python314\\python.exe C:\\Users\\yukar\\Deskt"
   },
   "github_actions_check": {
     "status": "checked",
-    "run_id": 52630687202,
+    "run_id": 52668875682,
     "latest_conclusion": "success",
-    "updated_at": "2026-12-29T22:49:35Z",
-    "html_url": "https://github.com/toproad-creator/autoflow-ai-ceo/actions/runs/52630687202",
+    "updated_at": "2026-12-30T03:13:46Z",
+    "html_url": "https://github.com/toproad-creator/autoflow-ai-ceo/actions/runs/52668875682",
     "healthy": true
   },
   "detected_issues": [
-    "【最重要課題：未収益】実ユーザー反響は note 60本（累計スキ144件 / 有料8本・スキ10件）・GitHubページ訪問1名（自動clone除く）に対し売上¥0。最上位反応テーマ『【無料コピペOK】Amazon・楽天の競合商』からの¥500単品決済および¥980完全版への納得導線強化が必要です。"
+    "【最重要課題：未収益】実ユーザー反響は note 61本（累計スキ146件 / 有料8本・スキ10件）・GitHubページ訪問1名（自動clone除く）に対し売上¥0。最上位反応テーマ『【無料コピペOK】Amazon・楽天の競合商』からの¥500単品決済および¥980完全版への納得導線強化が必要です。"
   ],
   "overall_healthy": true
 }

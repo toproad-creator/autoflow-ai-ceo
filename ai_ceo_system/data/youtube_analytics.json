@@ -1,10 +1,10 @@
 {
-  "synced_at": "2026-12-29T23:00:23.382Z",
-  "videos_count": 55,
-  "total_views": 30656,
-  "total_likes": 83,
+  "synced_at": "2026-12-30T23:15:06.095Z",
+  "videos_count": 56,
+  "total_views": 31156,
+  "total_likes": 84,
   "total_comments": 2,
-  "avg_views_per_video": 557,
+  "avg_views_per_video": 556,
   "winning_concept": "リアル経営ドキュメンタリー回",
   "concept_performance": [
     {
@@ -24,22 +24,22 @@
     {
       "concept": "AI役員会議の対立・軌道修正ドキュメント",
       "videos_count": 4,
-      "total_views": 1594,
-      "avg_views": 399,
+      "total_views": 1783,
+      "avg_views": 446,
       "total_likes": 4
     },
     {
       "concept": "AIの失敗と自己修復ドキュメント",
-      "videos_count": 3,
-      "total_views": 1183,
-      "avg_views": 394,
-      "total_likes": 0
+      "videos_count": 4,
+      "total_views": 1450,
+      "avg_views": 363,
+      "total_likes": 1
     },
     {
       "concept": "放置AIの行動ログ・実績ドキュメント",
       "videos_count": 4,
-      "total_views": 1069,
-      "avg_views": 267,
+      "total_views": 1113,
+      "avg_views": 278,
       "total_likes": 4
     },
     {

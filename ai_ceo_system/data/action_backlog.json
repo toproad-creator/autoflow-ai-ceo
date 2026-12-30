@@ -1,34 +1,34 @@
 {
-  "updated_at": "2026-12-30T08:07:30.530199+09:00",
-  "day": 56,
+  "updated_at": "2026-12-31T08:28:46.356983+09:00",
+  "day": 57,
   "previous_pending_count": 0,
   "today_total_actions": 4,
   "today_resolved_count": 4,
   "today_pending_count": 0,
   "items": [
     {
-      "id": "DAY56-ACT1",
-      "action": "【CTO/誤検知解消】qa_inspector_agent.py を修正し、実際に未公開ショート動画が残っている場合のみ再認証警告を出すようにする。",
+      "id": "DAY57-ACT1",
+      "action": "【CRO/商品・LP】需要TOP3（補助金・EC・採用）の有料note冒頭に、自作GASで発生しうる「API制限・エラー監視・保守工数」の具体的リスクを警告として追記。その解決策として¥500完成版とFAQを提示する。",
+      "status": "resolved",
+      "verification_evidence": "単品¥500有料note実稼働:7本 / LP＆ツール¥500導線実装:True / 高スキ無料記事リンク一致:True"
+    },
+    {
+      "id": "DAY57-ACT2",
+      "action": "【CAO/アフィリエイト】free-tools.htmlへの誘導を、記事テーマに合致したカテゴリ絞り込みリンク（?cat=accounting等）へ完全統一。自作の限界を感じた読者を、迷わせず「無料のプロ仕様」へ着地させる。",
+      "status": "resolved",
+      "verification_evidence": "free-tools.html モバイル初画面設計・PR開示・A8保護＆SEO導線実装:True"
+    },
+    {
+      "id": "DAY57-ACT3",
+      "action": "【CMO/動画・note】YouTubeで反響の大きい「経営ドキュメンタリー」をnoteで再現。146スキ・売上0の苦境を公開し、自作の限界を認めてプロ仕様（有料版/A8案件）へ舵を切るプロセスを記事化して信頼と成約へ繋げる。",
       "status": "resolved",
       "verification_evidence": "X 140字整形:True / ショート台本実物監査＆検索誘導:True"
     },
     {
-      "id": "DAY56-ACT2",
-      "action": "【CRO/未投稿1位投入】最優先テーマを customer-churn-prevention-person（89.0pt → ?cat=booking）へ固定し、次回控えを subsidy-eligibility-ai-matching とする。",
+      "id": "DAY57-ACT4",
+      "action": "【CTO/QA同期】noteからfree-tools.htmlへの遷移時、スマホ閲覧者の離脱を防ぐためLCPを0.5秒短縮。さらに「自作の限界チェックリスト」をWebシミュレーターに追加し、公式ツールへの納得感を技術的に支援する。",
       "status": "resolved",
-      "verification_evidence": "全ページE2E・禁止ワード0件(69件)・README同期:True・構文検証:True"
-    },
-    {
-      "id": "DAY56-ACT3",
-      "action": "【CTO/サイト同期】進化ステートとWebサイト・LP（全63業種）をDay56方針で再作成し、禁止ワードゼロ・構文チェック・クラウド互換性ゲートを確認する。",
-      "status": "resolved",
-      "verification_evidence": "Web側LP同期:True / note有料記事冒頭安全同期:synced"
-    },
-    {
-      "id": "DAY56-ACT4",
-      "action": "【CMO/動画復帰後フォロー】Day56ショート動画を『YouTube完全復活＆記事60本・144スキ突破、なのに売上0円』の事実ギャップで自動公開する。",
-      "status": "resolved",
-      "verification_evidence": "X 140字整形:True / ショート台本実物監査＆検索誘導:True"
+      "verification_evidence": "free-tools.html モバイル初画面設計・PR開示・A8保護＆SEO導線実装:True"
     }
   ],
   "pending_for_next_board": []

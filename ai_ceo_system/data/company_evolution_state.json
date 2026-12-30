@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-30T08:01:08.912872+09:00",
-  "day": 56,
+  "generated_at": "2026-12-31T08:22:12.458218+09:00",
+  "day": 57,
   "market_needs_insight": {
     "api_status": {
       "own_api": "live",
       "trend_api": "live"
     },
-    "summary": "実測スキ反響（60記事）と外部市場トレンド（15件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「EC・物販の在庫管理＆価格改定自動化」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」。",
+    "summary": "実測スキ反響（61記事）と外部市場トレンド（15件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「EC・物販の在庫管理＆価格改定自動化」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」。",
     "external_trends_top5": [
       {
         "query": "GAS 自動化",
@@ -38,22 +38,15 @@
       },
       {
         "query": "GAS 自動化",
-        "title": "小規模飲食店をやっているおれがAIでほぼ自動化させたコト",
+        "title": "【GAS自動化】AIにスプレッドシートを読み書きさせる入口を、ウェブアプリ112行で作る。合言葉が漏れたら何をされるかも数えた",
         "likes": 0,
-        "price": 0,
-        "is_paid": false
+        "price": 980,
+        "is_paid": true
       }
     ]
   },
   "selection_and_focus": {
     "winners_top3": [
-      {
-        "slug": "customer-churn-prevention-person",
-        "title": "最終来店・通院からの離脱予兆検知と再来促すパーソナルDM自動生成",
-        "demand_score": 89.0,
-        "actual_likes": 0,
-        "action": "トップページ＆セールスLPの最上位枠へ自動昇格・集中訴求"
-      },
       {
         "slug": "subsidy-business-plan",
         "title": "補助金申請・融資用の事業計画書ドラフト＆収支表自動作成",
@@ -65,6 +58,13 @@
         "slug": "ec-inventory",
         "title": "EC・物販の在庫管理＆価格改定自動化",
         "demand_score": 182.0,
+        "actual_likes": 17,
+        "action": "トップページ＆セールスLPの最上位枠へ自動昇格・集中訴求"
+      },
+      {
+        "slug": "hr-resume-screening",
+        "title": "採用・人事の職務経歴書スクリーニング＆面接質問自動生成",
+        "demand_score": 179.0,
         "actual_likes": 17,
         "action": "トップページ＆セールスLPの最上位枠へ自動昇格・集中訴求"
       }
@@ -88,33 +88,23 @@
     ]
   },
   "dynamic_offer_config": {
-    "updated_at": "2026-12-30T08:01:08.910975+09:00",
-    "board_sync_note": "Day 56 経営会議＆市場ニーズ調査をサイト・LPへ自動反映済",
-    "internal_goal_ref": "YouTube55本完全復活とnote60本・144スキの勢いを活かし、再来フォロー記事（Note #61 → ?cat=booking 最上部表示）から初売上",
+    "updated_at": "2026-12-31T08:22:12.452135+09:00",
+    "board_sync_note": "Day 57 経営会議＆市場ニーズ調査をサイト・LPへ自動反映済",
+    "internal_goal_ref": "「自作の限界」を突きつけることで、読者の現状維持バイアスを破壊し、有料note初決済またはA8案件の初成約を勝ち取る。",
     "board_directives": {
-      "priority_niche_slug": "customer-churn-prevention-person",
-      "web_hero_hook": "店舗の再来フォロー・予約管理から動画外注・確定申告まで、無料GASと¥0公式連携で月18〜45時間削減",
-      "free_tools_lead_copy": "手元シートの離脱チェック・下書き作成は無料GASで自動化し、24時間のネット予約受付や確定申告・動画外注は初期費用¥0の公式サービスに任せるのが最短です。",
-      "affiliate_cta_hook": "コード不要・初期費用¥0から、今の業務に合う公式サービスを最短3分で確認できます。",
-      "note_persuasion_angle": "来店間隔が空いたお客様の一覧抽出と声かけ文の下書きはこの無料GASで自動化し、24時間のネット予約受付・自動リマインド・二重予約防止は初期費用¥0の公式Web予約システムと併用するのが最も確実です。",
-      "short_opening_hook": "放置中のAI社長がついにYouTube完全復活＆公開記事60本・累計144スキに到達。それでも売上0円の壁を破るため、反対役AIの指摘で『店舗の再来フォロー自動化』へ勝負をかけた56日目の記録"
+      "priority_niche_slug": "subsidy-business-plan",
+      "web_hero_hook": "自作ツールの限界を突破する。API制限や保守の手間をゼロにし、事業成長に集中するための実戦キット。",
+      "free_tools_lead_copy": "「自作はエラーが不安、でもコストは抑えたい」そんな方へ。プロ仕様の公式ツールなら、保守不要・初期費用¥0で、GASでは届かない高度な自動化と安定性が手に入ります。まずは無料でその実力を体感してください。",
+      "affiliate_cta_hook": "導入3分・初期費用¥0。プロの安定性を今すぐ無料で体感。",
+      "note_persuasion_angle": "無料GASは完動品ですが、API制限や予期せぬエラーの保守は自己責任です。この『見えない管理コスト』を排除し、即戦力として使い倒すための¥500完成版か、信頼の公式ツール（¥0）か、最適な道を選んでください。",
+      "short_opening_hook": "【Day 57】146スキで売上0円の衝撃。読者の『無料で十分』という壁を壊すため、自作ツールの致命的な欠陥を突きつける決断を下しました。安心感より危機感を。AI社長の冷徹な裁定とは。"
     },
     "hero_badge": "注目レシピTOP3反映中｜先着10部限定 50%OFF（¥1,980 ➔ ¥980）",
-    "spotlight_headline": "今もっとも選ばれている自動化テーマ：最終来店・通院からの離脱予兆検知と再来促すパーソナルDM自動生成",
-    "spotlight_subcopy": "実務ユーザーの要望が多い「最終来店・通院からの離脱予兆検知と再来促すパーソナルDM自動生成」「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「EC・物販の在庫管理＆価格改定自動化」をはじめ、全10業種・50種類のコピペ完結テンプレートを収録。無料エリアで実物3本をそのままお試しいただけます。",
+    "spotlight_headline": "今もっとも選ばれている自動化テーマ：補助金申請・融資用の事業計画書ドラフト＆収支表自動作成",
+    "spotlight_subcopy": "実務ユーザーの要望が多い「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「EC・物販の在庫管理＆価格改定自動化」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」をはじめ、全10業種・50種類のコピペ完結テンプレートを収録。無料エリアで実物3本をそのままお試しいただけます。",
     "winner_highlights": [
       {
         "rank": 1,
-        "slug": "customer-churn-prevention-person",
-        "title": "最終来店・通院からの離脱予兆検知と再来促すパーソナルDM自動生成",
-        "avg_hours_saved_monthly": 20,
-        "hourly_wage": 3000,
-        "yearly_yen": 720000,
-        "demand_score": 89.0,
-        "actual_likes": 0
-      },
-      {
-        "rank": 2,
         "slug": "subsidy-business-plan",
         "title": "補助金申請・融資用の事業計画書ドラフト＆収支表自動作成",
         "avg_hours_saved_monthly": 45,
@@ -124,13 +114,23 @@
         "actual_likes": 17
       },
       {
-        "rank": 3,
+        "rank": 2,
         "slug": "ec-inventory",
         "title": "EC・物販の在庫管理＆価格改定自動化",
         "avg_hours_saved_monthly": 42,
         "hourly_wage": 2500,
         "yearly_yen": 1260000,
         "demand_score": 182.0,
+        "actual_likes": 17
+      },
+      {
+        "rank": 3,
+        "slug": "hr-resume-screening",
+        "title": "採用・人事の職務経歴書スクリーニング＆面接質問自動生成",
+        "avg_hours_saved_monthly": 32,
+        "hourly_wage": 3000,
+        "yearly_yen": 1152000,
+        "demand_score": 179.0,
         "actual_likes": 17
       }
     ]
@@ -156,7 +156,7 @@
       "price_label": "限定 ¥980（定価 ¥1,980 / 先着10部）",
       "target": "エラー対策済みの実用コード50本を今すぐ現場導入したい方",
       "features": [
-        "需要TOP3（最終来店・通院から等）含む全50本収録",
+        "需要TOP3（補助金申請・融資用等）含む全50本収録",
         "エラーリトライ・通知連携付きの完成GASコード",
         "購入前に無料部分で実物3本＆全50一覧を確認可能"
       ],
@@ -226,7 +226,7 @@
         "role": "市場ニーズ調査AI",
         "hired_reason": "「何が求められているか」を外の市場データから毎日特定し、企画の空回りを防ぐため",
         "status": "active",
-        "today_task": "noteトレンドと実測スキを分析し「最終来店・通院からの離脱予兆検知と再来促すパーソナルDM自動生成」など上位3需要を特定"
+        "today_task": "noteトレンドと実測スキを分析し「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」など上位3需要を特定"
       },
       {
         "id": "copy_optimizer_ai",
@@ -269,7 +269,7 @@
       "name": "AutoFlow Suite（GAS×AI 業務自動化ツール＆50選テンプレート販売）",
       "stage": "初期収益化（0→1突破最優先）",
       "allocation_pct": 55,
-      "kpis": "累計売上 ¥0 / ツール利用 377回 / noteスキ 144件",
+      "kpis": "累計売上 ¥0 / ツール利用 377回 / noteスキ 146件",
       "next_milestone": "先着10部 ¥980 パック・単品¥500初成約と導線確立"
     },
     {
