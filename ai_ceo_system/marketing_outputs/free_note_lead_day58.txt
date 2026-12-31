@@ -1,0 +1,139 @@
+【タイトル】
+支払通知書と請求書のT番号ズレ、まだ目視で突合してる？【GASコード付】
+
+【ハッシュタグ】
+#AI活用 #業務効率化 #GAS #スプレッドシート自動化
+
+【本文】
+「支払通知書と請求書のインボイス登録番号AI照合＆適格性一括確認」に毎月どれくらいの時間を使っていますか？
+
+実務の現場では、次のようなロスが起きやすい業務です。
+・支払通知書と請求書に記載された「T＋13桁」のインボイス登録番号が1桁違いや旧番号のまま経理処理され、税務調査で仕入税額控除が否認されるリスクを抱えている。
+・外注先ごとに消費税の端数処理（切り捨て・四捨五入）や8%・10%の混在ルールが異なり、支払通知書と数円〜数百円ズレた原因の検算だけで月12時間以上を費やしている。
+・免税事業者や適格請求書発行事業者の登録取消となった取引先からの請求書を見落とし、誤って100%控除で仕訳を切ってから月次決算直前に再発行依頼・修正仕訳に追われている。
+
+1つひとつの確認作業は15分でも、積み重なると月平均で約12時間（時給4,500円換算で【年間 約648,000円相当】）を消費します。この記事では、ChatGPT・Geminiなどで即使える専用プロンプトだけでなく、Googleスプレッドシート上で通知・記録まで自動化するGAS完成コードもそのまま無料公開します。
+
+💡 読む前の30秒ガイド：手元シートの集計・突合は下の無料GASで完結します。「銀行口座・クレカ明細の自動取得やe-Tax確定申告まで初期費用¥0で試したい方」は記事末尾「■ 5」に公式クラウド会計比較をまとめています。
+
+■ 1. まず準備するスプレッドシート列設計（これだけで動きます）
+Googleスプレッドシートの1行目（A〜F列）に以下の見出しを用意します。
+【列構成】取引先名 ｜ 通知書T番号 ｜ 請求書T番号 ｜ 通知書税込金額 ｜ 請求書税込金額 ｜ 照合ステータス・差額判定
+
+■ 2. コピペで使える！「支払通知書と請求書のインボイス登録番号AI照合＆適格性一括確認」専用・実務プロンプト
+以下をそのままコピーして、対象データを貼り付けて実行してください（[要確認]フラグで人の目チェックが必要な行だけを浮き彫りにします）。
+
+```text
+あなたはインボイス制度および仕入税額控除実務に精通した熟練の経理AIアシスタントです。
+以下の【厳守判定基準】に従い、入力された「支払通知書データ」と「請求書OCRテキスト」を突合し、スプレッドシート貼り付け用のTSV形式で構造化してください。
+
+【前提役割】
+・月次支払業務における一次検収担当として、登録番号（T＋13桁）の形式不備・不一致・消費税計算のズレを1件も見逃さず抽出すること。
+
+【厳守判定基準】
+1. T番号は全角英数字やハイフン・スペースを除去し、半角大文字の「T＋半角数字13桁」に正規化すること。
+2. 税込金額はカンマや「円」を除去した純粋な半角整数で出力すること（税抜記載のみの場合は税率を掛けた税込額に換算せず[要確認]フラグを立てること）。
+3. 通知書と請求書でT番号が不一致、または片方でもT＋13桁の形式を満たさない場合は、ステータス列に必ず「[要確認]」を先頭に付けて理由を明記すること。
+4. 双方のT番号が未記載の場合は免税事業者または経過措置（80%控除）対象の可能性が高いため、「[要確認] 双方T番号なし（経過措置確認）」と出力すること。
+5. 推測によるT番号の補完や金額の自動修正は一切禁止する。不鮮明な文字や税率混在が疑われる場合は例外なく「[要確認]」扱いとすること。
+
+【出力列（タブ区切り・ヘッダーなし）】
+A列:取引先名 / B列:通知書T番号 / C列:請求書T番号 / D列:通知書税込金額 / E列:請求書税込金額 / F列:照合ステータス・差額判定
+
+【入力例】
+支払通知書：株式会社サンプル企画 / 登録番号：T1-2345-6789-0123 / 支払予定額：110,000円（税込10%）
+請求書OCR：株式会社ｻﾝﾌﾟﾙ企画 御中 / T１２３４５６７８９０１２３ / ご請求合計 110,000円（うち消費税10% 10,000円）
+
+【期待出力例】
+株式会社サンプル企画	T1234567890123	T1234567890123	110000	110000	[完全一致] AI事前確認OK（10%税込）
+```
+
+■ 3. スプレッドシート自動処理＆メール通知 GAS 完成コード
+スプレッドシート上部メニューの「拡張機能」＞「Apps Script」を開き、下記のコードを貼り付けて保存してください。トリガー（毎日午前8時など）を設定すれば、確認漏れ・処理完了が自動でメール通知されます。
+
+```javascript
+function runAutoWorkflow() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = ss.getActiveSheet();
+  const data = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet().getDataRange().getValues();
+  const tNumberRegex = /^T\d{13}$/;
+  const completedPrefixes = ['[完全一致]', '[対象外]', 'DONE'];
+  const alertRows = [];
+
+  try {
+    for (let i = 1; i < data.length; i++) {
+      const rowNum = i + 1;
+      const vendor = String(data[i][0] || '').trim();
+      const rawNoticeT = String(data[i][1] || '').trim();
+      const rawInvoiceT = String(data[i][2] || '').trim();
+      const noticeAmount = Number(String(data[i][3] || '0').replace(/[,円\s]/g, ''));
+      const invoiceAmount = Number(String(data[i][4] || '0').replace(/[,円\s]/g, ''));
+      const currentStatus = String(data[i][5] || '').trim();
+
+      if (!vendor) continue;
+      if (completedPrefixes.some(prefix => currentStatus.startsWith(prefix))) {
+        continue;
+      }
+
+      const normNoticeT = rawNoticeT.replace(/[ー－‐―\s-]/g, '').replace(/[Ａ-Ｚａ-ｚ０-９]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0)).toUpperCase();
+      const normInvoiceT = rawInvoiceT.replace(/[ー－‐―\s-]/g, '').replace(/[Ａ-Ｚａ-ｚ０-９]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0)).toUpperCase();
+
+      const isNoticeTValid = tNumberRegex.test(normNoticeT);
+      const isInvoiceTValid = tNumberRegex.test(normInvoiceT);
+      const diff = invoiceAmount - noticeAmount;
+
+      let statusText = '';
+      if (!isNoticeTValid && !isInvoiceTValid) {
+        statusText = '[要確認] 双方T番号未登録（免税事業者・80%経過措置対象か確認）';
+      } else if (!isNoticeTValid || !isInvoiceTValid) {
+        statusText = `[要確認] T番号形式不備または片側未入力 (通知:${normNoticeT || '空'} / 請求:${normInvoiceT || '空'})`;
+      } else if (normNoticeT !== normInvoiceT) {
+        statusText = `[要確認] T番号不一致 (通知:${normNoticeT} ≠ 請求:${normInvoiceT})`;
+      } else if (isNaN(noticeAmount) || isNaN(invoiceAmount) || noticeAmount <= 0) {
+        statusText = '[要確認] 金額数値エラー（税込金額を確認してください）';
+      } else if (diff !== 0) {
+        const sign = diff > 0 ? '+' : '';
+        statusText = `[要確認] 金額不一致 差額:${sign}${diff.toLocaleString()}円 (T番号一致:${normInvoiceT})`;
+      } else {
+        statusText = `[完全一致] T番号・金額OK (${normInvoiceT} / ${invoiceAmount.toLocaleString()}円)`;
+      }
+
+      sheet.getRange(rowNum, 6).setValue(statusText);
+
+      if (statusText.startsWith('[要確認]')) {
+        alertRows.push(`・${rowNum}行目 ${vendor}: ${statusText}`);
+      }
+    }
+
+    if (alertRows.length > 0) {
+      const recipient = Session.getActiveUser().getEmail() || ss.getOwner().getEmail();
+      if (recipient) {
+        const subject = `【インボイス照合アラート】要確認が${alertRows.length}件あります`;
+        const body = `支払通知書と請求書の自動照合で不一致・要確認が見つかりました。\n\n${alertRows.join('\n')}\n\nシートURL: ${ss.getUrl()}`;
+        MailApp.sendEmail(recipient, subject, body);
+      }
+    }
+  } catch (e) {
+    const recipient = Session.getActiveUser().getEmail();
+    if (recipient) {
+      MailApp.sendEmail(recipient, '【エラー通知】インボイス照合GAS実行失敗', `エラー内容: ${e.message}\nスタック: ${e.stack}`);
+    }
+    throw e;
+  }
+}
+```
+
+■ 4. 現場導入でつまずかないポイント
+・【罠1：T番号のハイフン・全角混在と「1円端数ズレ」の誤検知】取引先からの請求書OCRデータでは「T１２３４-５６７８-９０１２３」のように全角やハイフンが混ざり、単純比較だと全件エラーになります。本コードでは正規化処理を内蔵していますが、外注先と自社で「切り捨て／四捨五入」の端数ルールが異なり1円差が出る場合は、人間が内容確認後にF列の先頭を「DONE」や「[対象外]」へ書き換える運用にしてください。毎日トリガーで回しても完了行はスキップされ上書きされません。
+・【罠2：単体GASの限界と後続業務（外注先への再発行依頼・会計連携）の分断】無料GASでインボイス照合や外注依頼書の自動生成までは構築できても、実際のPDF読取・修正連絡の実行・会計ソフト取込まで繋ぐ体系的なAI活用には限界があります。自社フロー全体を手間なく一括自動化したい方向けの有料パックと、負担¥0でプロ相談や無料セミナーを試せる比較ページの2つを用意しましたので、自社規模に合う導入ステップを見極めてみてください。
+
+📌 導入判断のポイント：無料GASで外注依頼書を自動生成しても、制作実行や体系的なAI活用には限界があります。手間なく複数業務を一括導入できる有料版と、負担¥0でプロ相談や無料セミナーを試せる比較ページの2つを用意しました。
+
+※正直にお伝えすると、上のGASは「手元シート内の集計やチェック」には非常に有効ですが、銀行口座・クレジットカード明細の自動取り込み、電子帳簿保存法の要件対応、e-Tax向けの確定申告書作成までを個人コードで保守し続けるのは現実的ではありません。
+
+■ 5. 次に取るべき2つの選択肢（無料公式連携 or 全50選パック）
+① 外部口座連携・確定申告まで負担ゼロで完結させたい方（初期費用¥0の公式クラウド確定申告を比較）👇
+[▶ 【無料お試し登録OK】銀行・クレカ自動連携＆確定申告の定番クラウド会計を見る](https://toproad-creator.github.io/autoflow-ai-ceo/free-tools.html?cat=accounting)
+
+② 経理だけでなく見積・請求・補助金・採用まで全10業種50業務をGASで一括自動化したい方（先着10部限定 ¥980・通常¥1,980）👇
+[▶ 【先着10部限定 ¥980】全10業種50業務の完成GAS＆プロンプト完全版を見る](https://note.com/toproad_1989/n/n5d0e28a74f91)

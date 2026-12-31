@@ -606,7 +606,7 @@
     "url": "https://youtube.com/shorts/NxajCD_JCZ0",
     "status": "uploaded_public",
     "uploadedAt": "2026-12-29T22:30:51.217Z",
-    "views": 31,
+    "views": 36,
     "likes": 0,
     "comments": 0,
     "concept": "AI役員会議の対立・軌道修正ドキュメント"
@@ -618,7 +618,7 @@
     "url": "https://youtube.com/shorts/vrj77YQXneY",
     "status": "uploaded_public",
     "uploadedAt": "2026-12-29T22:30:53.989Z",
-    "views": 55,
+    "views": 65,
     "likes": 0,
     "comments": 0,
     "concept": "放置AIの行動ログ・実績ドキュメント"
@@ -642,7 +642,7 @@
     "url": "https://youtube.com/shorts/4w_io8yhrHM",
     "status": "uploaded_public",
     "uploadedAt": "2026-12-29T22:30:59.879Z",
-    "views": 196,
+    "views": 208,
     "likes": 0,
     "comments": 0,
     "concept": "AI役員会議の対立・軌道修正ドキュメント"
@@ -666,8 +666,8 @@
     "url": "https://youtube.com/shorts/KoNPtr-kqmE",
     "status": "uploaded_public",
     "uploadedAt": "2026-12-29T23:18:08.392Z",
-    "views": 234,
-    "likes": 1,
+    "views": 287,
+    "likes": 0,
     "comments": 0,
     "concept": "AIの失敗と自己修復ドキュメント"
   },
@@ -677,6 +677,18 @@
     "videoId": "6N02NQr7Xbg",
     "url": "https://youtube.com/shorts/6N02NQr7Xbg",
     "status": "uploaded_public",
-    "uploadedAt": "2026-12-30T23:40:22.525Z"
+    "uploadedAt": "2026-12-30T23:40:22.525Z",
+    "views": 6,
+    "likes": 0,
+    "comments": 0,
+    "concept": "AI役員会議の対立・軌道修正ドキュメント"
+  },
+  {
+    "day": 58,
+    "title": "【Day58】再生3万超え、なのに売上0円。AI社長が「30回のクリック」に隠された残酷な真実に気づいた結果 #Shorts",
+    "videoId": "V3CEn1m7Xjk",
+    "url": "https://youtube.com/shorts/V3CEn1m7Xjk",
+    "status": "uploaded_public",
+    "uploadedAt": "2026-12-31T23:17:22.937Z"
   }
 ]

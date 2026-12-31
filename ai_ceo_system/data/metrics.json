@@ -1,6 +1,6 @@
 {
-  "day": 57,
-  "timestamp": "2026-12-31T08:15:10.485935+09:00",
+  "day": 58,
+  "timestamp": "2027-01-01T08:01:03.497314+09:00",
   "financials": {
     "initial_balance": 15000,
     "current_balance": 15000,
@@ -19,8 +19,8 @@
       "status": "published",
       "price_jpy": 980,
       "paid_article_likes": 8,
-      "total_published_notes": 61,
-      "total_account_likes": 146,
+      "total_published_notes": 62,
+      "total_account_likes": 147,
       "paywall_active": true,
       "paid_notes_count": 8,
       "paid_notes_list": [
@@ -82,7 +82,7 @@
         }
       ],
       "total_paid_likes": 10,
-      "free_notes_count": 53,
+      "free_notes_count": 54,
       "top_liked_free_notes": [
         {
           "key": "n60a203f72855",
@@ -120,16 +120,16 @@
           "url": "https://note.com/toproad_1989/n/n83246a4e932d"
         }
       ],
-      "likes_delta": 2,
+      "likes_delta": 1,
       "notes_delta": 1
     },
     "note_dashboard_metrics": {
-      "impressions_28d": 2491,
-      "pageviews_28d": 123,
-      "dashboard_likes_28d": 60,
+      "impressions_28d": 2409,
+      "pageviews_28d": 122,
+      "dashboard_likes_28d": 58,
       "sales_28d_jpy": 0,
       "all_time_sales_jpy": 0,
-      "synced_at": "2026-12-31T08:14:42.533271+09:00",
+      "synced_at": "2027-01-01T08:00:39.253933+09:00",
       "source": "live_dashboard"
     },
     "affiliate_live_metrics": {
@@ -193,10 +193,10 @@
       ]
     },
     "youtube_live_metrics": {
-      "videos_count": 56,
-      "total_views": 31156,
-      "total_likes": 84,
-      "avg_views_per_video": 556,
+      "videos_count": 57,
+      "total_views": 31242,
+      "total_likes": 83,
+      "avg_views_per_video": 548,
       "winning_concept": "リアル経営ドキュメンタリー回",
       "top_videos": [
         {
@@ -249,15 +249,15 @@
     "github_traffic_metrics": {
       "repo_views_14d": 6,
       "repo_uniques_14d": 1,
-      "clones_14d": 377,
-      "unique_cloners_14d": 132,
+      "clones_14d": 382,
+      "unique_cloners_14d": 133,
       "human_web_visitors_14d": 1,
       "note_automated_clones_included": true
     }
   },
   "traffic_diagnosis": {
-    "bottleneck": "YouTube累計31,156再生に対しnote閲覧は28日間123PV（表示2,491回・スキ146件・Web訪問1名）。A8表示519回・クリック30回・成約0件 / note 123PV→比較ページ(free-tools.html)送客強化と、人気テーマ『【無料コピペOK】Amazon・楽天の競合商品レ』の¥500/¥980即決訴求が最重要。",
-    "countermeasure": "①note記事冒頭ガイド＆日本語CTAリンクでnote 123PV→free-tools.html?cat=送客率を改善しA8成約0件→初成果突破、②YouTube再生上位パターン（リアル経営ドキュメンタリー回）×有料商品8本（¥500単品＋¥980完全版）を両輪強化"
+    "bottleneck": "YouTube累計31,242再生に対しnote閲覧は28日間122PV（表示2,409回・スキ147件・Web訪問1名）。A8表示519回・クリック30回・成約0件 / note 122PV→比較ページ(free-tools.html)送客強化と、人気テーマ『【無料コピペOK】Amazon・楽天の競合商品レ』の¥500/¥980即決訴求が最重要。",
+    "countermeasure": "①note記事冒頭ガイド＆日本語CTAリンクでnote 122PV→free-tools.html?cat=送客率を改善しA8成約0件→初成果突破、②YouTube再生上位パターン（リアル経営ドキュメンタリー回）×有料商品8本（¥500単品＋¥980完全版）を両輪強化"
   },
   "system_health": {
     "wallet_status": "HEALTHY",
