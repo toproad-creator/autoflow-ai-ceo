@@ -22,13 +22,13 @@
       "id": "DAY58-ACT3",
       "action": "【CMO/動画・note】新記事#63（外注依頼・検収テーマ）および既存無料記事を「完動GAS＋列設計＋¥500/¥980二段リンク＋文脈一致1案件（free-tools.html経由）の最大2出口」へ刷新し、YouTubeショートはリアル対立ドキュメント構成と控えめな「noteで『Toproad公式』検索」記録案内、X（140字厳守）での削減時間・無料ツールオファー投稿を実行する。",
       "status": "resolved",
-      "verification_evidence": "単品¥500有料note実稼働:7本 / LP＆ツール¥500導線実装:True / 高スキ無料記事リンク一致:True"
+      "verification_evidence": "全ページE2E・禁止ワード0件(69件)・README同期:True・構文検証:True"
     },
     {
       "id": "DAY58-ACT4",
       "action": "【CTO/QA同期】QAアクセス遮断後の純粋な実読者計測を前提に、全62本超の無料note記事末尾が最大2出口・A8直リンク禁止（必ずfree-tools.html経由）を遵守しているか自動点検し、free-tools.html・pro-pack.html・note記事間のリンク整合性を一斉同期する。",
       "status": "resolved",
-      "verification_evidence": "free-tools.html モバイル初画面設計・PR開示・A8保護＆SEO導線実装:True"
+      "verification_evidence": "無料note記事の実用GASコード＆列設計監査:True / 高スキ無料記事リンク一致:True"
     },
     {
       "id": "DAY58-FIX-PAID_NOTE_SYNC",
