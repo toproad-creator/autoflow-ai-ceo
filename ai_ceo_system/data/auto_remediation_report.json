@@ -1,7 +1,7 @@
 {
-  "executed_at": "2027-01-01T08:08:48.011606+09:00",
+  "executed_at": "2027-01-01T12:29:31.608064+09:00",
   "day": 58,
-  "all_gates_passed": false,
+  "all_gates_passed": true,
   "detected_issues_input_count": 1,
   "checks": {
     "web_funnel": {
@@ -25,23 +25,16 @@
     },
     "paid_note_sync": {
       "task": "有料note（¥980）タイトル・無料冒頭の需要TOP3安全同期（有料エリア保護付）",
-      "status": "aborted_safety_guard",
-      "ok": false,
-      "detail": {
-        "status": "aborted_safety_guard",
-        "detail": {
-          "ok": false,
-          "reason": "no_editor"
-        }
-      }
+      "status": "skipped_github_actions",
+      "ok": true
     },
     "cloud_ci_gate": {
       "task": "クラウド（GitHub Actions）互換コード・YAML設定・直近稼働検証ゲート",
       "workflow_repaired": false,
       "workflow_ok": true,
       "bare_cloud_imports": [],
-      "latest_ci_run_id": 52892723590,
-      "latest_ci_conclusion": "success",
+      "latest_ci_run_id": null,
+      "latest_ci_conclusion": "unknown",
       "ok": true
     },
     "syntax_gate": {
@@ -54,7 +47,7 @@
       "task": "消費者・ビジネス目線の実物品質監査（ツールTOP3・X自然文・ショート台本・無料記事コード・会議重複防止）＆自律修正",
       "simulator_has_top3": true,
       "short_script_valid": true,
-      "short_script_regenerated": true,
+      "short_script_regenerated": false,
       "short_script_concept": "放置AIの行動ログ・実績ドキュメント",
       "short_script_reasons": [],
       "board_agenda_unique": true,
@@ -63,9 +56,7 @@
       "free_note_reason": "ok",
       "specialist_links_matched": true,
       "specialist_link_mismatches": [],
-      "auto_fixed": [
-        "Day58 YouTubeショート台本の不具合・重複を検出し、ユニーク台本へ即座に自動再生成完了"
-      ],
+      "auto_fixed": [],
       "ok": true
     }
   },
@@ -77,7 +68,7 @@
     },
     {
       "category": "X文面品質＆YouTubeショート実物監査",
-      "status": "repaired",
+      "status": "auto_applied",
       "detail": "Day58動画は『放置AIの行動ログ・実績ドキュメント』テーマで有料切れ端0・クリック不可誘導0・前日重複0を実物検査で合格済み（タイトル: 【Day58】再生3万超え、なのに売上0円。AI社長が「30回のクリック」に隠された残酷…）。"
     },
     {
@@ -87,16 +78,9 @@
     }
   ],
   "backlog_summary": {
-    "total": 5,
+    "total": 4,
     "resolved": 4,
-    "pending": 1
+    "pending": 0
   },
-  "pending_for_next_board": [
-    {
-      "id": "DAY58-FIX-PAID_NOTE_SYNC",
-      "action": "【自己修復未完】有料note（¥980）タイトル・無料冒頭の需要TOP3安全同期（有料エリア保護付）",
-      "status": "pending",
-      "verification_evidence": "{\"task\": \"有料note（¥980）タイトル・無料冒頭の需要TOP3安全同期（有料エリア保護付）\", \"status\": \"aborted_safety_guard\", \"ok\": false, \"detail\": {\"status\": \"aborted_safety_guard\", \"detail\": {\"ok\": false, \"reason\":"
-    }
-  ]
+  "pending_for_next_board": []
 }

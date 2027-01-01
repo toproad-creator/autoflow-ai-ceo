@@ -1,6 +1,6 @@
 {
   "day": 58,
-  "timestamp": "2027-01-01T08:01:03.497314+09:00",
+  "timestamp": "2027-01-01T12:28:09.317998+09:00",
   "financials": {
     "initial_balance": 15000,
     "current_balance": 15000,
@@ -19,7 +19,7 @@
       "status": "published",
       "price_jpy": 980,
       "paid_article_likes": 8,
-      "total_published_notes": 62,
+      "total_published_notes": 63,
       "total_account_likes": 147,
       "paywall_active": true,
       "paid_notes_count": 8,
@@ -82,7 +82,7 @@
         }
       ],
       "total_paid_likes": 10,
-      "free_notes_count": 54,
+      "free_notes_count": 55,
       "top_liked_free_notes": [
         {
           "key": "n60a203f72855",
@@ -120,7 +120,7 @@
           "url": "https://note.com/toproad_1989/n/n83246a4e932d"
         }
       ],
-      "likes_delta": 1,
+      "likes_delta": 0,
       "notes_delta": 1
     },
     "note_dashboard_metrics": {
@@ -129,8 +129,7 @@
       "dashboard_likes_28d": 58,
       "sales_28d_jpy": 0,
       "all_time_sales_jpy": 0,
-      "synced_at": "2027-01-01T08:00:39.253933+09:00",
-      "source": "live_dashboard"
+      "source": "cached"
     },
     "affiliate_live_metrics": {
       "synced_at": "2026-12-25T10:09:00+09:00",
