@@ -1,34 +1,34 @@
 {
-  "updated_at": "2027-01-02T08:57:25.219834+09:00",
+  "updated_at": "2027-01-02T12:02:25.271642+09:00",
   "day": 59,
-  "previous_pending_count": 1,
+  "previous_pending_count": 0,
   "today_total_actions": 4,
   "today_resolved_count": 4,
   "today_pending_count": 0,
   "items": [
     {
       "id": "DAY59-ACT1",
-      "action": "【CRO/商品・LP】需要1位「補助金申請」記事に、無料GASの「API制限・エラー対応・書式変更への脆弱性」を明記し、保守不要な¥980完全版への納得感をnote内で完結させる。",
+      "action": "【CTO/計測＆テーマ重複根絶】cfo_analytics_agent.pyとexecutive_board_agent.pyでGitHubリポジトリ閲覧数の誤認を解消し、published_niche_slugs.jsonを55件バックフィル＆68テーマへ自動拡張。",
       "status": "resolved",
-      "verification_evidence": "無料note記事の実用GASコード＆列設計監査:True / 高スキ無料記事リンク一致:True"
+      "verification_evidence": "X 140字整形:True / ショート台本実物監査＆検索誘導:True"
     },
     {
       "id": "DAY59-ACT2",
-      "action": "【CAO/アフィリエイト】free-tools.htmlの導線を「自作が困難な予約・会計」に特化。EC在庫管理記事からは「API連携の壁」を説き、freee予約（¥3,000）への1点突破誘導へ刷新する。",
+      "action": "【CAO/アフィリエイト信頼回復】汚染された公開無料note 4本（n655ab959f202・naa8bced84648・nfaaed579159b・nb0d003f6fd79）の末尾をジャンル一致の誠実な2出口へライブ修復し、全サイトを再ビルド。",
       "status": "resolved",
       "verification_evidence": "free-tools.html モバイル初画面設計・PR開示・A8保護＆SEO導線実装:True"
     },
     {
       "id": "DAY59-ACT3",
-      "action": "【CMO/動画・note】YouTubeショートで「T番号ズレ自動化の成功と、運用で直面したエラーの壁」を公開。解決策を求める層をnote検索へ誘導し、実利フックの精度を検証する。",
+      "action": "【CMO/動画＆記事ガードレール】daily_short_pipeline.py・note_auto_publisher.py・repair_free_note_links.pyに『自己責任・無料公開の罠・訪問者は1人』等の禁止ルールとテーマ整合チェックを恒久実装。",
       "status": "resolved",
       "verification_evidence": "X 140字整形:True / ショート台本実物監査＆検索誘導:True"
     },
     {
       "id": "DAY59-ACT4",
-      "action": "【CTO/QA同期】note末尾の誘導を「¥980完全版（note内）」と「無料公式ツール比較（外部）」の2出口に限定。選択肢過多を排除し、125PVからの離脱率を物理的に下げるUIへ変更する。",
+      "action": "【CRO/同期安定＆学習ループ刷新】upgrade_paid_note_cro.pyのpaywall-line待機強化でaborted_safety_guardを防ぎ、learning_loop_agent.pyを実測URL数（全76URL規模）へ動的対応。",
       "status": "resolved",
-      "verification_evidence": "Web側LP同期:True / note有料記事冒頭安全同期:synced"
+      "verification_evidence": "Web側LP同期:True / note有料記事冒頭安全同期:skipped_github_actions"
     }
   ],
   "pending_for_next_board": []

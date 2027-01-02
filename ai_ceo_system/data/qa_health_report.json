@@ -1,7 +1,7 @@
 {
-  "inspected_at": "2027-01-02T08:45:36.496816+09:00",
-  "total_urls_checked": 71,
-  "urls_ok_count": 71,
+  "inspected_at": "2027-01-02T12:01:52.557669+09:00",
+  "total_urls_checked": 76,
+  "urls_ok_count": 76,
   "broken_urls": [],
   "live_note_articles_check": [
     {
@@ -13,6 +13,18 @@
       "likes": 8,
       "price": 980,
       "is_paid": true,
+      "is_thin_boilerplate": false,
+      "healthy": true
+    },
+    {
+      "key": "n655ab959f202",
+      "url": "https://note.com/toproad_1989/n/n655ab959f202",
+      "title": "外注の「著作権譲渡」漏れと「納品物チェック」の工数、GASとAIで自動",
+      "has_thumbnail": true,
+      "clickable_links_count": 2,
+      "likes": 1,
+      "price": 0,
+      "is_paid": false,
       "is_thin_boilerplate": false,
       "healthy": true
     },
@@ -765,19 +777,19 @@
     "status": "skipped_no_playwright"
   },
   "windows_scheduler_check": {
-    "registered": true,
-    "raw_summary": "\nフォルダー\\\nホスト名:                                       DESKTOP-T8LTA9P\nタスク名:                                       \\Antigravity_AI_CEO_Daily\n次回の実行時刻:                                 2027/01/03 8:00:00\n状態:                                           実行中\nログオン モード:                                対話型のみ\n前回の実行時刻:                                 2027/01/02 8:42:55\n前回の結果:                                     267009\n作成者:                                         DESKTOP-T8LTA9P\\山内　裕加里\n実行するタスク:                                 C:\\Users\\yukar\\AppData\\Local\\Programs\\Python\\Python314\\python.exe C:\\Users\\yukar\\Deskt"
+    "status": "cloud_linux_env"
   },
   "github_actions_check": {
     "status": "checked",
-    "run_id": 53082139440,
+    "run_id": 53225250178,
     "latest_conclusion": "success",
-    "updated_at": "2027-01-01T03:29:49Z",
-    "html_url": "https://github.com/toproad-creator/autoflow-ai-ceo/actions/runs/53082139440",
+    "updated_at": "2027-01-02T00:49:12Z",
+    "html_url": "https://github.com/toproad-creator/autoflow-ai-ceo/actions/runs/53225250178",
     "healthy": true
   },
   "detected_issues": [
-    "【最重要課題：未収益】実ユーザー反響は note 63本（累計スキ147件 / 有料8本・スキ10件）・GitHubページ訪問1名（自動clone除く）に対し売上¥0。最上位反応テーマ『【無料コピペOK】Amazon・楽天の競合商』からの¥500単品決済および¥980完全版への納得導線強化が必要です。"
+    "【AI頭脳フォールバック警告】直近の役員会議（day59_meeting.json）がAIモデルではなく定型文エンジン（GEMINI_CARBON_FRONTIER_BOARD [提案:Gemini Carbon / 反対役:Gemini Carbon Devil's Advocate / CEO裁定:Gemini Carbon]）で動作していました。",
+    "【最重要課題：未収益】実ユーザー反響は note 64本（累計スキ148件 / 有料8本・スキ10件）・GitHubページ訪問1名（自動clone除く）に対し売上¥0。最上位反応テーマ『【無料コピペOK】Amazon・楽天の競合商』からの¥500単品決済および¥980完全版への納得導線強化が必要です。"
   ],
   "overall_healthy": true
 }
