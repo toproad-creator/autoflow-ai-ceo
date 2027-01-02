@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T07:45:33.013641+09:00",
+  "updated_at": "2027-01-02T09:45:57.541266+09:00",
   "niches": [
     {
       "slug": "mixed-receipt-ai-allocation",
@@ -143,6 +143,36 @@
       "slug": "rough-idea-creative-brief-gen",
       "title": "断片的な着想メモから外注用クリエイティブ制作指示書＆構成案の生成",
       "avg_hours_saved_monthly": 16,
+      "hourly_wage": 3200
+    },
+    {
+      "slug": "ec-history-tax-import-generator",
+      "title": "EC購入履歴のAI勘定科目判定とクラウド会計インポート用データ一括作成",
+      "avg_hours_saved_monthly": 20,
+      "hourly_wage": 2800
+    },
+    {
+      "slug": "post-treatment-care-line-auto",
+      "title": "施術後のパーソナル自宅ケア指示書AI生成とLINE公式アカウント自動配信",
+      "avg_hours_saved_monthly": 28,
+      "hourly_wage": 3500
+    },
+    {
+      "slug": "gig-platform-revenue-reconciliat",
+      "title": "副業サイト売上と銀行入金明細のAI突合による手数料・源泉徴収漏れ検知",
+      "avg_hours_saved_monthly": 12,
+      "hourly_wage": 2500
+    },
+    {
+      "slug": "ad-creative-ab-test-briefing",
+      "title": "SNS広告ABテスト結果のAI分析と次期外注クリエイティブ指示書の自動構成",
+      "avg_hours_saved_monthly": 22,
+      "hourly_wage": 4000
+    },
+    {
+      "slug": "outsourcing-deadline-risk-manage",
+      "title": "外注進捗からの納期遅延リスクAI判定と納期調整・交渉メールの自動生成",
+      "avg_hours_saved_monthly": 18,
       "hourly_wage": 3200
     }
   ]

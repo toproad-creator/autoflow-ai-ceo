@@ -162,7 +162,7 @@ def run_autonomous_day_cycle(day: int | None = None, cloud_cron: bool = False, b
     human_uniques = gh_meta.get("human_web_visitors_14d", gh_meta.get("repo_uniques_14d", 89))
     log_step(
         f"[2/9 CFO Audit] Balance: ¥{balance:,} | Revenue: ¥{total_revenue:,} | Price: ¥{price_jpy:,} | "
-        f"Note Articles: {total_notes} (Likes: {total_likes} [{likes_delta:+d}] | Paid SKUs: {paid_notes_count}) | Web Uniques: {human_uniques}"
+        f"Note Articles: {total_notes} (Likes: {total_likes} [{likes_delta:+d}] | Paid SKUs: {paid_notes_count}) | GH Repo Uniques: {human_uniques}"
     )
 
     published_notes = fetch_all_published_notes()
@@ -429,7 +429,7 @@ def run_autonomous_day_cycle(day: int | None = None, cloud_cron: bool = False, b
 {note_bullets}
 - **YouTubeショート実測アナリティクス:** 計 {len(uploaded_shorts)}本 公開中 / **累計 {yt_total_views:,} 再生**（1本平均 {yt_avg_views:,}再生 / 最多再生パターン: `{yt_win_concept}`）
 {short_bullets}
-- **Web＆GitHubアクセス実態:** 実ページ訪問ユニーク {human_uniques}名（14日間）※GitHub Actions自動clone含む合計 {gh_clones}回
+- **GitHub開発リポジトリ計測(14日間):** リポジトリ閲覧ユニーク {human_uniques}名 / 自動処理含むclone計 {gh_clones}回（※公開Webサイトの訪問者数は別途A8・note送客で計測）
 - **全自動E2E動作点検ステータス:** {qa_report['urls_ok_count']}/{qa_report['total_urls_checked']} URL正常稼働（JSエラー: {len(qa_report['browser_e2e'].get('js_console_errors', []))}件）
 
 ---

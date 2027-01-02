@@ -543,10 +543,40 @@ def apply_board_angle_to_note(note_key: str, angle_text: str = "") -> dict:
     }
 
 
+def _resolve_clean_footer_angle(mode: str, note_angle: str = "") -> str:
+    defaults = {
+        "specialist": "まずは上の無料プロンプト＆GASで手元シートの自動化を試し、運用をさらに広げるならエラー監視・通知まで揃った専用キットまたは全50選完全版を選ぶのが最短です。",
+        "outsourcing": "進行管理や依頼シート作成・納品チェックはこの無料GASで効率化し、デザイン・動画編集・専門開発の制作実行は無料登録で相場比較できる公式サービスを併用するのが最短です。",
+        "accounting": "手元シートの集計・突合はこの無料GASで効率化し、銀行口座・クレカ明細の自動連携や電子帳簿対応・e-Tax確定申告は初期費用¥0の公式クラウド会計を併用するのが最も確実です。",
+        "booking": "既存台帳からの確認・声かけ文作成はこの無料GASで自動化し、24時間のネット予約受付・空き枠更新・二重予約防止は初期費用¥0の公式Web予約システムと併用するのが最も確実です。",
+        "ai_learning": "定型データの整理・下書きは上の無料GASでそのまま活用し、我流を卒業して実務応用を体系的に身につけたい場合は無料オンラインセミナーを併用するのが最も近道です。",
+        "ai_media": "ネタ収集・台本整理は上の無料GASで即効率化し、記事生成〜動画公開まで毎朝自動で回す実働環境や他業種展開は下の2つから目的に合わせて選べます。",
+        "business_general": "手元の単一シート集計は上の無料GASで今日からそのまま動かし、複数業種への一括展開や外部連携・専門制作が必要な領域だけ公式無料サービスを併用すると無理なく効率化できます。",
+    }
+    raw = str(note_angle or "").strip()
+    if not raw:
+        return defaults.get(mode, defaults["business_general"])
+    fear_words = ("自己責任", "エラー続出", "致命的", "無料公開の罠", "追い込", "強引に")
+    if any(w in raw for w in fear_words):
+        return defaults.get(mode, defaults["business_general"])
+    if mode != "specialist" and ("500" in raw or "ワンコイン" in raw):
+        return defaults.get(mode, defaults["business_general"])
+    cross_mismatch = (
+        (mode == "accounting" and any(w in raw for w in ("外注", "デザイン", "予約", "セミナー")))
+        or (mode == "outsourcing" and any(w in raw for w in ("確定申告", "e-Tax", "法規制", "口座連携", "予約")))
+        or (mode == "booking" and any(w in raw for w in ("確定申告", "e-Tax", "法規制", "外注", "口座連携")))
+        or (mode == "ai_learning" and any(w in raw for w in ("確定申告", "e-Tax", "法規制", "予約")))
+    )
+    if cross_mismatch:
+        return defaults.get(mode, defaults["business_general"])
+    return raw
+
+
 def _build_clean_two_exit_footer_html(mode: str, note_angle: str = "", specialist_url: str = "", specialist_label: str = "") -> str:
+    safe_angle = _resolve_clean_footer_angle(mode, note_angle)
     angle_block = (
-        f"<p><strong>📌 導入判断のポイント：</strong>{html_lib.escape(note_angle)}</p><p><br></p>"
-        if note_angle
+        f"<p><strong>📌 導入判断のポイント：</strong>{html_lib.escape(safe_angle)}</p><p><br></p>"
+        if safe_angle
         else ""
     )
     paid_50_label = "▶ 【先着10部限定 ¥980】全10業種50業務の完成GAS＆プロンプト完全版を見る"

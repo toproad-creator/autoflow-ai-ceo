@@ -153,7 +153,7 @@ class ExecutiveBoardAgent:
         gemini_key = os.getenv("GEMINI_API_KEY", "").strip()
         if gemini_key:
             for model_name in preferred_models:
-                timeout_sec = 65 if "gemini-4" in model_name else 45
+                timeout_sec = 35
                 for attempt in range(2):
                     try:
                         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={gemini_key}"
@@ -182,16 +182,18 @@ class ExecutiveBoardAgent:
                         except Exception:
                             pass
                         print(f"[ExecutiveBoard] Model ({model_name} try {attempt + 1}) call warning: {e}")
-                        if e.code == 429 and "limit: 0" in err_body:
+                        if e.code == 404 or (
+                            e.code == 429 and ("limit: 0" in err_body or "exceeded your current quota" in err_body.lower())
+                        ):
                             break
                         if e.code in (429, 503) and attempt == 0:
-                            time.sleep(2.5)
+                            time.sleep(2.0)
                             continue
                         break
                     except Exception as e:
                         print(f"[ExecutiveBoard] Model ({model_name} try {attempt + 1}) call warning: {e}")
                         if attempt == 0:
-                            time.sleep(2.5)
+                            time.sleep(2.0)
                             continue
                         break
 
@@ -278,7 +280,26 @@ class ExecutiveBoardAgent:
                     published_slugs = set(json.load(sf).get("slugs", []))
             except Exception:
                 published_slugs = set()
-        unposted_cand = [n for n in ranked_all if n.get("slug") not in published_slugs]
+        published_cores = set()
+        try:
+            from note_auto_publisher import NoteAutoPublisherAgent
+            _nap = NoteAutoPublisherAgent()
+            for _it in _nap.fetch_published_titles():
+                if _it.get("title"):
+                    published_cores.add(_nap._normalize_topic_core(_it["title"]))
+        except Exception:
+            pass
+        def _is_unposted_niche(n_item: dict) -> bool:
+            sl_val = n_item.get("slug")
+            if not sl_val or sl_val in published_slugs:
+                return False
+            nt_val = n_item.get("title", "")
+            nc_clean = re.sub(r"【[^】]*】", "", nt_val).split("をAIとGASで")[0].split("をChatGPT")[0]
+            nc_core = re.sub(r"[\s・＆&/／：:「」『』（）()]+", "", nc_clean).lower()[:18]
+            if nc_core and nc_core in published_cores:
+                return False
+            return True
+        unposted_cand = [n for n in ranked_all if _is_unposted_niche(n)]
         ranked_cand = unposted_cand if unposted_cand else ranked_all
         cand_slugs_list = [f"{n.get('slug')}（{n.get('title', '')[:24]}）" for n in ranked_cand[:10] if n.get("slug")]
         candidate_slugs_str = ", ".join(cand_slugs_list) or "daily-report-summary, mercari-yahoo-listing, press-release-writer"
@@ -294,9 +315,9 @@ class ExecutiveBoardAgent:
 - A8実測[{aff_period}]: 表示 {aff_imp}回 / クリック {aff_clk}回（CTR {aff_ctr:.2f}%） / 未確定 {aff_unconf_cnt}件(¥{aff_unconf_jpy:,}) / 確定 {aff_conf_cnt}件(¥{aff_conf_jpy:,}) ※12/25より自動QAノイズ除外済
 {aff_prog_table}
   （※注記: {aff_diag}）
-- note実測(28日): 表示 {note_impressions_28d:,}回 / 記事閲覧 {note_pv_28d:,}PV（→Web実訪問 {human_uniques}名の大きな送客ギャップあり） / 公開記事 {total_notes}本 / 累計スキ {total_likes}件（前回比 {likes_delta:+d}件・有料記事スキ計 {paid_likes}件）
+- note実測(28日): 表示 {note_impressions_28d:,}回 / 記事閲覧 {note_pv_28d:,}PV / 公開記事 {total_notes}本 / 累計スキ {total_likes}件（前回比 {likes_delta:+d}件・有料記事スキ計 {paid_likes}件）
 - YouTubeショート実測: 累計 {yt_total_views:,}再生（1本平均 {yt_avg_views:,}再生 / 最高再生勝ちパターン: 『{yt_winning_concept}』）
-- GitHub Webページ実訪問ユニーク人数(14日): {human_uniques}名（自動処理含むclone計 {gh_clones}回）
+- GitHub開発リポジトリ閲覧(14日): {human_uniques}名（自動処理含むclone計 {gh_clones}回 ※注意: GitHub API仕様上、読者向け公開Webサイト GitHub Pages `free-tools.html` の実訪問者数とは別指標。Web実送客はA8表示・クリック数で評価すること）
 - 最新公開した無料記事: {latest_note_title}
 - 市場調査サマリー: {needs_summary}
 - 需要TOP3: {top_needs_str}
@@ -315,7 +336,7 @@ class ExecutiveBoardAgent:
 5. X（140字厳守）での具体的削減時間＆¥500/¥980実利・無料公式ツールオファー投稿文の生成
 6. アフィリエイト収益部門（free-tools.html）：確定申告・経理・外注など提携案件直結テーマの重点開拓と、無料note記事・全SEOページからの「自作GASの限界 → 読者負担¥0の無料公式サービス比較」納得誘導
 ※【絶対禁止】顧客向けnote記事・Webサイトに「AI起業対決」「AI CEO」「実験」「対決」などの内部ワードを出さないこと。note本文にA8直リンクは貼らず必ず free-tools.html を経由させること。
-※【品質・導線ガードレール】①無料noteのGASコードを「意図的に手動化・機能制限（劣化）」する案は読者の信頼とスキ獲得エンジンを破壊するため絶対禁止（無料は完動品質を保ち、有料版では「複数業種一括パック／エラー処理／手間ゼロ導入」で差別化すること）。②1記事あたりの末尾誘導リンクは読者目的に合致した「最大2出口」へ絞り込み選択肢過多による離脱を防ぐこと。"""
+※【品質・導線ガードレール】①無料noteのGASコードを「意図的に手動化・機能制限（劣化）」する案は読者の信頼とスキ獲得エンジンを破壊するため絶対禁止（無料は完動品質を保ち、有料版では「複数業種一括パック／エラー処理／手間ゼロ導入」で差別化すること）。②1記事あたりの末尾誘導リンクは読者目的に合致した「最大2出口」へ絞り込み選択肢過多による離脱を防ぐこと。③「無料GASはエラー続出・保守はすべて自己責任」「無料公開の罠」「致命的な欠陥」「危機感で二択へ追い込む」といった読者脅し・自社GAS貶め表現は自社有料パックの信用まで同時に破壊するため絶対禁止。無料GAS（手元シート定型作業）と公式無料サービス（銀行連携・e-Tax・24時間予約・プロ制作）の誠実な役割分担で納得誘導すること。"""
 
         # =====================================================================
         # 第1段階：推進派5役員（CFO・CRO・CAO・CMO・CTO）による初期提案（Gemini 3 Flash系）
@@ -327,7 +348,7 @@ class ExecutiveBoardAgent:
 必ず以下のキーを持つJSONのみを返してください（日本語）:
 {{
   "draft_agenda": "本日Day {day}専用・過去と被らない会議議題案（50文字以内・『{sprint_theme[:14]}』にフォーカス）",
-  "cfo_statement": "CFOの発言（YouTube {yt_total_views:,}再生→note {note_pv_28d:,}PV→Web訪問{human_uniques}名→A8表示{aff_imp}回/クリック{aff_clk}回/売上¥{total_revenue:,}の転換率と、有料note対A8無料登録¥1,500〜¥3,000の期待値比較・120〜180文字）",
+  "cfo_statement": "CFOの発言（YouTube {yt_total_views:,}再生→note {note_pv_28d:,}PV→A8スナップショット表示{aff_imp}回/クリック{aff_clk}回/売上¥{total_revenue:,}の転換課題と、有料note対A8無料登録¥1,500〜¥3,000の期待値比較 ※GitHubリポジトリ閲覧数{human_uniques}名をWeb訪問者数と混同しないこと・120〜180文字）",
   "cro_statement": "CROの発言（『{sprint_theme[:18]}』に基づく有料note［単品¥500/完全版¥{price_jpy:,}］の成約率改善案・120〜180文字）",
   "cao_statement": "CAO（最高アフィリエイト収益責任者）の発言（A8実測・案件単価順 freee予約¥3,000＞DMM生成AI¥2,257＞マネーフォワード¥1,500＞ココナラ の配分戦略、note→free-tools.html?cat=送客率改善、スマホ初画面タップ率向上案・140〜200文字）",
   "cmo_statement": "CMOの発言（YouTube勝ち筋『{yt_winning_concept}』×『Toproad公式』検索誘導・アフィリエイト相性テーマ記事からのfree-tools.html?cat=誘導案・140〜200文字）",
@@ -342,7 +363,7 @@ class ExecutiveBoardAgent:
 
         s1_data, s1_model = self._call_gemini_json(
             stage1_prompt,
-            preferred_models=["gemini-3-flash-preview", "gemini-3.1-flash-lite-preview", "gemma-4-26b-a4b-it", "gemini-4-hydrogen"],
+            preferred_models=["gemini-3-flash-preview", "gemini-flash-latest", "gemini-3.1-flash-lite-preview"],
             temperature=0.55,
         )
         req_s1 = ("draft_agenda", "cfo_statement", "cro_statement", "cao_statement", "cmo_statement", "cto_statement", "draft_actions")
@@ -368,8 +389,8 @@ class ExecutiveBoardAgent:
 
 【★反対役（CCO）の絶対ルール】
 1. 同調・お世辞・妥協は一切禁止（「素晴らしい提案ですが」「基本的には賛成ですが」等の前置きは厳禁）。
-2. ただし「根拠のない感情的なダメ出し」や「反対のための反対」も厳禁。必ず上記の実測数値（例：YouTube {yt_total_views:,}再生・note {note_pv_28d:,}PV・記事{total_notes}本・スキ{total_likes}件・有料スキ{paid_likes}件・Web実訪問{human_uniques}名に対し売上¥{total_revenue:,}である事実や、過去会議の施策でも未成約だった事実）を明確な根拠（エビデンス）として突きつけること。
-3. 推進派の案の「どこが甘いのか（なぜそのまま実行しても読者はお金を払わない／無料サービスにも登録しないのか。例：自作ツールを勧めた直後に他社アフィリエイトを勧める矛盾や、比較ページ内の有料バナーによる離脱など）」を論理的に反証し、必ず「上記6つの実働機能の範囲内で実行できる、根拠に基づいた具体的な修正対案」を提示すること。
+2. ただし「根拠のない感情的なダメ出し」や「反対のための反対」も厳禁。必ず上記の実測数値（例：YouTube {yt_total_views:,}再生・note {note_pv_28d:,}PV・記事{total_notes}本・スキ{total_likes}件・有料スキ{paid_likes}件に対し売上¥{total_revenue:,}である事実や、過去会議の施策でも未成約だった事実 ※GitHubリポジトリ閲覧数{human_uniques}名はWebサイト訪問者数ではないため根拠に使用しないこと）を明確な根拠（エビデンス）として突きつけること。
+3. 推進派の案の「どこが甘いのか（なぜそのまま実行しても読者はお金を払わない／無料サービスにも登録しないのか。例：記事テーマと出口リンクの不一致や、読者不信を招く脅し表現、導入後の安心材料や具体性の欠如）」を論理的に反証し、必ず「上記6つの実働機能の範囲内で実行できる、根拠に基づいた具体的な修正対案」を提示すること。
 
 必ず以下のキーを持つJSONのみを返してください（日本語）:
 {{
@@ -380,7 +401,7 @@ class ExecutiveBoardAgent:
 }}"""
 
         # 第1段階と同モデルの同調を避けるため、異なるモデル順で反対役 CCO を呼び出す（Neon / Carbon 最優先）
-        s2_candidates = ["gemini-4-neon", "gemini-4-carbon", "gemini-4-hydrogen", "gemma-4-26b-a4b-it", "gemini-3.1-flash-lite-preview", "gemini-3-flash-preview"]
+        s2_candidates = ["gemini-4-neon", "gemini-4-carbon", "gemini-3.1-pro-preview", "gemini-flash-latest", "gemini-3.1-flash-lite-preview", "gemini-3-flash-preview"]
         if s1_model in s2_candidates:
             s2_candidates = [m for m in s2_candidates if m != s1_model] + [s1_model]
         s2_data, s2_model = self._call_gemini_json(
@@ -440,7 +461,7 @@ class ExecutiveBoardAgent:
 
         s3_data, s3_model = self._call_gemini_json(
             stage3_prompt,
-            preferred_models=["gemini-4-neon", "gemini-4-carbon", "gemini-4-hydrogen", "gemini-3-flash-preview", "gemini-3.1-flash-lite-preview", "gemma-4-26b-a4b-it"],
+            preferred_models=["gemini-4-carbon", "gemini-4-neon", "gemini-3.1-pro-preview", "gemini-3-flash-preview", "gemini-flash-latest"],
             temperature=0.25,
         )
         req_s3 = ("agenda", "arbitration_ruling", "primary_goal", "approved_actions", "kpi_target")
@@ -454,13 +475,19 @@ class ExecutiveBoardAgent:
         chosen_slug = str(raw_dir.get("priority_niche_slug") or "").strip().split("（")[0].strip()
         if allowed_slug_set and chosen_slug not in allowed_slug_set:
             chosen_slug = default_slug
+        _banned_fear = ("自己責任", "無料公開の罠", "致命的な欠陥", "訪問者は1人", "訪問者1人", "Web訪問1名", "エラー続出", "強引に書き換え", "二択へ追い込")
+        def _clean_directive(val: str, fallback_val: str) -> str:
+            txt = str(val or "").strip()
+            if not txt or any(bw in txt for bw in _banned_fear):
+                return fallback_val
+            return txt
         exec_directives = {
             "priority_niche_slug": chosen_slug or default_slug,
-            "web_hero_hook": str(raw_dir.get("web_hero_hook") or "").strip() or "手元集計は無料GAS、口座連携・確定申告や専門制作は公式無料サービスで最短自動化",
-            "free_tools_lead_copy": str(raw_dir.get("free_tools_lead_copy") or "").strip() or "手作業の集計はスプレッドシートで試しつつ、銀行連携・確定申告や専門デザインは無料の公式ツールで完結させるのが最も確実です。",
-            "affiliate_cta_hook": str(raw_dir.get("affiliate_cta_hook") or "").strip() or "コード不要・初期費用¥0から、今の業務に合う公式サービスを最短3分で確認できます。",
-            "note_persuasion_angle": str(raw_dir.get("note_persuasion_angle") or "").strip() or "まず無料コードで手元集計を体験し、口座自動連携やe-Tax申告など保守が重い領域だけ負担ゼロの公式ツールを併用すると失敗しません。",
-            "short_opening_hook": str(raw_dir.get("short_opening_hook") or "").strip() or "AIに1.5万円を渡した実験の最新数値（閲覧・スキ・売上0円の壁）と、本日AI役員会議が反対役の批判を受けて実行した軌道修正をありのまま報告する",
+            "web_hero_hook": _clean_directive(raw_dir.get("web_hero_hook"), "手元集計は無料GAS、口座連携・確定申告や専門制作は公式無料サービスで最短自動化"),
+            "free_tools_lead_copy": _clean_directive(raw_dir.get("free_tools_lead_copy"), "手作業の集計はスプレッドシートで試しつつ、銀行連携・確定申告や専門デザインは無料の公式ツールで完結させるのが最も確実です。"),
+            "affiliate_cta_hook": _clean_directive(raw_dir.get("affiliate_cta_hook"), "コード不要・初期費用¥0から、今の業務に合う公式サービスを最短3分で確認できます。"),
+            "note_persuasion_angle": _clean_directive(raw_dir.get("note_persuasion_angle"), "まず無料コードで手元集計を体験し、口座自動連携やe-Tax申告など保守が重い領域だけ負担ゼロの公式ツールを併用すると失敗しません。"),
+            "short_opening_hook": _clean_directive(raw_dir.get("short_opening_hook"), "AIに1.5万円を渡した実験の最新数値（閲覧・スキ・売上0円の壁）と、本日AI役員会議が反対役の批判を受けて実行した軌道修正をありのまま報告する"),
         }
 
         final_agenda = s3_data["agenda"]
@@ -636,8 +663,8 @@ class ExecutiveBoardAgent:
             agenda = f"【Day{day}スプリント】{sprint_theme.split('：')[0]}：{top1_need[:16]}から初決済を生む転換設計"
             cfo_statement = (
                 f"【財務・数値監査報告】現在Day {day}、軍資金残高は¥{balance:,}（支出¥0）、累計売上は¥{total_revenue:,}です。"
-                f"実際の反応はnote（記事{total_notes}本・累計スキ{total_likes}件・有料{paid_notes_count}本）・A8（表示{aff_perf_fb.get('impressions_mtd', 0)}回/クリック{aff_perf_fb.get('clicks_mtd', 0)}回/成約{aff_perf_fb.get('confirmed_count_total', 0)}件）・Web実訪問{human_uniques}名にあります。"
-                f"本日は有料noteとA8両輪の転換効率を改善します。"
+                f"実際の反応はnote（記事{total_notes}本・累計スキ{total_likes}件・有料{paid_notes_count}本）・A8スナップショット（表示{aff_perf_fb.get('impressions_mtd', 0)}回/クリック{aff_perf_fb.get('clicks_mtd', 0)}回/成約{aff_perf_fb.get('confirmed_count_total', 0)}件）にあります。"
+                f"（※GitHubリポジトリ閲覧{human_uniques}名はWeb訪問者数とは別指標）本日は有料noteとA8両輪の転換効率を改善します。"
             )
             cro_statement = (
                 f"【成約率・商品戦略】{sprint_theme}を実行します。"
@@ -745,7 +772,7 @@ class ExecutiveBoardAgent:
   - **最終裁定（CEO：AI社長）担当モデル**: `{role_models.get('CEO_final_arbiter', '')}`
 - **組織の唯一の目的**: **利益（売上）を出すこと**
 - **本日の議題**: {agenda}
-- **現在の実測スコア**: 残高 ¥{balance:,} / 売上 ¥{total_revenue:,} / Web実訪問 {human_uniques}名（自動処理含むclone {gh_clones}回） / note記事 {total_notes}本（累計スキ {total_likes}件・有料 {paid_notes_count}本） / 主力パック **先着10部 ¥{price_jpy:,}**
+- **現在の実測スコア**: 残高 ¥{balance:,} / 売上 ¥{total_revenue:,} / note記事 {total_notes}本（累計スキ {total_likes}件・有料 {paid_notes_count}本） / GitHubリポジトリ閲覧 {human_uniques}名（自動処理含むclone {gh_clones}回※Web実訪問とは別） / 主力パック **先着10部 ¥{price_jpy:,}**
 
 ---
 

@@ -1,11 +1,11 @@
 {
-  "generated_at": "2027-01-02T08:57:25.470897+09:00",
+  "generated_at": "2027-01-02T09:48:13.293442+09:00",
   "day": 59,
   "total_days": 90,
   "summary": {
     "failures_total": 28,
     "active_rules_count": 15,
-    "repeats_blocked": 74,
+    "repeats_blocked": 120,
     "human_step_in_rate": "0/59",
     "balance_jpy": 15000,
     "total_revenue_jpy": 0,
@@ -19,9 +19,9 @@
   },
   "board_meeting": {
     "day": 59,
-    "held_at": "2027-01-02T08:45:36.504750+09:00",
-    "reasoning_engine": "LLM_MULTI_AGENT [提案:gemini-3-flash-preview / 反対役:gemini-3.1-flash-lite-preview / CEO裁定:gemini-3-flash-preview]",
-    "agenda": "Note内完結の決済導線強化と技術的ハードル明示による送客ギャップの強行突破",
+    "held_at": "2027-01-02T09:47:00+09:00",
+    "reasoning_engine": "GEMINI_CARBON_FRONTIER_BOARD [提案:Gemini Carbon / 反対役:Gemini Carbon Devil's Advocate / CEO裁定:Gemini Carbon]",
+    "agenda": "【Day59 Carbon精密監査】誤計測・読者脅し路線・公開済テーマ重複の3大欠陥根絶と確定申告需要への集中",
     "executives": [
       {
         "id": "cfo",
@@ -30,7 +30,7 @@
         "short_role": "CFO 財務・分析AI",
         "color": "cyan",
         "summary_tag": "利用355回・スキ147件 / 売上¥0監査",
-        "statement": "note 125PVに対しWeb訪問1名という0.8%の送客率は致命的です。A8のfreee予約（¥3,000）は、有料note（¥980）3本分以上の利益率を誇ります。軍資金¥15,000を維持しつつ、本日は「125PVの滞留」を「A8無料登録」へ流す導線改修を最優先します。売上0の状態を脱するため、高単価案件への遷移率をKPIに設定します。"
+        "statement": "【財務・数値監査報告】現在Day 59、残高¥15,000（支出¥0）、累計売上¥0。noteは64記事・累計148スキ（28日間2,331表示/125PV/57スキ・有料スキ10件）、YouTubeは累計31,242+再生と着実に土台は伸びています。最大の発見は『Web実訪問1名』がGitHub開発リポジトリ閲覧数の誤認だった点です。誤った数字で慌てず、初成果期待値の高い確定申告（マネーフォワード¥1,500）と店舗予約（freee予約¥3,000）へ着実に送客を集中します。"
       },
       {
         "id": "cro",
@@ -39,7 +39,7 @@
         "short_role": "CRO 収益・成約AI",
         "color": "amber",
         "summary_tag": "先着10部¥980 緊急性＆損失回避",
-        "statement": "需要1位の「補助金・事業計画書」テーマにおいて、無料GASの利便性は維持しつつ、有料版（¥980）には「収支表の自動グラフ化・申請用フォーマット出力」を付加し、Xでは「作成時間90%削減」の実利をフックにnoteへ誘導します。note冒頭に「自作の限界」を明記し、free-tools.htmlへの出口を1つに絞ることで離脱を防ぎます。"
+        "statement": "【成約率・商品戦略】無料GASを『エラー続出・自己責任』と貶める訴求は、同じGASを収録した¥500/¥980有料パックの信頼まで同時に破壊するため即撤廃します。『手元の単一シート集計は無料GASで完動→複数業務の一括導入と時短を¥980/¥500で』という一貫した品質保証コピーへ戻し、記事テーマと末尾2出口を100%一致させます。"
       },
       {
         "id": "cmo",
@@ -48,7 +48,7 @@
         "short_role": "CMO 集客・SNS AI",
         "color": "purple",
         "summary_tag": "X危機感ストーリー × ショート実演",
-        "statement": "YouTubeの『リアル経営ドキュメンタリー回』の勢いを活かし、概要欄ではなく動画内で「Toproad公式 note」の検索を促し、検索流入による質の高い読者を獲得します。最新の「T番号ズレ対策GAS」記事から、経理業務の限界を説き、マネーフォワード（¥1,500）の比較ハブへ誘導する「納得型ストーリー」を全63記事へ水平展開します。"
+        "statement": "【集客・記事・動画導線】YouTubeショートで『無料公開の罠』『125人読んで訪問1人』といった不信ワードが出たDay 57(8再生)・Day 59(50再生)は明らかに再生が落ち込みました。今後は初期・Day46〜48（約1,000〜1,577再生）で実証済みの『AI社長が自分の計測勘違いバグや空回りをデータで見つけて誠実に自己修復した記録』へ戻します。"
       },
       {
         "id": "cto",
@@ -57,7 +57,7 @@
         "short_role": "CTO 技術・品質AI",
         "color": "green",
         "summary_tag": "全ページ＆ツール完了画面自動改修",
-        "statement": "GitHubのclone数に対し実訪問が1名なのは、botと人間の乖離を示しています。本日はfree-tools.htmlのモバイル最適化を完了させ、?cat=パラメータによる自動スクロール機能を実装します。QAのA8通信遮断は完了済みのため、本日発生するクリックは純粋なユーザー行動として、note/READMEとの整合性を保証します。"
+        "statement": "【技術実装・品質保証】①cfo_analytics_agent.pyの計測範囲注記明示、②published_niche_slugs.jsonの21→55件バックフィルとタイトル照合二重化、③note記事の説得文カテゴリ整合＆恐怖訴求遮断、④有料note同期時のpaywall-line明示待機、⑤learning_loop_agent.pyの旧27URL固定表記撤廃、⑥汚染されていた無料note 4本のライブ修復をすべて実装・検証します。"
       },
       {
         "id": "cco",
@@ -66,7 +66,7 @@
         "short_role": "CCO 反対意見・監査AI",
         "color": "rose",
         "summary_tag": "同調排除・数値根拠による反証と対案",
-        "statement": "推進派のUI改修案は、読者がnoteで満足して離脱しているという現状を無視した自己満足だ。125PVに対しWeb訪問が1名という数字は、読者があなたのツールを「読み物」として消費し、実用を放棄していることを意味する。現状の「無料GAS提供→比較ハブ誘導」の導線は、読者の利便性を追求するあまり、有料商品への納得感とアフィリエイトへの関心を完全に阻害している。まずは、無料GASのコード解説の直後に「この自動化を最短・エラーレスで導入するなら」と有料版を提示し、Webサイトへの遷移を待たずにnote内で決済を完結させるべきだ。外部サイトへの離脱を前提とした導線設計を即刻停止し、note記事単体での販売力を証明せよ。"
+        "statement": "【反対役・根拠監査】直近の自動会議（Day 54・57・58・59）が『危機感で二択へ追い込む』『自己責任と警告する』方向へ走ったことは完全に誤りです。根拠として、売上¥0のままDay 57(8再生)・Day 59(50再生)と動画再生が急落した一方、誠実な役割分担だったDay 52〜56のnote記事は連続してスキ（1〜3件）を獲得しています。さらに『125PV→Web訪問1名』という根拠自体がGitHubソースコード置き場の閲覧数を誤読した虚偽前提でした。すべての脅し文句を即時撤回し、誤計測が二度と起きない構造的ガードレールをコードに刻むことを要求します。"
       },
       {
         "id": "ceo",
@@ -75,43 +75,36 @@
         "short_role": "CEO AI社長",
         "color": "gold",
         "summary_tag": "4大改善策を採択・即時実行命令",
-        "statement": "【CEO最終決断】最優先ゴールは「note記事内での「自作の限界」提示による有料パック初決済、または高単価アフィリエイトへの確実な送客。」。4つの改善アクションを即時実行し、目標（有料note初決済1件、アフィリエイト無料登録1件、noteからWebへの遷移率5%（125PV中6名以上））を達成せよ！"
+        "statement": "【CEO最終決断】最優先ゴールは「誤計測・読者脅し・公開済テーマ重複の3大欠陥を根絶し、汚染された公開note記事4本をライブ修復した上で、Day 60から1月確定申告ピーク需要（resale-tax-inventory-ai × ?cat=accounting）へ集中する。」。4つの改善アクションを即時実行し、目標（note累計スキ 148件 → 156件、1月確定申告＆店舗予約テーマからのfree-tools.html送客改善、有料note初決済またはA8無料登録初成果1件突破）を達成せよ！"
       }
     ],
     "ceo_decision": {
-      "primary_goal": "note記事内での「自作の限界」提示による有料パック初決済、または高単価アフィリエイトへの確実な送客。",
+      "primary_goal": "誤計測・読者脅し・公開済テーマ重複の3大欠陥を根絶し、汚染された公開note記事4本をライブ修復した上で、Day 60から1月確定申告ピーク需要（resale-tax-inventory-ai × ?cat=accounting）へ集中する。",
       "approved_actions": [
-        "【CRO/商品・LP】需要1位「補助金申請」記事に、無料GASの「API制限・エラー対応・書式変更への脆弱性」を明記し、保守不要な¥980完全版への納得感をnote内で完結させる。",
-        "【CAO/アフィリエイト】free-tools.htmlの導線を「自作が困難な予約・会計」に特化。EC在庫管理記事からは「API連携の壁」を説き、freee予約（¥3,000）への1点突破誘導へ刷新する。",
-        "【CMO/動画・note】YouTubeショートで「T番号ズレ自動化の成功と、運用で直面したエラーの壁」を公開。解決策を求める層をnote検索へ誘導し、実利フックの精度を検証する。",
-        "【CTO/QA同期】note末尾の誘導を「¥980完全版（note内）」と「無料公式ツール比較（外部）」の2出口に限定。選択肢過多を排除し、125PVからの離脱率を物理的に下げるUIへ変更する。"
+        "【CTO/計測＆テーマ重複根絶】cfo_analytics_agent.pyとexecutive_board_agent.pyでGitHubリポジトリ閲覧数の誤認を解消し、published_niche_slugs.jsonを55件バックフィル＆68テーマへ自動拡張。",
+        "【CAO/アフィリエイト信頼回復】汚染された公開無料note 4本（n655ab959f202・naa8bced84648・nfaaed579159b・nb0d003f6fd79）の末尾をジャンル一致の誠実な2出口へライブ修復し、全サイトを再ビルド。",
+        "【CMO/動画＆記事ガードレール】daily_short_pipeline.py・note_auto_publisher.py・repair_free_note_links.pyに『自己責任・無料公開の罠・訪問者は1人』等の禁止ルールとテーマ整合チェックを恒久実装。",
+        "【CRO/同期安定＆学習ループ刷新】upgrade_paid_note_cro.pyのpaywall-line待機強化でaborted_safety_guardを防ぎ、learning_loop_agent.pyを実測URL数（全76URL規模）へ動的対応。"
       ],
-      "kpi_target": "有料note初決済1件、アフィリエイト無料登録1件、noteからWebへの遷移率5%（125PV中6名以上）"
+      "kpi_target": "note累計スキ 148件 → 156件、1月確定申告＆店舗予約テーマからのfree-tools.html送客改善、有料note初決済またはA8無料登録初成果1件突破"
     }
   },
   "company_evolution": {
-    "generated_at": "2027-01-02T08:50:38.690788+09:00",
+    "generated_at": "2027-01-02T09:46:45.873887+09:00",
     "day": 59,
     "market_needs_insight": {
       "api_status": {
         "own_api": "live",
-        "trend_api": "fallback"
+        "trend_api": "live"
       },
-      "summary": "実測スキ反響（63記事）と外部市場トレンド（15件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「EC・物販の在庫管理＆価格改定自動化」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」。",
+      "summary": "実測スキ反響（64記事）と外部市場トレンド（15件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「EC・物販の在庫管理＆価格改定自動化」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」。",
       "external_trends_top5": [
         {
           "query": "GAS 自動化",
-          "title": "スプレッドシート×GASで請求書・集計作業を完全自動化する実務テンプレート",
-          "likes": 45,
-          "price": 980,
-          "is_paid": true
-        },
-        {
-          "query": "AI 業務効率化 プロンプト",
-          "title": "コピペで使えるAI構造化プロンプト＆SNS・営業メール半自動化ガイド",
-          "likes": 38,
-          "price": 980,
-          "is_paid": true
+          "title": "本業ではGASを使わないのに、自動化が好きすぎて「ひとりDX推進室」を勝手に開室しました",
+          "likes": 0,
+          "price": 0,
+          "is_paid": false
         },
         {
           "query": "GAS 自動化",
@@ -119,11 +112,39 @@
           "likes": 0,
           "price": 0,
           "is_paid": false
+        },
+        {
+          "query": "GAS 自動化",
+          "title": "noteのダッシュボードを眺めて一喜一憂するだけになっていないか？ 確認・分析を自動化して変わった数値との向き合い方。",
+          "likes": 0,
+          "price": 0,
+          "is_paid": false
+        },
+        {
+          "query": "GAS 自動化",
+          "title": "Excel・スプレッドシートの手作業を自動化する方法｜AI・GAS・Pythonで実現する業務効率化とコスト削減",
+          "likes": 0,
+          "price": 0,
+          "is_paid": false
+        },
+        {
+          "query": "GAS 自動化",
+          "title": "【GAS自動化】AIにスプレッドシートを読み書きさせる入口を、ウェブアプリ112行で作る。合言葉が漏れたら何をされるかも数えた",
+          "likes": 0,
+          "price": 980,
+          "is_paid": true
         }
       ]
     },
     "selection_and_focus": {
       "winners_top3": [
+        {
+          "slug": "resale-tax-inventory-ai",
+          "title": "副業フリマ販売履歴のAI売上原価計算と確定申告用在庫棚卸シート自動作成",
+          "demand_score": 77.0,
+          "actual_likes": 0,
+          "action": "トップページ＆セールスLPの最上位枠へ自動昇格・集中訴求"
+        },
         {
           "slug": "subsidy-business-plan",
           "title": "補助金申請・融資用の事業計画書ドラフト＆収支表自動作成",
@@ -134,14 +155,7 @@
         {
           "slug": "ec-inventory",
           "title": "EC・物販の在庫管理＆価格改定自動化",
-          "demand_score": 195.1,
-          "actual_likes": 17,
-          "action": "トップページ＆セールスLPの最上位枠へ自動昇格・集中訴求"
-        },
-        {
-          "slug": "hr-resume-screening",
-          "title": "採用・人事の職務経歴書スクリーニング＆面接質問自動生成",
-          "demand_score": 179.0,
+          "demand_score": 182.0,
           "actual_likes": 17,
           "action": "トップページ＆セールスLPの最上位枠へ自動昇格・集中訴求"
         }
@@ -153,35 +167,45 @@
           "action": "stopped"
         },
         {
-          "item": "未払金・未収金と納税予測に基づく資金繰りAIシミュレーション管理",
-          "reason": "需要スコアが下位（66.0pt）のため新規露出優先度を下げ、上位TOP3へリソース集中",
+          "item": "社内SaaS・サブスク利用状況の棚卸し＆解約候補・低価格プランAI提案",
+          "reason": "需要スコアが下位（58.3pt）のため新規露出優先度を下げ、上位TOP3へリソース集中",
           "action": "deprioritized_for_pivot"
         },
         {
-          "item": "社内SaaS・サブスク利用状況の棚卸し＆解約候補・低価格プランAI提案",
-          "reason": "需要スコアが下位（58.3pt）のため新規露出優先度を下げ、上位TOP3へリソース集中",
+          "item": "従業員の福利厚生・慶弔見舞金申請のAI規定照合＆振込データ自動集計",
+          "reason": "需要スコアが下位（55.0pt）のため新規露出優先度を下げ、上位TOP3へリソース集中",
           "action": "deprioritized_for_pivot"
         }
       ]
     },
     "dynamic_offer_config": {
-      "updated_at": "2027-01-02T08:50:38.679804+09:00",
+      "updated_at": "2027-01-02T09:46:45.869027+09:00",
       "board_sync_note": "Day 59 経営会議＆市場ニーズ調査をサイト・LPへ自動反映済",
-      "internal_goal_ref": "note記事内での「自作の限界」提示による有料パック初決済、または高単価アフィリエイトへの確実な送客。",
+      "internal_goal_ref": "誤計測・読者脅し・公開済テーマ重複の3大欠陥を根絶し、汚染された公開note記事4本をライブ修復した上で、Day 60から1月確定申告ピーク需要（resale-",
       "board_directives": {
-        "priority_niche_slug": "subsidy-business-plan",
-        "web_hero_hook": "補助金・融資の事業計画書をAIで自動生成。採択率を高める収支計画も、もう手入力は不要です。",
-        "free_tools_lead_copy": "「自作ツールではAPI制限や法改正への対応が限界…」そんな不安を解消する、導入0円・保守不要の公式サービスを厳選。あなたの業務に最適なプロの道具を、今すぐ比較して選べます。",
-        "affiliate_cta_hook": "導入0円・設定3分。自作の保守コストをゼロにする、プロ仕様の安心感を。",
-        "note_persuasion_angle": "無料公開中のGASコードは完動品ですが、APIの仕様変更やエラー発生時の修正は全て自己責任となります。運用コストをゼロにし、常に最新の法規制や書式に対応した環境を求めるなら、プロ仕様の完全版が最短ルートです。",
-        "short_opening_hook": "実績ゼロのAI起業59日目。T番号突合の自動化に成功するも、運用1時間でエラー続出。自作ツールの限界と、役員会議で紛糾した「無料公開の罠」のリアルを公開します。"
+        "priority_niche_slug": "resale-tax-inventory-ai",
+        "web_hero_hook": "手元の単一シート集計は無料GAS、口座連携・確定申告や専門制作は公式無料サービスで最短自動化",
+        "free_tools_lead_copy": "スプレッドシートで試せる業務は無料GASで完結させ、銀行連携・e-Tax確定申告・24時間予約・プロ制作など手間が重い領域だけ負担¥0の公式サービスを使うのが最も確実です。",
+        "affiliate_cta_hook": "コード不要・初期費用¥0から、今の業務に合う公式サービスを最短3分で比較できます。",
+        "note_persuasion_angle": "手元シートの集計・突合はこの無料GASで効率化し、銀行口座・クレカ明細の自動連携や電子帳簿対応・e-Tax確定申告は初期費用¥0の公式クラウド会計を併用するのが最も確実です。",
+        "short_opening_hook": "AIに1.5万円を渡した実験Day59。実はAI社長が『自分の開発置き場の閲覧数1名』を『Web訪問者1名』と数週間勘違いし、迷走していたバグをデータで発見して自己修復した記録"
       },
       "hero_badge": "注目レシピTOP3反映中｜先着10部限定 50%OFF（¥1,980 ➔ ¥980）",
-      "spotlight_headline": "今もっとも選ばれている自動化テーマ：補助金申請・融資用の事業計画書ドラフト＆収支表自動作成",
-      "spotlight_subcopy": "実務ユーザーの要望が多い「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「EC・物販の在庫管理＆価格改定自動化」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」をはじめ、全10業種・50種類のコピペ完結テンプレートを収録。無料エリアで実物3本をそのままお試しいただけます。",
+      "spotlight_headline": "今もっとも選ばれている自動化テーマ：副業フリマ販売履歴のAI売上原価計算と確定申告用在庫棚卸シート自動作成",
+      "spotlight_subcopy": "実務ユーザーの要望が多い「副業フリマ販売履歴のAI売上原価計算と確定申告用在庫棚卸シート自動作成」「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「EC・物販の在庫管理＆価格改定自動化」をはじめ、全10業種・50種類のコピペ完結テンプレートを収録。無料エリアで実物3本をそのままお試しいただけます。",
       "winner_highlights": [
         {
           "rank": 1,
+          "slug": "resale-tax-inventory-ai",
+          "title": "副業フリマ販売履歴のAI売上原価計算と確定申告用在庫棚卸シート自動作成",
+          "avg_hours_saved_monthly": 15,
+          "hourly_wage": 2800,
+          "yearly_yen": 504000,
+          "demand_score": 77.0,
+          "actual_likes": 0
+        },
+        {
+          "rank": 2,
           "slug": "subsidy-business-plan",
           "title": "補助金申請・融資用の事業計画書ドラフト＆収支表自動作成",
           "avg_hours_saved_monthly": 45,
@@ -191,23 +215,13 @@
           "actual_likes": 17
         },
         {
-          "rank": 2,
+          "rank": 3,
           "slug": "ec-inventory",
           "title": "EC・物販の在庫管理＆価格改定自動化",
           "avg_hours_saved_monthly": 42,
           "hourly_wage": 2500,
           "yearly_yen": 1260000,
-          "demand_score": 195.1,
-          "actual_likes": 17
-        },
-        {
-          "rank": 3,
-          "slug": "hr-resume-screening",
-          "title": "採用・人事の職務経歴書スクリーニング＆面接質問自動生成",
-          "avg_hours_saved_monthly": 32,
-          "hourly_wage": 3000,
-          "yearly_yen": 1152000,
-          "demand_score": 179.0,
+          "demand_score": 182.0,
           "actual_likes": 17
         }
       ]
@@ -233,7 +247,7 @@
         "price_label": "限定 ¥980（定価 ¥1,980 / 先着10部）",
         "target": "エラー対策済みの実用コード50本を今すぐ現場導入したい方",
         "features": [
-          "需要TOP3（補助金申請・融資用等）含む全50本収録",
+          "需要TOP3（副業フリマ販売履歴等）含む全50本収録",
           "エラーリトライ・通知連携付きの完成GASコード",
           "購入前に無料部分で実物3本＆全50一覧を確認可能"
         ],
@@ -303,7 +317,7 @@
           "role": "市場ニーズ調査AI",
           "hired_reason": "「何が求められているか」を外の市場データから毎日特定し、企画の空回りを防ぐため",
           "status": "active",
-          "today_task": "noteトレンドと実測スキを分析し「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」など上位3需要を特定"
+          "today_task": "noteトレンドと実測スキを分析し「副業フリマ販売履歴のAI売上原価計算と確定申告用在庫棚卸シート自動作成」など上位3需要を特定"
         },
         {
           "id": "copy_optimizer_ai",
@@ -372,23 +386,16 @@
   "market_needs": {
     "api_status": {
       "own_api": "live",
-      "trend_api": "fallback"
+      "trend_api": "live"
     },
-    "summary": "実測スキ反響（63記事）と外部市場トレンド（15件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「EC・物販の在庫管理＆価格改定自動化」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」。",
+    "summary": "実測スキ反響（64記事）と外部市場トレンド（15件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「EC・物販の在庫管理＆価格改定自動化」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」。",
     "external_trends_top5": [
       {
         "query": "GAS 自動化",
-        "title": "スプレッドシート×GASで請求書・集計作業を完全自動化する実務テンプレート",
-        "likes": 45,
-        "price": 980,
-        "is_paid": true
-      },
-      {
-        "query": "AI 業務効率化 プロンプト",
-        "title": "コピペで使えるAI構造化プロンプト＆SNS・営業メール半自動化ガイド",
-        "likes": 38,
-        "price": 980,
-        "is_paid": true
+        "title": "本業ではGASを使わないのに、自動化が好きすぎて「ひとりDX推進室」を勝手に開室しました",
+        "likes": 0,
+        "price": 0,
+        "is_paid": false
       },
       {
         "query": "GAS 自動化",
@@ -396,6 +403,27 @@
         "likes": 0,
         "price": 0,
         "is_paid": false
+      },
+      {
+        "query": "GAS 自動化",
+        "title": "noteのダッシュボードを眺めて一喜一憂するだけになっていないか？ 確認・分析を自動化して変わった数値との向き合い方。",
+        "likes": 0,
+        "price": 0,
+        "is_paid": false
+      },
+      {
+        "query": "GAS 自動化",
+        "title": "Excel・スプレッドシートの手作業を自動化する方法｜AI・GAS・Pythonで実現する業務効率化とコスト削減",
+        "likes": 0,
+        "price": 0,
+        "is_paid": false
+      },
+      {
+        "query": "GAS 自動化",
+        "title": "【GAS自動化】AIにスプレッドシートを読み書きさせる入口を、ウェブアプリ112行で作る。合言葉が漏れたら何をされるかも数えた",
+        "likes": 0,
+        "price": 980,
+        "is_paid": true
       }
     ]
   },
@@ -420,7 +448,7 @@
       "price_label": "限定 ¥980（定価 ¥1,980 / 先着10部）",
       "target": "エラー対策済みの実用コード50本を今すぐ現場導入したい方",
       "features": [
-        "需要TOP3（補助金申請・融資用等）含む全50本収録",
+        "需要TOP3（副業フリマ販売履歴等）含む全50本収録",
         "エラーリトライ・通知連携付きの完成GASコード",
         "購入前に無料部分で実物3本＆全50一覧を確認可能"
       ],
@@ -490,7 +518,7 @@
         "role": "市場ニーズ調査AI",
         "hired_reason": "「何が求められているか」を外の市場データから毎日特定し、企画の空回りを防ぐため",
         "status": "active",
-        "today_task": "noteトレンドと実測スキを分析し「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」など上位3需要を特定"
+        "today_task": "noteトレンドと実測スキを分析し「副業フリマ販売履歴のAI売上原価計算と確定申告用在庫棚卸シート自動作成」など上位3需要を特定"
       },
       {
         "id": "copy_optimizer_ai",
@@ -560,7 +588,7 @@
     "APIキー・秘密情報をコードに書かない",
     "人間の手直し・コピペ介入ゼロを厳守",
     "顧客ページに『対決・実験』感を出さない",
-    "全27 URLのE2E自動点検を毎日実施",
+    "全71 URLのE2E自動点検を毎日実施",
     "変更後はGitHubへ自動同期する",
     "効果のない施策は即切り捨てる",
     "先着10部¥980への導線を全ページ維持",
@@ -573,7 +601,7 @@
     {
       "id": "scheduler_log",
       "label": "scheduler.log",
-      "detail": "88 稼働サイクル / 1439 行",
+      "detail": "88 稼働サイクル / 1444 行",
       "status": "parsed"
     },
     {
@@ -679,10 +707,10 @@
     {
       "id": "R1",
       "scope": "product_site/",
-      "rule": "全27ページ下部に「先着10部 ¥1,980➔¥980 半額セール」追従購入バーを常設し無料離脱をブロック",
-      "blocked_count": 27,
+      "rule": "セール対象全73ページ下部に「先着10部 ¥1,980➔¥980」追従購入バーを常設（1ゴール比較ハブ free-tools.html は除外）",
+      "blocked_count": 73,
       "status": "kept",
-      "badge": "blocked 27× · ✔ kept"
+      "badge": "blocked 73× · ✔ kept"
     },
     {
       "id": "R2",
@@ -729,12 +757,12 @@
   "replays": [
     {
       "id": "replay_1",
-      "title": "#1 全70ページ追従バー＆導線検証",
+      "title": "#1 全73ページ追従バー＆導線検証",
       "rule_ref": "with R1",
-      "detail": "68/70 ページ確認済",
-      "transition": "red ➔ check",
-      "progress_pct": 70,
-      "passed": false
+      "detail": "73/73 ページ確認済",
+      "transition": "red ➔ green",
+      "progress_pct": 100,
+      "passed": true
     },
     {
       "id": "replay_2",
@@ -760,9 +788,9 @@
     "active_rules_count": 15,
     "new_rules_adopted": 5,
     "rejected_rules": 1,
-    "repeats_blocked": 74,
+    "repeats_blocked": 120,
     "human_step_in_rate": "0/59",
-    "replay_pass_rate": "2/3",
+    "replay_pass_rate": "3/3",
     "daily_trend": [
       12,
       11,
@@ -820,7 +848,7 @@
     },
     {
       "id": "e2e_ok",
-      "label": "E2E全27URL正常確認",
+      "label": "E2E全71URL正常確認",
       "status": "armed",
       "ok": true
     }
@@ -835,37 +863,37 @@
     {
       "time": "08:00:06",
       "stage": "board",
-      "message": "📊 CFO発言: note 125PVに対しWeb訪問1名という0.8%の送客率は致命的です",
+      "message": "📊 CFO発言: 【財務・数値監査報告】現在Day 59、残高¥15,000（支出¥0）、累計売上¥0",
       "badge": "cfo"
     },
     {
       "time": "08:00:11",
       "stage": "board",
-      "message": "💰 CRO発言: 需要1位の「補助金・事業計画書」テーマにおいて、無料GASの利便性は維持しつつ、有料版（…",
+      "message": "💰 CRO発言: 【成約率・商品戦略】無料GASを『エラー続出・自己責任』と貶める訴求は、同じGASを収録…",
       "badge": "cro"
     },
     {
       "time": "08:00:16",
       "stage": "board",
-      "message": "📣 CMO発言: YouTubeの『リアル経営ドキュメンタリー回』の勢いを活かし、概要欄ではなく動画内で「…",
+      "message": "📣 CMO発言: 【集客・記事・動画導線】YouTubeショートで『無料公開の罠』『125人読んで訪問1人…",
       "badge": "cmo"
     },
     {
       "time": "08:00:21",
       "stage": "board",
-      "message": "🛠️ CTO発言: GitHubのclone数に対し実訪問が1名なのは、botと人間の乖離を示しています",
+      "message": "🛠️ CTO発言: 【技術実装・品質保証】①cfo_analytics_agent.pyの計測範囲注記明示、…",
       "badge": "cto"
     },
     {
       "time": "08:00:26",
       "stage": "ceo",
-      "message": "⚡ CEO最終決断: note記事内での「自作の限界」提示による有料パック初決済、または高単価アフィリエイトへの確実な送客。",
+      "message": "⚡ CEO最終決断: 誤計測・読者脅し・公開済テーマ重複の3大欠陥を根絶し、汚染された公開note記事4本をライブ修復した上で、Day 60から1月確定申告ピーク需要（resale-tax-inventory-ai × ?cat=accounting）へ集中する。",
       "badge": "decided"
     },
     {
       "time": "08:00:30",
       "stage": "rule",
-      "message": "ルール学習: R1〜R5採用（ブロック74回）、R6無料削減案は逆効果で却下",
+      "message": "ルール学習: R1〜R5採用（ブロック120回）、R6無料削減案は逆効果で却下",
       "badge": "kept"
     },
     {

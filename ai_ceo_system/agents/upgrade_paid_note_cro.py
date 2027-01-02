@@ -264,6 +264,16 @@ def update_paid_note_and_price(top_winners: list[dict] | None = None) -> dict:
             context.close()
             return {"status": "aborted_not_logged_in"}
 
+        # エディタ読み込み遅延による誤abort（aborted_safety_guard）を防ぐため、paywall-lineのDOM描画を明示待機（失敗時1回リロード）
+        for _wait_try in range(2):
+            try:
+                page.wait_for_selector('.ProseMirror paywall-line', state='attached', timeout=20000)
+                break
+            except Exception:
+                if _wait_try == 0:
+                    page.reload(wait_until="domcontentloaded", timeout=30000)
+                    time.sleep(3)
+
         # 安全チェック：有料エリア区切り線（paywall-line）と有料エリア本文が確実に存在するか事前確認
         safety_check = page.evaluate(
             """() => {

@@ -74,6 +74,16 @@ SALESY_BANNED_PHRASES = (
     "再生数が激減",
     "再生数が急落",
     "大爆死",
+    "無料公開の罠",
+    "致命的な欠陥",
+    "強引に書き換え",
+    "二択へ追い込",
+    "危機感を煽",
+    "訪問者は1人",
+    "訪問者1人",
+    "Web訪問1名",
+    "Web実訪問1名",
+    "運用1時間でエラー",
 )
 
 # 初期資金（1万5000円/15,000円）や売上（0円/¥0）は許可しつつ、単体の商品価格ピッチを確実に遮断
@@ -119,6 +129,16 @@ def _sanitize_short_doc_context(text: str) -> str:
         ("デプロイ", "公開反映"),
         ("コミット", "保存反映"),
         ("スクリプトファイル", "自動プログラム"),
+        ("無料公開の罠", "導線の課題"),
+        ("致命的な欠陥", "設計の見直し点"),
+        ("強引に書き換え", "データをもとに見直し"),
+        ("二択へ追い込", "2つの選択肢を整理"),
+        ("危機感を煽", "課題を客観的に説明"),
+        ("訪問者は1人", "計測指標の誤認"),
+        ("訪問者1人", "計測指標の誤認"),
+        ("Web訪問1名", "GitHubリポジトリ閲覧1名"),
+        ("Web実訪問1名", "GitHubリポジトリ閲覧1名"),
+        ("運用1時間でエラー続出", "運用前の検証課題"),
     ):
         s = s.replace(term, repl)
     return s
@@ -508,6 +528,7 @@ class DailyShortPipelineAgent:
    - **特に「500円」「980円」「1,980円」「ワンコイン」「特化キット」「有料パック」などの商品価格や商材名は、タイトル・字幕・カード（見出し・箇条書き・補足）・固定コメント・2択選択肢のどこにも絶対に出さないこと**（Day49でタイトルに500円を出した瞬間に再生数が1,044回→54回へ95%急落したため。出してよい金額は初期資金の「1万5000円」と現在の累計売上額のみ）。
    - **また、一般の視聴者が直感的に楽しめるよう、`.py`・`JSON`・`正規表現`・`サニタイズ`・`デプロイ` などのプログラミング専門用語はタイトル・字幕・カードのどこにも絶対に出さず、中学生でもわかる平易な言葉でAIの行動と数字の変化（例：55本目の記事が一晩で3スキ増・累計135スキなのに売上0円など）を伝えること**。
    - **タイトル冒頭を「再生数が激減」「再生数が急落」「大爆死」などの後ろ向きな反省にせず、AIが起こした具体的な行動・変化と「なのに売上0円」という興味深いギャップで始めること**。
+   - **起きていない架空エラー（「運用1時間でエラー続出」等）の捏造や、GitHubリポジトリ閲覧数1名をWeb訪問者1名と誤認した表現（「125人が読んで訪問者は1人」等）は絶対禁止。実測の事実（公開記事数・累計スキ・直近記事のスキ獲得・AI自身の計測勘違いバグの発見と自己修復など）を誠実に面白く伝えること**。
    - 動画を「本日公開した無料記事の宣伝番組」にせず、主役はあくまで **「AI社長が今日どう動き、データや失敗から何を学び、AI役員会議で何が揉めて、何を直したか」という実験実績ドキュメント** にすること。
 2. `video_title` は82文字以内・括弧バランス完璧・末尾に ` #Shorts` を付け、Day3/Day6/Day7のように「実験でAIが勝手にやった事実・変化」が伝わる興味深いタイトルにすること。
 3. YouTubeショートの仕様上リンクは押せないため、「コメント欄のリンク」「概要欄のリンク」は禁止。最後に実験記録の保管場所を伝える場合も、**「AIが作った記録や実物はnoteで『Toproad公式』と検索すると見られます」** の1文だけ控えめに添える程度にとどめる（価格の売り込み禁止）。
@@ -542,7 +563,7 @@ class DailyShortPipelineAgent:
 }}"""
 
         prev_titles_set = set(day_ctx["recent_titles"])
-        for model_name in ("gemini-4-hydrogen", "gemini-3-flash-preview", "gemma-4-31b-it", "gemini-3.1-flash-lite"):
+        for model_name in ("gemini-3-flash-preview", "gemini-flash-latest", "gemini-3.1-flash-lite-preview"):
             try:
                 url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={gemini_key}"
                 body = json.dumps({
@@ -550,7 +571,7 @@ class DailyShortPipelineAgent:
                     "generationConfig": {"temperature": 0.65},
                 }).encode("utf-8")
                 req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
-                req_timeout = 55 if "gemini-4" in model_name else 28
+                req_timeout = 35
                 with urllib.request.urlopen(req, timeout=req_timeout) as resp:
                     payload = json.loads(resp.read().decode("utf-8"))
                 parts = payload["candidates"][0]["content"]["parts"]

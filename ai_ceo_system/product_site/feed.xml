@@ -383,5 +383,35 @@
       <guid>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/rough-idea-creative-brief-gen.html</guid>
       <description>断片的な着想メモから外注用クリエイティブ制作指示書＆構成案の生成を構造化プロンプトとGoogle Apps Scriptで自動化する手順と無料テンプレート。</description>
     </item>
+    <item>
+      <title>EC購入履歴のAI勘定科目判定とクラウド会計インポート用データ一括作成のAIプロンプト＆GAS自動化レシピ（年間672,000円削減）</title>
+      <link>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/ec-history-tax-import-generator.html</link>
+      <guid>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/ec-history-tax-import-generator.html</guid>
+      <description>EC購入履歴のAI勘定科目判定とクラウド会計インポート用データ一括作成を構造化プロンプトとGoogle Apps Scriptで自動化する手順と無料テンプレート。</description>
+    </item>
+    <item>
+      <title>施術後のパーソナル自宅ケア指示書AI生成とLINE公式アカウント自動配信のAIプロンプト＆GAS自動化レシピ（年間1,176,000円削減）</title>
+      <link>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/post-treatment-care-line-auto.html</link>
+      <guid>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/post-treatment-care-line-auto.html</guid>
+      <description>施術後のパーソナル自宅ケア指示書AI生成とLINE公式アカウント自動配信を構造化プロンプトとGoogle Apps Scriptで自動化する手順と無料テンプレート。</description>
+    </item>
+    <item>
+      <title>副業サイト売上と銀行入金明細のAI突合による手数料・源泉徴収漏れ検知のAIプロンプト＆GAS自動化レシピ（年間360,000円削減）</title>
+      <link>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/gig-platform-revenue-reconciliat.html</link>
+      <guid>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/gig-platform-revenue-reconciliat.html</guid>
+      <description>副業サイト売上と銀行入金明細のAI突合による手数料・源泉徴収漏れ検知を構造化プロンプトとGoogle Apps Scriptで自動化する手順と無料テンプレート。</description>
+    </item>
+    <item>
+      <title>SNS広告ABテスト結果のAI分析と次期外注クリエイティブ指示書の自動構成のAIプロンプト＆GAS自動化レシピ（年間1,056,000円削減）</title>
+      <link>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/ad-creative-ab-test-briefing.html</link>
+      <guid>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/ad-creative-ab-test-briefing.html</guid>
+      <description>SNS広告ABテスト結果のAI分析と次期外注クリエイティブ指示書の自動構成を構造化プロンプトとGoogle Apps Scriptで自動化する手順と無料テンプレート。</description>
+    </item>
+    <item>
+      <title>外注進捗からの納期遅延リスクAI判定と納期調整・交渉メールの自動生成のAIプロンプト＆GAS自動化レシピ（年間691,200円削減）</title>
+      <link>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/outsourcing-deadline-risk-manage.html</link>
+      <guid>https://toproad-creator.github.io/autoflow-ai-ceo/usecases/outsourcing-deadline-risk-manage.html</guid>
+      <description>外注進捗からの納期遅延リスクAI判定と納期調整・交渉メールの自動生成を構造化プロンプトとGoogle Apps Scriptで自動化する手順と無料テンプレート。</description>
+    </item>
   </channel>
 </rss>

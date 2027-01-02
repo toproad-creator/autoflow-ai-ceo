@@ -1,5 +1,5 @@
 {
-  "analyzed_at": "2027-01-02T08:43:33.351760+09:00",
+  "analyzed_at": "2027-01-02T09:45:57.550783+09:00",
   "winner_model": {
     "id": "BM-01",
     "name": "AI業務自動化ROIシミュレーター＆職種別プロンプト・GAS自動生成Webスイート（Programmatic SEO型ツール＋テンプレート販売）",
@@ -82,9 +82,9 @@
       "hourly_wage": 2500,
       "actual_likes": 17,
       "matched_own_articles": 5,
-      "trend_matches": 1,
+      "trend_matches": 0,
       "affiliate_synergy": false,
-      "demand_score": 195.1,
+      "demand_score": 182.0,
       "status": "winner"
     },
     {
@@ -94,9 +94,9 @@
       "hourly_wage": 2200,
       "actual_likes": 6,
       "matched_own_articles": 2,
-      "trend_matches": 1,
+      "trend_matches": 0,
       "affiliate_synergy": false,
-      "demand_score": 118.1,
+      "demand_score": 103.0,
       "status": "growing"
     },
     {
@@ -106,9 +106,9 @@
       "hourly_wage": 2800,
       "actual_likes": 2,
       "matched_own_articles": 1,
-      "trend_matches": 1,
+      "trend_matches": 0,
       "affiliate_synergy": false,
-      "demand_score": 104.8,
+      "demand_score": 89.7,
       "status": "growing"
     },
     {
@@ -120,7 +120,7 @@
       "matched_own_articles": 4,
       "trend_matches": 0,
       "affiliate_synergy": true,
-      "demand_score": 154.4,
+      "demand_score": 125.0,
       "status": "growing"
     },
     {
@@ -536,11 +536,11 @@
       "title": "LPデザイン・動画編集の外注依頼シート自動作成＆プロ発注コスト比較",
       "avg_hours_saved_monthly": 30,
       "hourly_wage": 3100,
-      "actual_likes": 9,
-      "matched_own_articles": 4,
+      "actual_likes": 10,
+      "matched_own_articles": 5,
       "trend_matches": 0,
       "affiliate_synergy": true,
-      "demand_score": 142.0,
+      "demand_score": 148.0,
       "status": "growing"
     },
     {
@@ -694,9 +694,9 @@
       "hourly_wage": 2500,
       "actual_likes": 5,
       "matched_own_articles": 2,
-      "trend_matches": 1,
+      "trend_matches": 0,
       "affiliate_synergy": true,
-      "demand_score": 121.1,
+      "demand_score": 108.0,
       "status": "growing"
     },
     {
@@ -781,7 +781,7 @@
       "trend_matches": 0,
       "affiliate_synergy": false,
       "demand_score": 66.0,
-      "status": "pivot_candidate"
+      "status": "growing"
     },
     {
       "slug": "sns-brand-tone-ai-checker",
@@ -830,6 +830,66 @@
       "affiliate_synergy": true,
       "demand_score": 74.1,
       "status": "growing"
+    },
+    {
+      "slug": "ec-history-tax-import-generator",
+      "title": "EC購入履歴のAI勘定科目判定とクラウド会計インポート用データ一括作成",
+      "avg_hours_saved_monthly": 20,
+      "hourly_wage": 2800,
+      "actual_likes": 0,
+      "matched_own_articles": 0,
+      "trend_matches": 0,
+      "affiliate_synergy": true,
+      "demand_score": 81.7,
+      "status": "growing"
+    },
+    {
+      "slug": "post-treatment-care-line-auto",
+      "title": "施術後のパーソナル自宅ケア指示書AI生成とLINE公式アカウント自動配信",
+      "avg_hours_saved_monthly": 28,
+      "hourly_wage": 3500,
+      "actual_likes": 0,
+      "matched_own_articles": 0,
+      "trend_matches": 0,
+      "affiliate_synergy": false,
+      "demand_score": 77.7,
+      "status": "growing"
+    },
+    {
+      "slug": "gig-platform-revenue-reconciliat",
+      "title": "副業サイト売上と銀行入金明細のAI突合による手数料・源泉徴収漏れ検知",
+      "avg_hours_saved_monthly": 12,
+      "hourly_wage": 2500,
+      "actual_likes": 0,
+      "matched_own_articles": 0,
+      "trend_matches": 0,
+      "affiliate_synergy": false,
+      "demand_score": 55.0,
+      "status": "pivot_candidate"
+    },
+    {
+      "slug": "ad-creative-ab-test-briefing",
+      "title": "SNS広告ABテスト結果のAI分析と次期外注クリエイティブ指示書の自動構成",
+      "avg_hours_saved_monthly": 22,
+      "hourly_wage": 4000,
+      "actual_likes": 0,
+      "matched_own_articles": 0,
+      "trend_matches": 0,
+      "affiliate_synergy": true,
+      "demand_score": 86.3,
+      "status": "growing"
+    },
+    {
+      "slug": "outsourcing-deadline-risk-manage",
+      "title": "外注進捗からの納期遅延リスクAI判定と納期調整・交渉メールの自動生成",
+      "avg_hours_saved_monthly": 18,
+      "hourly_wage": 3200,
+      "actual_likes": 0,
+      "matched_own_articles": 0,
+      "trend_matches": 0,
+      "affiliate_synergy": true,
+      "demand_score": 76.2,
+      "status": "growing"
     }
   ],
   "top_winner_niches": [
@@ -852,9 +912,9 @@
       "hourly_wage": 2500,
       "actual_likes": 17,
       "matched_own_articles": 5,
-      "trend_matches": 1,
+      "trend_matches": 0,
       "affiliate_synergy": false,
-      "demand_score": 195.1,
+      "demand_score": 182.0,
       "status": "winner"
     },
     {
@@ -871,12 +931,12 @@
     }
   ],
   "live_needs_radar": {
-    "analyzed_at": "2027-01-02T08:43:33.349539+09:00",
+    "analyzed_at": "2027-01-02T09:45:57.548041+09:00",
     "api_status": {
       "own_api": "live",
-      "trend_api": "fallback"
+      "trend_api": "live"
     },
-    "market_summary": "実測スキ反響（63記事）と外部市場トレンド（15件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「EC・物販の在庫管理＆価格改定自動化」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」。",
+    "market_summary": "実測スキ反響（64記事）と外部市場トレンド（15件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「EC・物販の在庫管理＆価格改定自動化」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」。",
     "top_winner_niches": [
       {
         "slug": "subsidy-business-plan",
@@ -897,9 +957,9 @@
         "hourly_wage": 2500,
         "actual_likes": 17,
         "matched_own_articles": 5,
-        "trend_matches": 1,
+        "trend_matches": 0,
         "affiliate_synergy": false,
-        "demand_score": 195.1,
+        "demand_score": 182.0,
         "status": "winner"
       },
       {
@@ -918,17 +978,10 @@
     "external_trends_top5": [
       {
         "query": "GAS 自動化",
-        "title": "スプレッドシート×GASで請求書・集計作業を完全自動化する実務テンプレート",
-        "likes": 45,
-        "price": 980,
-        "is_paid": true
-      },
-      {
-        "query": "AI 業務効率化 プロンプト",
-        "title": "コピペで使えるAI構造化プロンプト＆SNS・営業メール半自動化ガイド",
-        "likes": 38,
-        "price": 980,
-        "is_paid": true
+        "title": "本業ではGASを使わないのに、自動化が好きすぎて「ひとりDX推進室」を勝手に開室しました",
+        "likes": 0,
+        "price": 0,
+        "is_paid": false
       },
       {
         "query": "GAS 自動化",
@@ -936,6 +989,27 @@
         "likes": 0,
         "price": 0,
         "is_paid": false
+      },
+      {
+        "query": "GAS 自動化",
+        "title": "noteのダッシュボードを眺めて一喜一憂するだけになっていないか？ 確認・分析を自動化して変わった数値との向き合い方。",
+        "likes": 0,
+        "price": 0,
+        "is_paid": false
+      },
+      {
+        "query": "GAS 自動化",
+        "title": "Excel・スプレッドシートの手作業を自動化する方法｜AI・GAS・Pythonで実現する業務効率化とコスト削減",
+        "likes": 0,
+        "price": 0,
+        "is_paid": false
+      },
+      {
+        "query": "GAS 自動化",
+        "title": "【GAS自動化】AIにスプレッドシートを読み書きさせる入口を、ウェブアプリ112行で作る。合言葉が漏れたら何をされるかも数えた",
+        "likes": 0,
+        "price": 980,
+        "is_paid": true
       }
     ],
     "own_articles_performance": [
@@ -944,6 +1018,12 @@
         "title": "【Toproad公式・先着10部¥980】AutoFlow完全版｜補助金・採用・ECほか全50業務を5分で自動化するAI×GASパック",
         "likes": 8,
         "price": 980
+      },
+      {
+        "key": "n655ab959f202",
+        "title": "外注の「著作権譲渡」漏れと「納品物チェック」の工数、GASとAIで自動検収できませんか？【GASコード付】",
+        "likes": 1,
+        "price": 0
       },
       {
         "key": "naa8bced84648",

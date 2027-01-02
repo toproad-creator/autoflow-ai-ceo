@@ -127,6 +127,7 @@ class CFOAnalyticsAgent:
                         "unique_cloners_14d": prev.get("unique_cloners_14d", 0) or default_known["unique_cloners_14d"],
                         "human_web_visitors_14d": uniques,
                         "note_automated_clones_included": True,
+                        "metrics_scope_note": "github_code_repo_only_excludes_github_pages",
                     }
             except Exception:
                 pass
@@ -157,6 +158,7 @@ class CFOAnalyticsAgent:
                     "unique_cloners_14d": c_data.get("uniques", 0) or fallback["unique_cloners_14d"],
                     "human_web_visitors_14d": uniques,
                     "note_automated_clones_included": True,
+                    "metrics_scope_note": "github_code_repo_only_excludes_github_pages",
                 }
             return fallback
         except Exception:

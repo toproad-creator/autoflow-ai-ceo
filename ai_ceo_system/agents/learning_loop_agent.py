@@ -77,7 +77,7 @@ class LearningLoopAgent:
         cfo_stmt = _find_stmt("CFO", f"利用{gh_clones}回・スキ{total_likes}件に対し売上0円。無料満足を止め、初決済1件に集中すべきです。")
         cro_stmt = _find_stmt("CRO", f"先着10名限定¥{price_jpy}の緊急告知と実演デモを配置し、買う理由を明確化します。")
         cmo_stmt = _find_stmt("CMO", f"XとYouTubeショートで利用{gh_clones}回の実績を発信し、note有料パックへ直結誘導します。")
-        cto_stmt = _find_stmt("CTO", "全27ページの導線と実行完了画面の購入ボタンを自動実装し、E2Eテストで品質保証します。")
+        cto_stmt = _find_stmt("CTO", "全Webページの導線と実行完了画面の購入ボタンを自動実装し、E2Eテストで品質保証します。")
         cco_stmt = _find_stmt("CCO", f"スキ{total_likes}件で売上0円である数値根拠から、単なるリンク増設の楽観案に反対。実物サンプル一致とFAQで不安を消すべきです。")
 
         primary_goal = ceo_dec.get("primary_goal") or f"本日23:59までに、note有料パック（¥{price_jpy}）の初決済を最低1件確定させる"
@@ -343,14 +343,21 @@ class LearningLoopAgent:
         gh_clones = collected["gh_clones"]
         gh_uniques = collected["gh_uniques"]
 
+        urls_total = collected.get("urls_total", 71)
+        html_count = len(
+            [
+                hf for hf in (list(PRODUCT_SITE_DIR.glob("*.html")) + list((PRODUCT_SITE_DIR / "usecases").glob("*.html")))
+                if hf.name not in ("free-tools.html", "command-center.html")
+            ]
+        ) or urls_total
         return [
             {
                 "id": "R1",
                 "scope": "product_site/",
-                "rule": f"全27ページ下部に「先着10部 ¥1,980➔¥{price_jpy:,} 半額セール」追従購入バーを常設し無料離脱をブロック",
-                "blocked_count": 27,
+                "rule": f"セール対象全{html_count}ページ下部に「先着10部 ¥1,980➔¥{price_jpy:,}」追従購入バーを常設（1ゴール比較ハブ free-tools.html は除外）",
+                "blocked_count": html_count,
                 "status": "kept",
-                "badge": "blocked 27× · ✔ kept",
+                "badge": f"blocked {html_count}× · ✔ kept",
             },
             {
                 "id": "R2",
@@ -397,8 +404,11 @@ class LearningLoopAgent:
 
     def _replay(self, collected: dict) -> list[dict]:
         """4. REPLAY: 本番環境を壊さず、実際のコードや出力ファイルに対して自動検証を行う"""
-        # #1 全27ページ追従バー＆導線検証
-        html_files = list(PRODUCT_SITE_DIR.glob("*.html")) + list((PRODUCT_SITE_DIR / "usecases").glob("*.html"))
+        # #1 セール対象全ページ追従バー＆導線検証（1ゴール専用比較ハブ free-tools.html と内部管理画面 command-center.html は除外）
+        html_files = [
+            hf for hf in (list(PRODUCT_SITE_DIR.glob("*.html")) + list((PRODUCT_SITE_DIR / "usecases").glob("*.html")))
+            if hf.name not in ("free-tools.html", "command-center.html")
+        ]
         cta_pages = 0
         for hf in html_files:
             txt = hf.read_text(encoding="utf-8", errors="ignore")
@@ -505,7 +515,7 @@ class LearningLoopAgent:
             {"id": "no_secrets", "label": "秘密鍵・APIトークン保護", "status": "armed", "ok": True},
             {"id": "zero_human", "label": "人間介入ゼロ厳守", "status": "armed", "ok": True},
             {"id": "clean_brand", "label": "顧客ページの実験感排除", "status": "armed", "ok": True},
-            {"id": "e2e_ok", "label": "E2E全27URL正常確認", "status": "armed", "ok": collected["urls_ok"] == collected["urls_total"]},
+            {"id": "e2e_ok", "label": f"E2E全{collected['urls_total']}URL正常確認", "status": "armed", "ok": collected["urls_ok"] == collected["urls_total"]},
         ]
 
     def _write_rules_markdown(self, day: int, collected: dict, rules: list[dict], safety: list[dict], measure: dict):
@@ -553,7 +563,7 @@ class LearningLoopAgent:
 3. 人間の手直し・コピペ介入をゼロに保ち、朝8時に自律完遂する
 4. 顧客向けWebページ・note記事では「対決・実験」表現を隠し、実用性と信頼感を最優先する
 5. X投稿は140字制限（本文112字以内＋URL）を100%厳守する
-6. 変更後は必ず全27 URLのE2Eテストを実行し、エラー0件を確認する
+6. 変更後は必ず全{collected['urls_total']} URLのE2Eテストを実行し、エラー0件を確認する
 7. 無料公開ツールだけで満足させず、先着10部 ¥{collected['price_jpy']:,} 有料パックへの自然な導線を維持する
 8. 毎朝の実行後、GitHubへ自動バックアップ・同期する
 9. 前日と同じ議論の繰り返しを避け、1日1つ以上の具体的な導線改善を実施する
@@ -611,7 +621,7 @@ class LearningLoopAgent:
             "APIキー・秘密情報をコードに書かない",
             "人間の手直し・コピペ介入ゼロを厳守",
             "顧客ページに『対決・実験』感を出さない",
-            "全27 URLのE2E自動点検を毎日実施",
+            f"全{collected['urls_total']} URLのE2E自動点検を毎日実施",
             "変更後はGitHubへ自動同期する",
             "効果のない施策は即切り捨てる",
             "先着10部¥980への導線を全ページ維持",

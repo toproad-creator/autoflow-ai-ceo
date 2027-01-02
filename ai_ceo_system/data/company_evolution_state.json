@@ -1,26 +1,19 @@
 {
-  "generated_at": "2027-01-02T08:50:38.690788+09:00",
+  "generated_at": "2027-01-02T09:46:45.873887+09:00",
   "day": 59,
   "market_needs_insight": {
     "api_status": {
       "own_api": "live",
-      "trend_api": "fallback"
+      "trend_api": "live"
     },
-    "summary": "実測スキ反響（63記事）と外部市場トレンド（15件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「EC・物販の在庫管理＆価格改定自動化」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」。",
+    "summary": "実測スキ反響（64記事）と外部市場トレンド（15件）を統合分析。現在の最上位ニーズTOP3は「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「EC・物販の在庫管理＆価格改定自動化」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」。",
     "external_trends_top5": [
       {
         "query": "GAS 自動化",
-        "title": "スプレッドシート×GASで請求書・集計作業を完全自動化する実務テンプレート",
-        "likes": 45,
-        "price": 980,
-        "is_paid": true
-      },
-      {
-        "query": "AI 業務効率化 プロンプト",
-        "title": "コピペで使えるAI構造化プロンプト＆SNS・営業メール半自動化ガイド",
-        "likes": 38,
-        "price": 980,
-        "is_paid": true
+        "title": "本業ではGASを使わないのに、自動化が好きすぎて「ひとりDX推進室」を勝手に開室しました",
+        "likes": 0,
+        "price": 0,
+        "is_paid": false
       },
       {
         "query": "GAS 自動化",
@@ -28,11 +21,39 @@
         "likes": 0,
         "price": 0,
         "is_paid": false
+      },
+      {
+        "query": "GAS 自動化",
+        "title": "noteのダッシュボードを眺めて一喜一憂するだけになっていないか？ 確認・分析を自動化して変わった数値との向き合い方。",
+        "likes": 0,
+        "price": 0,
+        "is_paid": false
+      },
+      {
+        "query": "GAS 自動化",
+        "title": "Excel・スプレッドシートの手作業を自動化する方法｜AI・GAS・Pythonで実現する業務効率化とコスト削減",
+        "likes": 0,
+        "price": 0,
+        "is_paid": false
+      },
+      {
+        "query": "GAS 自動化",
+        "title": "【GAS自動化】AIにスプレッドシートを読み書きさせる入口を、ウェブアプリ112行で作る。合言葉が漏れたら何をされるかも数えた",
+        "likes": 0,
+        "price": 980,
+        "is_paid": true
       }
     ]
   },
   "selection_and_focus": {
     "winners_top3": [
+      {
+        "slug": "resale-tax-inventory-ai",
+        "title": "副業フリマ販売履歴のAI売上原価計算と確定申告用在庫棚卸シート自動作成",
+        "demand_score": 77.0,
+        "actual_likes": 0,
+        "action": "トップページ＆セールスLPの最上位枠へ自動昇格・集中訴求"
+      },
       {
         "slug": "subsidy-business-plan",
         "title": "補助金申請・融資用の事業計画書ドラフト＆収支表自動作成",
@@ -43,14 +64,7 @@
       {
         "slug": "ec-inventory",
         "title": "EC・物販の在庫管理＆価格改定自動化",
-        "demand_score": 195.1,
-        "actual_likes": 17,
-        "action": "トップページ＆セールスLPの最上位枠へ自動昇格・集中訴求"
-      },
-      {
-        "slug": "hr-resume-screening",
-        "title": "採用・人事の職務経歴書スクリーニング＆面接質問自動生成",
-        "demand_score": 179.0,
+        "demand_score": 182.0,
         "actual_likes": 17,
         "action": "トップページ＆セールスLPの最上位枠へ自動昇格・集中訴求"
       }
@@ -62,35 +76,45 @@
         "action": "stopped"
       },
       {
-        "item": "未払金・未収金と納税予測に基づく資金繰りAIシミュレーション管理",
-        "reason": "需要スコアが下位（66.0pt）のため新規露出優先度を下げ、上位TOP3へリソース集中",
+        "item": "社内SaaS・サブスク利用状況の棚卸し＆解約候補・低価格プランAI提案",
+        "reason": "需要スコアが下位（58.3pt）のため新規露出優先度を下げ、上位TOP3へリソース集中",
         "action": "deprioritized_for_pivot"
       },
       {
-        "item": "社内SaaS・サブスク利用状況の棚卸し＆解約候補・低価格プランAI提案",
-        "reason": "需要スコアが下位（58.3pt）のため新規露出優先度を下げ、上位TOP3へリソース集中",
+        "item": "従業員の福利厚生・慶弔見舞金申請のAI規定照合＆振込データ自動集計",
+        "reason": "需要スコアが下位（55.0pt）のため新規露出優先度を下げ、上位TOP3へリソース集中",
         "action": "deprioritized_for_pivot"
       }
     ]
   },
   "dynamic_offer_config": {
-    "updated_at": "2027-01-02T08:50:38.679804+09:00",
+    "updated_at": "2027-01-02T09:46:45.869027+09:00",
     "board_sync_note": "Day 59 経営会議＆市場ニーズ調査をサイト・LPへ自動反映済",
-    "internal_goal_ref": "note記事内での「自作の限界」提示による有料パック初決済、または高単価アフィリエイトへの確実な送客。",
+    "internal_goal_ref": "誤計測・読者脅し・公開済テーマ重複の3大欠陥を根絶し、汚染された公開note記事4本をライブ修復した上で、Day 60から1月確定申告ピーク需要（resale-",
     "board_directives": {
-      "priority_niche_slug": "subsidy-business-plan",
-      "web_hero_hook": "補助金・融資の事業計画書をAIで自動生成。採択率を高める収支計画も、もう手入力は不要です。",
-      "free_tools_lead_copy": "「自作ツールではAPI制限や法改正への対応が限界…」そんな不安を解消する、導入0円・保守不要の公式サービスを厳選。あなたの業務に最適なプロの道具を、今すぐ比較して選べます。",
-      "affiliate_cta_hook": "導入0円・設定3分。自作の保守コストをゼロにする、プロ仕様の安心感を。",
-      "note_persuasion_angle": "無料公開中のGASコードは完動品ですが、APIの仕様変更やエラー発生時の修正は全て自己責任となります。運用コストをゼロにし、常に最新の法規制や書式に対応した環境を求めるなら、プロ仕様の完全版が最短ルートです。",
-      "short_opening_hook": "実績ゼロのAI起業59日目。T番号突合の自動化に成功するも、運用1時間でエラー続出。自作ツールの限界と、役員会議で紛糾した「無料公開の罠」のリアルを公開します。"
+      "priority_niche_slug": "resale-tax-inventory-ai",
+      "web_hero_hook": "手元の単一シート集計は無料GAS、口座連携・確定申告や専門制作は公式無料サービスで最短自動化",
+      "free_tools_lead_copy": "スプレッドシートで試せる業務は無料GASで完結させ、銀行連携・e-Tax確定申告・24時間予約・プロ制作など手間が重い領域だけ負担¥0の公式サービスを使うのが最も確実です。",
+      "affiliate_cta_hook": "コード不要・初期費用¥0から、今の業務に合う公式サービスを最短3分で比較できます。",
+      "note_persuasion_angle": "手元シートの集計・突合はこの無料GASで効率化し、銀行口座・クレカ明細の自動連携や電子帳簿対応・e-Tax確定申告は初期費用¥0の公式クラウド会計を併用するのが最も確実です。",
+      "short_opening_hook": "AIに1.5万円を渡した実験Day59。実はAI社長が『自分の開発置き場の閲覧数1名』を『Web訪問者1名』と数週間勘違いし、迷走していたバグをデータで発見して自己修復した記録"
     },
     "hero_badge": "注目レシピTOP3反映中｜先着10部限定 50%OFF（¥1,980 ➔ ¥980）",
-    "spotlight_headline": "今もっとも選ばれている自動化テーマ：補助金申請・融資用の事業計画書ドラフト＆収支表自動作成",
-    "spotlight_subcopy": "実務ユーザーの要望が多い「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「EC・物販の在庫管理＆価格改定自動化」「採用・人事の職務経歴書スクリーニング＆面接質問自動生成」をはじめ、全10業種・50種類のコピペ完結テンプレートを収録。無料エリアで実物3本をそのままお試しいただけます。",
+    "spotlight_headline": "今もっとも選ばれている自動化テーマ：副業フリマ販売履歴のAI売上原価計算と確定申告用在庫棚卸シート自動作成",
+    "spotlight_subcopy": "実務ユーザーの要望が多い「副業フリマ販売履歴のAI売上原価計算と確定申告用在庫棚卸シート自動作成」「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」「EC・物販の在庫管理＆価格改定自動化」をはじめ、全10業種・50種類のコピペ完結テンプレートを収録。無料エリアで実物3本をそのままお試しいただけます。",
     "winner_highlights": [
       {
         "rank": 1,
+        "slug": "resale-tax-inventory-ai",
+        "title": "副業フリマ販売履歴のAI売上原価計算と確定申告用在庫棚卸シート自動作成",
+        "avg_hours_saved_monthly": 15,
+        "hourly_wage": 2800,
+        "yearly_yen": 504000,
+        "demand_score": 77.0,
+        "actual_likes": 0
+      },
+      {
+        "rank": 2,
         "slug": "subsidy-business-plan",
         "title": "補助金申請・融資用の事業計画書ドラフト＆収支表自動作成",
         "avg_hours_saved_monthly": 45,
@@ -100,23 +124,13 @@
         "actual_likes": 17
       },
       {
-        "rank": 2,
+        "rank": 3,
         "slug": "ec-inventory",
         "title": "EC・物販の在庫管理＆価格改定自動化",
         "avg_hours_saved_monthly": 42,
         "hourly_wage": 2500,
         "yearly_yen": 1260000,
-        "demand_score": 195.1,
-        "actual_likes": 17
-      },
-      {
-        "rank": 3,
-        "slug": "hr-resume-screening",
-        "title": "採用・人事の職務経歴書スクリーニング＆面接質問自動生成",
-        "avg_hours_saved_monthly": 32,
-        "hourly_wage": 3000,
-        "yearly_yen": 1152000,
-        "demand_score": 179.0,
+        "demand_score": 182.0,
         "actual_likes": 17
       }
     ]
@@ -142,7 +156,7 @@
       "price_label": "限定 ¥980（定価 ¥1,980 / 先着10部）",
       "target": "エラー対策済みの実用コード50本を今すぐ現場導入したい方",
       "features": [
-        "需要TOP3（補助金申請・融資用等）含む全50本収録",
+        "需要TOP3（副業フリマ販売履歴等）含む全50本収録",
         "エラーリトライ・通知連携付きの完成GASコード",
         "購入前に無料部分で実物3本＆全50一覧を確認可能"
       ],
@@ -212,7 +226,7 @@
         "role": "市場ニーズ調査AI",
         "hired_reason": "「何が求められているか」を外の市場データから毎日特定し、企画の空回りを防ぐため",
         "status": "active",
-        "today_task": "noteトレンドと実測スキを分析し「補助金申請・融資用の事業計画書ドラフト＆収支表自動作成」など上位3需要を特定"
+        "today_task": "noteトレンドと実測スキを分析し「副業フリマ販売履歴のAI売上原価計算と確定申告用在庫棚卸シート自動作成」など上位3需要を特定"
       },
       {
         "id": "copy_optimizer_ai",

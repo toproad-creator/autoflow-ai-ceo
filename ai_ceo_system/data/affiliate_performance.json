@@ -10,7 +10,7 @@
   "confirmed_count_total": 0,
   "confirmed_revenue_jpy": 0,
   "qa_bot_filter_active_since": "2026-12-25",
-  "diagnostic_note": "12/24までの表示519回・クリック30回は4案件ほぼ均等(106〜154imp)で自動点検アクセス混在。12/25よりQAのA8通信を遮断し純粋な実読者計測へ移行。",
+  "diagnostic_note": "12/25手動同期スナップショット（12/1〜12/24: 表示519回・クリック30回）。12/25より自動QAのA8通信を完全遮断済。A8には公開APIがないため最新の実読者クリック・成果はA8管理画面で確認。",
   "programs": [
     {
       "id": "freee_yoyaku",

@@ -181,7 +181,7 @@ note読者が無料で読んで「ここまで具体的で即動くなら、有�
   "domain_hashtags": ["AI活用", "業務効率化", "GAS", "スプレッドシート自動化", "テーマ別タグ"]
 }}"""
 
-        for model_name in ("gemini-4-hydrogen", "gemini-3-flash-preview", "gemma-4-31b-it", "gemini-3.1-flash-lite"):
+        for model_name in ("gemini-3-flash-preview", "gemini-flash-latest", "gemini-3.1-flash-lite-preview"):
             try:
                 url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={gemini_key}"
                 body = json.dumps({
@@ -189,7 +189,7 @@ note読者が無料で読んで「ここまで具体的で即動くなら、有�
                     "generationConfig": {"temperature": 0.45},
                 }).encode("utf-8")
                 req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
-                req_timeout = 55 if "gemini-4" in model_name else 30
+                req_timeout = 35
                 with urllib.request.urlopen(req, timeout=req_timeout) as resp:
                     payload = json.loads(resp.read().decode("utf-8"))
                 parts = payload["candidates"][0]["content"]["parts"]
@@ -287,6 +287,64 @@ note読者が無料で読んで「ここまで具体的で即動くなら、有�
             "domain_hashtags": ["AI活用", "業務効率化", "GAS", "スプレッドシート", "ChatGPT"],
         }
 
+    @staticmethod
+    def _resolve_coherent_note_angle(niche: dict, specialist_note: dict | None, b_dir: dict) -> str:
+        """ボード指示の説得切り口がテーマ・出口リンク・信頼方針と整合しているか検査し、不整合なら誠実な役割分担文へ置換する。"""
+        n_title = _sanitize_customer_note(niche.get("title", ""))
+        slug = niche.get("slug", "")
+        haystack = f"{slug} {n_title}".lower()
+        is_booking = any(kw in haystack for kw in BOOKING_KEYWORDS)
+        is_outsourcing = any(kw in haystack for kw in OUTSOURCING_KEYWORDS)
+        is_accounting = any(kw in haystack for kw in ACCOUNTING_KEYWORDS)
+        is_ai_media = any(kw in haystack for kw in ("ショート動画", "youtube", "自動投稿", "チャンネル", "tiktok", "リール"))
+        is_ai_learning = any(kw in haystack for kw in AI_LEARNING_KEYWORDS)
+
+        default_angles = {
+            "specialist": "まずは下の無料プロンプト＆GASで手元シートの自動化を試し、運用をさらに広げるならエラー監視・通知まで揃った専用キットまたは全50選完全版を選ぶのが最短です。",
+            "booking": "既存台帳からの確認・声かけ文作成はこの無料GASで自動化し、24時間のネット予約受付・空き枠更新・二重予約防止は初期費用¥0の公式Web予約システムと併用するのが最も確実です。",
+            "outsourcing": "進行管理や依頼シート作成・納品チェックはこの無料GASで効率化し、デザイン・動画編集・専門開発の制作実行は無料登録で相場比較できる公式サービスを併用するのが最短です。",
+            "accounting": "手元シートの集計・突合はこの無料GASで効率化し、銀行口座・クレカ明細の自動連携や電子帳簿対応・e-Tax確定申告は初期費用¥0の公式クラウド会計を併用するのが最も確実です。",
+            "ai_media": "ネタ収集・台本整理は上の無料GASで即効率化し、記事生成〜動画公開まで毎朝自動で回す実働環境や他業種展開は下の2つから目的に合わせて選べます。",
+            "ai_learning": "定型データの整理・下書きは上の無料GASでそのまま活用し、我流を卒業して実務応用を体系的に身につけたい場合は無料オンラインセミナーを併用するのが最も近道です。",
+            "general": "手元の単一シート集計は下の無料GASで今日からそのまま動かし、複数業種への一括展開や外部連携・専門制作が必要な領域だけ公式無料サービスを併用すると無理なく効率化できます。",
+        }
+        if specialist_note and specialist_note.get("url"):
+            cat_key = "specialist"
+        elif is_booking:
+            cat_key = "booking"
+        elif is_outsourcing:
+            cat_key = "outsourcing"
+        elif is_accounting:
+            cat_key = "accounting"
+        elif is_ai_media:
+            cat_key = "ai_media"
+        elif is_ai_learning:
+            cat_key = "ai_learning"
+        else:
+            cat_key = "general"
+
+        raw_angle = _sanitize_customer_note(b_dir.get("note_persuasion_angle", "")).strip()
+        if not raw_angle:
+            return default_angles[cat_key]
+
+        fear_words = ("自己責任", "エラー続出", "致命的", "無料公開の罠", "追い込", "強引に")
+        if any(w in raw_angle for w in fear_words):
+            return default_angles[cat_key]
+        if cat_key != "specialist" and ("500" in raw_angle or "ワンコイン" in raw_angle):
+            return default_angles[cat_key]
+
+        prio_slug = str(b_dir.get("priority_niche_slug") or "").strip()
+        if prio_slug and prio_slug != slug:
+            cross_mismatch = (
+                (cat_key == "accounting" and any(w in raw_angle for w in ("外注", "デザイン", "予約", "セミナー")))
+                or (cat_key == "outsourcing" and any(w in raw_angle for w in ("確定申告", "e-Tax", "法規制", "口座連携", "予約")))
+                or (cat_key == "booking" and any(w in raw_angle for w in ("確定申告", "e-Tax", "法規制", "外注", "口座連携")))
+                or (cat_key == "ai_learning" and any(w in raw_angle for w in ("確定申告", "e-Tax", "法規制", "予約")))
+            )
+            if cross_mismatch:
+                return default_angles[cat_key]
+        return raw_angle
+
     def generate_daily_free_lead_article(
         self,
         day: int,
@@ -298,8 +356,9 @@ note読者が無料で読んで「ここまで具体的で即動くなら、有�
         wage = niche.get("hourly_wage", 2500)
         yearly_yen = hrs * 12 * wage
 
+        specialist_note = self._load_specialist_match(niche.get("slug", ""))
         b_dir = self._load_board_directives()
-        note_angle = _sanitize_customer_note(b_dir.get("note_persuasion_angle", ""))
+        note_angle = self._resolve_coherent_note_angle(niche, specialist_note, b_dir)
         parts = self._generate_llm_practitioner_article(niche, note_angle=note_angle) or self._build_rich_fallback_article_parts(niche)
         raw_human_title = (
             _sanitize_customer_note(str(parts.get("human_title") or ""))
@@ -324,7 +383,6 @@ note読者が無料で読んで「ここまで具体的で即動くなら、有�
         expert_prompt = _sanitize_customer_note(parts["expert_prompt"].strip())
         gas_code = _sanitize_customer_note(parts["gas_code"].strip())
 
-        specialist_note = self._load_specialist_match(niche.get("slug", ""))
         haystack = f"{niche.get('slug', '')} {n_title}".lower()
         is_booking = any(kw in haystack for kw in BOOKING_KEYWORDS)
         is_outsourcing = any(kw in haystack for kw in OUTSOURCING_KEYWORDS)

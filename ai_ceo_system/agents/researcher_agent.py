@@ -378,12 +378,20 @@ class ResearcherAgent:
             except Exception:
                 published_slugs = set()
 
+        def _norm_core(t: str) -> str:
+            t_clean = re.sub(r"【[^】]*】", "", t or "")
+            t_clean = t_clean.split("をAIとGASで")[0].split("をChatGPT")[0]
+            return re.sub(r"[\s・＆&/／：:「」『』（）()]+", "", t_clean).lower()[:18]
+
         published_titles = [a.get("title", "") for a in live_signals.get("own_articles", [])]
+        published_cores = {_norm_core(pt) for pt in published_titles if pt}
         unpublished_cnt = sum(
             1 for p in merged
-            if p.get("slug") not in published_slugs and not any(p["title"][:12] in pt for pt in published_titles)
+            if p.get("slug") not in published_slugs
+            and _norm_core(p.get("title", "")) not in published_cores
+            and not any(p["title"][:12] in pt for pt in published_titles)
         )
-        if unpublished_cnt >= 6:
+        if unpublished_cnt >= 10:
             return merged
 
         gemini_key = os.getenv("GEMINI_API_KEY", "").strip()
@@ -403,7 +411,7 @@ class ResearcherAgent:
     {{"slug": "英小文字ハイフン繋ぎID", "title": "22〜32文字の具体的な業務自動化タイトル", "avg_hours_saved_monthly": 24, "hourly_wage": 2800}}
   ]
 }}"""
-        for model_name in ("gemini-3-flash-preview", "gemma-4-31b-it", "gemini-3.1-flash-lite"):
+        for model_name in ("gemini-3-flash-preview", "gemini-flash-latest", "gemini-3.1-flash-lite-preview"):
             try:
                 url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={gemini_key}"
                 body = json.dumps({"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": 0.6}}).encode("utf-8")
