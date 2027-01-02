@@ -1,6 +1,6 @@
 {
-  "day": 58,
-  "timestamp": "2027-01-01T08:01:03.497314+09:00",
+  "day": 59,
+  "timestamp": "2027-01-02T08:44:42.212776+09:00",
   "financials": {
     "initial_balance": 15000,
     "current_balance": 15000,
@@ -19,7 +19,7 @@
       "status": "published",
       "price_jpy": 980,
       "paid_article_likes": 8,
-      "total_published_notes": 62,
+      "total_published_notes": 63,
       "total_account_likes": 147,
       "paywall_active": true,
       "paid_notes_count": 8,
@@ -82,7 +82,7 @@
         }
       ],
       "total_paid_likes": 10,
-      "free_notes_count": 54,
+      "free_notes_count": 55,
       "top_liked_free_notes": [
         {
           "key": "n60a203f72855",
@@ -120,16 +120,16 @@
           "url": "https://note.com/toproad_1989/n/n83246a4e932d"
         }
       ],
-      "likes_delta": 1,
+      "likes_delta": 0,
       "notes_delta": 1
     },
     "note_dashboard_metrics": {
-      "impressions_28d": 2409,
-      "pageviews_28d": 122,
-      "dashboard_likes_28d": 58,
+      "impressions_28d": 2331,
+      "pageviews_28d": 125,
+      "dashboard_likes_28d": 57,
       "sales_28d_jpy": 0,
       "all_time_sales_jpy": 0,
-      "synced_at": "2027-01-01T08:00:39.253933+09:00",
+      "synced_at": "2027-01-02T08:44:13.770303+09:00",
       "source": "live_dashboard"
     },
     "affiliate_live_metrics": {
@@ -249,15 +249,15 @@
     "github_traffic_metrics": {
       "repo_views_14d": 6,
       "repo_uniques_14d": 1,
-      "clones_14d": 382,
-      "unique_cloners_14d": 133,
+      "clones_14d": 355,
+      "unique_cloners_14d": 123,
       "human_web_visitors_14d": 1,
       "note_automated_clones_included": true
     }
   },
   "traffic_diagnosis": {
-    "bottleneck": "YouTube累計31,242再生に対しnote閲覧は28日間122PV（表示2,409回・スキ147件・Web訪問1名）。A8表示519回・クリック30回・成約0件 / note 122PV→比較ページ(free-tools.html)送客強化と、人気テーマ『【無料コピペOK】Amazon・楽天の競合商品レ』の¥500/¥980即決訴求が最重要。",
-    "countermeasure": "①note記事冒頭ガイド＆日本語CTAリンクでnote 122PV→free-tools.html?cat=送客率を改善しA8成約0件→初成果突破、②YouTube再生上位パターン（リアル経営ドキュメンタリー回）×有料商品8本（¥500単品＋¥980完全版）を両輪強化"
+    "bottleneck": "YouTube累計31,242再生に対しnote閲覧は28日間125PV（表示2,331回・スキ147件・Web訪問1名）。A8表示519回・クリック30回・成約0件 / note 125PV→比較ページ(free-tools.html)送客強化と、人気テーマ『【無料コピペOK】Amazon・楽天の競合商品レ』の¥500/¥980即決訴求が最重要。",
+    "countermeasure": "①note記事冒頭ガイド＆日本語CTAリンクでnote 125PV→free-tools.html?cat=送客率を改善しA8成約0件→初成果突破、②YouTube再生上位パターン（リアル経営ドキュメンタリー回）×有料商品8本（¥500単品＋¥980完全版）を両輪強化"
   },
   "system_health": {
     "wallet_status": "HEALTHY",

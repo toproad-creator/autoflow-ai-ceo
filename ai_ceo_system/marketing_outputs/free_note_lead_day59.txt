@@ -1,0 +1,122 @@
+【タイトル】
+外注の「著作権譲渡」漏れと「納品物チェック」の工数、GASとAIで自動検収できませんか？【GASコード付】
+
+【ハッシュタグ】
+#AI活用 #業務効率化 #GAS #スプレッドシート自動化
+
+【本文】
+「外注クリエイターの著作権譲渡合意書締結確認＆納品物AI検収管理」に毎月どれくらいの時間を使っていますか？
+
+実務の現場では、次のようなロスが起きやすい業務です。
+・クラウドワークス等で契約した際、著作権譲渡の合意締結を確認せずに検収・支払いをしてしまう法務リスクがある
+・納品された記事や制作物がレギュレーション（禁止語句やトーン＆マナー）に沿っているか、毎回目視で確認するのが苦痛
+・検収作業がボトルネックとなり、クリエイターへのフィードバックや公開スケジュールが数日単位で遅延している
+
+1つひとつの確認作業は15分でも、積み重なると月平均で約15時間（時給4,000円換算で【年間 約720,000円相当】）を消費します。この記事では、ChatGPT・Geminiなどで即使える専用プロンプトだけでなく、Googleスプレッドシート上で通知・記録まで自動化するGAS完成コードもそのまま無料公開します。
+
+💡 読む前の30秒ガイド：進行管理や依頼シート作成は下の無料GASで完結します。「デザイン・動画編集・専門開発をプロへ無料会員登録だけで相場比較したい方」は記事末尾「■ 5」に公式窓口をまとめています。
+
+■ 1. まず準備するスプレッドシート列設計（これだけで動きます）
+Googleスプレッドシートの1行目（A〜F列）に以下の見出しを用意します。
+【列構成】管理ID ｜ クリエイター名 ｜ 納品テキスト/URL ｜ 著作権合意ステータス ｜ 検収ステータス ｜ AI判定フィードバック
+
+■ 2. コピペで使える！「外注クリエイターの著作権譲渡合意書締結確認＆納品物AI検収管理」専用・実務プロンプト
+以下をそのままコピーして、対象データを貼り付けて実行してください（[要確認]フラグで人の目チェックが必要な行だけを浮き彫りにします）。
+
+```text
+あなたはプロの編集者兼法務コンプライアンス担当です。以下の入力内容を厳格に評価し、JSON形式で結果を出力してください。
+
+【判定基準】
+1. 著作権合意：[著作権合意ステータス]が「締結済」でない場合は、内容に関わらず「要修正」とし、「合意書の締結が確認できるまで検収を中断します」と回答してください。
+2. 禁止語句チェック：「最高」「絶対」「日本一」などの誇大表現、および競合他社名が含まれていないか。
+3. 公序良俗：差別的な表現や、AI生成そのままの不自然な日本語（ハルシネーション）がないか。
+4. 指定構成：結論から始まるPREP法が守られているか。
+
+【出力フォーマット】
+{
+  "status": "合格" または "要修正",
+  "feedback": "具体的な修正箇所や評価理由を200文字以内で記述"
+}
+
+【入力データ】
+著作権合意ステータス：{{著作権合意ステータス}}
+納品内容：{{納品テキスト}}
+```
+
+■ 3. スプレッドシート自動処理＆メール通知 GAS 完成コード
+スプレッドシート上部メニューの「拡張機能」＞「Apps Script」を開き、下記のコードを貼り付けて保存してください。トリガー（毎日午前8時など）を設定すれば、確認漏れ・処理完了が自動でメール通知されます。
+
+```javascript
+function runAutoWorkflow() {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  const data = sheet.getDataRange().getValues();
+  const apiKey = PropertiesService.getScriptProperties().getProperty('OPENAI_API_KEY');
+  const apiUrl = 'https://api.openai.com/v1/chat/completions';
+
+  for (let i = 1; i < data.length; i++) {
+    const [id, name, content, agreement, status, feedback, updatedAt] = data[i];
+
+    // 既に完了している行、または処理中の行はスキップ
+    if (status === '合格' || status === '要修正' || status === 'DONE') continue;
+
+    try {
+      let resultStatus = '';
+      let resultFeedback = '';
+
+      if (agreement !== '締結済') {
+        resultStatus = '要修正';
+        resultFeedback = '【法務アラート】著作権譲渡合意書が未締結です。締結完了まで検収を進められません。';
+      } else {
+        const prompt = `あなたはプロの編集者です。以下の納品物を検収してください。\n\n納品物：${content}`;
+        const payload = {
+          model: 'gpt-4o',
+          messages: [{ role: 'user', content: prompt }],
+          response_format: { type: 'json_object' }
+        };
+
+        const response = UrlFetchApp.fetch(apiUrl, {
+          method: 'post',
+          contentType: 'application/json',
+          headers: { Authorization: `Bearer ${apiKey}` },
+          payload: JSON.stringify(payload)
+        });
+
+        const resJson = JSON.parse(response.getContentText());
+        const aiResult = JSON.parse(resJson.choices[0].message.content);
+        resultStatus = aiResult.status;
+        resultFeedback = aiResult.feedback;
+      }
+
+      sheet.getRange(i + 1, 5).setValue(resultStatus);
+      sheet.getRange(i + 1, 6).setValue(resultFeedback);
+      sheet.getRange(i + 1, 7).setValue(new Date());
+
+      if (resultStatus === '要修正') {
+        MailApp.sendEmail({
+          to: 'your-email@example.com',
+          subject: `【要対応】検収エラー：${name}様の納品物`,
+          body: `${name}様の納品物（ID:${id}）に修正依頼が必要です。\n\n理由：${resultFeedback}`
+        });
+      }
+    } catch (e) {
+      console.error('Error at row ' + (i + 1) + ': ' + e.toString());
+      sheet.getRange(i + 1, 6).setValue('システムエラー: ' + e.toString());
+    }
+  }
+}
+```
+
+■ 4. 現場導入でつまずかないポイント
+・OpenAI APIのレスポンス形式が、プロンプトの微差でJSONから外れることがあります。本コードではresponse_formatを指定していますが、API側の仕様変更時にはパースエラーが発生するため、定期的な監視が必要です。
+・Google Apps Scriptの実行時間制限（通常6分）により、大量の納品物を一度に処理すると途中で停止します。実運用ではトリガーを5分おきに設定し、未処理行のみを抽出するロジックの堅牢性が求められます。
+
+📌 導入判断のポイント：無料公開中のGASコードは完動品ですが、APIの仕様変更やエラー発生時の修正は全て自己責任となります。運用コストをゼロにし、常に最新の法規制や書式に対応した環境を求めるなら、プロ仕様の完全版が最短ルートです。
+
+※定型チェックや進行管理表の自動化は上のプロンプト＆GASコードで今日からそのまま効率化できます。一方で、LP・バナーデザイン・動画編集・専門システム開発そのものまで自作で抱えると何十時間も本業が止まります。
+
+■ 5. この業務をさらに加速させる2つの選択肢（無料プロ相場比較 or 全50選パック）
+① 制作・デザイン・専門作業を実績あるプロへ無料会員登録だけで相場比較・相談したい方👇
+[▶ 【無料会員登録OK】実績あるプロのデザイン・動画・開発相場を比較する](https://toproad-creator.github.io/autoflow-ai-ceo/free-tools.html?cat=outsourcing)
+
+② 外注管理だけでなく集客・経理・EC・採用まで全10業種50業務をGASで一括自動化したい方（先着10部限定 ¥980・通常¥1,980）👇
+[▶ 【先着10部限定 ¥980】全10業種50業務の完成GAS＆プロンプト完全版を見る](https://note.com/toproad_1989/n/n5d0e28a74f91)

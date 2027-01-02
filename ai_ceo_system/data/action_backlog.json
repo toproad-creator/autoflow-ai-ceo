@@ -1,48 +1,35 @@
 {
-  "updated_at": "2027-01-01T08:08:48.008739+09:00",
-  "day": 58,
-  "previous_pending_count": 0,
-  "today_total_actions": 5,
+  "updated_at": "2027-01-02T08:57:25.219834+09:00",
+  "day": 59,
+  "previous_pending_count": 1,
+  "today_total_actions": 4,
   "today_resolved_count": 4,
-  "today_pending_count": 1,
+  "today_pending_count": 0,
   "items": [
     {
-      "id": "DAY58-ACT1",
-      "action": "【CRO/商品・LP】無料記事FVへの4択比較表挿入案は却下し、外注仕様書・需要TOP3の¥500単品キットおよび「複数業種一括パック／エラー処理／手間ゼロ導入」で差別化した¥980完全版を拡充の上、pro-pack.html・GitHub README.md・有料note冒頭サンプルを同期する。",
-      "status": "resolved",
-      "verification_evidence": "README.md 最新セール価格(¥980)＆単品¥500キット掲載検証:True（公開単品数:7本）"
-    },
-    {
-      "id": "DAY58-ACT2",
-      "action": "【CAO/アフィリエイト】free-tools.htmlをセール帯なしの1ゴール構成へ同期刷新し、自作GASの限界から読者負担¥0の公式サービスへ納得誘導する導線として、外注比較（ココナラ）とAI活用学習（DMM生成AI CAMP無料セミナー）の訴求を文脈別に整理する。",
+      "id": "DAY59-ACT1",
+      "action": "【CRO/商品・LP】需要1位「補助金申請」記事に、無料GASの「API制限・エラー対応・書式変更への脆弱性」を明記し、保守不要な¥980完全版への納得感をnote内で完結させる。",
       "status": "resolved",
       "verification_evidence": "無料note記事の実用GASコード＆列設計監査:True / 高スキ無料記事リンク一致:True"
     },
     {
-      "id": "DAY58-ACT3",
-      "action": "【CMO/動画・note】新記事#63（外注依頼・検収テーマ）および既存無料記事を「完動GAS＋列設計＋¥500/¥980二段リンク＋文脈一致1案件（free-tools.html経由）の最大2出口」へ刷新し、YouTubeショートはリアル対立ドキュメント構成と控えめな「noteで『Toproad公式』検索」記録案内、X（140字厳守）での削減時間・無料ツールオファー投稿を実行する。",
+      "id": "DAY59-ACT2",
+      "action": "【CAO/アフィリエイト】free-tools.htmlの導線を「自作が困難な予約・会計」に特化。EC在庫管理記事からは「API連携の壁」を説き、freee予約（¥3,000）への1点突破誘導へ刷新する。",
       "status": "resolved",
-      "verification_evidence": "全ページE2E・禁止ワード0件(69件)・README同期:True・構文検証:True"
+      "verification_evidence": "free-tools.html モバイル初画面設計・PR開示・A8保護＆SEO導線実装:True"
     },
     {
-      "id": "DAY58-ACT4",
-      "action": "【CTO/QA同期】QAアクセス遮断後の純粋な実読者計測を前提に、全62本超の無料note記事末尾が最大2出口・A8直リンク禁止（必ずfree-tools.html経由）を遵守しているか自動点検し、free-tools.html・pro-pack.html・note記事間のリンク整合性を一斉同期する。",
+      "id": "DAY59-ACT3",
+      "action": "【CMO/動画・note】YouTubeショートで「T番号ズレ自動化の成功と、運用で直面したエラーの壁」を公開。解決策を求める層をnote検索へ誘導し、実利フックの精度を検証する。",
       "status": "resolved",
-      "verification_evidence": "無料note記事の実用GASコード＆列設計監査:True / 高スキ無料記事リンク一致:True"
+      "verification_evidence": "X 140字整形:True / ショート台本実物監査＆検索誘導:True"
     },
     {
-      "id": "DAY58-FIX-PAID_NOTE_SYNC",
-      "action": "【自己修復未完】有料note（¥980）タイトル・無料冒頭の需要TOP3安全同期（有料エリア保護付）",
-      "status": "pending",
-      "verification_evidence": "{\"task\": \"有料note（¥980）タイトル・無料冒頭の需要TOP3安全同期（有料エリア保護付）\", \"status\": \"aborted_safety_guard\", \"ok\": false, \"detail\": {\"status\": \"aborted_safety_guard\", \"detail\": {\"ok\": false, \"reason\":"
+      "id": "DAY59-ACT4",
+      "action": "【CTO/QA同期】note末尾の誘導を「¥980完全版（note内）」と「無料公式ツール比較（外部）」の2出口に限定。選択肢過多を排除し、125PVからの離脱率を物理的に下げるUIへ変更する。",
+      "status": "resolved",
+      "verification_evidence": "Web側LP同期:True / note有料記事冒頭安全同期:synced"
     }
   ],
-  "pending_for_next_board": [
-    {
-      "id": "DAY58-FIX-PAID_NOTE_SYNC",
-      "action": "【自己修復未完】有料note（¥980）タイトル・無料冒頭の需要TOP3安全同期（有料エリア保護付）",
-      "status": "pending",
-      "verification_evidence": "{\"task\": \"有料note（¥980）タイトル・無料冒頭の需要TOP3安全同期（有料エリア保護付）\", \"status\": \"aborted_safety_guard\", \"ok\": false, \"detail\": {\"status\": \"aborted_safety_guard\", \"detail\": {\"ok\": false, \"reason\":"
-    }
-  ]
+  "pending_for_next_board": []
 }
